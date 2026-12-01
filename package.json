@@ -1,0 +1,9 @@
+{
+  "name": "catholic-commentary-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "import:bibles": "node scripts/import-bibles.mjs"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "bibles": {
+    "dra": {
+      "name": "Douay-Rheims (Challoner, 1899 American ed.)",
+      "abbr": "DRA",
+      "license": "Public domain",
+      "source": "https://ebible.org/engDRA/",
+      "download": "https://ebible.org/Scriptures/engDRA_vpl.zip",
+      "format": "ebible-vpl",
+      "versification": "vulgate"
+    },
+    "cpdv": {
+      "name": "Catholic Public Domain Version",
+      "abbr": "CPDV",
+      "license": "Public domain (dedicated by translator Ronald L. Conte Jr.)",
+      "source": "https://sacredbible.org/catholic/",
+      "download": "https://sacredbible.org/catholic/{page}.htm",
+      "format": "cpdv-html",
+      "versification": "vulgate"
+    },
+    "webc": {
+      "name": "World English Bible, Catholic Edition",
+      "abbr": "WEB-C",
+      "license": "Public domain",
+      "source": "https://ebible.org/eng-web-c/",
+      "download": "https://ebible.org/Scriptures/eng-web-c_vpl.zip",
+      "format": "ebible-vpl",
+      "versification": "english"
+    }
+  },
+  "commentary": {
+    "hcf": {
+      "name": "Historical Christian Faith – Commentaries Database",
+      "license": "Public-domain dedication for the compilation and PD excerpts; some modern excerpts are fair-use (see upstream LICENSE)",
+      "repo": "https://github.com/HistoricalChristianFaith/commentaries-database",
+      "ref": "master"
+    }
+  },
+  "liturgy": {
+    "ordinary": {
+      "name": "Liturgical Calendar API (General Roman Calendar + lectionary citations)",
+      "license": "Apache-2.0 (citations only; no copyrighted lectionary text)",
+      "api": "https://litcal.johnromanodorazio.com/api/dev/calendar/nation/US/{year}?year_type=CIVIL&locale=en_US",
+      "fallbackApi": "https://litcal.johnromanodorazio.com/api/dev/calendar/{year}?year_type=CIVIL&locale=en"
+    },
+    "extraordinary": {
+      "name": "Missalemeum (1962 Missale Romanum, Latin/English propers, derived from Divinum Officium)",
+      "license": "MIT",
+      "api": "https://www.missalemeum.com/en/api/v5/proper/{date}"
+    }
+  }
+}
