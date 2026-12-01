@@ -1,0 +1,54 @@
+// Assemble the static site into dist/ (ready for GitHub Pages or Cloudflare Pages).
+//   dist/index.html, css/, js/, lib/      – the app (copied from src/)
+//   dist/data/bibles/dra/                 – Douay-Rheims
+//   dist/data/authors.json
+//   dist/data/liturgy/{of,ef}/YYYY-MM.json – liturgy split by month (+ range.json)
+//   dist/data/commentary/                 – produced by scripts/import-commentary.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { ROOT, DATA, readJSON, writeJSON } from './lib/util.mjs';
+
+const DIST = path.join(ROOT, 'dist');
+const SRC = path.join(ROOT, 'src');
+
+// clean everything except generated commentary
+fs.mkdirSync(DIST, { recursive: true });
+for (const f of fs.readdirSync(DIST)) {
+  if (f === 'data') continue;
+  fs.rmSync(path.join(DIST, f), { recursive: true, force: true });
+}
+fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
+for (const f of fs.readdirSync(path.join(DIST, 'data'))) {
+  if (f !== 'commentary') fs.rmSync(path.join(DIST, 'data', f), { recursive: true, force: true });
+}
+
+fs.cpSync(SRC, DIST, { recursive: true });
+fs.cpSync(path.join(DATA, 'bibles', 'dra'), path.join(DIST, 'data', 'bibles', 'dra'), { recursive: true });
+fs.copyFileSync(path.join(DATA, 'authors.json'), path.join(DIST, 'data', 'authors.json'));
+
+const range = {};
+for (const form of ['of', 'ef']) {
+  const dir = path.join(DATA, 'liturgy', form);
+  for (const f of fs.readdirSync(dir).filter((x) => /^\d{4}\.json$/.test(x)).sort()) {
+    const y = readJSON(path.join(dir, f));
+    const months = {};
+    for (const [date, d] of Object.entries(y.days)) (months[date.slice(0, 7)] ||= {})[date] = d;
+    for (const [ym, days] of Object.entries(months)) writeJSON(path.join(DIST, 'data', 'liturgy', form, `${ym}.json`), { form, days });
+    const dates = Object.keys(y.days).sort();
+    range[form] ||= { min: dates[0], max: dates[dates.length - 1] };
+    range[form].min = dates[0] < range[form].min ? dates[0] : range[form].min;
+    range[form].max = dates[dates.length - 1] > range[form].max ? dates[dates.length - 1] : range[form].max;
+  }
+}
+writeJSON(path.join(DIST, 'data', 'liturgy', 'range.json'), range);
+fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
+
+let commit = 'local';
+try { commit = execFileSync('git', ['-C', ROOT, 'rev-parse', '--short', 'HEAD']).toString().trim(); } catch { /* no git */ }
+writeJSON(path.join(DIST, 'build.json'), { built: new Date().toISOString(), commit });
+
+if (!fs.existsSync(path.join(DIST, 'data', 'commentary', 'index.json'))) {
+  console.warn('⚠ dist/data/commentary is missing – run `npm run import:commentary` first.');
+}
+console.log('Site built in dist/', range);

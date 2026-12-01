@@ -1,0 +1,204 @@
+// Today's Mass: Ordinary Form (current calendar, USA) or 1962 Missal.
+import { liturgyMonth, liturgyRange, passageVerses } from './data.js';
+import { openPanel, commentaryCount } from './commentary.js';
+import { esc, store, isoDate, addDays, longDate } from './util.js';
+import { formatRange } from '../lib/reference.js';
+import { vulgPsalmLabel } from '../lib/versification.js';
+
+const OF_LABELS = {
+  first_reading: 'First Reading', responsorial_psalm: 'Responsorial Psalm', second_reading: 'Second Reading',
+  gospel_acclamation: 'Gospel Acclamation', gospel: 'Gospel',
+};
+const OF_ORDER = Object.keys(OF_LABELS);
+const GRADES = ['Weekday', 'Commemoration', 'Optional Memorial', 'Memorial', 'Feast', 'Feast of the Lord', 'Solemnity', 'Solemnity'];
+const OF_COLORS = { purple: 'var(--lc-purple)', violet: 'var(--lc-purple)', white: 'var(--lc-white)', red: 'var(--lc-red)', green: 'var(--lc-green)', rose: 'var(--lc-rose)', pink: 'var(--lc-rose)', black: 'var(--lc-black)', gold: 'var(--lc-gold)' };
+const EF_COLORS = { v: 'purple', w: 'white', r: 'red', g: 'green', b: 'black', p: 'rose' };
+const EF_RANK = { 1: 'I class', 2: 'II class', 3: 'III class', 4: 'IV class' };
+const EF_SCRIPTURE = /^(Lectio|Evangelium)/;
+
+const colorDot = (c) => `<span class="color-dot" style="background:${OF_COLORS[c] || 'var(--line)'}" title="${esc(c)}"></span>`;
+
+export async function renderToday(view, params) {
+  const form = params.get('form') || store('cc.form') || 'of';
+  store('cc.form', form);
+  const date = params.get('date') || isoDate(new Date());
+  const go = (p) => {
+    const q = new URLSearchParams({ form, date, ...p });
+    location.hash = `#/today?${q}`;
+  };
+
+  view.innerHTML = `
+    <div class="toolbar">
+      <div class="segmented" role="group" aria-label="Form of the Mass">
+        <button data-form="of" aria-pressed="${form === 'of'}">Current calendar</button>
+        <button data-form="ef" aria-pressed="${form === 'ef'}">1962 Missal</button>
+      </div>
+      <div class="datenav">
+        <button class="btn icon" data-day="-1" aria-label="Previous day">‹</button>
+        <input type="date" value="${date}" aria-label="Date">
+        <button class="btn icon" data-day="1" aria-label="Next day">›</button>
+        ${date !== isoDate(new Date()) ? '<button class="btn" data-today>Today</button>' : ''}
+      </div>
+    </div>
+    <div id="day"><div class="loading">Loading the readings…</div></div>`;
+
+  view.querySelector('.segmented').onclick = (e) => { const b = e.target.closest('button'); if (b) { store('cc.form', b.dataset.form); go({ form: b.dataset.form }); } };
+  view.querySelector('.datenav').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.day) go({ date: addDays(date, +b.dataset.day) });
+    if (b.hasAttribute('data-today')) go({ date: isoDate(new Date()) });
+  };
+  view.querySelector('input[type=date]').onchange = (e) => e.target.value && go({ date: e.target.value });
+
+  const day = view.querySelector('#day');
+  const range = await liturgyRange().catch(() => null);
+  const r = range?.[form];
+  if (r && (date < r.min || date > r.max)) {
+    day.innerHTML = `<div class="error">Readings for ${esc(longDate(date))} are not loaded yet. This preview covers ${esc(longDate(r.min))} to ${esc(longDate(r.max))}.</div>`;
+    return;
+  }
+  try {
+    const month = await liturgyMonth(form, date.slice(0, 7));
+    const d = month.days[date];
+    if (!d) throw new Error('No data for this date');
+    if (form === 'of') await renderOF(day, date, d);
+    else await renderEF(day, date, d);
+  } catch (err) {
+    day.innerHTML = `<div class="error">Could not load the readings: ${esc(err.message)}</div>`;
+  }
+}
+
+// ------------------------------------------------------------------ Ordinary Form
+async function renderOF(el, date, d) {
+  const main = d.celebrations[0];
+  const others = d.celebrations.slice(1);
+  const proper = d.celebrations.filter((c) => c.masses.length && (c.grade >= 2 || c.masses.length > 1));
+  el.innerHTML = `
+    <div class="day-head">
+      <div class="day-date">${esc(longDate(date))}</div>
+      <h1 class="day-title">${esc(main.name)}</h1>
+      <div class="day-meta">
+        <span>${(main.color || []).map(colorDot).join('')}${esc(GRADES[main.grade] || '')}</span>
+        ${main.season ? `<span>${esc(titleCase(main.season))}</span>` : ''}
+        ${main.cycle ? `<span>${esc(cycleLabel(main.cycle))}</span>` : ''}
+      </div>
+      ${others.length ? `<div class="also">Also: ${others.map((c) => `${esc(c.name)} <span class="muted small">(${esc(GRADES[c.grade] || '')})</span>`).join('; ')}</div>` : ''}
+    </div>
+    <p class="note">Scripture is shown in the Douay-Rheims. In the United States the Mass uses the NABRE, so wording differs; the passages are the same. ${d.usccb ? `<a href="${esc(d.usccb)}" target="_blank" rel="noopener">USCCB readings ↗</a>` : ''}</p>
+    <div id="readings"></div>
+    ${proper.length ? '<div id="proper"></div>' : ''}`;
+
+  const box = el.querySelector('#readings');
+  if (d.readings) {
+    for (const k of OF_ORDER) if (d.readings[k]) box.append(await readingCard(OF_LABELS[k], d.readings[k]));
+  }
+  if (proper.length) {
+    const wrap = el.querySelector('#proper');
+    for (const c of proper) {
+      for (const m of c.masses) {
+        const det = document.createElement('details');
+        det.className = 'collapsible';
+        const name = `${c.name}${m.label ? ` — ${m.label}` : ''}`;
+        det.innerHTML = `<summary>Readings for ${esc(name)}</summary>`;
+        det.addEventListener('toggle', async () => {
+          if (!det.open || det.dataset.loaded) return;
+          det.dataset.loaded = '1';
+          for (const k of OF_ORDER) if (m.readings[k]) det.append(await readingCard(OF_LABELS[k], m.readings[k]));
+        });
+        wrap.append(det);
+      }
+    }
+  }
+}
+
+const titleCase = (s) => s.toLowerCase().replace(/(^|\s|_)\w/g, (m) => m.toUpperCase()).replace(/_/g, ' ');
+const cycleLabel = (c) => (/^YEAR [ABC]$/.test(c) ? `Sunday cycle ${c.slice(-1)}` : /^YEAR I+$/.test(c) ? `Weekday cycle ${c.slice(5)}` : c);
+
+/** A reading card: citation, Douay text, commentary button. Supports "or" alternatives. */
+async function readingCard(label, citation) {
+  const card = document.createElement('section');
+  card.className = 'reading';
+  let alt = 0;
+  async function draw() {
+    const a = citation.alternatives[alt];
+    const verses = (await Promise.all(a.ranges.map(passageVerses))).flat();
+    const cite = a.ranges.map(formatRange).join('; ');
+    card.innerHTML = `
+      <div class="reading-head">
+        <div><div class="reading-label">${esc(label)}</div>
+        <div class="reading-cite"><a href="#/passage/${encodeURIComponent(a.text)}" title="Open passage">${esc(a.text)}</a></div></div>
+      </div>
+      ${citation.alternatives.length > 1 ? `<div class="alt-cite">or ${citation.alternatives.map((x, i) => i === alt ? '' : `<button class="more" data-alt="${i}">${esc(x.text)}</button>`).filter(Boolean).join(', ')}</div>` : ''}
+      <div class="scripture">${verseHtml(verses, a.ranges[0]?.book)}</div>
+      <div class="reading-foot">
+        <button class="comm-btn" data-comm>Commentary &amp; homilies <span class="count">…</span></button>
+      </div>`;
+    card.querySelector('[data-comm]').onclick = () => openPanel(a.ranges, { title: cite, subtitle: label });
+    commentaryCount(a.ranges).then((n) => { const c = card.querySelector('.count'); if (c) c.textContent = n ? `(${n})` : '(none yet)'; });
+  }
+  card.onclick = (e) => { const b = e.target.closest('[data-alt]'); if (b) { alt = +b.dataset.alt; draw(); } };
+  await draw();
+  return card;
+}
+
+export function verseHtml(verses, book) {
+  if (!verses.length) return '<p class="muted">Text not available.</p>';
+  let html = '<p>';
+  let lastC = null;
+  for (const v of verses) {
+    if (lastC !== null && v.c !== lastC) html += '</p><p>';
+    const label = lastC !== v.c && book === 'PSA' ? `Ps ${v.c} (${vulgPsalmLabel(v.c)}):${v.v}` : lastC !== v.c ? `${v.c}:${v.v}` : v.v;
+    html += `<span class="vn">${esc(label)}</span>${esc(v.text)} `;
+    lastC = v.c;
+  }
+  return `${html}</p>`;
+}
+
+// ------------------------------------------------------------------ 1962 Missal
+async function renderEF(el, date, masses, sel = 0) {
+  const m = masses[sel];
+  const latin = store('cc.latin') === '1';
+  el.innerHTML = `
+    <div class="day-head">
+      <div class="day-date">${esc(longDate(date))}</div>
+      <h1 class="day-title">${esc(m.title)}</h1>
+      <div class="day-meta">
+        <span>${(m.colors || []).map((c) => colorDot(EF_COLORS[c] || c)).join('')}${esc(EF_RANK[m.rank] || '')}</span>
+        ${m.commemorations?.length ? `<span>Commemoration: ${esc(m.commemorations.join('; '))}</span>` : ''}
+      </div>
+    </div>
+    ${masses.length > 1 ? `<div class="tabs" role="tablist">${masses.map((x, i) => `<button role="tab" data-mass="${i}" aria-selected="${i === sel}">${esc(x.title)}</button>`).join('')}</div>` : ''}
+    <div class="toolbar"><p class="note" style="margin:0">Propers of the Mass from the 1962 Missale Romanum, in English with the Latin alongside.</p>
+      <label class="toggle"><input type="checkbox" data-latin ${latin ? 'checked' : ''}> Show Latin</label></div>
+    <div id="propers" class="${latin ? 'show-latin' : ''}"></div>`;
+
+  const box = el.querySelector('#propers');
+  for (const s of m.sections) {
+    const isScripture = EF_SCRIPTURE.test(s.id);
+    const card = document.createElement('section');
+    card.className = `proper ${isScripture ? '' : 'minor'}`;
+    card.innerHTML = `
+      <div class="reading-head"><div class="reading-label">${esc(s.label)}</div>
+        ${s.citation ? `<div class="reading-cite small"><a href="#/passage/${encodeURIComponent(s.citation.alternatives[0].ranges.map(formatRange).join('; '))}">${esc(s.citation.text)}</a></div>` : ''}</div>
+      <div class="proper-cols">
+        <div class="proper-text en">${efText(s.en)}</div>
+        <div class="proper-text la">${efText(s.la)}</div>
+      </div>
+      ${s.citation ? `<div class="reading-foot"><button class="comm-btn" data-comm>Commentary &amp; homilies <span class="count">…</span></button></div>` : ''}`;
+    if (s.citation) {
+      const ranges = s.citation.alternatives[0].ranges;
+      card.querySelector('[data-comm]').onclick = () => openPanel(ranges, { title: ranges.map(formatRange).join('; '), subtitle: s.label });
+      commentaryCount(ranges).then((n) => { card.querySelector('.count').textContent = n ? `(${n})` : '(none yet)'; });
+    }
+    box.append(card);
+  }
+  el.querySelector('[data-latin]').onchange = (e) => { store('cc.latin', e.target.checked ? '1' : '0'); box.classList.toggle('show-latin', e.target.checked); };
+  el.querySelector('.tabs')?.addEventListener('click', (e) => { const b = e.target.closest('[data-mass]'); if (b) renderEF(el, date, masses, +b.dataset.mass); });
+}
+
+function efText(s) {
+  return esc(String(s || '').trim())
+    .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+    .replace(/\n{3,}/g, '\n\n');
+}

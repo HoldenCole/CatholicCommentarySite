@@ -1,0 +1,33 @@
+export function renderAbout(view) {
+  view.innerHTML = `<div class="prose">
+    <h1 class="page-title">About this preview</h1>
+    <p>This is an early preview of a single place to read Scripture with what the Church Fathers, Doctors, Popes and saints said about it.</p>
+    <h2>What works now</h2>
+    <ul>
+      <li><strong>Today’s Mass</strong>: the readings for the current (post-Vatican II) calendar or the 1962 Missal, with commentary and homilies for each reading.</li>
+      <li><strong>Bible</strong>: the Douay-Rheims. Tap any verse to see commentary on it; shift-click to select a range.</li>
+      <li><strong>Passage search</strong>: type a reference such as <a href="#/passage/Romans%208:3-6">Romans 8:3-6</a> in the search box.</li>
+    </ul>
+    <h2>Coming next</h2>
+    <ul>
+      <li>Search by Church teaching (Catechism) and by topic or theme.</li>
+      <li>Fuller homily collections, more Popes and later saints.</li>
+      <li>NABRE / RSV-CE, if licensing allows.</li>
+    </ul>
+    <h2>Notes</h2>
+    <ul>
+      <li>Commentary is shown from the Catholic tradition by default. Writers outside it (Eastern non-Catholic, Protestant, heterodox) can be included with the checkbox in the commentary panel.</li>
+      <li>“Read with care” marks orthodox writers some of whose opinions were later censured or are disputed (e.g. Origen, Tertullian).</li>
+      <li>The Douay-Rheims numbers the Psalms after the Latin Vulgate (Psalm 22 = Psalm 23 in modern Bibles). The site converts between the numbering systems automatically.</li>
+      <li>Readings currently cover 2026–2027.</li>
+    </ul>
+    <h2>Sources</h2>
+    <ul>
+      <li>Douay-Rheims Bible (1899 American edition): <a href="https://ebible.org/engDRA/">ebible.org</a>, public domain</li>
+      <li>Commentary: <a href="https://github.com/HistoricalChristianFaith/commentaries-database">Historical Christian Faith commentaries database</a></li>
+      <li>Current calendar: <a href="https://litcal.johnromanodorazio.com/">Liturgical Calendar API</a>; daily citations: <a href="https://github.com/cpbjr/catholic-readings-api">Catholic Readings API</a> (USCCB)</li>
+      <li>1962 Missal: <a href="https://www.missalemeum.com/">Missalemeum</a> (from Divinum Officium)</li>
+      <li>Verse numbering: <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TVTMS</a> (CC BY 4.0)</li>
+    </ul>
+  </div>`;
+}

@@ -2,6 +2,10 @@
 
 One place to read Scripture alongside what the Church Fathers, Doctors, Popes and saints said about it.
 
+### 👉 [Open the live preview](https://holdencole.github.io/CatholicCommentarySite/)
+
+The preview rebuilds automatically on every push to `main` (see `.github/workflows/preview.yml`).
+
 ## Planned features
 1. **Bible reader.** Click any verse, or search a passage such as `Romans 8:3-6`, to see commentary and homilies on it.
 2. **Teaching and topic search.** Search a Church teaching (the Eucharist, items from the Catechism…) or a theme, and find letters, writings and homilies about it.
@@ -34,6 +38,14 @@ NABRE and RSV-CE are copyrighted and need a license from their publishers. The t
 - 2026: 7,345 citation ranges across both calendars; all resolve to Douay-Rheims text, and 97.9% have commentary.
 - 2027: all 6,233 resolve; 96.7% have commentary.
 
+## Running the site locally
+```sh
+npm install
+npm run import:commentary   # one-time: builds dist/data/commentary
+npm run build               # assembles dist/
+npm run serve               # http://localhost:8080
+```
+
 ## Building the data
 Requires Node 22+ and git.
 ```sh
@@ -53,6 +65,8 @@ src/lib/reference.js        reference parser / formatter
 src/lib/versification.js    numbering conversion (+ generated v11n-data.js)
 scripts/import-*.mjs        importers
 scripts/verify-data.mjs     end-to-end checks
+scripts/build-site.mjs      assembles the static site into dist/
+src/index.html, src/js/     the site (plain ES modules, no framework or bundler)
 data/                       committed normalised data (Bible, liturgy, authors)
 ```
 
@@ -62,7 +76,7 @@ data/                       committed normalised data (Bible, liturgy, authors)
 - **Uneven upstream data.** In the current-calendar data, optional memorials often lack proper readings (the weekday readings are used instead). Christmas, Easter and similar days use the USCCB principal Mass, with alternate Masses from the Liturgical Calendar API where it has them.
 - **Esther additions.** These use the Vulgate placement (chapters 10–16) for both the Douay and the canonical numbering.
 - **Next phases:**
-  1. Site UI: today's readings with an Ordinary Form / 1962 switch, Bible reader, commentary panel, passage search.
+  1. Feedback round on the preview UI (today's readings, Bible reader, commentary panel, passage search).
   2. Topic and teaching search: a Catechism paragraph index and themes, likely using Cloudflare D1 full-text search.
   3. Cloudflare Pages deployment.
 
