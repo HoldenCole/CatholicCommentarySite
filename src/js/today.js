@@ -50,6 +50,7 @@ export async function renderToday(view, params) {
         <input type="date" value="${date}" aria-label="Date">
         <button class="btn icon" data-day="1" aria-label="Next day">›</button>
         ${date !== isoDate(new Date()) ? '<button class="btn" data-today>Today</button>' : ''}
+        <a class="btn" href="#/sunday?form=${form}" title="Next Sunday's readings with the best homilies">Prepare for Sunday</a>
       </div>
     </div>
     <div id="day"><div class="loading">Loading the readings…</div></div>`;

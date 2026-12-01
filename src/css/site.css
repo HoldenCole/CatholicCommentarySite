@@ -392,3 +392,11 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
   .author { break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* Sunday preparation */
+.prep-reading { padding: 28px 0; border-top: 1px solid var(--line); }
+.prep-text > summary { cursor: pointer; color: var(--ink-3); font-size: .88rem; margin: 2px 0 8px; }
+.prep-text .scripture { margin: 8px 0 12px; }
+.prep-picks .author:first-child { padding-top: 10px; }
+.prep-date { font-weight: 600; font-size: .95rem; padding: 0 6px; }
+#prep-matins .matins { margin-bottom: 8px; }
