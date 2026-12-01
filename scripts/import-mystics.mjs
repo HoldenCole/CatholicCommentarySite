@@ -18,6 +18,7 @@ const WORKS = [
   ['t/teresa/castle2', 'teresa-of-avila', 'The Interior Castle', 'tr. the Benedictines of Stanbrook (3rd ed., 1921)'],
   ['t/teresa/life', 'teresa-of-avila', 'The Life of St. Teresa of Jesus', 'tr. David Lewis (1904)'],
   ['c/catherine/dialog', 'catherine-of-siena', 'The Dialogue', 'tr. Algar Thorold (1907)'],
+  ['d/desales/devout_life', 'francis-de-sales', 'Introduction to the Devout Life', 'Library of Spiritual Works for English Catholics (London: Rivingtons, c. 1876)'],
   ['d/desales/love', 'francis-de-sales', 'Treatise on the Love of God', 'tr. Henry Benedict Mackey (1884)'],
   ['s/suso/wisdom', 'henry-suso', 'A Little Book of Eternal Wisdom', 'tr. (1910)'],
   ['r/ruysbroeck/adornment', 'john-ruysbroeck', 'The Adornment of the Spiritual Marriage', 'tr. C. A. Wynschenk Dom (1916)'],
