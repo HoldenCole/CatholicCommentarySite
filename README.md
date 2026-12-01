@@ -57,7 +57,7 @@ Requires Node 22+ and git.
 npm install
 npm run import:all     # Bible, versification, commentary (clones ~450 MB), liturgy for this year + next
 npm run check
-node scripts/import-liturgy.mjs 2028   # add a year
+node scripts/import-liturgy.mjs 2032   # add a year (or: npm run refresh:liturgy)
 ```
 `.cache/` holds downloads. `dist/` holds generated output and is not committed.
 
@@ -84,7 +84,14 @@ data/                       committed normalised data (Bible, liturgy, authors)
 
 ## Known limitations / next steps
 - **Author classification is a first pass.** Review `config/authors.mjs` before launch.
-- **Refreshing readings.** Reading lists exist for 2026–2027. A scheduled job should import each new year.
+- **Readings stay three years ahead automatically.** `.github/workflows/refresh-liturgy.yml` runs `scripts/refresh-liturgy.mjs` on the 2nd of each month. It imports any missing year (current year + 3) for both forms, re-imports an engine-computed year once a published list covers it, commits to `main` and rebuilds the preview.
+- **Lectionary engine** (`scripts/lib/lectionary.mjs`). For years without a published list (currently 2031 on), the current-calendar readings are computed:
+  - Feasts and Sundays are learned from the verified years (USCCB-derived 2026–27, Seventy-Three 2028–30).
+  - Weekdays are learned by their seasonal weekday key, which is reconstructed when a memorial replaces the weekday.
+  - Memorials with proper readings come from the Lectionary.
+  - Anything never seen falls back to the complete Tamil Catholic Lectionary.
+
+  `npm run validate:lectionary` holds out published years and compares. Gospel and first reading match on 94–97% of days; the rest are mostly optional alternatives (All Souls, Holy Family, Thanksgiving) or different verse numbering. Days filled by the engine carry `engine` in the data, and the site shows a note on them.
 - **Uneven upstream data.** In the current-calendar data, optional memorials often lack proper readings (the weekday readings are used instead). Christmas, Easter and similar days use the USCCB principal Mass, with alternate Masses from the Liturgical Calendar API where it has them.
 - **Esther additions.** These use the Vulgate placement (chapters 10–16) for both the Douay and the canonical numbering.
 - **Next phases:**

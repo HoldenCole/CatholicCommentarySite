@@ -100,7 +100,7 @@ async function renderOF(el, date, d) {
       <a class="prep-link" href="#/sunday?form=of">Prepare for Sunday →</a>
       ${others.length ? `<div class="also">Also: ${others.map((c) => `${esc(c.name)} <span class="muted small">(${esc(GRADES[c.grade] || '')})</span>`).join('; ')}</div>` : ''}
     </div>
-    <p class="note">Scripture is shown in the Douay-Rheims. In the United States the Mass uses the NABRE, so wording differs; the passages are the same. ${d.usccb ? `<a href="${esc(d.usccb)}" target="_blank" rel="noopener">USCCB readings ↗</a>` : ''}</p>
+    <p class="note">Scripture is shown in the Douay-Rheims. In the United States the Mass uses the NABRE, so wording differs; the passages are the same.${d.engine ? ' No published reading list covers this day yet, so these citations were worked out from the Lectionary; where it offers a choice, your parish may use the other option.' : ''} ${d.usccb ? `<a href="${esc(d.usccb)}" target="_blank" rel="noopener">USCCB readings ↗</a>` : ''}</p>
     <div id="readings"></div>
     ${proper.length ? '<div id="proper"></div>' : ''}
     <section id="saints" class="saints" hidden></section>`;

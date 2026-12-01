@@ -10,6 +10,8 @@
     "import:versification": "node scripts/build-versification.mjs",
     "import:commentary": "node scripts/import-commentary.mjs",
     "import:liturgy": "node scripts/import-liturgy.mjs",
+    "refresh:liturgy": "node scripts/refresh-liturgy.mjs",
+    "validate:lectionary": "node scripts/validate-lectionary.mjs",
     "import:all": "npm run import:bibles && npm run import:versification && npm run import:commentary && npm run import:liturgy",
     "check": "node scripts/check-versification.mjs && node scripts/verify-data.mjs",
     "build": "node scripts/build-search.mjs && node scripts/build-site.mjs",

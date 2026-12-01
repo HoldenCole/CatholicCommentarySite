@@ -14,6 +14,7 @@ import { parseAlternatives } from '../src/lib/reference.js';
 import { execFileSync } from 'node:child_process';
 import { CACHE, DATA, SOURCES, fetchRetry, writeJSON, sleep } from './lib/util.mjs';
 import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
+import { learnLectionary, predictReadings } from './lib/lectionary.mjs';
 
 const args = process.argv.slice(2);
 const years = args.filter((a) => /^\d{4}$/.test(a)).map(Number);
@@ -79,7 +80,10 @@ function dailyReadings(year) {
   }
   const out = {};
   const ydir = path.join(dir, 'readings', String(year));
-  if (!fs.existsSync(ydir)) return dailyReadingsS73(year);
+  if (!fs.existsSync(ydir)) {
+    const s = dailyReadingsS73(year);
+    return Object.defineProperty(s, 'source', { value: Object.keys(s).length ? 'seventy-three' : 'lectionary-engine' });
+  }
   const KEYS = { firstReading: 'first_reading', psalm: 'responsorial_psalm', secondReading: 'second_reading', gospel: 'gospel' };
   for (const f of fs.readdirSync(ydir)) {
     const d = JSON.parse(fs.readFileSync(path.join(ydir, f), 'utf8'));
@@ -90,7 +94,7 @@ function dailyReadings(year) {
     }
     out[d.date] = { readings: r, usccb: d.usccbLink };
   }
-  return out;
+  return Object.defineProperty(out, 'source', { value: 'usccb' });
 }
 
 const ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'];
@@ -154,6 +158,9 @@ function learnAcclamations() {
   }
 }
 
+let model = null;
+const engine = () => (model ||= learnLectionary());
+
 async function importOF(year) {
   if (!ACCLAMATIONS.size) learnAcclamations();
   const src = SOURCES.liturgy.ordinary;
@@ -186,7 +193,8 @@ async function importOF(year) {
     });
   }
   const out = {};
-  let noDaily = 0, vigil = 0, acclamations = 0;
+  const cal = Object.fromEntries(Object.entries(days).map(([d, l]) => [d, { celebrations: l }]));
+  let noDaily = 0, vigil = 0, acclamations = 0, predicted = 0;
   const normCite = (c) => (c?.text || '').replace(/[^0-9a-z:,-]/gi, '').toLowerCase();
   for (const [date, list] of Object.entries(days)) {
     list.sort((a, b) => b.grade - a.grade);
@@ -195,11 +203,25 @@ async function importOF(year) {
     // The daily list carries only four readings; when the day's principal celebration has a single
     // Mass with a fuller set in the calendar data (the Easter Vigil), use that instead.
     const main = list[0];
-    if (main && !main.vigil && main.masses.length === 1 && main.masses[0].label === '' && Object.keys(main.masses[0].readings).length > Object.keys(readings || {}).length + 2) {
+    if (readings && main && !main.vigil && main.masses.length === 1 && main.masses[0].label === '' && Object.keys(main.masses[0].readings).length > Object.keys(readings || {}).length + 2) {
       readings = main.masses[0].readings;
       main.masses = [];
       vigil++;
       if (process.env.DEBUG) console.log("  using calendar Mass for", date, main.key);
+    }
+    // No verified list for this day (a year beyond the published sources, or a gap): the lectionary engine
+    if (!readings?.gospel || !readings?.first_reading) {
+      const p = predictReadings(engine(), cal, date);
+      if (p.readings) {
+        const r = {};
+        for (const [k, v] of Object.entries(p.readings)) {
+          const c = typeof v === 'string' ? cite(v, 'hebrew') : v;
+          if (c) r[k] = c;
+        }
+        readings = { ...r, ...(readings || {}) };
+        predicted++;
+        list.engine = p.how;
+      }
     }
     // Borrow the Gospel acclamation from the calendar data when it describes the same Mass;
     // otherwise from any year where the same Gospel has one (an acclamation belongs to its Gospel).
@@ -214,23 +236,26 @@ async function importOF(year) {
       const known = !readings.gospel_acclamation && (ACCLAMATIONS.get(normCite(readings.gospel)) || LECTIONARY_ACC[k] || (g[0] && LECTIONARY_ACC[`@${g[0].book}${g[0].start.join(':')}`]));
       const kc = known && cite(known, 'hebrew');
       if (kc && kc.alternatives?.length) readings = { ...readings, gospel_acclamation: kc };
-      if (readings.gospel_acclamation) acclamations++;
     }
+    if (readings?.gospel_acclamation) acclamations++;
     // Palm Sunday: the Gospel read at the procession with palms, by Sunday cycle
     if (readings && main?.key === 'PalmSun' && !readings.palm_gospel) {
       const cyc = (main.cycle || '').slice(-1);
       const palm = { A: 'Matthew 21:1-11', B: 'Mark 11:1-10 | John 12:12-16', C: 'Luke 19:28-40' }[cyc];
       if (palm) readings = { palm_gospel: cite(palm, 'hebrew'), ...readings };
     }
-    out[date] = { readings, usccb: daily[date]?.usccb, celebrations: list };
+    const mmdd = date.slice(5).replace('-', '');
+    out[date] = { readings, usccb: daily[date]?.usccb || `https://bible.usccb.org/bible/readings/${mmdd}${date.slice(2, 4)}.cfm`, celebrations: list };
+    if (list.engine) out[date].engine = list.engine;
   }
   writeJSON(path.join(DATA, 'liturgy', 'of', `${year}.json`), {
     form: 'ordinary', calendar: 'USA', year,
-    sources: [src.name, SOURCES.liturgy.ordinaryReadings.name],
+    readingsSource: daily.source,
+    sources: [src.name, { usccb: SOURCES.liturgy.ordinaryReadings.name, 'seventy-three': 'Seventy-Three calendar', 'lectionary-engine': 'Lectionary engine (scripts/lib/lectionary.mjs)' }[daily.source]],
     note: 'readings = the day\'s principal Mass (USCCB); celebrations[].masses = proper/alternative Masses where known',
     generated: new Date().toISOString().slice(0, 10), days: out,
   });
-  console.log(`OF ${year}: ${Object.keys(out).length} days, ${noDaily} days without daily readings, ${vigil} full-vigil days, ${acclamations} with Gospel acclamation`);
+  console.log(`OF ${year} (${daily.source}): ${Object.keys(out).length} days, ${noDaily} without a verified list, ${predicted} filled by the lectionary engine, ${vigil} full-vigil days, ${acclamations} with Gospel acclamation`);
 }
 
 // ---------------------------------------------------------------- 1962 Missal
