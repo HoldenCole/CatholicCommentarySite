@@ -213,3 +213,28 @@ export function refineAuthor(a) {
   if (out.year === 9999) out.year = null;
   return out;
 }
+
+// ---------------------------------------------------------------- East & West
+// The Church a writer belongs to, for the Writers filter: 'west' (Latin Church), 'greek' (Greek East),
+// 'syriac' (Syriac and other Oriental Churches). By the upstream era where it is clear; the early Fathers,
+// councils, liturgies and pseudonymous works by place (Rome, Gaul and Africa are the West).
+const WEST = list(`Clement of Rome|Muratorian fragment|Caius Presbyter of Rome|Irenaeus|Pope Zephyrinus|Tertullian|Callistus I of Rome|
+  Pope Urban I|Pope Pontian|Hippolytus of Rome|Pope Anterus|Commodian|Marcus Minucius Felix|Fabian of Rome|Faustinus of Lyon|Novatian|
+  Cyprian|Pope Dionysius|Victorinus of Pettau|Lucius Caecilius Firmianus Lactantius|Arnobius of Sicca|Council of Carthage of 411|Council of Carthage of 419|
+  Lateran Council of 649|Ambrosian Hymn Writer|Pseudo-Cyprian|Pseudo-Ambrose|Pseudo-Augustine|Pseudo-Jerome|Pseudo-Tertullian|
+  Pseudo-Clement|Pseudo-Hegesippus|Germanus of Auxerre|Shepherd of Hermas`);
+const SYRIAC = list(`Book of Steps|Didascalia Apostolorum|Liturgy of Addai and Mari|The Liturgy Of The Blessed Apostles|Pseudo-Ephrem|Archelaus of Carrhae`);
+const ERA_REGION = {
+  'Western & Medieval Theology': 'west', 'Eastern & Byzantine Theology': 'greek', 'Syriac & Oriental Theology': 'syriac',
+  Popes: 'west', 'Reformation & Modern': 'west',
+};
+export function regionOf(a) {
+  if (a.tradition === 'scripture' || a.tradition === 'jewish' || a.tradition === 'apocryphal') return null;
+  if (WEST.includes(a.folder)) return 'west';
+  if (SYRIAC.includes(a.folder)) return 'syriac';
+  if (a.tradition === 'oriental') return 'syriac';
+  if (ERA_REGION[a.era]) return ERA_REGION[a.era];
+  if (/Constantinople|Alexandria|Antioch|Jerusalem|Ephesus|Byzant/.test(a.folder || a.name)) return 'greek';
+  if (['Early Fathers (Pre-Nicaea)', 'Apocrypha, Pseudepigrapha & Early Documents', 'Councils & Canons', 'Liturgies & Hymns', 'Pseudonymous Works'].includes(a.era)) return 'greek';
+  return 'west'; // later saints and commentators added from the Western calendar
+}

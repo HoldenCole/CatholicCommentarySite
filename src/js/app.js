@@ -32,8 +32,8 @@ async function renderView(parts, params) {
       case 'topics': renderTopics(view); document.title = 'Teachings · Glossa'; break;
       case 'topic': await renderTopic(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Teaching'} · Glossa`; break;
       case 'search': await renderSearch(view, params.get('q') || ''); document.title = 'Search · Glossa'; break;
-      case 'authors': await renderAuthors(view); document.title = 'Writers · Glossa'; break;
-      case 'author': await renderAuthor(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Writer'} · Glossa`; break;
+      case 'authors': await renderAuthors(view, params); document.title = 'Writers · Glossa'; break;
+      case 'author': await renderAuthor(view, parts[1], params); document.title = `${document.querySelector('.page-title')?.textContent || 'Writer'} · Glossa`; break;
       case 'sunday': await renderSunday(view, params); document.title = 'Sunday preparation · Glossa'; break;
       case 'summa': await renderSumma(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Summa Theologica'} · Glossa`; break;
       case 'study': renderStudy(view); document.title = 'My Study · Glossa'; break;

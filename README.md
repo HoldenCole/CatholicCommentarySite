@@ -83,6 +83,15 @@ src/index.html, src/js/     the site (plain ES modules, no framework or bundler)
 data/                       committed normalised data (Bible, liturgy, authors)
 ```
 
+## Writers
+`#/authors` lists every writer, with these filters (all kept in the address, so a filtered list can be shared):
+- **Who:** Church Fathers, Doctors, Popes, saints, commentators, councils and liturgies, attributed writings.
+- **When:** before Nicaea, the age of the councils, the late Fathers, the Middle Ages, Reformation to Revolution, modern.
+- **Church:** Latin West, Greek East, Oriental. Set by `regionOf()` in `config/authors.mjs`.
+- **Find by name**, sort, and include writers outside the Catholic tradition.
+
+`#/author/<id>` shows the writer's dates and Church, and the saint's profile where Seventy-Three has one (79 writers). It also shows how much they wrote and on which books, and their writings filtered by book of the Bible and by work. `build-search.mjs` writes `search/works.json`, folding numbered series together ("Homily on Acts 19" → *Homilies on Acts*).
+
 ## Installable and offline
 The site is a Progressive Web App (`src/manifest.webmanifest`, `src/sw.js`, `src/icons/`). `build-site.mjs` stamps the service worker with the build version and the list of app files.
 - **App files** (HTML, CSS, scripts, icons) are stored for each published version; old versions are deleted.

@@ -383,6 +383,41 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .note-card .study-tools { margin-top: 4px; }
 
 /* print: just the reading and the commentary */
+/* Writers */
+.writer-tools { margin: 14px 0 6px; }
+.writer-search { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; max-width: 520px; }
+.writer-search:focus-within { border-color: var(--accent); }
+.writer-search svg { width: 18px; height: 18px; fill: none; stroke: var(--ink-3); stroke-width: 2; flex-shrink: 0; }
+.writer-search input { border: 0; outline: 0; background: transparent; font: inherit; color: var(--ink); width: 100%; }
+.writer-tools .chip-label { width: 58px; }
+.more-filters { display: flex; flex-direction: column; gap: 8px; }
+.more-filters > summary { cursor: pointer; font-size: .84rem; color: var(--accent); font-weight: 500; list-style: none; width: fit-content; }
+.more-filters > summary::-webkit-details-marker { display: none; }
+.more-filters > summary::before { content: "▸ "; }
+.more-filters[open] > summary::before { content: "▾ "; }
+.more-filters[open] { gap: 8px; }
+.more-filters[open] > .chip-row:first-of-type { margin-top: 8px; }
+@media (min-width: 721px) { .more-filters > summary { display: none; } }
+.w-card { gap: 2px; }
+.w-badges { font-size: .78rem; line-height: 1.4; }
+.w-badges .badge:first-child::before { content: none; margin: 0; }
+.w-count { display: flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--ink-3); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.w-bar { flex: 0 0 56px; height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+.w-bar i { display: block; height: 100%; background: var(--gold); opacity: .7; }
+.writer-head .author-intro .badge:first-of-type::before { content: "·"; }
+.writer-profile { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 10px; padding: 12px 16px; margin: 14px 0 6px; max-width: 760px; }
+.writer-profile p { margin: 0 0 4px; font-family: var(--serif); font-size: 1.02rem; line-height: 1.6; }
+.writer-profile p.small { font-family: var(--sans); font-size: .82rem; margin: 6px 0 0; }
+.writer-stats { display: flex; gap: 28px; margin: 18px 0 6px; flex-wrap: wrap; }
+.writer-stats div { display: flex; flex-direction: column; }
+.writer-stats strong { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; font-weight: 600; }
+.writer-stats span { font-size: .78rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+.most-books { margin: 10px 0 0; }
+.linklike { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.writer-filters { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 16px 0 0; font-size: .86rem; color: var(--ink-3); }
+.writer-filters label { display: inline-flex; align-items: center; gap: 8px; }
+.writer-filters select { font: inherit; font-size: .88rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; max-width: min(320px, 78vw); }
+
 /* Summa Theologica */
 .summa-page { max-width: 760px; margin: 0 auto; }
 .st-part { margin-top: 8px; }

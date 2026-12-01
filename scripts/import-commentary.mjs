@@ -11,7 +11,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parse as parseToml } from 'smol-toml';
 import { BOOKS } from '../src/lib/books.js';
-import { classifyAuthor, refineAuthor, EXTRA_AUTHORS, DR_COMMENTATORS } from '../config/authors.mjs';
+import { classifyAuthor, refineAuthor, regionOf, EXTRA_AUTHORS, DR_COMMENTATORS } from '../config/authors.mjs';
 import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
 import { ROOT, CACHE, DATA, SOURCES, readJSON, writeJSON } from './lib/util.mjs';
 
@@ -249,6 +249,20 @@ for (const [key, list] of chapters) {
 }
 for (const b of Object.values(index)) b.sort((x, y) => x - y);
 writeJSON(path.join(OUT, 'index.json'), { upstream: SRC.repo, sha: upstreamSha, chapters: index });
+// Region (East & West), and the saint's profile (data/saints/s) where Seventy-Three links one to this writer
+{
+  const SAINTS = path.join(DATA, 'saints', 's');
+  const profile = {};
+  if (fs.existsSync(SAINTS)) for (const f of fs.readdirSync(SAINTS)) {
+    const s = readJSON(path.join(SAINTS, f));
+    if (s.author && !profile[s.author]) profile[s.author] = s.id;
+  }
+  for (const a of Object.values(authors)) {
+    const r = regionOf(a);
+    if (r) a.region = r;
+    if (profile[a.id]) a.saint = profile[a.id];
+  }
+}
 writeJSON(path.join(DATA, 'authors.json'), {
   upstream: SRC.repo,
   sha: upstreamSha,
