@@ -83,7 +83,7 @@ for (const r of rows) {
 const out = {};
 let pairs = 0, unknown = 0;
 for (const { al, gos } of byDay.values()) {
-  if (al.length !== 1 || !gos.length) continue;
+  if (!al.length || !gos.length) continue; // several acclamations = alternatives: use the first, as printed
   const acc = toEnglish(al[0]);
   if (!acc) { unknown++; continue; }
   for (const g of gos) {
