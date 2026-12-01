@@ -6742,6 +6742,153 @@
       "preacher": "Homily on this passage by St. Augustine, Bishop (of Hippo)",
       "author": "augustine-of-hippo",
       "work": "124 on the Tract on John"
+    },
+    {
+      "id": "sancti-02-23r",
+      "office": "Sancti/02-23r.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
+    },
+    {
+      "id": "sancti-02-27",
+      "office": "Sancti/02-27.txt",
+      "gospel": "Mark 10:13-21",
+      "ranges": [
+        {
+          "book": "MRK",
+          "start": [
+            10,
+            13
+          ],
+          "end": [
+            10,
+            21
+          ]
+        }
+      ],
+      "preacher": "St. Venerable Bede the Priest",
+      "author": "bede",
+      "work": "Commentarium in Marcum 10:13-21"
+    },
+    {
+      "id": "sancti-05-17",
+      "office": "Sancti/05-17.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-05-27",
+      "office": "Sancti/05-27.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "Venerable Bede, Priest",
+      "author": "bede",
+      "work": "On the Gospel"
+    },
+    {
+      "id": "sancti-04-11",
+      "office": "Sancti/04-11.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Gregory, Pope",
+      "author": "gregory-the-dialogist",
+      "work": "From Homily 17 on Luke 10, before the middle"
+    },
+    {
+      "id": "sancti-06-04",
+      "office": "Sancti/06-04.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-03-04",
+      "office": "Sancti/03-04.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
     }
   ]
 }
