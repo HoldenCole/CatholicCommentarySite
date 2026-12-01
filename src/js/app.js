@@ -12,6 +12,7 @@ import { psalmScheme } from './format.js';
 import { esc } from './util.js';
 import { parseReference } from '../lib/reference.js';
 import './settings.js';
+import { renderStudy } from './study.js';
 
 const view = document.getElementById('view');
 let lastViewKey = null;
@@ -30,6 +31,7 @@ async function renderView(parts, params) {
       case 'search': await renderSearch(view, params.get('q') || ''); document.title = 'Search · Catholic Commentary'; break;
       case 'authors': await renderAuthors(view); document.title = 'Writers · Catholic Commentary'; break;
       case 'author': await renderAuthor(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Writer'} · Catholic Commentary`; break;
+      case 'study': renderStudy(view); document.title = 'My Study · Catholic Commentary'; break;
       case 'about': renderAbout(view); document.title = 'About · Catholic Commentary'; break;
       default: view.innerHTML = '<div class="error">Page not found. <a href="#/today">Go to today’s Mass</a>.</div>';
     }

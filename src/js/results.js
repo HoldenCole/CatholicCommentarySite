@@ -70,7 +70,7 @@ export async function renderResults(el, scores, terms = [], opts = {}) {
     const where = `${b.id === 'PSA' ? 'Psalm' : b.name} ${verseLabel(e)}`;
     const ref = `${b.name} ${e.s[0]}:${e.s[1] > 1000 ? 1 : e.s[1]}${e.e[0] === e.s[0] && e.e[1] !== e.s[1] && e.e[1] < 1000 ? `-${e.e[1]}` : ''}`;
     const link = `<a href="#/passage/${encodeURIComponent(ref)}?ps=modern">${esc(where)}</a>`;
-    return `<section class="author">${authorHead(a)}${entryHtml(e, a, i, excerpt(e.q, { match, highlight: match }), { where: link })}</section>`;
+    return `<section class="author">${authorHead(a)}${entryHtml(e, a, i, excerpt(e.q, { match, highlight: match }), { where: link, book: e.book })}</section>`;
   }
 
   el.onclick = (ev) => {

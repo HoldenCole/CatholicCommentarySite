@@ -4,6 +4,8 @@ import { authors, commentaryFor, countFor, passageVerses, crossRefs } from './da
 import { esc, store, plural } from './util.js';
 import { fmtRanges, fmtRange, refString } from './format.js';
 import { excerpt, keywordMatcher, viaNote } from './excerpt.js';
+import { passageTools, isSaved } from './study.js';
+import { BOOK_BY_ID } from '../lib/books.js';
 import { parseReference } from '../lib/reference.js';
 
 export const KINDS = [
@@ -75,16 +77,21 @@ export function filterRows(state, kindCount, whoCount, hidden) {
 }
 
 /** One excerpt: meta line (kind, verse, source, provenance) + focused text with "Read more". */
-export function entryHtml(e, a, idx, ex, { where = null } = {}) {
+export function entryHtml(e, a, idx, ex, { where = null, book = null } = {}) {
   const via = viaNote(e);
   const kind = a.tradition === 'scripture' ? 'Quoted in Scripture' : e.k === 'papal' ? 'Papal teaching' : e.k;
-  return `<div class="entry">
+  const key = e.i != null ? String(e.i) : `${e.a}:${e.s}:${e.q.length}`;
+  const b = book || e.book;
+  const ref = b ? refString([{ book: b, start: e.s, end: e.e[0] === e.s[0] && e.e[1] > 900 ? e.s : e.e }]) : '';
+  const saved = isSaved(key);
+  return `<div class="entry" data-url="${esc(e.u || '')}" data-ref="${esc(ref)}">
     <div class="entry-meta">${e.b ? '<span class="brev-tag">Roman Breviary · Matins</span>' : ''}<span class="kind">${esc(kind)}</span>
       <span>on ${where || esc(verseLabel(e))}</span>
       ${e.t ? `<span>${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)} ↗</a>` : esc(e.t)}</span>` : ''}
       ${via ? `<span class="via">${esc(via)}</span>` : ''}</div>
     <div class="quote">${ex.html}</div>
     ${ex.focused ? `<button class="more" data-full="${idx}">Read the full passage (${Math.round(e.q.split(/\s+/).length / 10) * 10} words)</button>` : ''}
+    <div class="entry-actions"><button class="act" data-star="${esc(key)}" aria-pressed="${saved}">${saved ? '★ Saved' : '☆ Save'}</button><button class="act" data-copy title="Copy with citation">Copy</button></div>
   </div>`;
 }
 
@@ -156,6 +163,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
           </div>
           ${opts.onClose ? '<button class="btn icon ghost" data-close aria-label="Close commentary">✕</button>' : ''}
         </div>
+        ${passageTools(refString(ranges))}
         ${opts.showText && verseTexts.length ? `<div class="panel-text clamped" data-text>${esc(verseTexts.join(' '))}</div>` : ''}
         ${xrefs.length ? `<details class="xrefs" ${state.xrefsOpen ? 'open' : ''}><summary>Related passages <span class="n">${xrefs.length}</span></summary>
           <ul>${xrefs.map((x, i) => `<li><button class="xref" data-xref="${i}" title="${x.src === 'o' ? 'Cross-reference (OpenBible.info)' : 'Cited in Haydock / Challoner'}">${esc(fmtRange(x.range))}</button><div class="xref-text" hidden></div></li>`).join('')}</ul></details>` : ''}
@@ -166,7 +174,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
         </div>
       </div>
       <div class="comm-body">
-        ${blocks.length ? blocks.map((b) => `<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs }))).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : 'No commentary has been collected for this passage yet.'}</p>`}
+        ${blocks.length ? blocks.map((b) => `<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs }), { book: ranges[0].book })).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : 'No commentary has been collected for this passage yet.'}</p>`}
         ${ordered.length > shownEntries.length ? `<p><button class="btn" data-more-entries>Show ${Math.min(50, ordered.length - shownEntries.length)} more (${ordered.length - shownEntries.length} remaining)</button></p>` : ''}
       </div>`;
   }
