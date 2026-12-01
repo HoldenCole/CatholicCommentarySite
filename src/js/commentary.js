@@ -26,7 +26,8 @@ export const WHO = [
 ];
 export const DEFAULT_TRADITIONS = new Set(['catholic', 'scripture']);
 const TRADITION_LABEL = {
-  eastern: 'Eastern, not in communion', heterodox: 'Heterodox', protestant: 'Protestant', jewish: 'Jewish', apocryphal: 'Apocryphal', scripture: 'Scripture',
+  orthodox: 'Eastern Orthodox', oriental: 'Oriental Orthodox / Church of the East', eastern: 'Eastern, not in communion',
+  heterodox: 'Heterodox', protestant: 'Protestant', jewish: 'Jewish', apocryphal: 'Apocryphal', scripture: 'Scripture',
 };
 const FATHERS_UNTIL = 750; // through St John Damascene
 
@@ -44,7 +45,10 @@ const isPseudo = (a) => /^Pseudo-/.test(a.folder || '');
 export function yearLabel(a) {
   if (a.year == null || a.year >= 9000) return isPseudo(a) ? 'date uncertain' : '';
   if (a.year < 0) return `c. ${-a.year} BC`;
-  return a.tradition === 'scripture' ? `c. AD ${a.year}` : `fl. ${a.year}`;
+  if (a.tradition === 'scripture') return `c. AD ${a.year}`;
+  if (a.kind === 'council') return String(a.year);
+  if (a.kind && a.kind !== 'person') return `c. ${a.year}`;
+  return a.roles?.includes('pope') && a.year >= 1878 ? `pope until ${a.year}` : `d. ${a.year}`;
 }
 
 export function badges(a) {
@@ -52,9 +56,12 @@ export function badges(a) {
   if (a.roles.includes('doctor')) out.push('<span class="badge doctor">Doctor of the Church</span>');
   else if (a.roles.includes('pope')) out.push('<span class="badge pope">Pope</span>');
   else if (isPseudo(a)) out.push(`<span class="badge caution" title="Writings once attributed to ${esc(a.folder.replace(/^Pseudo-/, ''))} but now known to be by an unknown author.">Pseudonymous</span>`);
-  else if (a.tradition === 'catholic' && !a.roles.includes('saint') && !a.roles.includes('blessed') && a.year != null && a.year <= FATHERS_UNTIL) out.push('<span class="badge">Early Church writer</span>');
+  else if (a.tradition === 'catholic' && a.kind === 'person' && !a.roles.includes('saint') && !a.roles.includes('blessed') && a.year != null && a.year <= FATHERS_UNTIL) out.push('<span class="badge">Early Church writer</span>');
   if (!DEFAULT_TRADITIONS.has(a.tradition) || a.tradition === 'scripture') out.push(`<span class="badge trad">${esc(TRADITION_LABEL[a.tradition] || a.tradition)}</span>`);
-  if (a.caution) out.push('<span class="badge caution" title="An orthodox writer some of whose opinions were later censured or are disputed; read with the Church.">Read with care</span>');
+  if (a.caution) out.push(`<span class="badge caution" title="${esc(a.note || 'An orthodox writer some of whose opinions were later censured or are disputed; read with the Church.')}">Read with care</span>`);
+  if (a.kind === 'council') out.push('<span class="badge">Council</span>');
+  else if (a.kind === 'liturgy') out.push('<span class="badge">Liturgy</span>');
+  else if (a.kind === 'document') out.push('<span class="badge">Early document</span>');
   return out.join('');
 }
 

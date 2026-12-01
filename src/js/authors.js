@@ -8,9 +8,11 @@ import { esc, store } from './util.js';
 const GROUPS = [
   ['Popes', (a) => a.roles.includes('pope')],
   ['Doctors of the Church', (a) => a.roles.includes('doctor')],
-  ['Church Fathers & early writers', (a) => a.tradition === 'catholic' && a.year != null && a.year <= 750],
+  ['Councils, liturgies & early documents', (a) => a.tradition === 'catholic' && ['council', 'liturgy', 'document', 'compilation'].includes(a.kind)],
+  ['Church Fathers & early writers', (a) => a.tradition === 'catholic' && a.kind === 'person' && a.year != null && a.year <= 750],
   ['Saints & blesseds', (a) => a.roles.includes('saint') || a.roles.includes('blessed')],
-  ['Commentators & other Catholic writers', (a) => a.tradition === 'catholic'],
+  ['Commentators & other Catholic writers', (a) => a.tradition === 'catholic' && a.kind === 'person'],
+  ['Pseudonymous writings', (a) => a.kind === 'pseudonymous'],
   ['Scripture', (a) => a.tradition === 'scripture'],
   ['Outside the Catholic tradition', () => true],
 ];

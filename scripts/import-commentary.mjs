@@ -11,7 +11,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parse as parseToml } from 'smol-toml';
 import { BOOKS } from '../src/lib/books.js';
-import { classifyAuthor, EXTRA_AUTHORS, DR_COMMENTATORS } from '../config/authors.mjs';
+import { classifyAuthor, refineAuthor, EXTRA_AUTHORS, DR_COMMENTATORS } from '../config/authors.mjs';
 import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
 import { ROOT, CACHE, DATA, SOURCES, readJSON, writeJSON } from './lib/util.mjs';
 
@@ -71,7 +71,7 @@ for (const folder of fs.readdirSync(REPO_DIR).sort()) {
   const metaFile = path.join(dir, 'metadata.toml');
   const meta = fs.existsSync(metaFile) ? parseToml(fs.readFileSync(metaFile, 'utf8')) : {};
   const id = slug(folder);
-  const author = { id, ...classifyAuthor(folder, meta), count: 0 };
+  const author = { id, ...refineAuthor(classifyAuthor(folder, meta)), count: 0 };
 
   for (const f of fs.readdirSync(dir)) {
     if (f === 'metadata.toml' || !f.endsWith('.toml')) continue;
@@ -102,7 +102,7 @@ for (const folder of fs.readdirSync(REPO_DIR).sort()) {
 const BREV = path.join(DATA, 'breviary');
 let brev = 0;
 if (fs.existsSync(path.join(BREV, 'index.json'))) {
-  for (const a of EXTRA_AUTHORS) authors[a.id] ||= { ...a, count: 0 };
+  for (const a of EXTRA_AUTHORS) authors[a.id] ||= { ...refineAuthor(a), kind: 'person', count: 0 };
   for (const h of readJSON(path.join(BREV, 'index.json')).homilies) {
     if (!h.author || !authors[h.author] || !h.ranges.length) continue;
     const full = readJSON(path.join(BREV, `${h.id}.json`));
@@ -123,7 +123,7 @@ if (fs.existsSync(path.join(BREV, 'index.json'))) {
 ensureS73({ fetch: !process.argv.includes('--no-fetch') });
 let drNotes = 0, quotes = 0;
 {
-  for (const a of DR_COMMENTATORS) authors[a.id] = { ...a, count: 0 };
+  for (const a of DR_COMMENTATORS) authors[a.id] = { ...refineAuthor(a), count: 0 };
   const add = (e, book, sc, ec) => {
     for (let ch = sc; ch <= Math.min(ec, sc + 3); ch++) {
       const key = `${book}/${ch}`;
@@ -170,7 +170,7 @@ let papal = 0;
   const file = path.join(DATA, 'papal', 'citations.json');
   if (fs.existsSync(file)) {
     const data = readJSON(file);
-    for (const p of data.popes) authors[p.id] = { id: p.id, name: p.name, folder: p.name.replace(/^(Ven\. )?Pope (St\. )?/, 'Pope '), year: p.year, era: 'Popes', wiki: null, tradition: 'catholic', roles: p.roles, count: 0 };
+    for (const p of data.popes) authors[p.id] = { id: p.id, name: p.name, folder: p.name.replace(/^(Ven\. )?Pope (St\. )?/, 'Pope '), year: p.year, era: 'Popes', wiki: `https://en.wikipedia.org/wiki/${encodeURIComponent(p.name.replace(/^(Ven\. )?Pope (St\. )?/, 'Pope_').replace(/ /g, '_'))}`, tradition: 'catholic', roles: p.roles, kind: 'person', count: 0 };
     for (const c of data.citations) {
       for (const r of c.ranges) {
         const e = { a: c.pope, s: r.start, e: r.end[1] === 999 ? [r.end[0], 199] : r.end, k: 'papal', q: c.excerpt, t: `${c.doc} (${c.kind}${c.year ? `, ${c.year}` : ''})${c.section ? `, §${c.section}` : ''}`, u: c.url };
@@ -217,7 +217,7 @@ console.log('entries by tradition', byTradition);
 function authorForSaint(saint, ourIds) {
   const base = saint.id.replace(/^a:/, '').replace(/_(bishop|priest|pope|virgin|abbot|abbess|deacon|religious|martyr|martyrs|hermit|monk|nun|doctor|king|queen|layman|laywoman)$/, '').replace(/_/g, '-');
   const aliases = { 'basil-the-great': 'basil-of-caesarea', 'gregory-nazianzen': 'gregory-of-nazianzus', 'cyprian-of-carthage': 'cyprian', 'jerome-of-stridon': 'jerome', 'bede-the-venerable': 'bede', 'gregory-the-great': 'gregory-the-dialogist', 'leo-the-great': 'leo-the-great', 'clement-i': 'clement-of-rome', 'irenaeus-of-lyon': 'irenaeus', 'john-of-damascus': 'john-damascene', 'peter-chrysologus': 'peter-chrysologus',
-    justin: 'justin-martyr', 'gregory-thaumaturgus': 'gregory-of-neocaesarea', methodius: 'methodius-of-olympus', 'leo-i-the-great': 'leo-the-great',
+    justin: 'justin-martyr', adomnan: 'adamnan-of-iona', 'gregory-thaumaturgus': 'gregory-of-neocaesarea', methodius: 'methodius-of-olympus', 'leo-i-the-great': 'leo-the-great',
     'gregory-i-the-great': 'gregory-the-dialogist', 'bonaventure-of-bagnoregio': 'bonaventure', 'ambrose-of-milan': 'ambrose-of-milan', 'augustine-of-hippo': 'augustine-of-hippo' };
   const id = aliases[base] || base;
   return ourIds.has(id) ? id : id;
@@ -229,5 +229,5 @@ function saintAuthor(saint, id) {
   if (saint.t === 'doctor') roles.push('doctor');
   if (saint.t === 'pope') roles.push('pope');
   if (saint.lv === 'Blessed') roles.push('blessed'); else if (saint.lv === 'Saint' || /^St\.? /.test(saint.n)) roles.push('saint');
-  return { id, name: saint.n.replace(/^St /, 'St. '), folder: saint.n.replace(/^(St\.?|Bl\.?) /, ''), year, era: null, wiki: saint.w || null, tradition: 'catholic', roles, count: 0 };
+  return { id, name: saint.n.replace(/^St /, 'St. '), folder: saint.n.replace(/^(St\.?|Bl\.?) /, ''), year, era: null, wiki: saint.w || null, tradition: 'catholic', roles, kind: 'person', count: 0 };
 }

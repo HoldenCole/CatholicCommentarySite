@@ -50,11 +50,13 @@ export const SAINTS = list(`Abba Poemen|Alexander of Alexandria|Alexander of Jer
 export const BLESSED = list(`Rabanus Maurus`);
 
 export const TRADITION = {
-  eastern: list(`Theophylact of Ohrid|Gregory Palamas|Photios I of Constantinople|Severus of Antioch|Philoxenus of Mabbug|
-    Dionysius bar Salibi|Jacob of Edessa|Jacob of Serugh|Nerses of Lambron|Ishodad of Merv|John of Dalyatha|Sahdona the Syrian|
-    Abraham of Nathpar|Isaac of Nineveh|John the Solitary|Shenoute the Archimandrite|Besa The Copt|Agapius of Hierapolis`),
+  // Eastern Orthodox writers after the schism (Photios: schism-era patriarch, venerated only in the East)
+  orthodox: list(`Theophylact of Ohrid|Gregory Palamas|Photios I of Constantinople`),
+  // Oriental Orthodox (Miaphysite) and Church of the East writers
+  oriental: list(`Severus of Antioch|Philoxenus of Mabbug|Dionysius bar Salibi|Jacob of Edessa|Nerses of Lambron|Ishodad of Merv|
+    John of Dalyatha|Sahdona the Syrian|Abraham of Nathpar|John the Solitary|Shenoute the Archimandrite|Besa The Copt`),
   heterodox: list(`Arius|Pelagius|Julian of Eclanum|Valentinus|Heracleon|Theodore of Mopsuestia|Novatian|Tatian the Assyrian|
-    Apollinaris of Laodicea|Ticonius|Lucifer of Cagliari|Pseudo-Clement`),
+    Apollinaris of Laodicea|Ticonius|Lucifer of Cagliari|Pseudo-Clement|Asterius of Cappadocia|Acacius of Caesarea|Theodore of Heraclea`),
   protestant: list(`Ulrich Zwingli|Martin Luther|John Calvin|John Wesley|JB Lightfoot|CS Lewis|Douglas Wilson`),
   jewish: list(`Philo of Alexandria|Josephus`),
   apocryphal: list(`Book of Enoch|Book of Jubilees|Book of Biblical Antiquities|Odes of Solomon|Gospel of the Hebrews|
@@ -63,7 +65,8 @@ export const TRADITION = {
 };
 
 export const CAUTION = list(`Origen of Alexandria|Tertullian|Eusebius of Caesarea|Evagrius Ponticus|Didymus the Blind|
-  Diodorus of Tarsus|Theodoret of Cyrus|Peter Olivi|Erasmus of Rotterdam|Pseudo-Origen`);
+  Diodorus of Tarsus|Theodoret of Cyrus|Peter Olivi|Erasmus of Rotterdam|Pseudo-Origen|Faustus of Riez|Gennadius of Massilia|
+  Arnobius the Younger|Tyrannius Rufinus|Potamius of Lisbon|Cosmas Indicopleustes|Faustinus of Lyon|Apostolic Constitutions`);
 
 /** Display-name overrides for folder names that are unfamiliar to Catholic readers. */
 export const DISPLAY_NAMES = {
@@ -124,3 +127,89 @@ export const DR_COMMENTATORS = [
   { id: 'haydock', name: 'Fr. George Leo Haydock', folder: 'George Leo Haydock', year: 1859, roles: [], tradition: 'catholic', era: 'Reformation & Modern', wiki: 'https://en.wikipedia.org/wiki/George_Leo_Haydock' },
   { id: 'challoner', name: 'Bp. Richard Challoner', folder: 'Richard Challoner', year: 1781, roles: [], tradition: 'catholic', era: 'Reformation & Modern', wiki: 'https://en.wikipedia.org/wiki/Richard_Challoner' },
 ];
+
+/**
+ * Reviewed corrections (first full review). Each entry: field overrides + the reason.
+ * Applied after the lists above, so these win.
+ */
+export const OVERRIDES = {
+  // ---- identity / naming
+  'Remigius of Rheims': { name: 'Remigius of Auxerre', year: 908, roles: [], wiki: 'https://en.wikipedia.org/wiki/Remigius_of_Auxerre',
+    why: 'All excerpts come through the Catena Aurea, whose "Remigius" is the 9th-c. commentator Remigius of Auxerre, not St. Remigius of Rheims.' },
+  'Eusebius of Gaul': { name: 'Eusebius Gallicanus (sermon collection)', roles: [], kind: 'compilation', why: 'An anonymous 5th-c. Gallic sermon collection, not a saint.' },
+  'Faustinus of Lyon': { name: 'Faustinus the Luciferian', year: 380, roles: [], why: '"On the Trinity" is by Faustinus the Luciferian presbyter, a schismatic, not the bishop of Lyon.' },
+  'Ancient Greek Expositor': { name: 'Anonymous Greek expositor (in the Catena Aurea)', year: null, kind: 'compilation', why: 'Anonymous Greek source cited by St. Thomas.' },
+  'Oresiesis-Heru-sa Ast': { name: 'St. Horsiesios', roles: ['saint'], why: 'Abbot Horsiesios (Orsisius), successor of St. Pachomius, venerated as a saint.' },
+  'Desert Fathers': { name: 'Sayings of the Desert Fathers', kind: 'compilation' },
+  'Glossa Ordinaria': { kind: 'compilation', year: 1100, why: 'Compiled in the 12th century (school of Laon).' },
+  'George Leo Haydock': { year: 1849, why: 'Fr. Haydock died in 1849; his commentary was reissued in 1859.' },
+
+  // ---- saints & blesseds missing / wrong
+  'Abercius': { name: 'St. Abercius', roles: ['saint'] },
+  'Theonas of Alexandria': { name: 'St. Theonas of Alexandria', roles: ['saint'] },
+  'Ammonas of Egypt': { name: 'St. Ammonas', roles: ['saint'] },
+  'Gaudentius of Rimini': { name: 'St. Gaudentius of Rimini', roles: ['saint'], why: 'Bishop and martyr (d. 360).' },
+  'Cosmas of Maiuma': { name: 'St. Cosmas of Maiuma', roles: ['saint'], why: 'St. Cosmas the Hymnographer.' },
+  'Theophanes of Nicaea': { name: 'St. Theophanes Graptos', roles: ['saint'], why: 'Iconophile confessor, Metropolitan of Nicaea (d. 845).' },
+  'Jacob of Serugh': { name: 'St. Jacob of Serugh', tradition: 'catholic', roles: ['saint'], why: 'Venerated as a saint in the Maronite and Syriac Catholic Churches.' },
+  'Isaac of Nineveh': { name: 'St. Isaac of Nineveh', tradition: 'catholic', roles: ['saint'], why: 'Venerated as a saint in the Chaldean and Syro-Malabar Catholic Churches.' },
+  'Agapius of Hierapolis': { tradition: 'catholic', why: 'A Melkite (Chalcedonian) bishop of the 10th century, before the schism.' },
+  'Lanfranc of Canterbury': { name: 'Bl. Lanfranc of Canterbury', roles: ['blessed'], why: 'Venerated as Blessed; never canonized.' },
+  'Pope Dionysius': {},
+
+  // ---- caution notes (shown when hovering "Read with care")
+  'Origen of Alexandria': { note: 'Some of his speculations were condemned at the Second Council of Constantinople (553).' },
+  'Tertullian': { note: 'Joined the Montanist sect late in life.' },
+  'Eusebius of Caesarea': { note: 'Sympathised with Arius at the time of Nicaea.' },
+  'Evagrius Ponticus': { note: 'Origenist teachings condemned in 553.' },
+  'Didymus the Blind': { note: 'Origenist teachings condemned in 553.' },
+  'Diodorus of Tarsus': { note: 'Later condemned as a forerunner of Nestorianism.' },
+  'Theodoret of Cyrus': { note: 'Some writings against St. Cyril were condemned in 553.' },
+  'Faustus of Riez': { note: 'Semi-Pelagian teaching on grace, rejected at Orange (529).' },
+  'Gennadius of Massilia': { note: 'Semi-Pelagian sympathies.' },
+  'Arnobius the Younger': { note: 'Semi-Pelagian sympathies.' },
+  'Tyrannius Rufinus': { note: 'Defended Origen in the Origenist controversy.' },
+  'Potamius of Lisbon': { note: 'Signed the Arian creed of Sirmium (357).' },
+  'Cosmas Indicopleustes': { note: 'Close to the Nestorian (Church of the East) school.' },
+  'Faustinus of Lyon': { note: 'A Luciferian schismatic.' },
+  'Apostolic Constitutions': { note: 'Contains Arian-leaning interpolations.' },
+  'Peter Olivi': { note: 'Some of his teachings were censured.' },
+  'Erasmus of Rotterdam': { note: 'Several of his works were placed on the Index.' },
+  'Pseudo-Origen': { note: 'Pseudonymous; doctrine uncertain.' },
+};
+
+// Documents, councils and liturgies are not persons
+const KINDS_BY_FOLDER = {
+  council: list(`Council of Ancyra of 314|Council of Neocaesarea of 315|Council of Nicaea of 325|Council of Constantinople of 381|
+    Council of Carthage of 411|Council of Carthage of 419|Council of Ephesus|Second Council of Constantinople|Lateran Council of 649`),
+  liturgy: list(`Liturgy of Addai and Mari|The Liturgy Of The Blessed Apostles|Liturgy of Saint Mark|Liturgy of Saint James|Ambrosian Hymn Writer`),
+  document: list(`Didache|Epistle of Barnabas|Epistle to Diognetus|Shepherd of Hermas|Muratorian fragment|Martyrdom Of Polycarp|
+    Martyrdom of Colluthus|The Passion of Saints Perpetua and Felicity|Didascalia Apostolorum|Apostolic Constitutions|Book of Steps|
+    Codex Veronensis|Adamantius`),
+};
+
+// Scripture "authors" (a New Testament book quoting the Old Testament)
+const SCRIPTURE_NAMES = {
+  Matthew: 'St. Matthew', Mark: 'St. Mark', Luke: 'St. Luke', John: 'St. John', Acts: 'Acts of the Apostles',
+  Romans: 'St. Paul, Romans', '1 Corinthians': 'St. Paul, 1 Corinthians', '2 Corinthians': 'St. Paul, 2 Corinthians',
+  Galatians: 'St. Paul, Galatians', Ephesians: 'St. Paul, Ephesians', Philippians: 'St. Paul, Philippians',
+  '1 Timothy': 'St. Paul, 1 Timothy', Hebrews: 'Hebrews', James: 'St. James', '1 Peter': 'St. Peter, 1 Peter',
+  '2 Peter': 'St. Peter, 2 Peter', Jude: 'St. Jude', Revelation: 'St. John, Apocalypse',
+};
+
+/** Apply kinds, names and reviewed overrides to a classified author. */
+export function refineAuthor(a) {
+  const folder = a.folder;
+  let kind = 'person';
+  for (const [k, names] of Object.entries(KINDS_BY_FOLDER)) if (names.includes(folder)) kind = k;
+  if (/^Pseudo-/.test(folder)) kind = 'pseudonymous';
+  if (TRADITION.apocryphal.includes(folder)) kind = 'document';
+  if (a.tradition === 'scripture') { kind = 'scripture'; a.name = SCRIPTURE_NAMES[folder] || a.name; }
+  const o = OVERRIDES[folder] || {};
+  const out = { ...a, kind: o.kind || kind };
+  for (const key of ['name', 'year', 'roles', 'tradition', 'wiki']) if (key in o) out[key] = o[key];
+  if (o.note) { out.caution = true; out.note = o.note; }
+  if (CAUTION.includes(folder) && !out.note) out.caution = true;
+  if (out.year === 9999) out.year = null;
+  return out;
+}
