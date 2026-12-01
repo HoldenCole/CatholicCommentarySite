@@ -57,12 +57,18 @@ for (const [abbr, m] of votes) {
   if (n >= 2 && n / total >= 0.6) BOOK[abbr] = best;
 }
 
+// "1சாமு3:9;யோவா6:68b" -> "1 Samuel 3:9; John 6:68b" (each part may name its own book)
 const toEnglish = (ref) => {
-  const t = split(ref);
-  if (!t || !BOOK[t.abbr]) return null;
-  const cf = /காண்க/u.test(t.nums); // Tamil "see" = cf.
-  const nums = t.nums.replace(/[^\x20-\x7E]+/g, '').trim().replace(/\./g, ', ').replace(/,(?=\S)/g, ', ');
-  return `${cf ? 'Cf. ' : ''}${BOOK_BY_ID[BOOK[t.abbr]].name} ${nums}`;
+  const cf = /காண்க/u.test(ref); // Tamil "see" = cf.
+  const parts = [];
+  for (const piece of ref.split(';')) {
+    const t = split(piece.trim());
+    if (t && !BOOK[t.abbr]) return null;
+    const nums = (t ? t.nums : piece).replace(/[^\x20-\x7E]+/g, '').trim().replace(/\./g, ', ').replace(/,(?=\S)/g, ', ');
+    if (!nums) continue;
+    parts.push(t ? `${BOOK_BY_ID[BOOK[t.abbr]].name} ${nums}` : nums);
+  }
+  return parts.length ? `${cf ? 'Cf. ' : ''}${parts.join('; ')}` : null;
 };
 const key = (ranges) => ranges.map((r) => `${r.book}${r.start.join(':')}-${r.end.join(':')}`).join(';');
 
