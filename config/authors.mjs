@@ -1,0 +1,111 @@
+// Curation of the authors in the HistoricalChristianFaith commentary database.
+//
+// Every upstream folder is classified here so the site can show the Catholic
+// tradition by default and let readers opt in to other voices.
+//
+//   tradition:
+//     catholic    – Fathers, Doctors, Popes, saints and Catholic writers (shown by default)
+//     eastern     – Eastern Orthodox / Oriental Orthodox / Church of the East writers after their
+//                   communities separated from Rome (opt-in)
+//     heterodox   – authors condemned or outside the Church (Arius, Pelagius, Gnostics…) (opt-in)
+//     protestant  – Reformation and later Protestant writers (opt-in)
+//     jewish      – Philo, Josephus (opt-in)
+//     apocryphal  – non-canonical/pseudepigraphal writings (opt-in)
+//     scripture   – a New Testament book quoting the Old Testament (shown as cross-references)
+//
+//   roles: doctor | pope | saint | blessed – used for filters and badges
+//   caution: true – orthodox writers with some later-censured opinions (Origen, Tertullian…)
+//
+// This list is a best-effort first pass and should be reviewed. Anything not listed
+// defaults to tradition "catholic" with no roles.
+
+const list = (s) => s.split('|').map((x) => x.trim()).filter(Boolean);
+
+export const DOCTORS = list(`Jerome|Thomas Aquinas|Augustine of Hippo|John Chrysostom|Bede|Bonaventure|Ambrose of Milan|
+  Gregory the Dialogist|Cyril of Alexandria|Basil of Caesarea|Ephrem the Syrian|Hilary of Poitiers|Athanasius of Alexandria|
+  Gregory of Nazianzus|Leo the Great|John Damascene|Isidore of Seville|Peter Chrysologus|Cyril of Jerusalem|
+  Anselm of Canterbury|Bernard of Clairvaux|John of the Cross|Irenaeus`);
+
+export const POPES = list(`Gregory the Dialogist|Leo the Great|Clement of Rome|Callistus I of Rome|Fabian of Rome|
+  Pope Anterus|Pope Dionysius|Pope Pontian|Pope Urban I|Pope Zephyrinus`);
+
+export const SAINTS = list(`Abba Poemen|Alexander of Alexandria|Alexander of Jerusalem|Amphilochius of Iconium|
+  Anastasius of Sinai|Andrew of Crete|Anthony the Great|Benedict of Nursia|Braulio of Zaragoza|Caesarius of Arles|
+  Chromatius of Aquileia|Cyprian|Diadochos of Photiki|Dionysius of Alexandria|Dionysius of Corinth|Dorotheos of Gaza|
+  Epiphanius of Salamis|Eucherius of Lyon|Eusebius of Vercelli|Eustathius of Antioch|Fructuosus of Braga|
+  Fulgentius of Ruspe|Gaudentius of Brescia|Gregory of Nyssa|Gregory of Neocaesarea|Gregory of Elvira|Hegesippus|
+  Hilary of Arles|Hippolytus of Rome|Ignatius of Antioch|Ildefonsus of Toledo|Isidore of Pelusium|John Cassian|
+  John of Karpathos|Julian of Toledo|Justin Martyr|Leander of Seville|Macarius of Egypt|Macrina the Younger|
+  Marcus Eremita|Martin of Braga|Maximus of Turin|Maximus the Confessor|Melito of Sardis|Methodius of Olympus|
+  Nicetas of Remesiana|Nilus of Sinai|Optatus of Milevis|Pachomius the Great|Pacian of Barcelona|Pamphilus of Caesarea|
+  Papias of Hierapolis|Paschasius Radbertus|Patrick of Ireland|Paulinus of Nola|Peter of Alexandria|Phileas of Thmuis|
+  Philastrius of Brescia|Polycarp of Smyrna|Possidius|Proclus of Constantinople|Prosper of Aquitaine|Quodvultdeus|
+  Remigius of Rheims|Romanos the Melodist|Sophronius of Jerusalem|Syncletica of Alexandria|Theodorus of Tabennese|
+  Theophilus of Antioch|Valerian of Cimiez|Venantius Fortunatus|Venerable Barsanuphius and John the Prophet|
+  Victorinus of Pettau|Vincent of Lérins|Adamnán of Iona|Hesychius of Jerusalem|Symeon the New Theologian|
+  Aphrahat the Persian Sage|Theodotus of Ancyra|Eusebius of Gaul|Germanus of Constantinople|Andrew of Caesarea|
+  Theophilus of Alexandria|Lanfranc of Canterbury|Clement of Rome|Callistus I of Rome|Fabian of Rome|
+  Pope Anterus|Pope Dionysius|Pope Pontian|Pope Urban I|Pope Zephyrinus|Gregory the Dialogist|Leo the Great`);
+
+export const BLESSED = list(`Rabanus Maurus`);
+
+export const TRADITION = {
+  eastern: list(`Theophylact of Ohrid|Gregory Palamas|Photios I of Constantinople|Severus of Antioch|Philoxenus of Mabbug|
+    Dionysius bar Salibi|Jacob of Edessa|Jacob of Serugh|Nerses of Lambron|Ishodad of Merv|John of Dalyatha|Sahdona the Syrian|
+    Abraham of Nathpar|Isaac of Nineveh|John the Solitary|Shenoute the Archimandrite|Besa The Copt|Agapius of Hierapolis`),
+  heterodox: list(`Arius|Pelagius|Julian of Eclanum|Valentinus|Heracleon|Theodore of Mopsuestia|Novatian|Tatian the Assyrian|
+    Apollinaris of Laodicea|Ticonius|Lucifer of Cagliari|Pseudo-Clement`),
+  protestant: list(`Ulrich Zwingli|Martin Luther|John Calvin|John Wesley|JB Lightfoot|CS Lewis|Douglas Wilson`),
+  jewish: list(`Philo of Alexandria|Josephus`),
+  apocryphal: list(`Book of Enoch|Book of Jubilees|Book of Biblical Antiquities|Odes of Solomon|Gospel of the Hebrews|
+    Acts of Peter|Acts of Peter and Paul|Sibylline Oracles|Testaments of the Twelve Patriarchs|The Passing of Mary|
+    Protoevangelium of James`),
+};
+
+export const CAUTION = list(`Origen of Alexandria|Tertullian|Eusebius of Caesarea|Evagrius Ponticus|Didymus the Blind|
+  Diodorus of Tarsus|Theodoret of Cyrus|Peter Olivi|Erasmus of Rotterdam|Pseudo-Origen`);
+
+/** Display-name overrides for folder names that are unfamiliar to Catholic readers. */
+export const DISPLAY_NAMES = {
+  'Gregory the Dialogist': 'Gregory the Great',
+  'Gregory of Neocaesarea': 'Gregory Thaumaturgus',
+  'Marcus Eremita': 'Mark the Ascetic',
+  'Lucius Caecilius Firmianus Lactantius': 'Lactantius',
+  'Thomas Aquinas': 'Thomas Aquinas',
+  'Venerable Barsanuphius and John the Prophet': 'Barsanuphius and John',
+  'Pope Anterus': 'Anterus',
+  'Pope Dionysius': 'Dionysius',
+  'Pope Pontian': 'Pontian',
+  'Pope Urban I': 'Urban I',
+  'Pope Zephyrinus': 'Zephyrinus',
+  'Callistus I of Rome': 'Callistus I',
+  'Fabian of Rome': 'Fabian',
+};
+
+export function classifyAuthor(folder, meta) {
+  const roles = [];
+  if (DOCTORS.includes(folder)) roles.push('doctor');
+  if (POPES.includes(folder)) roles.push('pope');
+  if (SAINTS.includes(folder) || DOCTORS.includes(folder)) roles.push('saint');
+  if (BLESSED.includes(folder)) roles.push('blessed');
+  let tradition = 'catholic';
+  if (meta.father_category === 'Canonical Scriptures' || folder === 'Codex Veronensis') tradition = 'scripture';
+  for (const [t, names] of Object.entries(TRADITION)) if (names.includes(folder)) tradition = t;
+  const base = DISPLAY_NAMES[folder] || folder;
+  let display = base;
+  if (tradition === 'catholic') {
+    if (roles.includes('pope')) display = `Pope ${roles.includes('saint') ? 'St. ' : ''}${base}`;
+    else if (roles.includes('saint')) display = `St. ${base}`;
+    else if (roles.includes('blessed')) display = `Bl. ${base}`;
+  }
+  return {
+    name: display,
+    folder,
+    year: meta.default_year ?? null,
+    era: meta.father_category ?? null,
+    wiki: meta.wiki ?? null,
+    tradition,
+    roles,
+    caution: CAUTION.includes(folder) || undefined,
+  };
+}

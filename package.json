@@ -2,8 +2,18 @@
   "name": "catholic-commentary-site",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "import:bibles": "node scripts/import-bibles.mjs"
+    "import:bibles": "node scripts/import-bibles.mjs",
+    "import:versification": "node scripts/build-versification.mjs",
+    "import:commentary": "node scripts/import-commentary.mjs",
+    "import:liturgy": "node scripts/import-liturgy.mjs",
+    "import:all": "npm run import:bibles && npm run import:versification && npm run import:commentary && npm run import:liturgy",
+    "check": "node scripts/check-versification.mjs && node scripts/verify-data.mjs"
+  },
+  "dependencies": {
+    "smol-toml": "^1.9.1"
   }
 }

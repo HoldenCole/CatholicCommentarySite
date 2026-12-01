@@ -29,6 +29,12 @@
       "name": "Missalemeum (1962 Missale Romanum, Latin/English propers, derived from Divinum Officium)",
       "license": "MIT",
       "api": "https://www.missalemeum.com/en/api/v5/proper/{date}"
+    },
+    "ordinaryReadings": {
+      "name": "Catholic Readings API (daily USCCB lectionary citations)",
+      "license": "MIT (citations only)",
+      "repo": "https://github.com/cpbjr/catholic-readings-api",
+      "ref": "main"
     }
   }
 }

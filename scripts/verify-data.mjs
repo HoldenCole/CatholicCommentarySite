@@ -1,0 +1,71 @@
+// Sanity checks across the imported data:
+//   * every liturgical citation resolves to Douay-Rheims text
+//   * how many readings have commentary available
+//   node scripts/verify-data.mjs [year]
+import fs from 'node:fs';
+import path from 'node:path';
+import { fromCanonical } from '../src/lib/versification.js';
+import { rangesOverlap, formatRange, WHOLE } from '../src/lib/reference.js';
+import { ROOT, DATA, readJSON } from './lib/util.mjs';
+
+const year = process.argv[2] || String(new Date().getFullYear());
+const bibleCache = {};
+const bible = (book) => (bibleCache[book] ||= readJSON(path.join(DATA, 'bibles', 'dra', `${book}.json`)));
+const COMM = path.join(ROOT, 'dist', 'data', 'commentary');
+const haveCommentary = fs.existsSync(COMM);
+const commCache = {};
+const commentary = (book, ch) => {
+  const k = `${book}/${ch}`;
+  if (!(k in commCache)) {
+    const p = path.join(COMM, book, `${ch}.json`);
+    commCache[k] = fs.existsSync(p) ? readJSON(p).entries : [];
+  }
+  return commCache[k];
+};
+
+/** Resolve a canonical range to DRA verse texts. */
+function draVerses(r) {
+  const b = bible(r.book);
+  const out = [];
+  for (let c = r.start[0]; c <= r.end[0]; c++) {
+    const v1 = c === r.start[0] ? r.start[1] : 1;
+    const v2 = c === r.end[0] ? r.end[1] : WHOLE;
+    for (let v = v1; v <= (v2 === WHOLE ? 200 : v2); v++) {
+      const [nc, nv] = fromCanonical('vulgate', r.book, c, v);
+      const t = b.chapters[nc]?.[nv];
+      if (t) out.push(t);
+      else if (v2 !== WHOLE) out.push(null);
+    }
+  }
+  return out;
+}
+
+let refs = 0, missingText = 0, withComm = 0;
+const problems = [];
+function check(date, label, citation) {
+  for (const alt of citation.alternatives) {
+    for (const r of alt.ranges) {
+      refs++;
+      const vs = draVerses(r);
+      const miss = vs.filter((v) => v == null).length;
+      if (!vs.length || miss) { missingText++; problems.push(`${date} ${label}: ${formatRange(r)} (${miss}/${vs.length} verses missing)`); }
+      if (haveCommentary) {
+        const n = [];
+        for (let c = r.start[0]; c <= r.end[0]; c++) n.push(...commentary(r.book, c).filter((e) => rangesOverlap({ book: r.book, start: e.s, end: e.e }, r)));
+        if (n.length) withComm++;
+      }
+    }
+  }
+}
+
+const of = readJSON(path.join(DATA, 'liturgy', 'of', `${year}.json`));
+for (const [date, d] of Object.entries(of.days)) {
+  for (const [k, c] of Object.entries(d.readings || {})) check(date, `OF ${k}`, c);
+  for (const cel of d.celebrations) for (const m of cel.masses) for (const [k, c] of Object.entries(m.readings)) check(date, `OF ${cel.key} ${k}`, c);
+}
+const ef = readJSON(path.join(DATA, 'liturgy', 'ef', `${year}.json`));
+for (const [date, ps] of Object.entries(ef.days)) for (const p of ps) for (const s of p.sections) if (s.citation) check(date, `EF ${s.id}`, s.citation);
+
+console.log(`${year}: ${refs} citation ranges, ${missingText} with missing DRA text, ${haveCommentary ? `${withComm} with commentary (${((100 * withComm) / refs).toFixed(1)}%)` : 'commentary not built'}`);
+const uniq = [...new Set(problems.map((p) => p.replace(/^\S+ /, '')))];
+if (uniq.length) console.log(`distinct problems (${uniq.length}):\n  ` + uniq.slice(0, 40).join('\n  '));
