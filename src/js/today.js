@@ -11,7 +11,7 @@ import { renderSaints } from './saints.js';
 const ORDINAL = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth'];
 const NUM = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 };
 /** Label and liturgical order for a reading key (first_reading, responsorial_psalm_3, epistle, palm_gospel …). */
-function readingInfo(k) {
+export function readingInfo(k) {
   let m;
   if (k === 'palm_gospel') return ['Gospel at the Procession with Palms', 0];
   if ((m = k.match(/^(\w+)_reading$/)) && NUM[m[1]]) return [`${ORDINAL[NUM[m[1]]]} Reading`, NUM[m[1]] * 2 - 1];
@@ -23,7 +23,7 @@ function readingInfo(k) {
   if (k === 'gospel') return ['Gospel', 99];
   return [k.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase()), 50];
 }
-const orderedKeys = (r) => Object.keys(r).sort((a, b) => readingInfo(a)[1] - readingInfo(b)[1]);
+export const orderedKeys = (r) => Object.keys(r).sort((a, b) => readingInfo(a)[1] - readingInfo(b)[1]);
 const GRADES = ['Weekday', 'Commemoration', 'Optional Memorial', 'Memorial', 'Feast', 'Feast of the Lord', 'Solemnity', 'Solemnity'];
 const OF_COLORS = { purple: 'var(--lc-purple)', violet: 'var(--lc-purple)', white: 'var(--lc-white)', red: 'var(--lc-red)', green: 'var(--lc-green)', rose: 'var(--lc-rose)', pink: 'var(--lc-rose)', black: 'var(--lc-black)', gold: 'var(--lc-gold)' };
 const EF_COLORS = { v: 'purple', w: 'white', r: 'red', g: 'green', b: 'black', p: 'rose' };
@@ -99,7 +99,7 @@ async function renderOF(el, date, d) {
         ${main.season ? `<span class="meta-pill">${esc(titleCase(main.season))}</span>` : ''}
         ${main.cycle ? `<span class="meta-pill">${esc(cycleLabel(main.cycle))}</span>` : ''}
       </div>
-      <a class="prep-link" href="#/sunday?form=of">Prepare for Sunday →</a>
+      <div class="day-links"><a class="prep-link" href="#/sunday?form=of">Prepare for Sunday →</a><a class="prep-link" href="#/brief?form=of&date=${esc(date)}">⎙ Print a brief</a></div>
       ${others.length ? `<div class="also">Also: ${others.map((c) => `${esc(c.name)} <span class="muted small">(${esc(GRADES[c.grade] || '')})</span>`).join('; ')}</div>` : ''}
     </div>
     <p class="note">Shown in the Douay-Rheims; Mass in the US uses the NABRE, so the wording differs but the passages are the same.${d.engine ? ' No published reading list covers this day yet, so these citations were worked out from the Lectionary; where it offers a choice, your parish may use the other option.' : ''} ${d.usccb ? `<a href="${esc(d.usccb)}" target="_blank" rel="noopener">USCCB readings ↗</a>` : ''}</p>
@@ -192,7 +192,7 @@ async function renderEF(el, date, masses, sel = 0) {
         <span class="meta-pill">${esc(EF_RANK[m.rank] || '')}</span>
       </div>
       ${m.commemorations?.length ? `<div class="also">Commemoration: ${esc(m.commemorations.join('; '))}</div>` : ''}
-      <a class="prep-link" href="#/sunday?form=ef">Prepare for Sunday →</a>
+      <div class="day-links"><a class="prep-link" href="#/sunday?form=ef">Prepare for Sunday →</a><a class="prep-link" href="#/brief?form=ef&date=${esc(date)}">⎙ Print a brief</a></div>
     </div>
     ${masses.length > 1 ? `<div class="tabs" role="tablist">${masses.map((x, i) => `<button role="tab" data-mass="${i}" aria-selected="${i === sel}">${esc(x.title)}</button>`).join('')}</div>` : ''}
     <div class="toolbar" style="margin-bottom:8px"><p class="note" style="margin:0">Propers of the Mass from the 1962 Missale Romanum.</p>

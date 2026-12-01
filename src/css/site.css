@@ -384,6 +384,46 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .note-card .study-tools { margin-top: 4px; }
 
 /* print: just the reading and the commentary */
+/* Printable brief */
+.day-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.brief-layout { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 16px; }
+.brief-choose { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow: auto; padding-right: 6px; }
+.b-group { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+.b-group h3 { font-family: var(--sans); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.b-sub { font-size: .78rem; font-weight: 600; color: var(--ink-2); margin: 10px 0 2px; }
+.b-opt { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: .9rem; line-height: 1.35; cursor: pointer; }
+.b-opt input { margin-top: 3px; flex-shrink: 0; }
+.b-group input[type=text], .b-group textarea { width: 100%; font: inherit; font-size: .92rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; margin-bottom: 8px; }
+.b-group textarea { resize: vertical; }
+.b-seg { display: flex; gap: 4px; background: var(--surface-2); padding: 3px; border-radius: 8px; margin-top: 8px; }
+.b-seg button { flex: 1; border: 0; background: transparent; padding: 5px; border-radius: 6px; font-size: .8rem; color: var(--ink-2); cursor: pointer; }
+.b-seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--shadow-sm); }
+.toolbar input[type=date] { font: inherit; font-size: .9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.brief-sheet-wrap { min-width: 0; }
+.brief-sheet { background: #fff; color: #111; border: 1px solid var(--line); box-shadow: var(--shadow-lg); padding: 40px 46px; font-family: var(--serif); font-size: .82rem; line-height: 1.45; max-width: 816px; }
+.brief-sheet h1 { font-size: 1.45rem; margin: 2px 0 2px; color: #111; }
+.brief-sheet h2 { font-family: var(--sans); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: #7a5d1d; margin: 12px 0 4px; border-bottom: 1px solid #ddd; padding-bottom: 2px; }
+.brief-sheet h2 span { text-transform: none; letter-spacing: 0; color: #333; font-family: var(--serif); font-size: .8rem; margin-left: 6px; }
+.bs-date, .bs-sub { font-family: var(--sans); font-size: .72rem; color: #555; }
+.bs-text p, .bs-quote p, .bs-notes p { margin: 0 0 4px; }
+.bs-text .vn { font-family: var(--sans); font-size: .62rem; color: #888; margin-right: 2px; vertical-align: super; }
+.bs-text .ps-head { font-family: var(--sans); font-size: .7rem; color: #555; }
+.bs-cites, .bs-ccc { margin: 0; padding-left: 16px; }
+.bs-ccc span { font-family: var(--sans); font-size: .7rem; color: #555; margin-left: 4px; }
+.bs-quote { margin: 4px 0 8px; padding-left: 10px; border-left: 2px solid #c9a227; }
+.bs-quote cite { display: block; font-style: normal; font-family: var(--sans); font-size: .68rem; color: #555; margin-top: 2px; }
+.bs-quote cite span { color: #888; }
+.bs-saint { margin-bottom: 6px; }
+.bs-foot { margin-top: 14px; font-family: var(--sans); font-size: .62rem; color: #888; border-top: 1px solid #eee; padding-top: 4px; }
+@media (max-width: 920px) { .brief-layout { grid-template-columns: minmax(0, 1fr); } .brief-choose { position: static; max-height: none; } .brief-sheet { padding: 22px 20px; } }
+@media print {
+  @page { size: letter; margin: 0.5in; }
+  .no-print, .bottom-nav, nav.main-nav { display: none !important; }
+  .brief-layout { display: block; margin: 0; }
+  .brief-sheet { border: 0; box-shadow: none; padding: 0; max-width: none; font-size: 9.5pt; }
+}
+
 /* Catechism for the Sunday */
 .ccc-sunday { margin-top: 8px; }
 .ccc-themes { list-style: none; margin: 0; padding: 0; }

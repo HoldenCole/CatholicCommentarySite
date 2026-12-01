@@ -18,7 +18,7 @@ export function nextSunday(from = isoDate(new Date())) {
 }
 
 /** Pick the best few excerpts for a reading: homilies and Doctors first, focused passages over long ones. */
-async function best(ranges, n = 3) {
+export async function best(ranges, n = 3) {
   const [A, entries, verses] = await Promise.all([authors(), commentaryFor(ranges), Promise.all(ranges.map(passageVerses))]);
   const span = (e) => (e.e[0] - e.s[0]) * 200 + (e.e[1] - e.s[1]);
   const score = (e) => {
@@ -121,7 +121,8 @@ export async function renderSunday(view, params) {
   const topics = TOPICS.filter((t) => t.scripture.some((ref) => parseReference(ref).some((r) => gospelRanges.some((g) => rangesOverlap(r, g)))));
   box.innerHTML = `
     <div class="day-head"><div class="day-date">Preparing for Sunday</div><h1 class="day-title">${esc(title)}</h1>
-      <p class="hint">The readings with the best homilies and commentaries on each — homilies, Doctors and Popes first. Use “All commentary” for everything.</p></div>
+      <p class="hint">The readings with the best homilies and commentaries on each — homilies, Doctors and Popes first. Use “All commentary” for everything.</p>
+      <a class="prep-link" href="#/brief?form=${esc(form)}&date=${esc(date)}">⎙ Print a one-page brief for this Sunday</a></div>
     <div id="prep-matins"></div>
     <div id="prep-readings"></div>
     <div id="prep-ccc"></div>

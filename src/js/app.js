@@ -1,5 +1,5 @@
 // Hash router: #/today?form=of&date=…, #/bible/BOOK/CH?v=3-6, #/passage/<ref>, #/topics, #/topic/<id>,
-// #/search?q=…, #/summa[/PART/Q?a=N], #/about. Any route may carry ?c=<reference> to show the commentary panel on top.
+// #/search?q=…, #/summa[/PART/Q?a=N], #/brief?form=&date=, #/about. Any route may carry ?c=<reference> to show the commentary panel on top.
 import { renderToday } from './today.js';
 import { renderBible } from './bible.js';
 import { renderPassage } from './passage.js';
@@ -15,6 +15,7 @@ import './settings.js';
 import { renderStudy } from './study.js';
 import { renderSunday } from './sunday.js';
 import { renderSumma } from './summa.js';
+import { renderBrief } from './brief.js';
 import { registerServiceWorker } from './offline.js';
 
 const view = document.getElementById('view');
@@ -22,7 +23,7 @@ let lastViewKey = null;
 
 async function renderView(parts, params) {
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'today', summa: 'topics' }[parts[0]] || parts[0];
+  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'today', summa: 'topics', brief: 'today' }[parts[0]] || parts[0];
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
   try {
     switch (parts[0]) {
@@ -36,6 +37,7 @@ async function renderView(parts, params) {
       case 'author': await renderAuthor(view, parts[1], params); document.title = `${document.querySelector('.page-title')?.textContent || 'Writer'} · Glossa`; break;
       case 'sunday': await renderSunday(view, params); document.title = 'Sunday preparation · Glossa'; break;
       case 'summa': await renderSumma(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Summa Theologica'} · Glossa`; break;
+      case 'brief': await renderBrief(view, params); document.title = 'Print a brief · Glossa'; break;
       case 'study': renderStudy(view); document.title = 'My Study · Glossa'; break;
       case 'about': renderAbout(view); document.title = 'About · Glossa'; break;
       default: view.innerHTML = '<div class="error">Page not found. <a href="#/today">Go to today’s Mass</a>.</div>';

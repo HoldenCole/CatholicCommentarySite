@@ -13,6 +13,7 @@ export function renderAbout(view) {
     <ul>
       <li><strong>Today’s Mass</strong>: the readings for the current calendar or the 1962 Missal, each with commentary and homilies; the Father’s homily read at Matins that day (1962); and the saints of the day with their own words and the Roman Martyrology.</li>
       <li><strong>Prepare for Sunday</strong>: next Sunday’s readings with the best homilies and commentaries on each.</li>
+      <li><strong>Print a brief</strong>: choose any day (either calendar) and tick the readings, the Catechism paragraphs, the commentary, the Matins homily, the saints and your saved excerpts you want; add a title and notes; print it on one page.</li>
       <li><strong>Bible</strong>: the Douay-Rheims, with the Latin Vulgate alongside if you like. Tap any verse for commentary, related passages and Haydock’s notes.</li>
       <li><strong>Teachings</strong>: 76 teachings arranged as the Catechism is (the Creed, the Sacraments, Life in Christ, Prayer), each with the key Scripture, the Catechism, the questions of St. Thomas’s <em>Summa</em>, related teachings, and what the Fathers, Doctors, Popes and saints wrote.</li>
       <li><strong>Summa Theologica</strong>: the whole <a href="#/summa">Summa</a> of St. Thomas Aquinas to read, and every verse it cites shown in that verse’s commentary.</li>
