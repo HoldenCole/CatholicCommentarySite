@@ -1,4 +1,5 @@
 // Today's Mass: Ordinary Form (current calendar, USA) or 1962 Missal.
+import { cccSection } from './ccc-sunday.js';
 import { liturgyMonth, liturgyRange, passageVerses, getJSON, authors } from './data.js';
 import { paragraphs } from './util.js';
 import { openPanel, commentaryCount } from './commentary.js';
@@ -103,9 +104,11 @@ async function renderOF(el, date, d) {
     </div>
     <p class="note">Shown in the Douay-Rheims; Mass in the US uses the NABRE, so the wording differs but the passages are the same.${d.engine ? ' No published reading list covers this day yet, so these citations were worked out from the Lectionary; where it offers a choice, your parish may use the other option.' : ''} ${d.usccb ? `<a href="${esc(d.usccb)}" target="_blank" rel="noopener">USCCB readings ↗</a>` : ''}</p>
     <div id="readings"></div>
+    <div id="ccc-day"></div>
     ${proper.length ? '<div id="proper"></div>' : ''}
     <section id="saints" class="saints" hidden></section>`;
   renderSaints(el.querySelector('#saints'), date);
+  cccSection(d.celebrations).then((html) => { const box = el.querySelector('#ccc-day'); if (box) box.innerHTML = html; });
 
   const box = el.querySelector('#readings');
   if (d.readings) {

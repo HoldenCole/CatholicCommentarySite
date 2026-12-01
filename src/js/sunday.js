@@ -1,4 +1,5 @@
 // Sunday preparation: next Sunday's readings with the best few homilies and commentaries on each.
+import { cccSection } from './ccc-sunday.js';
 import { liturgyMonth, liturgyRange, passageVerses, commentaryFor, authors, getJSON } from './data.js';
 import { openPanel, authorHead, entryHtml, DEFAULT_TRADITIONS } from './commentary.js';
 import { excerpt, keywordMatcher } from './excerpt.js';
@@ -123,12 +124,14 @@ export async function renderSunday(view, params) {
       <p class="hint">The readings with the best homilies and commentaries on each — homilies, Doctors and Popes first. Use “All commentary” for everything.</p></div>
     <div id="prep-matins"></div>
     <div id="prep-readings"></div>
+    <div id="prep-ccc"></div>
     ${topics.length ? `<h2 class="subhead">Teachings in this Gospel</h2><div class="topic-grid">${topics.map((t) => `<a class="topic-card" href="#/topic/${t.id}"><span class="topic-title">${esc(t.title)}</span><span class="topic-sum">${esc(t.summary)}</span></a>`).join('')}</div>` : ''}`;
   if (form === 'ef' && d[0].homily) {
     const h = await getJSON(`breviary/${d[0].homily}.json`).catch(() => null);
     const A = await authors();
     if (h) view.querySelector('#prep-matins').innerHTML = `<section class="proper major matins"><div class="reading-label">Homily at Matins</div><div class="reading-cite">${esc((h.author && A[h.author]?.name) || h.preacherName)}</div><div class="matins-meta">${esc(h.work || '')}${h.work ? ' · ' : ''}on ${esc(h.gospel)} · Roman Breviary</div><div class="proper-text matins-text">${paragraphs(h.text)}</div></section>`;
   }
+  if (form === 'of') cccSection(d.celebrations).then((html) => { const el = view.querySelector('#prep-ccc'); if (el) el.innerHTML = html; });
   const list = view.querySelector('#prep-readings');
   for (const s of await Promise.all(sections)) list.append(s);
 }

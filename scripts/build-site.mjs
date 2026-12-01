@@ -46,6 +46,7 @@ for (const form of ['of', 'ef']) {
   }
 }
 writeJSON(path.join(DIST, 'data', 'liturgy', 'range.json'), range);
+for (const f of ['ccc-sundays.json']) if (fs.existsSync(path.join(DATA, 'liturgy', f))) fs.copyFileSync(path.join(DATA, 'liturgy', f), path.join(DIST, 'data', 'liturgy', f));
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
 let commit = 'local';
