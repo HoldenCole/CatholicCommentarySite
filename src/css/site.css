@@ -253,6 +253,7 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .badge { font-size: .78rem; font-weight: 500; color: var(--ink-3); }
 .badge::before { content: "·"; margin-right: 8px; color: var(--line-2); }
 .badge.doctor { color: var(--gold); font-weight: 600; }
+.badge.order { color: var(--ink-2); font-style: italic; }
 .badge.pope { color: var(--accent); font-weight: 600; }
 .badge.caution { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
 .entry { margin: 0 0 20px; }

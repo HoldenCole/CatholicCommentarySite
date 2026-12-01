@@ -238,3 +238,40 @@ export function regionOf(a) {
   if (['Early Fathers (Pre-Nicaea)', 'Apocrypha, Pseudepigrapha & Early Documents', 'Councils & Canons', 'Liturgies & Hymns', 'Pseudonymous Works'].includes(a.era)) return 'greek';
   return 'west'; // later saints and commentators added from the Western calendar
 }
+
+// ---------------------------------------------------------------- religious orders
+// The order (or congregation) a writer belonged to, for the Writers filter and badges. `founder` marks a founder.
+// Only where membership is clear; Gregory the Great and Bede are counted with the Benedictines by long tradition.
+export const ORDERS = {
+  Benedictine: list(`Benedict of Nursia*|Gregory the Dialogist|Bede|Boniface|Walafrid Strabo|Haymo of Halberstadt|Rabanus Maurus|
+    Haimo of Auxerre|Paschasius Radbertus|Remigius of Rheims|Thietland of Einsiedeln|Robert of Tombelaine|Lanfranc of Canterbury|
+    Anselm of Canterbury|Berengaudus`),
+  Cistercian: list(`Bernard of Clairvaux|Aelred of Rievaulx`),
+  Augustinian: list(`Augustine of Hippo*|Richard of Saint Victor`),
+  Dominican: list(`Thomas Aquinas|Albert the Great|Hugh of Saint-Cher|Nicholas of Gorran|Vincent Ferrer`),
+  Franciscan: list(`Francis of Assisi*|Clare of Assisi*|Anthony of Padua|Bonaventure|Peter Olivi|Nicholas of Lyra|Bernardine of Siena`),
+  Carmelite: list(`John of the Cross*|Thérèse of Lisieux`),
+  Jesuit: list(`Francis Xavier|Edmund Campion|Aloysius Gonzaga|Robert Southwell|Peter Canisius|Robert Bellarmine|John de Brébeuf|Pope Francis`),
+  Bridgettine: list(`Bridget of Sweden*`),
+  Theatine: list(`Cajetan*`),
+  Camillian: list(`Camillus de Lellis*`),
+  Visitation: list(`Francis de Sales*|Jane Frances de Chantal*`),
+  Vincentian: list(`Vincent de Paul*`),
+  Montfortian: list(`Louis de Montfort*`),
+  'De La Salle Brothers': list(`John Baptist de la Salle*`),
+  Passionist: list(`Paul of the Cross*`),
+  Redemptorist: list(`Alphonsus Liguori*`),
+  'Sisters of Charity': list(`Elizabeth Ann Seton*`),
+  Marist: list(`Peter Chanel`),
+  'Paris Foreign Missions': list(`Théophane Vénard`),
+  'Sacred Hearts': list(`Damien of Molokai`),
+  Oratorian: list(`John Henry Newman`),
+  'Missionary Sisters of the Sacred Heart': list(`Frances Xavier Cabrini*`),
+};
+/** { order, founder } for a writer (by upstream folder name), or null */
+export function orderOf(folder) {
+  for (const [order, names] of Object.entries(ORDERS)) {
+    for (const n of names) if (n.replace(/\*$/, '') === folder) return { order, founder: n.endsWith('*') };
+  }
+  return null;
+}

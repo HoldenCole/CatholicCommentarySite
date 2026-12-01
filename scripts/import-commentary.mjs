@@ -11,7 +11,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parse as parseToml } from 'smol-toml';
 import { BOOKS } from '../src/lib/books.js';
-import { classifyAuthor, refineAuthor, regionOf, EXTRA_AUTHORS, DR_COMMENTATORS } from '../config/authors.mjs';
+import { classifyAuthor, refineAuthor, regionOf, orderOf, EXTRA_AUTHORS, DR_COMMENTATORS } from '../config/authors.mjs';
 import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
 import { ROOT, CACHE, DATA, SOURCES, readJSON, writeJSON } from './lib/util.mjs';
 
@@ -261,6 +261,8 @@ writeJSON(path.join(OUT, 'index.json'), { upstream: SRC.repo, sha: upstreamSha, 
     const r = regionOf(a);
     if (r) a.region = r;
     if (profile[a.id]) a.saint = profile[a.id];
+    const o = orderOf(a.folder);
+    if (o) { a.order = o.order; if (o.founder) a.founder = true; }
   }
 }
 writeJSON(path.join(DATA, 'authors.json'), {

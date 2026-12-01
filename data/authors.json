@@ -2299,7 +2299,9 @@
       "kind": "person",
       "count": 9259,
       "region": "west",
-      "saint": "augustine_of_hippo_bishop"
+      "saint": "augustine_of_hippo_bishop",
+      "order": "Augustinian",
+      "founder": true
     },
     {
       "id": "marcus-eremita",
@@ -3219,7 +3221,9 @@
       "kind": "person",
       "count": 14,
       "region": "west",
-      "saint": "benedict_of_nursia_abbot"
+      "saint": "benedict_of_nursia_abbot",
+      "order": "Benedictine",
+      "founder": true
     },
     {
       "id": "cosmas-indicopleustes",
@@ -3431,7 +3435,8 @@
       "kind": "person",
       "count": 3497,
       "region": "west",
-      "saint": "gregory_i_the_great_pope"
+      "saint": "gregory_i_the_great_pope",
+      "order": "Benedictine"
     },
     {
       "id": "paterius",
@@ -3693,7 +3698,8 @@
       "kind": "person",
       "count": 7101,
       "region": "west",
-      "saint": "bede_the_venerable_priest"
+      "saint": "bede_the_venerable_priest",
+      "order": "Benedictine"
     },
     {
       "id": "andrew-of-crete",
@@ -3741,7 +3747,8 @@
       "kind": "person",
       "count": 3,
       "region": "west",
-      "saint": "boniface_of_mainz_bishop"
+      "saint": "boniface_of_mainz_bishop",
+      "order": "Benedictine"
     },
     {
       "id": "cosmas-of-maiuma",
@@ -3851,7 +3858,8 @@
       "roles": [],
       "kind": "person",
       "count": 1,
-      "region": "west"
+      "region": "west",
+      "order": "Benedictine"
     },
     {
       "id": "ishodad-of-merv",
@@ -3877,7 +3885,8 @@
       "roles": [],
       "kind": "person",
       "count": 10,
-      "region": "west"
+      "region": "west",
+      "order": "Benedictine"
     },
     {
       "id": "rabanus-maurus",
@@ -3893,7 +3902,8 @@
       "kind": "person",
       "count": 951,
       "region": "west",
-      "saint": "rabanus_maurus_bishop"
+      "saint": "rabanus_maurus_bishop",
+      "order": "Benedictine"
     },
     {
       "id": "haimo-of-auxerre",
@@ -3906,7 +3916,8 @@
       "roles": [],
       "kind": "person",
       "count": 27,
-      "region": "west"
+      "region": "west",
+      "order": "Benedictine"
     },
     {
       "id": "paschasius-radbertus",
@@ -3921,7 +3932,8 @@
       ],
       "kind": "person",
       "count": 1,
-      "region": "west"
+      "region": "west",
+      "order": "Benedictine"
     },
     {
       "id": "berengaudus",
@@ -3934,7 +3946,8 @@
       "roles": [],
       "kind": "person",
       "count": 738,
-      "region": "west"
+      "region": "west",
+      "order": "Benedictine"
     },
     {
       "id": "photios-i-of-constantinople",
@@ -3973,7 +3986,8 @@
       "roles": [],
       "kind": "person",
       "count": 309,
-      "region": "west"
+      "region": "west",
+      "order": "Benedictine"
     },
     {
       "id": "agapius-of-hierapolis",
@@ -3999,7 +4013,8 @@
       "roles": [],
       "kind": "person",
       "count": 24,
-      "region": "west"
+      "region": "west",
+      "order": "Benedictine"
     },
     {
       "id": "symeon-the-new-theologian",
@@ -4040,7 +4055,8 @@
       "roles": [],
       "kind": "person",
       "count": 113,
-      "region": "west"
+      "region": "west",
+      "order": "Benedictine"
     },
     {
       "id": "lanfranc-of-canterbury",
@@ -4055,7 +4071,8 @@
       ],
       "kind": "person",
       "count": 1,
-      "region": "west"
+      "region": "west",
+      "order": "Benedictine"
     },
     {
       "id": "margaret-of-scotland",
@@ -4114,7 +4131,8 @@
       "kind": "person",
       "count": 5,
       "region": "west",
-      "saint": "anselm_of_canterbury_bishop"
+      "saint": "anselm_of_canterbury_bishop",
+      "order": "Benedictine"
     },
     {
       "id": "anselm-of-laon",
@@ -4157,7 +4175,8 @@
       "kind": "person",
       "count": 295,
       "region": "west",
-      "saint": "bernard_of_clairvaux_abbot"
+      "saint": "bernard_of_clairvaux_abbot",
+      "order": "Cistercian"
     },
     {
       "id": "aelred-of-rievaulx",
@@ -4173,7 +4192,8 @@
       "kind": "person",
       "count": 6,
       "region": "west",
-      "saint": "aelred_of_rievaulx_abbot"
+      "saint": "aelred_of_rievaulx_abbot",
+      "order": "Cistercian"
     },
     {
       "id": "thomas-becket",
@@ -4215,7 +4235,8 @@
       "roles": [],
       "kind": "person",
       "count": 1,
-      "region": "west"
+      "region": "west",
+      "order": "Augustinian"
     },
     {
       "id": "nerses-of-lambron",
@@ -4244,7 +4265,9 @@
       "kind": "person",
       "count": 4,
       "region": "west",
-      "saint": "francis_of_assisi"
+      "saint": "francis_of_assisi",
+      "order": "Franciscan",
+      "founder": true
     },
     {
       "id": "anthony-of-padua",
@@ -4261,7 +4284,8 @@
       "kind": "person",
       "count": 3,
       "region": "west",
-      "saint": "anthony_of_padua_priest"
+      "saint": "anthony_of_padua_priest",
+      "order": "Franciscan"
     },
     {
       "id": "clare-of-assisi",
@@ -4277,7 +4301,9 @@
       "kind": "person",
       "count": 2,
       "region": "west",
-      "saint": "clare_of_assisi_virgin"
+      "saint": "clare_of_assisi_virgin",
+      "order": "Franciscan",
+      "founder": true
     },
     {
       "id": "bonaventure",
@@ -4294,7 +4320,8 @@
       "kind": "person",
       "count": 4819,
       "region": "west",
-      "saint": "bonaventure_of_bagnoregio_bishop"
+      "saint": "bonaventure_of_bagnoregio_bishop",
+      "order": "Franciscan"
     },
     {
       "id": "hugh-of-saint-cher",
@@ -4307,7 +4334,8 @@
       "roles": [],
       "kind": "person",
       "count": 6,
-      "region": "west"
+      "region": "west",
+      "order": "Dominican"
     },
     {
       "id": "thomas-aquinas",
@@ -4324,7 +4352,8 @@
       "kind": "person",
       "count": 15300,
       "region": "west",
-      "saint": "thomas_aquinas_priest"
+      "saint": "thomas_aquinas_priest",
+      "order": "Dominican"
     },
     {
       "folder": "Albert the Great",
@@ -4341,7 +4370,8 @@
       "kind": "person",
       "count": 1,
       "region": "west",
-      "saint": "albert_the_great_bishop"
+      "saint": "albert_the_great_bishop",
+      "order": "Dominican"
     },
     {
       "id": "nicholas-of-gorran",
@@ -4354,7 +4384,8 @@
       "roles": [],
       "kind": "person",
       "count": 3,
-      "region": "west"
+      "region": "west",
+      "order": "Dominican"
     },
     {
       "id": "peter-olivi",
@@ -4369,7 +4400,8 @@
       "kind": "person",
       "note": "Some of his teachings were censured.",
       "count": 1,
-      "region": "west"
+      "region": "west",
+      "order": "Franciscan"
     },
     {
       "id": "john-of-cressy",
@@ -4395,7 +4427,8 @@
       "roles": [],
       "kind": "person",
       "count": 40,
-      "region": "west"
+      "region": "west",
+      "order": "Franciscan"
     },
     {
       "id": "gregory-palamas",
@@ -4424,7 +4457,9 @@
       "kind": "person",
       "count": 4,
       "region": "west",
-      "saint": "bridget_of_sweden_religious"
+      "saint": "bridget_of_sweden_religious",
+      "order": "Bridgettine",
+      "founder": true
     },
     {
       "id": "vincent-ferrer",
@@ -4440,7 +4475,8 @@
       "kind": "person",
       "count": 2,
       "region": "west",
-      "saint": "vincent_ferrer_priest"
+      "saint": "vincent_ferrer_priest",
+      "order": "Dominican"
     },
     {
       "id": "bernardine-of-siena",
@@ -4456,7 +4492,8 @@
       "kind": "person",
       "count": 2,
       "region": "west",
-      "saint": "bernardine_of_siena_priest"
+      "saint": "bernardine_of_siena_priest",
+      "order": "Franciscan"
     },
     {
       "id": "ulrich-zwingli",
@@ -4545,7 +4582,9 @@
       "kind": "person",
       "count": 2,
       "region": "west",
-      "saint": "cajetan_of_thiene_priest"
+      "saint": "cajetan_of_thiene_priest",
+      "order": "Theatine",
+      "founder": true
     },
     {
       "id": "francis-xavier",
@@ -4561,7 +4600,8 @@
       "kind": "person",
       "count": 4,
       "region": "west",
-      "saint": "francis_xavier_priest"
+      "saint": "francis_xavier_priest",
+      "order": "Jesuit"
     },
     {
       "id": "john-calvin",
@@ -4607,7 +4647,8 @@
       "kind": "person",
       "count": 1,
       "region": "west",
-      "saint": "edmund_campion_priest"
+      "saint": "edmund_campion_priest",
+      "order": "Jesuit"
     },
     {
       "id": "aloysius-gonzaga",
@@ -4623,7 +4664,8 @@
       "kind": "person",
       "count": 2,
       "region": "west",
-      "saint": "aloysius_gonzaga_religious"
+      "saint": "aloysius_gonzaga_religious",
+      "order": "Jesuit"
     },
     {
       "id": "john-of-the-cross",
@@ -4640,7 +4682,9 @@
       "kind": "person",
       "count": 3,
       "region": "west",
-      "saint": "john_of_the_cross_priest"
+      "saint": "john_of_the_cross_priest",
+      "order": "Carmelite",
+      "founder": true
     },
     {
       "id": "robert-southwell",
@@ -4656,7 +4700,8 @@
       "kind": "person",
       "count": 1,
       "region": "west",
-      "saint": "robert_southwell_priest"
+      "saint": "robert_southwell_priest",
+      "order": "Jesuit"
     },
     {
       "folder": "Peter Canisius",
@@ -4673,7 +4718,8 @@
       "kind": "person",
       "count": 2,
       "region": "west",
-      "saint": "peter_canisius_priest"
+      "saint": "peter_canisius_priest",
+      "order": "Jesuit"
     },
     {
       "id": "camillus-de-lellis",
@@ -4689,7 +4735,9 @@
       "kind": "person",
       "count": 1,
       "region": "west",
-      "saint": "camillus_de_lellis_priest"
+      "saint": "camillus_de_lellis_priest",
+      "order": "Camillian",
+      "founder": true
     },
     {
       "folder": "Robert Bellarmine",
@@ -4706,7 +4754,8 @@
       "kind": "person",
       "count": 14,
       "region": "west",
-      "saint": "robert_bellarmine_bishop"
+      "saint": "robert_bellarmine_bishop",
+      "order": "Jesuit"
     },
     {
       "folder": "Francis de Sales",
@@ -4723,7 +4772,9 @@
       "kind": "person",
       "count": 4,
       "region": "west",
-      "saint": "francis_de_sales_bishop"
+      "saint": "francis_de_sales_bishop",
+      "order": "Visitation",
+      "founder": true
     },
     {
       "id": "jane-frances-de-chantal",
@@ -4739,7 +4790,9 @@
       "kind": "person",
       "count": 2,
       "region": "west",
-      "saint": "jane_frances_de_chantal_religious"
+      "saint": "jane_frances_de_chantal_religious",
+      "order": "Visitation",
+      "founder": true
     },
     {
       "id": "john-de-brebeuf",
@@ -4755,7 +4808,8 @@
       "kind": "person",
       "count": 2,
       "region": "west",
-      "saint": "john_de_brebeuf_priest"
+      "saint": "john_de_brebeuf_priest",
+      "order": "Jesuit"
     },
     {
       "id": "vincent-de-paul",
@@ -4771,7 +4825,9 @@
       "kind": "person",
       "count": 1,
       "region": "west",
-      "saint": "vincent_de_paul_priest"
+      "saint": "vincent_de_paul_priest",
+      "order": "Vincentian",
+      "founder": true
     },
     {
       "id": "louis-grignion-de-montfort",
@@ -4787,7 +4843,9 @@
       "kind": "person",
       "count": 1,
       "region": "west",
-      "saint": "louis_grignion_de_montfort_priest"
+      "saint": "louis_grignion_de_montfort_priest",
+      "order": "Montfortian",
+      "founder": true
     },
     {
       "id": "john-baptist-de-la-salle",
@@ -4803,7 +4861,9 @@
       "kind": "person",
       "count": 3,
       "region": "west",
-      "saint": "john_baptist_de_la_salle_priest"
+      "saint": "john_baptist_de_la_salle_priest",
+      "order": "De La Salle Brothers",
+      "founder": true
     },
     {
       "id": "paul-of-the-cross",
@@ -4819,7 +4879,9 @@
       "kind": "person",
       "count": 2,
       "region": "west",
-      "saint": "paul_of_the_cross_priest"
+      "saint": "paul_of_the_cross_priest",
+      "order": "Passionist",
+      "founder": true
     },
     {
       "id": "challoner",
@@ -4849,7 +4911,9 @@
       "kind": "person",
       "count": 1,
       "region": "west",
-      "saint": "alphonsus_mary_liguori_bishop"
+      "saint": "alphonsus_mary_liguori_bishop",
+      "order": "Redemptorist",
+      "founder": true
     },
     {
       "id": "john-wesley",
@@ -4878,7 +4942,9 @@
       "kind": "person",
       "count": 1,
       "region": "west",
-      "saint": "elizabeth_ann_seton_religious"
+      "saint": "elizabeth_ann_seton_religious",
+      "order": "Sisters of Charity",
+      "founder": true
     },
     {
       "id": "peter-chanel",
@@ -4894,7 +4960,8 @@
       "kind": "person",
       "count": 2,
       "region": "west",
-      "saint": "peter_chanel_priest"
+      "saint": "peter_chanel_priest",
+      "order": "Marist"
     },
     {
       "id": "haydock",
@@ -4923,7 +4990,8 @@
       "kind": "person",
       "count": 1,
       "region": "west",
-      "saint": "jean_theophane_venard_priest"
+      "saint": "jean_theophane_venard_priest",
+      "order": "Paris Foreign Missions"
     },
     {
       "id": "jb-lightfoot",
@@ -4952,7 +5020,8 @@
       "kind": "person",
       "count": 3,
       "region": "west",
-      "saint": "damien_de_veuster_priest"
+      "saint": "damien_de_veuster_priest",
+      "order": "Sacred Hearts"
     },
     {
       "id": "john-henry-newman",
@@ -4969,7 +5038,8 @@
       "kind": "person",
       "count": 3,
       "region": "west",
-      "saint": "john_henry_newman_priest"
+      "saint": "john_henry_newman_priest",
+      "order": "Oratorian"
     },
     {
       "id": "therese-of-the-child-jesus-and-the-holy-face-of-lisieux",
@@ -4986,7 +5056,8 @@
       "kind": "person",
       "count": 2,
       "region": "west",
-      "saint": "therese_of_the_child_jesus_and_the_holy_face_of_lisieux_virgin"
+      "saint": "therese_of_the_child_jesus_and_the_holy_face_of_lisieux_virgin",
+      "order": "Carmelite"
     },
     {
       "id": "pope-leo-xiii",
@@ -5033,7 +5104,9 @@
       "kind": "person",
       "count": 1,
       "region": "west",
-      "saint": "frances_xavier_cabrini_virgin"
+      "saint": "frances_xavier_cabrini_virgin",
+      "order": "Missionary Sisters of the Sacred Heart",
+      "founder": true
     },
     {
       "id": "pope-benedict-xv",
@@ -5208,7 +5281,8 @@
       ],
       "kind": "person",
       "count": 891,
-      "region": "west"
+      "region": "west",
+      "order": "Jesuit"
     },
     {
       "id": "pope-leo-xiv",

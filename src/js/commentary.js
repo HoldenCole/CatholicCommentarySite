@@ -60,6 +60,7 @@ export function badges(a) {
   else if (a.tradition === 'catholic' && a.kind === 'person' && !a.roles.includes('saint') && !a.roles.includes('blessed') && a.year != null && a.year <= FATHERS_UNTIL) out.push('<span class="badge">Early Church writer</span>');
   if (!DEFAULT_TRADITIONS.has(a.tradition) || a.tradition === 'scripture') out.push(`<span class="badge trad">${esc(TRADITION_LABEL[a.tradition] || a.tradition)}</span>`);
   if (a.caution) out.push(`<span class="badge caution" title="${esc(a.note || 'An orthodox writer some of whose opinions were later censured or are disputed; read with the Church.')}">Read with care</span>`);
+  if (a.order) out.push(`<span class="badge order" title="${esc(a.founder ? `Founder of the ${a.order} family` : `A member of the ${a.order} family`)}">${esc(a.order)}${a.founder ? ' (founder)' : ''}</span>`);
   if (a.kind === 'council') out.push('<span class="badge">Council</span>');
   else if (a.kind === 'liturgy') out.push('<span class="badge">Liturgy</span>');
   else if (a.kind === 'document') out.push('<span class="badge">Early document</span>');

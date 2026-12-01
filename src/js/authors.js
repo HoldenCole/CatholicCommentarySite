@@ -29,6 +29,9 @@ const PERIODS = [
 const CHURCHES = [['all', 'East & West'], ['west', 'Latin West'], ['greek', 'Greek East'], ['syriac', 'Oriental (Syriac, Coptic, Armenian)']];
 const CHURCH_SHORT = { west: 'Latin West', greek: 'Greek East', syriac: 'Oriental' };
 const SORTS = [['date', 'By date'], ['name', 'A–Z'], ['count', 'Most passages']];
+const MAIN_ORDERS = ['Benedictine', 'Cistercian', 'Augustinian', 'Franciscan', 'Dominican', 'Carmelite', 'Jesuit'];
+const ORDER_CHIPS = [['all', 'Any'], ...MAIN_ORDERS.map((o) => [o, o]), ['other', 'Other congregations']];
+const orderMatch = (a, k) => k === 'all' || (k === 'other' ? !!a.order && !MAIN_ORDERS.includes(a.order) : a.order === k);
 
 const fold = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const periodOf = (a) => (a.year == null ? null : PERIODS.slice(1).find(([, , , from, to]) => a.year >= from && a.year <= to)?.[0]);
@@ -44,6 +47,7 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
     period: PERIODS.some(([k]) => k === params.get('period')) ? params.get('period') : 'all',
     church: CHURCHES.some(([k]) => k === params.get('church')) ? params.get('church') : 'all',
     sort: SORTS.some(([k]) => k === params.get('sort')) ? params.get('sort') : 'date',
+    order: ORDER_CHIPS.some(([k]) => k === params.get('order')) ? params.get('order') : 'all',
     others: store('cc.others') === '1',
   };
   const outside = everyone.filter((a) => !DEFAULT_TRADITIONS.has(a.tradition) || a.tradition === 'scripture').length;
@@ -64,7 +68,8 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
     && matchQ(a)
     && (skip === 'who' || test('who', WHO, state.who)(a))
     && (skip === 'period' || state.period === 'all' || periodOf(a) === state.period)
-    && (skip === 'church' || state.church === 'all' || a.region === state.church);
+    && (skip === 'church' || state.church === 'all' || a.region === state.church)
+    && (skip === 'order' || orderMatch(a, state.order));
 
   const chips = (label, list, key, count, extra = () => '') => `<div class="chip-row"><span class="chip-label">${label}</span><div class="chips">${list.map(([k, l, ...rest]) => {
     const n = count(k);
@@ -73,12 +78,12 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
 
   // on a phone the less-used filters fold away (open while one of them is in use, or once opened)
   let opened = !matchMedia('(max-width: 720px)').matches;
-  const moreOpen = () => opened || state.period !== 'all' || state.church !== 'all' || state.sort !== 'date' || state.others;
+  const moreOpen = () => opened || state.period !== 'all' || state.church !== 'all' || state.order !== 'all' || state.sort !== 'date' || state.others;
   view.addEventListener('toggle', (e) => { if (e.target.matches?.('.more-filters')) opened = e.target.open; }, true);
 
   function sync() {
     const p = new URLSearchParams();
-    for (const [k, d] of [['q', ''], ['who', 'all'], ['period', 'all'], ['church', 'all'], ['sort', 'date']]) if (state[k].trim?.() && state[k] !== d) p.set(k, state[k].trim());
+    for (const [k, d] of [['q', ''], ['who', 'all'], ['period', 'all'], ['church', 'all'], ['order', 'all'], ['sort', 'date']]) if (state[k].trim?.() && state[k] !== d) p.set(k, state[k].trim());
     history.replaceState(null, '', `#/authors${p.size ? `?${p}` : ''}`);
   }
 
@@ -86,9 +91,10 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
     const base = everyone.filter((a) => pass(a, null));
     view.querySelector('#w-filters').innerHTML = `<div class="filters">
       ${chips('Who', WHO, 'who', (k) => everyone.filter((a) => pass(a, 'who') && test('who', WHO, k)(a)).length)}
-      <details class="more-filters" ${moreOpen() ? 'open' : ''}><summary>More filters${state.period !== 'all' || state.church !== 'all' ? ' (on)' : ''}</summary>
+      <details class="more-filters" ${moreOpen() ? 'open' : ''}><summary>More filters${state.period !== 'all' || state.church !== 'all' || state.order !== 'all' ? ' (on)' : ''}</summary>
       ${chips('When', PERIODS, 'period', (k) => everyone.filter((a) => pass(a, 'period') && (k === 'all' || periodOf(a) === k)).length, ([range]) => range)}
       ${chips('Church', CHURCHES, 'church', (k) => everyone.filter((a) => pass(a, 'church') && (k === 'all' || a.region === k)).length)}
+      ${chips('Order', ORDER_CHIPS, 'order', (k) => everyone.filter((a) => pass(a, 'order') && orderMatch(a, k)).length)}
       <div class="sort-row"><label class="toggle"><input type="checkbox" data-others ${state.others ? 'checked' : ''}> Include writers outside the Catholic tradition (${outside})</label>
         <label>Order <select data-sort>${SORTS.map(([k, l]) => `<option value="${k}" ${state.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
       </details>
@@ -142,6 +148,7 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
     if (b.dataset.who) state.who = b.dataset.who;
     else if (b.dataset.period) state.period = b.dataset.period;
     else if (b.dataset.church) state.church = b.dataset.church;
+    else if (b.dataset.order) state.order = b.dataset.order;
     else if (b.hasAttribute('data-clear')) { state.q = ''; view.querySelector('#w-q').value = ''; }
     else return;
     draw();
@@ -196,7 +203,7 @@ export async function renderAuthor(view, id, params = new URLSearchParams()) {
         <p>${esc(saint.bio)}</p>
         <p class="muted small">${[saint.feast ? `Feast: ${feastLabel(saint.feast)}` : '', saint.region, saint.patron?.length ? `Patron of ${saint.patron.slice(0, 4).join(', ')}` : ''].filter(Boolean).map(esc).join(' · ')}</p>
       </div>` : ''}
-      <p class="small">${a.wiki ? `<a href="${esc(a.wiki)}" target="_blank" rel="noopener">About ${esc(a.folder || a.name)} ↗</a>` : ''}${a.id === 'thomas-aquinas' ? `${a.wiki ? ' · ' : ''}<a href="#/summa">Read the <em>Summa Theologica</em></a>` : ''}</p>
+      <p class="small">${a.wiki ? `<a href="${esc(a.wiki)}" target="_blank" rel="noopener">About ${esc(a.folder || a.name)} ↗</a>` : ''}${a.id === 'thomas-aquinas' ? `${a.wiki ? ' · ' : ''}<a href="#/summa">Read the <em>Summa Theologica</em></a>` : ''}${a.order ? ` · <a href="#/authors?order=${encodeURIComponent(MAIN_ORDERS.includes(a.order) ? a.order : 'other')}">Other ${esc(MAIN_ORDERS.includes(a.order) ? a.order : 'religious-order')} writers</a>` : ''}</p>
       ${a.note ? `<p class="note">${esc(a.note)}</p>` : ''}
       ${!DEFAULT_TRADITIONS.has(a.tradition) ? '<p class="note">This writer is outside the Catholic tradition and is shown for reference.</p>' : ''}
     </div>
