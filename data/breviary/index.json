@@ -128,6 +128,90 @@
       "work": "6th Tract on John"
     },
     {
+      "id": "sancti-01-14",
+      "office": "Sancti/01-14.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
+    },
+    {
+      "id": "sancti-01-15",
+      "office": "Sancti/01-15.txt",
+      "gospel": "Matt 11:25-30",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            11,
+            25
+          ],
+          "end": [
+            11,
+            30
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "10th Sermon on the Words of the Lord"
+    },
+    {
+      "id": "sancti-01-16",
+      "office": "Sancti/01-16.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Gregory, Pope",
+      "author": "gregory-the-dialogist",
+      "work": "From Homily 17 on Luke 10, before the middle"
+    },
+    {
+      "id": "sancti-01-17",
+      "office": "Sancti/01-17.txt",
+      "gospel": "Matt 19:27-29",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            19,
+            27
+          ],
+          "end": [
+            19,
+            29
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. iii. on Matth xix."
+    },
+    {
       "id": "tempora-epi2-0",
       "office": "Tempora/Epi2-0.txt",
       "gospel": "John 2:1-11",
@@ -149,6 +233,111 @@
       "work": "Tract. 9 in John"
     },
     {
+      "id": "sancti-01-20",
+      "office": "Sancti/01-20.txt",
+      "gospel": "Luke 21:9-19",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            21,
+            9
+          ],
+          "end": [
+            21,
+            19
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "35th on the Gospels."
+    },
+    {
+      "id": "sancti-01-21",
+      "office": "Sancti/01-21.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
+    },
+    {
+      "id": "sancti-01-22",
+      "office": "Sancti/01-22.txt",
+      "gospel": "Luke 21:9-19",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            21,
+            9
+          ],
+          "end": [
+            21,
+            19
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "35th on the Gospels."
+    },
+    {
+      "id": "sancti-01-23",
+      "office": "Sancti/01-23.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-01-24",
+      "office": "Sancti/01-24.txt",
+      "gospel": "Luke 14:26-33",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            14,
+            26
+          ],
+          "end": [
+            14,
+            33
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "Homilia 37th on the Gospels."
+    },
+    {
       "id": "tempora-epi3-0",
       "office": "Tempora/Epi3-0.txt",
       "gospel": "Matt 8:1-13",
@@ -168,6 +357,111 @@
       "preacher": "St. Jerome, Priest (at Bethlehem.)",
       "author": "jerome",
       "work": "Bk. i, Comm. on Matth. viii"
+    },
+    {
+      "id": "sancti-01-26",
+      "office": "Sancti/01-26.txt",
+      "gospel": "Luke 14:26-33",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            14,
+            26
+          ],
+          "end": [
+            14,
+            33
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "Homilia 37th on the Gospels."
+    },
+    {
+      "id": "sancti-01-27",
+      "office": "Sancti/01-27.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
+    },
+    {
+      "id": "sancti-01-28",
+      "office": "Sancti/01-28.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-01-29",
+      "office": "Sancti/01-29.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
+    },
+    {
+      "id": "sancti-01-30",
+      "office": "Sancti/01-30.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
     },
     {
       "id": "sancti-01-31",
@@ -233,6 +527,90 @@
       "work": "Bk. 2, Comm. on Luke II"
     },
     {
+      "id": "sancti-02-04",
+      "office": "Sancti/02-04.txt",
+      "gospel": "Matt 25:14-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            14
+          ],
+          "end": [
+            25,
+            23
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "9th on the Gospels."
+    },
+    {
+      "id": "sancti-02-05",
+      "office": "Sancti/02-05.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
+    },
+    {
+      "id": "sancti-02-06",
+      "office": "Sancti/02-06.txt",
+      "gospel": "Luke 10:1-9",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            1
+          ],
+          "end": [
+            10,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "17th Homily on the Gospels"
+    },
+    {
+      "id": "sancti-02-07",
+      "office": "Sancti/02-07.txt",
+      "gospel": "Matt 19:27-29",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            19,
+            27
+          ],
+          "end": [
+            19,
+            29
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. iii. on Matth xix."
+    },
+    {
       "id": "tempora-quadp2-0",
       "office": "Tempora/Quadp2-0.txt",
       "gospel": "Luke 8:4-15",
@@ -252,6 +630,90 @@
       "preacher": "Pope St. Gregory (the Great.)",
       "author": "gregory-the-dialogist",
       "work": "15th on the Gospels"
+    },
+    {
+      "id": "sancti-02-09",
+      "office": "Sancti/02-09.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
+    },
+    {
+      "id": "sancti-02-10",
+      "office": "Sancti/02-10.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
+    },
+    {
+      "id": "sancti-02-11",
+      "office": "Sancti/02-11.txt",
+      "gospel": "Luke 1:26-28",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            1,
+            26
+          ],
+          "end": [
+            1,
+            28
+          ]
+        }
+      ],
+      "preacher": "St. Bernard, Abbot (of Clairvaux.)",
+      "author": "bernard-of-clairvaux",
+      "work": "2nd on this text."
+    },
+    {
+      "id": "sancti-02-12",
+      "office": "Sancti/02-12.txt",
+      "gospel": "Matt 19:27-29",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            19,
+            27
+          ],
+          "end": [
+            19,
+            29
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. iii. on Matth xix."
     },
     {
       "id": "tempora-quadp3-0",
@@ -748,6 +1210,27 @@
       "work": "Bk. ii Comm. on Matth. xv"
     },
     {
+      "id": "tempora-quad3-4",
+      "office": "Tempora/Quad3-4.txt",
+      "gospel": "Luke 4:38-44",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            4,
+            38
+          ],
+          "end": [
+            4,
+            44
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop of Milan",
+      "author": "ambrose-of-milan",
+      "work": "Bk. 4 on Luke iv"
+    },
+    {
       "id": "tempora-quad3-5",
       "office": "Tempora/Quad3-5.txt",
       "gospel": "John 4:5-42",
@@ -872,6 +1355,27 @@
       "preacher": "St. Augustine, Bishop (of Hippo.)",
       "author": "augustine-of-hippo",
       "work": "44th Tract on John"
+    },
+    {
+      "id": "sancti-03-19",
+      "office": "Sancti/03-19.txt",
+      "gospel": "Matt 1:18-21",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            1,
+            18
+          ],
+          "end": [
+            1,
+            21
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Book of Commentaries, on Matth. i."
     },
     {
       "id": "tempora-quad4-5",
@@ -1063,6 +1567,27 @@
       "work": "50th Tract on John"
     },
     {
+      "id": "tempora-quad6-0r",
+      "office": "Tempora/Quad6-0r.txt",
+      "gospel": "Matt 21:1-9",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            21,
+            1
+          ],
+          "end": [
+            21,
+            9
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "9th Book on Luke"
+    },
+    {
       "id": "tempora-quad6-1",
       "office": "Tempora/Quad6-1.txt",
       "gospel": "John 12:1-9",
@@ -1252,6 +1777,27 @@
       "work": "26th on the Gospels"
     },
     {
+      "id": "sancti-04-13",
+      "office": "Sancti/04-13.txt",
+      "gospel": "Luke 14:26-33",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            14,
+            26
+          ],
+          "end": [
+            14,
+            33
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "Homilia 37th on the Gospels."
+    },
+    {
       "id": "sancti-04-14",
       "office": "Sancti/04-14.txt",
       "gospel": "Luke 12:2-8",
@@ -1294,6 +1840,111 @@
       "work": "14th on the Gospels"
     },
     {
+      "id": "sancti-04-21",
+      "office": "Sancti/04-21.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
+    },
+    {
+      "id": "sancti-04-22",
+      "office": "Sancti/04-22.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Gregory, Pope",
+      "author": "gregory-the-dialogist",
+      "work": "From Homily 17 on Luke 10, before the middle"
+    },
+    {
+      "id": "sancti-04-24",
+      "office": "Sancti/04-24.txt",
+      "gospel": "Luke 14:26-33",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            14,
+            26
+          ],
+          "end": [
+            14,
+            33
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "Homilia 37th on the Gospels."
+    },
+    {
+      "id": "sancti-04-25",
+      "office": "Sancti/04-25.txt",
+      "gospel": "Luke 10:1-9",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            1
+          ],
+          "end": [
+            10,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "17th Homily on the Gospels"
+    },
+    {
+      "id": "tempora-pasc3-0r",
+      "office": "Tempora/Pasc3-0r.txt",
+      "gospel": "John 16:16-22",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            16,
+            16
+          ],
+          "end": [
+            16,
+            22
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "Tract 101 of John"
+    },
+    {
       "id": "sancti-04-27",
       "office": "Sancti/04-27.txt",
       "gospel": "Matt 5:13-19",
@@ -1313,6 +1964,69 @@
       "preacher": "St. Peter Canisius, Priest",
       "author": "peter-canisius",
       "work": "Note in the Gospel of the feast of St. Martin the Bishop, after the beginning"
+    },
+    {
+      "id": "sancti-04-28",
+      "office": "Sancti/04-28.txt",
+      "gospel": "Luke 10:1-9",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            1
+          ],
+          "end": [
+            10,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "17th Homily on the Gospels"
+    },
+    {
+      "id": "sancti-04-29",
+      "office": "Sancti/04-29.txt",
+      "gospel": "Luke 14:26-33",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            14,
+            26
+          ],
+          "end": [
+            14,
+            33
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "Homilia 37th on the Gospels."
+    },
+    {
+      "id": "sancti-04-30",
+      "office": "Sancti/04-30.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
     },
     {
       "id": "sancti-05-01r",
@@ -1399,6 +2113,69 @@
       "work": "44th Discourse on the Words of the Lord."
     },
     {
+      "id": "sancti-05-05",
+      "office": "Sancti/05-05.txt",
+      "gospel": "Matt 25:14-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            14
+          ],
+          "end": [
+            25,
+            23
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "9th on the Gospels."
+    },
+    {
+      "id": "sancti-05-07",
+      "office": "Sancti/05-07.txt",
+      "gospel": "Luke 14:26-33",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            14,
+            26
+          ],
+          "end": [
+            14,
+            33
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "Homilia 37th on the Gospels."
+    },
+    {
+      "id": "sancti-05-09",
+      "office": "Sancti/05-09.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
+    },
+    {
       "id": "tempora-pasc5-0",
       "office": "Tempora/Pasc5-0.txt",
       "gospel": "John 16:23-30",
@@ -1418,6 +2195,27 @@
       "preacher": "St. Augustine, Bishop of Hippo",
       "author": "augustine-of-hippo",
       "work": "102nd Tract on John."
+    },
+    {
+      "id": "sancti-05-11r",
+      "office": "Sancti/05-11r.txt",
+      "gospel": "John 14:1-13",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            14,
+            1
+          ],
+          "end": [
+            14,
+            13
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "67th Tract on John"
     },
     {
       "id": "sancti-05-12",
@@ -1504,6 +2302,27 @@
       "work": "In Cap. 18 Matth. Hom. 60"
     },
     {
+      "id": "sancti-05-16",
+      "office": "Sancti/05-16.txt",
+      "gospel": "Matt 25:14-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            14
+          ],
+          "end": [
+            25,
+            23
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "9th on the Gospels."
+    },
+    {
       "id": "tempora-pasc6-0",
       "office": "Tempora/Pasc6-0.txt",
       "gospel": "John 15:26-27; 16:1-4",
@@ -1534,6 +2353,69 @@
       "preacher": "St. Augustine, Bishop of Hippo",
       "author": "augustine-of-hippo",
       "work": "Tract 92 on John"
+    },
+    {
+      "id": "sancti-05-18",
+      "office": "Sancti/05-18.txt",
+      "gospel": "Luke 14:26-33",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            14,
+            26
+          ],
+          "end": [
+            14,
+            33
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "Homilia 37th on the Gospels."
+    },
+    {
+      "id": "sancti-05-19",
+      "office": "Sancti/05-19.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Gregory, Pope",
+      "author": "gregory-the-dialogist",
+      "work": "From Homily 17 on Luke 10, before the middle"
+    },
+    {
+      "id": "sancti-05-20",
+      "office": "Sancti/05-20.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
     },
     {
       "id": "tempora-pasc6-6",
@@ -1704,6 +2586,48 @@
       "work": "Bk. 4 on Luke iv"
     },
     {
+      "id": "tempora-pent01-0",
+      "office": "Tempora/Pent01-0.txt",
+      "gospel": "Matt 28:18-20",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            28,
+            18
+          ],
+          "end": [
+            28,
+            20
+          ]
+        }
+      ],
+      "preacher": "St. Gregory of Nazianzus, Patriarch of Constantinople",
+      "author": "gregory-of-nazianzus",
+      "work": "Treatise on the Faith"
+    },
+    {
+      "id": "sancti-06-01",
+      "office": "Sancti/06-01.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
+    },
+    {
       "id": "tempora-pent01-4",
       "office": "Tempora/Pent01-4.txt",
       "gospel": "John 6:56-59",
@@ -1744,6 +2668,69 @@
       "preacher": "St. Augustine, Bishop (of Hippo.)",
       "author": "augustine-of-hippo",
       "work": "Bk. i. on the Lord's Sermon."
+    },
+    {
+      "id": "sancti-06-06",
+      "office": "Sancti/06-06.txt",
+      "gospel": "Matt 25:14-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            14
+          ],
+          "end": [
+            25,
+            23
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "9th on the Gospels."
+    },
+    {
+      "id": "tempora-pent02-0r",
+      "office": "Tempora/Pent02-0r.txt",
+      "gospel": "Luke 14:16-24",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            14,
+            16
+          ],
+          "end": [
+            14,
+            24
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "36th upon the Gospels"
+    },
+    {
+      "id": "sancti-06-10",
+      "office": "Sancti/06-10.txt",
+      "gospel": "Matt 13:44-52",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            13,
+            44
+          ],
+          "end": [
+            13,
+            52
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "11th on the Gospels"
     },
     {
       "id": "sancti-06-11",
@@ -1788,6 +2775,69 @@
       "work": "Book of the Tree of Life, num. 30"
     },
     {
+      "id": "sancti-06-13",
+      "office": "Sancti/06-13.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "tempora-pent03-0",
+      "office": "Tempora/Pent03-0.txt",
+      "gospel": "Luke 15:1-10",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            15,
+            1
+          ],
+          "end": [
+            15,
+            10
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great)",
+      "author": "gregory-the-dialogist",
+      "work": "34th on the Gospels"
+    },
+    {
+      "id": "sancti-06-17r",
+      "office": "Sancti/06-17r.txt",
+      "gospel": "Matt 25:14-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            14
+          ],
+          "end": [
+            25,
+            23
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "9th on the Gospels."
+    },
+    {
       "id": "sancti-06-18",
       "office": "Sancti/06-18.txt",
       "gospel": "Matt 5:13-19",
@@ -1807,6 +2857,27 @@
       "preacher": "St. Ephrem of Syria Deacon",
       "author": "ephrem-the-syrian",
       "work": "Sermo de vita et exercitatione monastica"
+    },
+    {
+      "id": "sancti-06-19",
+      "office": "Sancti/06-19.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
     },
     {
       "id": "tempora-pent04-0",
@@ -1891,6 +2962,27 @@
       "preacher": "St. Ambrose, Bishop of Milan",
       "author": "ambrose-of-milan",
       "work": "Bk. ii. Comm. on Luke i."
+    },
+    {
+      "id": "sancti-06-25",
+      "office": "Sancti/06-25.txt",
+      "gospel": "Matt 25:14-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            14
+          ],
+          "end": [
+            25,
+            23
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "9th on the Gospels."
     },
     {
       "id": "sancti-06-26",
@@ -2019,6 +3111,27 @@
       "work": "Bk. ii Comm. on Luke i"
     },
     {
+      "id": "sancti-07-03",
+      "office": "Sancti/07-03.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Gregory, Pope",
+      "author": "gregory-the-dialogist",
+      "work": "From Homily 17 on Luke 10, before the middle"
+    },
+    {
       "id": "tempora-pent06-0",
       "office": "Tempora/Pent06-0.txt",
       "gospel": "Mark 8:1-9",
@@ -2038,6 +3151,48 @@
       "preacher": "St. Ambrose, Bishop of Milan",
       "author": "ambrose-of-milan",
       "work": "Bk. vi. on Luke ix."
+    },
+    {
+      "id": "sancti-07-07",
+      "office": "Sancti/07-07.txt",
+      "gospel": "Luke 10:1-9",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            1
+          ],
+          "end": [
+            10,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "17th Homily on the Gospels"
+    },
+    {
+      "id": "sancti-07-08",
+      "office": "Sancti/07-08.txt",
+      "gospel": "Matt 13:44-52",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            13,
+            44
+          ],
+          "end": [
+            13,
+            52
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "11th on the Gospels"
     },
     {
       "id": "sancti-07-10",
@@ -2080,6 +3235,48 @@
       "preacher": "St. Hilary, Bishop of Poitiers",
       "author": "hilary-of-poitiers",
       "work": "Comment. on Matth. ch. vi."
+    },
+    {
+      "id": "sancti-07-14",
+      "office": "Sancti/07-14.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
+    },
+    {
+      "id": "sancti-07-15",
+      "office": "Sancti/07-15.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
     },
     {
       "id": "sancti-07-18",
@@ -2143,6 +3340,27 @@
       "preacher": "St. John Chrysostom, Patriarch of Constantinople",
       "author": "john-chrysostom",
       "work": "Homily on Matthew"
+    },
+    {
+      "id": "sancti-07-21r",
+      "office": "Sancti/07-21r.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
     },
     {
       "id": "sancti-07-22",
@@ -2229,6 +3447,27 @@
       "work": "39 on the Gospels."
     },
     {
+      "id": "sancti-07-28",
+      "office": "Sancti/07-28.txt",
+      "gospel": "Luke 21:9-19",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            21,
+            9
+          ],
+          "end": [
+            21,
+            19
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "35th on the Gospels."
+    },
+    {
       "id": "sancti-07-29",
       "office": "Sancti/07-29.txt",
       "gospel": "Luke 10:38-42",
@@ -2250,6 +3489,27 @@
       "work": "26th upon the Words of the Lord"
     },
     {
+      "id": "sancti-07-31",
+      "office": "Sancti/07-31.txt",
+      "gospel": "Luke 10:1-9",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            1
+          ],
+          "end": [
+            10,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "17th Homily on the Gospels"
+    },
+    {
       "id": "tempora-pent10-0",
       "office": "Tempora/Pent10-0.txt",
       "gospel": "Luke 18:9-14",
@@ -2269,6 +3529,48 @@
       "preacher": "St. Augustine, Bishop of Hippo",
       "author": "augustine-of-hippo",
       "work": "Serm 36 of the Word of the Lord"
+    },
+    {
+      "id": "sancti-08-04",
+      "office": "Sancti/08-04.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-08-05",
+      "office": "Sancti/08-05.txt",
+      "gospel": "Luke 11:27-28",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            11,
+            27
+          ],
+          "end": [
+            11,
+            28
+          ]
+        }
+      ],
+      "preacher": "Venerable Bede",
+      "author": "bede",
+      "work": "Lib 4 Cap 49 in Luke 11"
     },
     {
       "id": "sancti-08-06",
@@ -2376,6 +3678,48 @@
       "work": "From Tract 51 on John"
     },
     {
+      "id": "sancti-08-12",
+      "office": "Sancti/08-12.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
+    },
+    {
+      "id": "sancti-08-14",
+      "office": "Sancti/08-14.txt",
+      "gospel": "Luke 11:27-28",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            11,
+            27
+          ],
+          "end": [
+            11,
+            28
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom",
+      "author": "john-chrysostom",
+      "work": "Homily 20 on John ch. 2, toward the end"
+    },
+    {
       "id": "sancti-08-15",
       "office": "Sancti/08-15.txt",
       "gospel": "Luke 1:41-50",
@@ -2416,6 +3760,90 @@
       "preacher": "Venerable Bede, Priest (at Jarrow.)",
       "author": "bede",
       "work": "Bk. iii. ch. 43 on Luke x."
+    },
+    {
+      "id": "sancti-08-17",
+      "office": "Sancti/08-17.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-08-19",
+      "office": "Sancti/08-19.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-08-20",
+      "office": "Sancti/08-20.txt",
+      "gospel": "Luke 10:1-9",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            1
+          ],
+          "end": [
+            10,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "17th Homily on the Gospels"
+    },
+    {
+      "id": "sancti-08-21",
+      "office": "Sancti/08-21.txt",
+      "gospel": "Matt 13:44-52",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            13,
+            44
+          ],
+          "end": [
+            13,
+            52
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "11th on the Gospels"
     },
     {
       "id": "sancti-08-22",
@@ -2481,6 +3909,27 @@
       "work": "Bk. v. Comment. on Luke 6"
     },
     {
+      "id": "sancti-08-25",
+      "office": "Sancti/08-25.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
       "id": "sancti-08-27",
       "office": "Sancti/08-27.txt",
       "gospel": "Matt 18:1-5",
@@ -2500,6 +3949,27 @@
       "preacher": "St. John Chrysostom, Patriarch (of Constantinople.)",
       "author": "john-chrysostom",
       "work": "60th on Matth. xviii."
+    },
+    {
+      "id": "sancti-08-28",
+      "office": "Sancti/08-28.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
     },
     {
       "id": "sancti-08-29",
@@ -2544,6 +4014,48 @@
       "work": "Bk. ii. on the Lord's Sermon on the Mount, ch. xiv."
     },
     {
+      "id": "sancti-08-31",
+      "office": "Sancti/08-31.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-09-02",
+      "office": "Sancti/09-02.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
       "id": "sancti-09-03",
       "office": "Sancti/09-03.txt",
       "gospel": "John 21:15-17",
@@ -2563,6 +4075,27 @@
       "preacher": "St. Augustine, the Bishop",
       "author": "augustine-of-hippo",
       "work": "Tractatus 123 in Joannem. in medio"
+    },
+    {
+      "id": "sancti-09-05",
+      "office": "Sancti/09-05.txt",
+      "gospel": "Matt 25:14-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            14
+          ],
+          "end": [
+            25,
+            23
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "9th on the Gospels."
     },
     {
       "id": "tempora-pent15-0",
@@ -2605,6 +4138,27 @@
       "preacher": "St. Jerome, Priest (at Bethlehem)",
       "author": "jerome",
       "work": "Bk. i, Comm. on Matth."
+    },
+    {
+      "id": "sancti-09-10",
+      "office": "Sancti/09-10.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
     },
     {
       "id": "sancti-09-12",
@@ -2691,6 +4245,27 @@
       "work": "On Virgins, 7"
     },
     {
+      "id": "sancti-09-16",
+      "office": "Sancti/09-16.txt",
+      "gospel": "Luke 21:9-19",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            21,
+            9
+          ],
+          "end": [
+            21,
+            19
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "35th on the Gospels."
+    },
+    {
       "id": "sancti-09-18",
       "office": "Sancti/09-18.txt",
       "gospel": "Matt 22:1-14",
@@ -2773,6 +4348,27 @@
       "preacher": "St. Jerome, Priest (at Bethlehem.)",
       "author": "jerome",
       "work": "Bk. i. Comment, on Matth. ix."
+    },
+    {
+      "id": "sancti-09-22",
+      "office": "Sancti/09-22.txt",
+      "gospel": "Matt 25:14-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            14
+          ],
+          "end": [
+            25,
+            23
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "9th on the Gospels."
     },
     {
       "id": "tempora-093-3",
@@ -2985,6 +4581,27 @@
       "work": "38th on the Gospels"
     },
     {
+      "id": "sancti-10-06",
+      "office": "Sancti/10-06.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
       "id": "sancti-10-07",
       "office": "Sancti/10-07.txt",
       "gospel": "Luke 1:26-38",
@@ -3006,6 +4623,69 @@
       "work": "Homily on Holy Mary"
     },
     {
+      "id": "sancti-10-08",
+      "office": "Sancti/10-08.txt",
+      "gospel": "Matt 13:44-52",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            13,
+            44
+          ],
+          "end": [
+            13,
+            52
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "11th on the Gospels"
+    },
+    {
+      "id": "sancti-10-09",
+      "office": "Sancti/10-09.txt",
+      "gospel": "Luke 10:1-9",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            1
+          ],
+          "end": [
+            10,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "17th Homily on the Gospels"
+    },
+    {
+      "id": "sancti-10-10",
+      "office": "Sancti/10-10.txt",
+      "gospel": "Matt 19:27-29",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            19,
+            27
+          ],
+          "end": [
+            19,
+            29
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. iii. on Matth xix."
+    },
+    {
       "id": "tempora-pent20-0",
       "office": "Tempora/Pent20-0.txt",
       "gospel": "John 4:46-53",
@@ -3025,6 +4705,90 @@
       "preacher": "Pope St. Gregory (the Great.)",
       "author": "gregory-the-dialogist",
       "work": "28th Homily on the Gospels"
+    },
+    {
+      "id": "sancti-10-13",
+      "office": "Sancti/10-13.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-10-14",
+      "office": "Sancti/10-14.txt",
+      "gospel": "Matt 16:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            16,
+            13
+          ],
+          "end": [
+            16,
+            19
+          ]
+        }
+      ],
+      "preacher": "Pope St. Leo (the Great.)",
+      "author": "leo-the-great",
+      "work": "3rd on the Anniversary of his own election"
+    },
+    {
+      "id": "sancti-10-15",
+      "office": "Sancti/10-15.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
+    },
+    {
+      "id": "sancti-10-16",
+      "office": "Sancti/10-16.txt",
+      "gospel": "Matt 13:44-52",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            13,
+            44
+          ],
+          "end": [
+            13,
+            52
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "11th on the Gospels"
     },
     {
       "id": "sancti-10-17",
@@ -3067,6 +4831,69 @@
       "preacher": "St. Jerome, Priest (at Bethlehem.)",
       "author": "jerome",
       "work": "Bk. III Comment. on Matth. XVIII"
+    },
+    {
+      "id": "sancti-10-19",
+      "office": "Sancti/10-19.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-10-20",
+      "office": "Sancti/10-20.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-10-23r",
+      "office": "Sancti/10-23r.txt",
+      "gospel": "Matt 25:14-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            14
+          ],
+          "end": [
+            25,
+            23
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "9th on the Gospels."
     },
     {
       "id": "sancti-10-24",
@@ -3195,6 +5022,27 @@
       "work": "Bk. I Comment. on Matth. IX"
     },
     {
+      "id": "sancti-11-04",
+      "office": "Sancti/11-04.txt",
+      "gospel": "Matt 25:14-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            14
+          ],
+          "end": [
+            25,
+            23
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "9th on the Gospels."
+    },
+    {
       "id": "tempora-epi5-0",
       "office": "Tempora/Epi5-0.txt",
       "gospel": "Matt 13:24-30",
@@ -3214,6 +5062,48 @@
       "preacher": "St. Augustine, Bishop (of Hippo.)",
       "author": "augustine-of-hippo",
       "work": "Quest. Evang. Matth. xi, Bk. 4"
+    },
+    {
+      "id": "sancti-11-09",
+      "office": "Sancti/11-09.txt",
+      "gospel": "Luke 19:1-10",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            19,
+            1
+          ],
+          "end": [
+            19,
+            10
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. viii. on Luke."
+    },
+    {
+      "id": "sancti-11-10",
+      "office": "Sancti/11-10.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
     },
     {
       "id": "sancti-11-11",
@@ -3258,6 +5148,27 @@
       "work": "2nd on the anniversary of his own election."
     },
     {
+      "id": "sancti-11-13",
+      "office": "Sancti/11-13.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
       "id": "sancti-11-14",
       "office": "Sancti/11-14.txt",
       "gospel": "John 10:11-16",
@@ -3300,6 +5211,27 @@
       "work": "Book II Comment. on Matth. xiii."
     },
     {
+      "id": "sancti-11-16",
+      "office": "Sancti/11-16.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
+    },
+    {
       "id": "sancti-11-17",
       "office": "Sancti/11-17.txt",
       "gospel": "Mark 11:22-24",
@@ -3321,6 +5253,90 @@
       "work": "Bk. iii. Comment, on Mark, xi."
     },
     {
+      "id": "sancti-11-18r",
+      "office": "Sancti/11-18r.txt",
+      "gospel": "Luke 19:1-10",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            19,
+            1
+          ],
+          "end": [
+            19,
+            10
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. viii. on Luke."
+    },
+    {
+      "id": "sancti-11-19",
+      "office": "Sancti/11-19.txt",
+      "gospel": "Matt 13:44-52",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            13,
+            44
+          ],
+          "end": [
+            13,
+            52
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "11th on the Gospels"
+    },
+    {
+      "id": "sancti-11-20",
+      "office": "Sancti/11-20.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-11-21",
+      "office": "Sancti/11-21.txt",
+      "gospel": "Luke 11:27-28",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            11,
+            27
+          ],
+          "end": [
+            11,
+            28
+          ]
+        }
+      ],
+      "preacher": "Venerable Bede",
+      "author": "bede",
+      "work": "Lib 4 Cap 49 in Luke 11"
+    },
+    {
       "id": "tempora-pent24-0",
       "office": "Tempora/Pent24-0.txt",
       "gospel": "Matt 24:15-35",
@@ -3340,6 +5356,90 @@
       "preacher": "St. Jerome, Priest (at Bethlehem.)",
       "author": "jerome",
       "work": "Bk. IV Comm. on Matth. XXIV"
+    },
+    {
+      "id": "sancti-11-23",
+      "office": "Sancti/11-23.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Gregory, Pope",
+      "author": "gregory-the-dialogist",
+      "work": "From Homily 17 on Luke 10, before the middle"
+    },
+    {
+      "id": "sancti-11-24",
+      "office": "Sancti/11-24.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
+    },
+    {
+      "id": "sancti-11-25",
+      "office": "Sancti/11-25.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
+    },
+    {
+      "id": "sancti-11-26",
+      "office": "Sancti/11-26.txt",
+      "gospel": "Matt 19:27-29",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            19,
+            27
+          ],
+          "end": [
+            19,
+            29
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. iii. on Matth xix."
     },
     {
       "id": "tempora-adv1-0",
@@ -3384,6 +5484,27 @@
       "work": "15th on the Gospels"
     },
     {
+      "id": "sancti-12-02",
+      "office": "Sancti/12-02.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
+    },
+    {
       "id": "sancti-12-03",
       "office": "Sancti/12-03.txt",
       "gospel": "Mark 16:15-18",
@@ -3403,6 +5524,27 @@
       "preacher": "Pope St. Gregory (the Great.)",
       "author": "gregory-the-dialogist",
       "work": "29th on the Gospels."
+    },
+    {
+      "id": "sancti-12-04",
+      "office": "Sancti/12-04.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
     },
     {
       "id": "tempora-adv2-0",
@@ -3426,6 +5568,27 @@
       "work": "6th Homily on the Gospels"
     },
     {
+      "id": "sancti-12-07",
+      "office": "Sancti/12-07.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
+    },
+    {
       "id": "sancti-12-08",
       "office": "Sancti/12-08.txt",
       "gospel": "Luke 1:26-28",
@@ -3445,6 +5608,27 @@
       "preacher": "St. Germain, Patriarch (of Constantinople.)",
       "author": "germanus-of-constantinople",
       "work": "On the Presentation of the Blessed Virgin"
+    },
+    {
+      "id": "sancti-12-11",
+      "office": "Sancti/12-11.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Gregory, Pope",
+      "author": "gregory-the-dialogist",
+      "work": "From Homily 17 on Luke 10, before the middle"
     },
     {
       "id": "tempora-adv3-0",
@@ -3594,7 +5778,7 @@
       "work": "Book of Commentaries, on Matth. i."
     },
     {
-      "id": "sancti-12-25",
+      "id": "sancti-12-25-1",
       "office": "Sancti/12-25.txt",
       "gospel": "Luke 2:1-14",
       "ranges": [
@@ -3613,6 +5797,48 @@
       "preacher": "Pope St. Gregory (the Great)",
       "author": "gregory-the-dialogist",
       "work": "8th on the Gospels"
+    },
+    {
+      "id": "sancti-12-25-2",
+      "office": "Sancti/12-25.txt",
+      "gospel": "Luke 2:15-20",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            2,
+            15
+          ],
+          "end": [
+            2,
+            20
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan)",
+      "author": "ambrose-of-milan",
+      "work": "Book II on Luke II"
+    },
+    {
+      "id": "sancti-12-25-3",
+      "office": "Sancti/12-25.txt",
+      "gospel": "John 1:1-14",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            1,
+            1
+          ],
+          "end": [
+            1,
+            14
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo)",
+      "author": "augustine-of-hippo",
+      "work": "1st Tract on John"
     },
     {
       "id": "sancti-12-26",
@@ -3678,6 +5904,27 @@
       "work": "Book I Comment, on Matth. II"
     },
     {
+      "id": "sancti-01-25",
+      "office": "Sancti/01-25.txt",
+      "gospel": "Matt 19:27-29",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            19,
+            27
+          ],
+          "end": [
+            19,
+            29
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. iii. on Matth xix."
+    },
+    {
       "id": "sancti-02-01",
       "office": "Sancti/02-01.txt",
       "gospel": "John 12:24-26",
@@ -3697,6 +5944,27 @@
       "preacher": "St. Augustine, Bishop (of Hippo.)",
       "author": "augustine-of-hippo",
       "work": "Tract 51 on John."
+    },
+    {
+      "id": "sancti-02-08",
+      "office": "Sancti/02-08.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
     },
     {
       "id": "tempora-quad1-2",
@@ -3783,6 +6051,48 @@
       "work": "42th Tract on John"
     },
     {
+      "id": "sancti-04-26",
+      "office": "Sancti/04-26.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Gregory, Pope",
+      "author": "gregory-the-dialogist",
+      "work": "From Homily 17 on Luke 10, before the middle"
+    },
+    {
+      "id": "sancti-05-10",
+      "office": "Sancti/05-10.txt",
+      "gospel": "Matt 25:14-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            14
+          ],
+          "end": [
+            25,
+            23
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "9th on the Gospels."
+    },
+    {
       "id": "sancti-05-13",
       "office": "Sancti/05-13.txt",
       "gospel": "Matt 5:13-19",
@@ -3802,6 +6112,48 @@
       "preacher": "St. Robert Bellarmine the Bishop",
       "author": "robert-bellarmine",
       "work": "Concio 9, de probitate Doctorum Ecclesiae; ab initio"
+    },
+    {
+      "id": "sancti-05-25",
+      "office": "Sancti/05-25.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Gregory, Pope",
+      "author": "gregory-the-dialogist",
+      "work": "From Homily 17 on Luke 10, before the middle"
+    },
+    {
+      "id": "sancti-05-26",
+      "office": "Sancti/05-26.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
     },
     {
       "id": "sancti-05-28",
@@ -3825,6 +6177,27 @@
       "work": "17th Homily on the Gospels"
     },
     {
+      "id": "sancti-05-29",
+      "office": "Sancti/05-29.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
+    },
+    {
       "id": "sancti-05-31",
       "office": "Sancti/05-31.txt",
       "gospel": "Luke 1:26-33",
@@ -3844,6 +6217,27 @@
       "preacher": "St. Bonaventure, Bishop",
       "author": "bonaventure",
       "work": "Sermon on the Royal Dignity of the Blessed Virgin Mary"
+    },
+    {
+      "id": "sancti-06-12",
+      "office": "Sancti/06-12.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
     },
     {
       "id": "sancti-06-14",
@@ -3951,6 +6345,69 @@
       "work": "Bk. i., Cowan. on Matth. v. and vi."
     },
     {
+      "id": "sancti-07-19",
+      "office": "Sancti/07-19.txt",
+      "gospel": "Luke 10:1-9",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            1
+          ],
+          "end": [
+            10,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "17th Homily on the Gospels"
+    },
+    {
+      "id": "sancti-07-26",
+      "office": "Sancti/07-26.txt",
+      "gospel": "Matt 13:44-52",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            13,
+            44
+          ],
+          "end": [
+            13,
+            52
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "11th on the Gospels"
+    },
+    {
+      "id": "sancti-08-02",
+      "office": "Sancti/08-02.txt",
+      "gospel": "Luke 10:1-9",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            1
+          ],
+          "end": [
+            10,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "17th Homily on the Gospels"
+    },
+    {
       "id": "sancti-08-09t",
       "office": "Sancti/08-09t.txt",
       "gospel": "Matt 16:24-27",
@@ -3993,6 +6450,111 @@
       "work": "Bk. iv on the Orthodox Faith"
     },
     {
+      "id": "sancti-08-23",
+      "office": "Sancti/08-23.txt",
+      "gospel": "Luke 12:35-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            35
+          ],
+          "end": [
+            12,
+            40
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "13th on the Gospels."
+    },
+    {
+      "id": "sancti-08-30",
+      "office": "Sancti/08-30.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
+    },
+    {
+      "id": "sancti-09-23",
+      "office": "Sancti/09-23.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Gregory, Pope",
+      "author": "gregory-the-dialogist",
+      "work": "From Homily 17 on Luke 10, before the middle"
+    },
+    {
+      "id": "sancti-09-27",
+      "office": "Sancti/09-27.txt",
+      "gospel": "Luke 21:9-19",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            21,
+            9
+          ],
+          "end": [
+            21,
+            19
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "35th on the Gospels."
+    },
+    {
+      "id": "sancti-10-04",
+      "office": "Sancti/10-04.txt",
+      "gospel": "Matt 11:25-30",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            11,
+            25
+          ],
+          "end": [
+            11,
+            30
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "10th Sermon on the Words of the Lord"
+    },
+    {
       "id": "sancti-10-11",
       "office": "Sancti/10-11.txt",
       "gospel": "Luke 2:43-51",
@@ -4012,6 +6574,27 @@
       "preacher": "St. Bernard the Abbot",
       "author": "bernard-of-clairvaux",
       "work": "Homilia 1. de Laud. Virg. Matris"
+    },
+    {
+      "id": "sancti-10-18",
+      "office": "Sancti/10-18.txt",
+      "gospel": "Luke 10:1-9",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            1
+          ],
+          "end": [
+            10,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "17th Homily on the Gospels"
     },
     {
       "id": "tempora-epi4-0",
@@ -4035,6 +6618,27 @@
       "work": "Bk. i Comm. on Matth. viii"
     },
     {
+      "id": "sancti-11-15",
+      "office": "Sancti/11-15.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Lib. 1 de Sermóne Dómini in monte, cap. 6"
+    },
+    {
       "id": "sancti-11-22",
       "office": "Sancti/11-22.txt",
       "gospel": "Matt 25:1-13",
@@ -4054,6 +6658,69 @@
       "preacher": "St. John Chrysostom, Patriarch (of Constantinople.)",
       "author": "john-chrysostom",
       "work": "Hom 79 on Matth."
+    },
+    {
+      "id": "sancti-12-06",
+      "office": "Sancti/12-06.txt",
+      "gospel": "Matt 25:14-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            14
+          ],
+          "end": [
+            25,
+            23
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "9th on the Gospels."
+    },
+    {
+      "id": "sancti-12-13",
+      "office": "Sancti/12-13.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "12th on the Gospels"
+    },
+    {
+      "id": "sancti-12-16",
+      "office": "Sancti/12-16.txt",
+      "gospel": "Luke 14:26-33",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            14,
+            26
+          ],
+          "end": [
+            14,
+            33
+          ]
+        }
+      ],
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "Homilia 37th on the Gospels."
     },
     {
       "id": "sancti-12-27",

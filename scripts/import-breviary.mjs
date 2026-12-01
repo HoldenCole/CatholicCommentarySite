@@ -18,13 +18,16 @@ if (!years.length) for (const f of fs.readdirSync(path.join(DATA, 'liturgy', 'ef
 
 // ---------------------------------------------------------------- Office files
 const files = new Map();
-async function office(file) {
-  if (files.has(file)) return files.get(file);
-  const dest = path.join(CACHE, 'divinum-officium', file);
+// The English files hold only translated sections; the rules ("ex C1a") and many cross-references
+// ("@Sancti/12-24:Lectio1") live in the Latin file of the same name.
+async function office(file, lang = 'English') {
+  const cacheKey = `${lang}/${file}`;
+  if (files.has(cacheKey)) return files.get(cacheKey);
+  const dest = path.join(CACHE, 'divinum-officium', lang === 'English' ? file : `${lang}/${file}`);
   let text = null;
   try {
     const existed = fs.existsSync(dest);
-    await download(RAW + file, dest);
+    await download(RAW.replace('/English/', `/${lang}/`) + file, dest);
     if (!existed) await sleep(120);
     text = fs.readFileSync(dest, 'utf8');
   } catch { text = null; }
@@ -39,7 +42,7 @@ async function office(file) {
     }
   }
   const parsed = text ? { sections } : null;
-  files.set(file, parsed);
+  files.set(cacheKey, parsed);
   return parsed;
 }
 
@@ -52,6 +55,16 @@ async function section(file, name, depth = 0) {
     // whole-file inheritance: a file whose head is "@Tempora/…"
     const inherit = (o.sections.__head || []).find((l) => /^@\S/.test(l));
     if (inherit) return section(`${inherit.slice(1).split(':')[0].trim()}.txt`, name, depth + 1);
+    // the Latin file may say where this section comes from ("@Sancti/12-24:Lectio1")
+    const latin = await office(file, 'Latin');
+    const lref = (latin?.sections[name] || []).map((l) => l.trim()).find((l) => /^@\S/.test(l));
+    if (lref) {
+      const [f, sec] = lref.slice(1).split(':');
+      return section(f ? `${f.trim()}.txt` : file, (sec || name).split(/\s/)[0].trim(), depth + 1);
+    }
+    // …or inherit the whole office from another day ("@Sancti/05-01" at the top of the Latin file)
+    const lhead = (latin?.sections.__head || []).map((l) => l.trim()).find((l) => /^@\S/.test(l));
+    if (lhead) return section(`${lhead.slice(1).split(':')[0].trim()}.txt`, name, depth + 1);
     return null;
   }
   const ref = body.find((l) => /^@\S/.test(l.trim()));
@@ -65,8 +78,8 @@ async function section(file, name, depth = 0) {
 const clean = (lines) => lines.join('\n').replace(/\r/g, '').trim();
 
 /** Find a homily (Gospel header + "Homily…") in lessons 7-9 or 1-3 of a file. */
-async function findHomily(file) {
-  for (const set of [[7, 8, 9], [1, 2, 3]]) {
+async function findHomily(file, sets = [[7, 8, 9], [1, 2, 3]]) {
+  for (const set of sets) {
     const first = await section(file, `Lectio${set[0]}`);
     if (!first) continue;
     const lines = first.map((l) => l.trimEnd());
@@ -101,15 +114,16 @@ async function findHomily(file) {
 
 /** "vide C4a" style rules point to the Common of saints for the lessons. */
 async function commonOf(file) {
-  const rule = await section(file, 'Rule');
-  const m = (rule || []).join(' ').match(/vide\s+(C\d+[a-z]?)/i);
+  const rules = [...((await office(file))?.sections.Rule || []), ...((await office(file, 'Latin'))?.sections.Rule || [])].join(' ');
+  const m = rules.match(/(?:vide|ex)\s+(C\d+[a-z]?)/i);
   return m ? `Commune/${m[1]}.txt` : null;
 }
 
 /** Map a Missalemeum proper id to Divinum Officium office files to try, in order. */
 function officeFiles(id) {
   const [kind, key] = id.split(':');
-  if (kind === 'tempora') return [`Tempora/${key}.txt`];
+  // "Quad6-0r" (1960 rubrics variant) holds little more than a title: fall back to "Quad6-0"
+  if (kind === 'tempora') return key.endsWith('r') ? [`Tempora/${key}.txt`, `Tempora/${key.slice(0, -1)}.txt`] : [`Tempora/${key}.txt`];
   if (kind === 'sancti') {
     const base = key.replace(/m\d$/, '').replace(/[a-z]$/, '');
     return [`Sancti/${key}.txt`, `Sancti/${base}.txt`];
@@ -152,17 +166,22 @@ for (const y of years) {
     for (const m of masses) {
       delete m.homily;
       let rec = null;
+      // Several Masses on one day (Christmas: m1 night, m2 dawn, m3 day) each have their own homily:
+      // lessons 7, 8 and 9 of Matins comment on the three Gospels in turn.
+      const nth = +(m.id.split(':')[1]?.match(/m([1-3])$/)?.[1] || 0);
       for (const f of officeFiles(m.id)) {
-        if (out.has(f)) { rec = out.get(f); break; }
-        let h = await findHomily(f);
+        const key = nth ? `${f}#${nth}` : f;
+        if (out.has(key)) { rec = out.get(key); break; }
+        let h = nth ? await findHomily(f, [[6 + nth]]) : null;
+        if (!h) h = await findHomily(f);
         if (!h) {
           const common = (await office(f)) && (await commonOf(f));
           if (common) h = await findHomily(common);
         }
         if (h) {
           const alts = parseAlternatives(h.gospel, { scheme: 'vulgate' });
-          rec = { id: f.replace(/\.txt$/, '').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase(), office: f, ...h, preacherName: preacherName(h.preacher), ranges: alts[0]?.ranges || [], author: authorFor(h.preacher) };
-          out.set(f, rec);
+          rec = { id: key.replace(/\.txt/, '').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase(), office: f, ...h, preacherName: preacherName(h.preacher), ranges: alts[0]?.ranges || [], author: authorFor(h.preacher) };
+          out.set(key, rec);
           break;
         }
       }

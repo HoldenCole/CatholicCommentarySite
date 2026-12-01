@@ -51,6 +51,11 @@
       "license": "MIT (citations only)",
       "repo": "https://github.com/cpbjr/catholic-readings-api",
       "ref": "main"
+    },
+    "acclamations": {
+      "name": "Tamil Catholic Lectionary (Gospel acclamations)",
+      "license": "Public domain (Unlicense)",
+      "repo": "https://github.com/jayarathina/Tamil-Catholic-Lectionary"
     }
   }
 }

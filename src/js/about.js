@@ -20,7 +20,7 @@ export function renderAbout(view) {
       <li>Long writings open on the sentences most relevant to the verse; “Read the full passage” shows everything. Excerpts that reach us through another writer are marked (“via the Catena Aurea”, “preserved by St. Irenaeus”).</li>
       <li>Papal teaching shows short excerpts of the paragraph citing the verse; follow the link to read the whole document on vatican.va.</li>
       <li>Every commentary view has its own link — copy the address to share it; Back closes it.</li>
-      <li>Readings currently cover 2026–2027.</li>
+      <li>Readings cover 2026–2030.</li>
     </ul>
     <h2>Sources</h2>
     <ul>
@@ -30,7 +30,7 @@ export function renderAbout(view) {
       <li>Cross-references: <a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a> (CC BY 4.0)</li>
       <li>Matins homilies (Roman Breviary): <a href="https://github.com/DivinumOfficium/divinum-officium">Divinum Officium</a> (MIT)</li>
       <li>Papal documents: Scripture citations indexed from <a href="https://www.vatican.va/">vatican.va</a> (short excerpts; full texts © Libreria Editrice Vaticana)</li>
-      <li>Current calendar: <a href="https://litcal.johnromanodorazio.com/">Liturgical Calendar API</a>; daily citations: <a href="https://github.com/cpbjr/catholic-readings-api">Catholic Readings API</a> (USCCB)</li>
+      <li>Current calendar: <a href="https://litcal.johnromanodorazio.com/">Liturgical Calendar API</a>; daily citations: <a href="https://github.com/cpbjr/catholic-readings-api">Catholic Readings API</a> (USCCB, 2026–27) and Seventy-Three (2028–30); Gospel acclamations: <a href="https://github.com/jayarathina/Tamil-Catholic-Lectionary">Tamil Catholic Lectionary</a> (public domain)</li>
       <li>1962 Missal: <a href="https://www.missalemeum.com/">Missalemeum</a> (from Divinum Officium)</li>
       <li>Catechism: paragraph links to <a href="https://www.vatican.va/archive/ENG0015/_INDEX.HTM">vatican.va</a></li>
       <li>Verse numbering: <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TVTMS</a> (CC BY 4.0)</li>

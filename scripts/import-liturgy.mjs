@@ -13,6 +13,7 @@ import path from 'node:path';
 import { parseAlternatives } from '../src/lib/reference.js';
 import { execFileSync } from 'node:child_process';
 import { CACHE, DATA, SOURCES, fetchRetry, writeJSON, sleep } from './lib/util.mjs';
+import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
 
 const args = process.argv.slice(2);
 const years = args.filter((a) => /^\d{4}$/.test(a)).map(Number);
@@ -78,7 +79,7 @@ function dailyReadings(year) {
   }
   const out = {};
   const ydir = path.join(dir, 'readings', String(year));
-  if (!fs.existsSync(ydir)) return out;
+  if (!fs.existsSync(ydir)) return dailyReadingsS73(year);
   const KEYS = { firstReading: 'first_reading', psalm: 'responsorial_psalm', secondReading: 'second_reading', gospel: 'gospel' };
   for (const f of fs.readdirSync(ydir)) {
     const d = JSON.parse(fs.readFileSync(path.join(ydir, f), 'utf8'));
@@ -92,7 +93,69 @@ function dailyReadings(year) {
   return out;
 }
 
+const ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'];
+
+/**
+ * Daily readings from the Seventy-Three calendar (Oct 2026 – 2030), used for years the USCCB-derived
+ * list does not cover. Its verse ranges are exact Douay-Rheims verses, converted to canonical numbering.
+ * The US file lists only the days that differ from the General Roman Calendar.
+ */
+function dailyReadingsS73(year) {
+  ensureS73({ fetch: false });
+  const gen = s73('calendar.json').days;
+  const us = s73('calendar_US.json').days;
+  const out = {};
+  for (const [date, day] of Object.entries({ ...gen, ...us })) {
+    if (!date.startsWith(String(year))) continue;
+    const d = us[date]?.rd ? us[date] : gen[date];
+    if (!d?.rd?.length) continue;
+    const r = {};
+    let nReading = 0, nPsalm = 0;
+    for (const x of d.rd) {
+      let key;
+      if (/gospel/i.test(x.l)) key = 'gospel';
+      else if (/psalm/i.test(x.l)) key = nPsalm++ ? `responsorial_psalm_${nPsalm}` : 'responsorial_psalm';
+      else if (/epistle/i.test(x.l)) key = 'epistle';
+      else key = `${ORD[nReading++] || `reading_${nReading}`}_reading`;
+      const ranges = [];
+      for (const [a, z] of x.g || []) {
+        const ca = gToCanonical(a), cz = gToCanonical(z);
+        if (!ca || !cz || ca.book !== cz.book) continue;
+        const last = ranges[ranges.length - 1];
+        // merge contiguous pieces ("1-2, 3-4" -> 1-4)
+        if (last && last.book === ca.book && last.end[0] === ca.c && last.end[1] + 1 >= ca.v) { last.end = [cz.c, Math.max(last.end[1], cz.v)]; continue; }
+        ranges.push({ book: ca.book, start: [ca.c, ca.v], end: [cz.c, cz.v] });
+      }
+      if (ranges.length) r[key] = { text: x.ref, alternatives: [{ text: x.ref, ranges }] };
+    }
+    // Vigil-style lists: the last "reading" before the Gospel is the Epistle
+    if (r.seventh_reading && r.eighth_reading && !r.epistle) { r.epistle = r.eighth_reading; delete r.eighth_reading; if (r.responsorial_psalm_8) { r.responsorial_psalm_epistle = r.responsorial_psalm_8; delete r.responsorial_psalm_8; } }
+    const mmdd = date.slice(5).replace('-', '');
+    out[date] = { readings: r, usccb: `https://bible.usccb.org/bible/readings/${mmdd}${date.slice(2, 4)}.cfm` };
+  }
+  return out;
+}
+
+// Gospel -> acclamation, learned from every cached year of the Liturgical Calendar API
+const ACCLAMATIONS = new Map();
+// Gospel -> acclamation from the full Lectionary (scripts/import-acclamations.mjs)
+const LECTIONARY_ACC = fs.existsSync(path.join(DATA, 'liturgy', 'acclamations.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'liturgy', 'acclamations.json'), 'utf8')).acclamations : {};
+function learnAcclamations() {
+  const dir = path.join(CACHE, 'litcal');
+  if (!fs.existsSync(dir)) return;
+  const norm = (t) => (t || '').replace(/[^0-9a-z:,-]/gi, '').toLowerCase();
+  for (const f of fs.readdirSync(dir)) {
+    let data;
+    try { data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { continue; }
+    for (const e of data.litcal || []) {
+      const groups = typeof e.readings?.gospel === 'string' ? [e.readings] : Object.values(e.readings || {});
+      for (const g of groups) if (g && typeof g.gospel === 'string' && g.gospel && g.gospel_acclamation) ACCLAMATIONS.set(norm(g.gospel), g.gospel_acclamation);
+    }
+  }
+}
+
 async function importOF(year) {
+  if (!ACCLAMATIONS.size) learnAcclamations();
   const src = SOURCES.liturgy.ordinary;
   const daily = dailyReadings(year);
   const us = await getJSON(src.api.replace('{year}', year), path.join(CACHE, 'litcal', `US-${year}.json`));
@@ -138,14 +201,26 @@ async function importOF(year) {
       vigil++;
       if (process.env.DEBUG) console.log("  using calendar Mass for", date, main.key);
     }
-    // Borrow the Gospel acclamation from the calendar data when it describes the same Mass.
+    // Borrow the Gospel acclamation from the calendar data when it describes the same Mass;
+    // otherwise from any year where the same Gospel has one (an acclamation belongs to its Gospel).
     if (readings && !readings.gospel_acclamation) {
       for (const c of list) for (const m of c.masses) {
         if (m.readings.gospel_acclamation && normCite(m.readings.gospel) === normCite(readings.gospel)) {
           readings = { ...readings, gospel_acclamation: m.readings.gospel_acclamation };
         }
       }
+      const g = readings.gospel?.alternatives?.[0]?.ranges || [];
+      const k = g.map((r) => `${r.book}${r.start.join(':')}-${r.end.join(':')}`).join(';');
+      const known = !readings.gospel_acclamation && (ACCLAMATIONS.get(normCite(readings.gospel)) || LECTIONARY_ACC[k] || (g[0] && LECTIONARY_ACC[`@${g[0].book}${g[0].start.join(':')}`]));
+      const kc = known && cite(known, 'hebrew');
+      if (kc && kc.alternatives?.length) readings = { ...readings, gospel_acclamation: kc };
       if (readings.gospel_acclamation) acclamations++;
+    }
+    // Palm Sunday: the Gospel read at the procession with palms, by Sunday cycle
+    if (readings && main?.key === 'PalmSun' && !readings.palm_gospel) {
+      const cyc = (main.cycle || '').slice(-1);
+      const palm = { A: 'Matthew 21:1-11', B: 'Mark 11:1-10 | John 12:12-16', C: 'Luke 19:28-40' }[cyc];
+      if (palm) readings = { palm_gospel: cite(palm, 'hebrew'), ...readings };
     }
     out[date] = { readings, usccb: daily[date]?.usccb, celebrations: list };
   }
