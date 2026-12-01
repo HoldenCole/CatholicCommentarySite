@@ -47,6 +47,12 @@ for (const form of ['of', 'ef']) {
 }
 writeJSON(path.join(DIST, 'data', 'liturgy', 'range.json'), range);
 for (const f of ['ccc-sundays.json']) if (fs.existsSync(path.join(DATA, 'liturgy', f))) fs.copyFileSync(path.join(DATA, 'liturgy', f), path.join(DIST, 'data', 'liturgy', f));
+// Goffine: an index of sections (day, kind, reference, ranges) and one file per section
+if (fs.existsSync(path.join(DATA, 'goffine', 'sections.json'))) {
+  const { source, sections } = readJSON(path.join(DATA, 'goffine', 'sections.json'));
+  writeJSON(path.join(DIST, 'data', 'goffine', 'index.json'), { source, sections: sections.map(({ id, day, kind, ref, ranges }) => ({ id, day, kind, ref, ranges })) });
+  for (const x of sections) writeJSON(path.join(DIST, 'data', 'goffine', `${x.id}.json`), x);
+}
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
 let commit = 'local';

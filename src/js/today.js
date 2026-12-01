@@ -1,5 +1,6 @@
 // Today's Mass: Ordinary Form (current calendar, USA) or 1962 Missal.
 import { cccSection } from './ccc-sunday.js';
+import { goffineSection } from './goffine.js';
 import { liturgyMonth, liturgyRange, passageVerses, getJSON, authors } from './data.js';
 import { paragraphs } from './util.js';
 import { openPanel, commentaryCount } from './commentary.js';
@@ -199,6 +200,7 @@ async function renderEF(el, date, masses, sel = 0) {
       <div class="segmented" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${!latin}">English</button><button data-lang="both" aria-pressed="${latin}">Latin + English</button></div></div>
     <div id="propers" class="${latin ? 'show-latin' : ''}"></div>
     <section id="saints" class="saints" hidden></section>`;
+  const goffineP = goffineSection((m.sections || []).filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation).map((x) => ({ kind: x.id.startsWith('Evangelium') ? 'Gospel' : 'Epistle', ranges: x.citation.alternatives[0].ranges })))
   if (m.saints?.length) renderSaints(el.querySelector('#saints'), date, m.saints);
 
   const box = el.querySelector('#propers');
@@ -221,7 +223,9 @@ async function renderEF(el, date, masses, sel = 0) {
     }
     box.append(card);
     if (s.id.startsWith('Evangelium') && m.homily) box.append(await matinsHomily(m.homily));
+    if (s.id.startsWith('Evangelium') && !box.querySelector('#goffine')) { const g = document.createElement('div'); g.id = 'goffine'; box.append(g); }
   }
+  goffineP.then((html) => { const g = el.querySelector('#goffine'); if (g) g.innerHTML = html; });
   el.querySelectorAll('[data-lang]').forEach((b) => { b.onclick = () => {
     const on = b.dataset.lang === 'both';
     store('cc.latin', on ? '1' : '0');

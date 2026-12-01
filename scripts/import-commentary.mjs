@@ -164,6 +164,28 @@ let drNotes = 0, quotes = 0;
   }
 }
 
+// 3c'. Goffine's Devout Instructions on the Epistles and Gospels (scripts/import-goffine.mjs)
+let goffine = 0;
+{
+  const file = path.join(DATA, 'goffine', 'sections.json');
+  if (fs.existsSync(file) && authors.goffine) {
+    for (const x of readJSON(file).sections) {
+      for (const r of x.ranges) {
+        const e = { a: 'goffine', s: r.start, e: r.end, k: 'commentary', q: x.instruction, t: `Devout Instructions: ${x.day} (${x.kind})`, u: `https://archive.org/details/goffinesdevoutin00goffuoft` };
+        for (let ch = r.start[0]; ch <= Math.min(r.end[0], r.start[0] + 3); ch++) {
+          const key = `${r.book}/${ch}`;
+          if (!chapters.has(key)) chapters.set(key, []);
+          chapters.get(key).push(e);
+        }
+        authors.goffine.count++;
+        entries++;
+        goffine++;
+        break; // one entry per section, on its first range
+      }
+    }
+  }
+}
+
 // 3d. Papal teaching: Scripture citations in encyclicals and apostolic exhortations (scripts/import-papal.mjs)
 let papal = 0;
 {
@@ -273,7 +295,7 @@ writeJSON(path.join(DATA, 'authors.json'), {
 
 const byTradition = {};
 for (const a of Object.values(authors)) byTradition[a.tradition] = (byTradition[a.tradition] || 0) + a.count;
-console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations, ${papal} papal citations, ${summa} Summa articles), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
+console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations, ${papal} papal citations, ${summa} Summa articles, ${goffine} Goffine instructions), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
 console.log('entries by tradition', byTradition);
 
 /** Map a Seventy-Three saint account to one of our author ids (or a new one). */

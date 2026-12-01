@@ -5,6 +5,7 @@ import { liturgyMonth, liturgyRange, passageVerses, getJSON } from './data.js';
 import { verseHtml, orderedKeys, readingInfo } from './today.js';
 import { best } from './sunday.js';
 import { cccForDay } from './ccc-sunday.js';
+import { goffineFor, goffineHtml } from './goffine.js';
 import { excerpt } from './excerpt.js';
 import { load as loadStudy } from './study.js';
 import { esc, store, isoDate, addDays, longDate, paragraphs } from './util.js';
@@ -40,6 +41,7 @@ async function dayData(form, date) {
     }
     out.saintIds = (m.saints || []).slice(0, 4);
     if (m.homily) out.matins = await getJSON(`breviary/${m.homily}.json`).catch(() => null);
+    out.goffine = await goffineFor(out.readings.map((r) => ({ kind: r.id.startsWith('Evangelium') ? 'Gospel' : 'Epistle', ranges: r.ranges }))).catch(() => []);
   }
   out.saints = (await Promise.all(out.saintIds.map((id) => getJSON(saintFile(id)).catch(() => null)))).filter(Boolean);
   return out;
@@ -123,6 +125,7 @@ export async function renderBrief(view, params) {
     <div class="b-group"><h3>Fathers, Doctors &amp; Popes</h3>
       ${day.readings.map((r, i) => (picks[i].picked.length ? `<div class="b-sub">${esc(r.label)}</div>${picks[i].picked.map((e, j) => box(`c:${r.id}:${j}`, `${esc(A[e.a]?.name || '')}`, firstWords(e.q))).join('')}` : '')).join('')}
       <div class="b-seg" role="group" aria-label="Excerpt length"><button data-length="short" aria-pressed="${state.length === 'short'}">Key passage</button><button data-length="full" aria-pressed="${state.length === 'full'}">Whole excerpt</button></div></div>
+    ${day.goffine?.length ? `<div class="b-group"><h3>Goffine’s Devout Instructions</h3>${day.goffine.map((x) => box(`g:${x.id}`, `On the ${esc(x.kind.toLowerCase())}`, esc(x.ref))).join('')}</div>` : ''}
     ${day.matins ? `<div class="b-group"><h3>Homily at Matins</h3>${box('matins', esc(day.matins.preacherName || 'Homily'), esc(day.matins.work || ''))}</div>` : ''}
     ${day.saints.length ? `<div class="b-group"><h3>Saints of the day</h3>${day.saints.map((s) => box(`s:${s.id}`, esc(s.name), s.quotes.length ? 'life and their own words' : 'life')).join('')}</div>` : ''}
     ${saved.length ? `<div class="b-group"><h3>My saved excerpts</h3>${saved.map((x) => box(`x:${x.key}`, esc(x.author), firstWords(x.text, 7))).join('')}</div>` : ''}`;
@@ -161,6 +164,9 @@ export async function renderBrief(view, params) {
       const h = day.matins;
       const text = state.length === 'full' ? paragraphs(h.text) : excerpt(h.text, {}).html;
       parts.push(`<section class="bs-sec"><h2>Homily at Matins</h2><blockquote class="bs-quote">${text}<cite>— ${esc(h.preacherName || '')}${h.work ? `, ${esc(h.work)}` : ''} (Roman Breviary)</cite></blockquote></section>`);
+    }
+    for (const x of (day.goffine || []).filter((g) => state.on.has(`g:${g.id}`))) {
+      parts.push(`<section class="bs-sec bs-goffine"><h2>Goffine on the ${esc(x.kind.toLowerCase())} <span>${esc(x.ref)}</span></h2>${goffineHtml(x.instruction)}</section>`);
     }
     const saints = day.saints.filter((s) => state.on.has(`s:${s.id}`));
     if (saints.length) {

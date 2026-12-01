@@ -4848,6 +4848,20 @@
       "founder": true
     },
     {
+      "id": "goffine",
+      "name": "Fr. Leonard Goffine",
+      "folder": "Leonard Goffine",
+      "year": 1719,
+      "roles": [],
+      "tradition": "catholic",
+      "era": "Reformation & Modern",
+      "wiki": "https://en.wikipedia.org/wiki/Leonard_Goffine",
+      "kind": "person",
+      "count": 193,
+      "region": "west",
+      "order": "Premonstratensian"
+    },
+    {
       "id": "john-baptist-de-la-salle",
       "name": "St. John Baptist de la Salle",
       "folder": "John Baptist de la Salle",

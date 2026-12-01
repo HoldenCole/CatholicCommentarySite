@@ -1,5 +1,6 @@
 // Sunday preparation: next Sunday's readings with the best few homilies and commentaries on each.
 import { cccSection } from './ccc-sunday.js';
+import { goffineSection } from './goffine.js';
 import { liturgyMonth, liturgyRange, passageVerses, commentaryFor, authors, getJSON } from './data.js';
 import { openPanel, authorHead, entryHtml, DEFAULT_TRADITIONS } from './commentary.js';
 import { excerpt, keywordMatcher } from './excerpt.js';
@@ -133,6 +134,7 @@ export async function renderSunday(view, params) {
     if (h) view.querySelector('#prep-matins').innerHTML = `<section class="proper major matins"><div class="reading-label">Homily at Matins</div><div class="reading-cite">${esc((h.author && A[h.author]?.name) || h.preacherName)}</div><div class="matins-meta">${esc(h.work || '')}${h.work ? ' · ' : ''}on ${esc(h.gospel)} · Roman Breviary</div><div class="proper-text matins-text">${paragraphs(h.text)}</div></section>`;
   }
   if (form === 'of') cccSection(d.celebrations).then((html) => { const el = view.querySelector('#prep-ccc'); if (el) el.innerHTML = html; });
+  if (form === 'ef') { const m = d[0]; goffineSection((m.sections || []).filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation).map((x) => ({ kind: x.id.startsWith('Evangelium') ? 'Gospel' : 'Epistle', ranges: x.citation.alternatives[0].ranges }))).then((html) => { const el = view.querySelector('#prep-ccc'); if (el) el.innerHTML = html; }); }
   const list = view.querySelector('#prep-readings');
   for (const s of await Promise.all(sections)) list.append(s);
 }

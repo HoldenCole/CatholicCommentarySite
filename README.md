@@ -23,6 +23,8 @@ Hosting: a static site on **Cloudflare Pages**. Pages Functions and D1 may be ad
 | Matins homilies (Roman Breviary, 1960) | [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) | MIT | `data/breviary/` |
 | Papal teaching: Scripture citations in 249 encyclicals & exhortations | vatican.va | short excerpts + links | `data/papal/citations.json` |
 | St. Thomas Aquinas, *Summa Theologica* (Dominican tr., 1920): full text + ~8k Scripture citations | [Project Gutenberg](https://www.gutenberg.org/) #17611, #17897, #18755, #19950 | Public domain | `data/summa/` (`scripts/import-summa.mjs`) |
+| Goffine's *Devout Instructions on the Epistles and Gospels* (1896), 193 instructions | [Internet Archive](https://archive.org/details/goffinesdevoutin00goffuoft) OCR, cleaned by `scripts/import-goffine.mjs` | Public domain | `data/goffine/` |
+| Catechism paragraphs for each Sunday and holy day | Homiletic Directory (2014), Appendix I (`scripts/import-homiletic.mjs`) | numbers + themes only | `data/liturgy/ccc-sundays.json` |
 | Author curation (saint/doctor/pope, tradition) | this repo | — | `config/authors.mjs` → `data/authors.json` |
 | Current calendar (USA) | [Liturgical Calendar API](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI) + [Catholic Readings API](https://github.com/cpbjr/catholic-readings-api) | Apache-2.0 / MIT | `data/liturgy/of/` |
 | 1962 Missal propers (Latin + English) | [Missalemeum](https://github.com/mmolenda/Missalemeum) | MIT | `data/liturgy/ef/` |

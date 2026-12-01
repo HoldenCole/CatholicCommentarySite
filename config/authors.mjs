@@ -125,6 +125,7 @@ export const EXTRA_AUTHORS = [
 /** Commentators from the Seventy-Three dataset (Douay-Rheims notes). */
 export const DR_COMMENTATORS = [
   { id: 'haydock', name: 'Fr. George Leo Haydock', folder: 'George Leo Haydock', year: 1859, roles: [], tradition: 'catholic', era: 'Reformation & Modern', wiki: 'https://en.wikipedia.org/wiki/George_Leo_Haydock' },
+  { id: 'goffine', name: 'Fr. Leonard Goffine', folder: 'Leonard Goffine', year: 1719, roles: [], tradition: 'catholic', era: 'Reformation & Modern', wiki: 'https://en.wikipedia.org/wiki/Leonard_Goffine' },
   { id: 'challoner', name: 'Bp. Richard Challoner', folder: 'Richard Challoner', year: 1781, roles: [], tradition: 'catholic', era: 'Reformation & Modern', wiki: 'https://en.wikipedia.org/wiki/Richard_Challoner' },
 ];
 
@@ -247,6 +248,7 @@ export const ORDERS = {
     Haimo of Auxerre|Paschasius Radbertus|Remigius of Rheims|Thietland of Einsiedeln|Robert of Tombelaine|Lanfranc of Canterbury|
     Anselm of Canterbury|Berengaudus`),
   Cistercian: list(`Bernard of Clairvaux|Aelred of Rievaulx`),
+  Premonstratensian: list(`Leonard Goffine`),
   Augustinian: list(`Augustine of Hippo*|Richard of Saint Victor`),
   Dominican: list(`Thomas Aquinas|Albert the Great|Hugh of Saint-Cher|Nicholas of Gorran|Vincent Ferrer`),
   Franciscan: list(`Francis of Assisi*|Clare of Assisi*|Anthony of Padua|Bonaventure|Peter Olivi|Nicholas of Lyra|Bernardine of Siena`),

@@ -384,6 +384,16 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .note-card .study-tools { margin-top: 4px; }
 
 /* print: just the reading and the commentary */
+/* Goffine */
+.goffine { margin-top: 18px; }
+.goffine-part summary { font-weight: 600; }
+.goffine-text { font-family: var(--serif); font-size: 1.02rem; line-height: 1.65; padding: 6px 2px 4px; }
+.goffine-text p { margin: 0 0 10px; }
+.goffine-text .g-q, .bs-goffine .g-q { font-weight: 600; font-style: italic; margin-top: 14px; }
+.goffine-text h4, .bs-goffine h4 { font-family: var(--sans); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 14px 0 6px; }
+.bs-goffine p { margin: 0 0 4px; }
+.bs-goffine h4 { color: #7a5d1d; margin: 6px 0 2px; }
+
 /* Printable brief */
 .day-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .brief-layout { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 16px; }
