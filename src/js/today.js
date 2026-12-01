@@ -51,7 +51,6 @@ export async function renderToday(view, params) {
         <input type="date" value="${date}" aria-label="Date">
         <button class="btn icon" data-day="1" aria-label="Next day">›</button>
         ${date !== isoDate(new Date()) ? '<button class="btn" data-today>Today</button>' : ''}
-        <a class="btn" href="#/sunday?form=${form}" title="Next Sunday's readings with the best homilies">Prepare for Sunday</a>
       </div>
     </div>
     <div id="day"><div class="loading">Loading the readings…</div></div>`;
@@ -98,6 +97,7 @@ async function renderOF(el, date, d) {
         ${main.season ? `<span class="meta-pill">${esc(titleCase(main.season))}</span>` : ''}
         ${main.cycle ? `<span class="meta-pill">${esc(cycleLabel(main.cycle))}</span>` : ''}
       </div>
+      <a class="prep-link" href="#/sunday?form=of">Prepare for Sunday →</a>
       ${others.length ? `<div class="also">Also: ${others.map((c) => `${esc(c.name)} <span class="muted small">(${esc(GRADES[c.grade] || '')})</span>`).join('; ')}</div>` : ''}
     </div>
     <p class="note">Scripture is shown in the Douay-Rheims. In the United States the Mass uses the NABRE, so wording differs; the passages are the same. ${d.usccb ? `<a href="${esc(d.usccb)}" target="_blank" rel="noopener">USCCB readings ↗</a>` : ''}</p>
@@ -159,11 +159,16 @@ async function readingCard(label, citation) {
 
 export function verseHtml(verses, book) {
   if (!verses.length) return '<p class="muted">Text not available.</p>';
-  let html = '<p>';
+  let html = '';
   let lastC = null;
   for (const v of verses) {
-    if (lastC !== null && v.c !== lastC) html += '</p><p>';
-    const label = lastC !== v.c && book === 'PSA' ? `Ps ${v.c} (${vulgPsalmLabel(v.c)}):${v.v}` : lastC !== v.c ? `${v.c}:${v.v}` : v.v;
+    if (v.c !== lastC) {
+      if (lastC !== null) html += '</p>';
+      // Psalms get a small heading with both numbers ("Psalm 117 (118)") instead of a long inline label
+      if (book === 'PSA') html += `<div class="ps-head">Psalm ${v.c}${vulgPsalmLabel(v.c) !== String(v.c) ? ` <span>(${vulgPsalmLabel(v.c)} in modern Bibles)</span>` : ''}</div>`;
+      html += '<p>';
+    }
+    const label = lastC !== v.c && book !== 'PSA' ? `${v.c}:${v.v}` : v.v;
     html += `<span class="vn">${esc(label)}</span>${esc(v.text)} `;
     lastC = v.c;
   }
@@ -183,10 +188,11 @@ async function renderEF(el, date, masses, sel = 0) {
         <span class="meta-pill">${esc(EF_RANK[m.rank] || '')}</span>
       </div>
       ${m.commemorations?.length ? `<div class="also">Commemoration: ${esc(m.commemorations.join('; '))}</div>` : ''}
+      <a class="prep-link" href="#/sunday?form=ef">Prepare for Sunday →</a>
     </div>
     ${masses.length > 1 ? `<div class="tabs" role="tablist">${masses.map((x, i) => `<button role="tab" data-mass="${i}" aria-selected="${i === sel}">${esc(x.title)}</button>`).join('')}</div>` : ''}
     <div class="toolbar" style="margin-bottom:8px"><p class="note" style="margin:0">Propers of the Mass from the 1962 Missale Romanum.</p>
-      <div class="segmented" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${!latin}">English</button><button data-lang="both" aria-pressed="${latin}">English + Latin</button></div></div>
+      <div class="segmented" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${!latin}">English</button><button data-lang="both" aria-pressed="${latin}">Latin + English</button></div></div>
     <div id="propers" class="${latin ? 'show-latin' : ''}"></div>
     <section id="saints" class="saints" hidden></section>`;
   if (m.saints?.length) renderSaints(el.querySelector('#saints'), date, m.saints);
@@ -201,8 +207,8 @@ async function renderEF(el, date, masses, sel = 0) {
         ${s.citation ? `<div class="reading-cite" style="${isScripture ? '' : 'font-size:1.05rem'}"><a href="#/passage/${encodeURIComponent(refString(s.citation.alternatives[0].ranges))}?ps=modern">${esc(s.citation.text)}</a></div>` : ''}</div>
         ${s.citation ? '<button class="comm-btn" data-comm>Commentary <span class="count">…</span></button>' : ''}</div>
       <div class="proper-cols">
-        <div class="proper-text en">${efText(s.en)}</div>
-        <div class="proper-text la">${efText(s.la)}</div>
+        <div class="proper-text en">${efText(s.en, s.citation?.text)}</div>
+        <div class="proper-text la">${efText(s.la, s.citation?.text)}</div>
       </div>`;
     if (s.citation) {
       const ranges = s.citation.alternatives[0].ranges;
@@ -221,8 +227,16 @@ async function renderEF(el, date, masses, sel = 0) {
   el.querySelector('.tabs')?.addEventListener('click', (e) => { const b = e.target.closest('[data-mass]'); if (b) renderEF(el, date, masses, +b.dataset.mass); });
 }
 
-function efText(s) {
-  return esc(String(s || '').trim())
+function efText(s, cite) {
+  let t = String(s || '').trim();
+  // the citation is already shown in the heading – drop its first repetition in the text
+  if (cite) {
+    const lines = t.split('\n');
+    const i = lines.findIndex((l) => /^\*[^*]+\*$/.test(l.trim()));
+    if (i >= 0 && i < 3) lines.splice(i, 1);
+    t = lines.join('\n').trim();
+  }
+  return esc(t)
     .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
     .replace(/\n{3,}/g, '\n\n');
 }

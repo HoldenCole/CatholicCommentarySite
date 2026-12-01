@@ -52,6 +52,8 @@ async function route() {
   const viewKey = `${path}?${params}`;
   if (viewKey !== lastViewKey) {
     lastViewKey = viewKey;
+    // keep the search box text only on search / passage pages
+    if (!/^(search|passage)/.test(path)) document.getElementById('search-input').value = '';
     syncPanel(null);
     await renderView(path.split('/').map(decodeURIComponent), params);
     if (!params.get('v')) window.scrollTo(0, 0);

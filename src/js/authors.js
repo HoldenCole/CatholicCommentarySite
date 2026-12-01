@@ -49,5 +49,5 @@ export async function renderAuthor(view, id) {
     ${!DEFAULT_TRADITIONS.has(a.tradition) ? '<p class="note">This writer is outside the Catholic tradition and is shown for reference.</p>' : ''}
     <p class="hint">${scores.size.toLocaleString()} passages on Scripture, in the order of the Bible.</p>
     <div id="a-results"></div>`;
-  await renderResults(view.querySelector('#a-results'), scores, [], { emptyHtml: '<p class="empty">No passages.</p>', others: true, orderLabel: 'in Bible order' });
+  await renderResults(view.querySelector('#a-results'), scores, [], { emptyHtml: '<p class="empty">No passages.</p>', others: true, orderLabel: 'in Bible order', hideAuthor: true, highlight: false });
 }

@@ -36,6 +36,8 @@ export async function renderResults(el, scores, terms = [], opts = {}) {
   const all = [...scores.keys()].filter((id) => authorOf(id));
   const state = { kind: 'all', who: 'all', others: opts.others || store('cc.others') === '1', shown: PAGE };
   const match = termMatcher(terms);
+  const highlight = opts.highlight === false ? null : match;
+  el.classList.add('results');
   let entries = [];
   let token = 0;
 
@@ -57,7 +59,7 @@ export async function renderResults(el, scores, terms = [], opts = {}) {
     if (my !== token) return;
     entries = loaded;
     el.innerHTML = `
-      ${all.length ? filterRows(state, kindCount, whoCount, all.length - base.length) : ''}
+      ${all.length ? filterRows(state, kindCount, whoCount, all.length - base.length, { who: !opts.hideAuthor }) : ''}
       ${all.length ? `<p class="result-count">${plural(order.length, 'writing')}${order.length ? ` · ${opts.orderLabel || 'most relevant first'}` : ''}</p>` : ''}
       <div class="comm-body" style="padding:0">
         ${entries.length ? entries.map((e, i) => resultBlock(e, A[e.a], i)).join('') : opts.emptyHtml || '<p class="empty">No writings match.</p>'}
@@ -70,7 +72,8 @@ export async function renderResults(el, scores, terms = [], opts = {}) {
     const where = `${b.id === 'PSA' ? 'Psalm' : b.name} ${verseLabel(e)}`;
     const ref = `${b.name} ${e.s[0]}:${e.s[1] > 1000 ? 1 : e.s[1]}${e.e[0] === e.s[0] && e.e[1] !== e.s[1] && e.e[1] < 1000 ? `-${e.e[1]}` : ''}`;
     const link = `<a href="#/passage/${encodeURIComponent(ref)}?ps=modern">${esc(where)}</a>`;
-    return `<section class="author">${authorHead(a)}${entryHtml(e, a, i, excerpt(e.q, { match, highlight: match }), { where: link, book: e.book })}</section>`;
+    if (opts.hideAuthor) return `<section class="author"><div class="ref-head">${link}</div>${entryHtml(e, a, i, excerpt(e.q, { match, highlight }), { where: link, book: e.book })}</section>`;
+    return `<section class="author">${authorHead(a)}${entryHtml(e, a, i, excerpt(e.q, { match, highlight }), { where: link, book: e.book })}</section>`;
   }
 
   el.onclick = (ev) => {
@@ -82,7 +85,7 @@ export async function renderResults(el, scores, terms = [], opts = {}) {
     else if (t.hasAttribute('data-more-results')) { state.shown += PAGE; draw(); }
     else if (t.dataset.full != null) {
       const e = entries[+t.dataset.full];
-      t.previousElementSibling.innerHTML = excerpt(e.q, { match, highlight: match }).full();
+      t.previousElementSibling.innerHTML = excerpt(e.q, { match, highlight }).full();
       t.remove();
     }
   };

@@ -67,12 +67,12 @@ export const verseLabel = (e) => {
 };
 
 /** Filter rows shared by the commentary panel and search results. */
-export function filterRows(state, kindCount, whoCount, hidden) {
+export function filterRows(state, kindCount, whoCount, hidden, { who = true } = {}) {
   const row = (label, items, key, count) => `<div class="chip-row"><span class="chip-label">${label}</span><div class="chips">${items.map(([k, l]) => { const n = count(k); return `<button class="chip" data-${key}="${k}" aria-pressed="${state[key] === k}" ${n || k === 'all' ? '' : 'disabled'}>${l}<span class="n">${n}</span></button>`; }).join('')}</div></div>`;
   return `<div class="filters">
     ${row('Type', KINDS, 'kind', kindCount)}
-    ${row('From', WHO, 'who', whoCount)}
-    <label class="toggle"><input type="checkbox" data-others ${state.others ? 'checked' : ''}> Include writers outside the Catholic tradition${!state.others && hidden ? ` (${hidden})` : ''}</label>
+    ${who ? row('From', WHO, 'who', whoCount) : ''}
+    ${who ? `<label class="toggle"><input type="checkbox" data-others ${state.others ? 'checked' : ''}> Include writers outside the Catholic tradition${!state.others && hidden ? ` (${hidden})` : ''}</label>` : ''}
   </div>`;
 }
 
@@ -155,14 +155,14 @@ export async function renderCommentary(el, ranges, opts = {}) {
     }
 
     el.innerHTML = `
-      <div class="comm-head">
-        <div class="comm-head-top">
-          <div>
-            <h2 class="comm-title">${esc(title)}</h2>
-            <div class="comm-sub">${esc(opts.subtitle || '')}${opts.subtitle ? ' · ' : ''}${plural(base.length, 'excerpt')} from ${plural(new Set(base.map((e) => e.a)).size, 'writer')}</div>
-          </div>
-          ${opts.onClose ? '<button class="btn icon ghost" data-close aria-label="Close commentary">✕</button>' : ''}
+      <div class="comm-top">
+        <div>
+          <h2 class="comm-title">${esc(title)}</h2>
+          <div class="comm-sub">${esc(opts.subtitle || '')}${opts.subtitle ? ' · ' : ''}${plural(base.length, 'excerpt')} from ${plural(new Set(base.map((e) => e.a)).size, 'writer')}</div>
         </div>
+        ${opts.onClose ? '<button class="btn icon ghost" data-close aria-label="Close commentary">✕</button>' : ''}
+      </div>
+      <div class="comm-head">
         ${passageTools(refString(ranges))}
         ${opts.showText && verseTexts.length ? `<div class="panel-text clamped" data-text>${esc(verseTexts.join(' '))}</div>` : ''}
         ${xrefs.length ? `<details class="xrefs" ${state.xrefsOpen ? 'open' : ''}><summary>Related passages <span class="n">${xrefs.length}</span></summary>
@@ -170,7 +170,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
         ${filterRows(state, kindCount, whoCount, hiddenOthers)}
         <div class="sort-row">
           <label>Writer <select data-writer><option value="all">All writers (${writers.size})</option>${writerOpts.map(([id, n]) => `<option value="${esc(id)}" ${state.writer === id ? 'selected' : ''}>${esc(A[id].name)} (${n})</option>`).join('')}</select></label>
-          <label>Order <select data-sort><option value="date" ${state.sort === 'date' ? 'selected' : ''}>Oldest first</option><option value="focus" ${state.sort === 'focus' ? 'selected' : ''}>Most focused on this verse</option></select></label>
+          <label>Order <select data-sort><option value="date" ${state.sort === 'date' ? 'selected' : ''}>Oldest first</option><option value="focus" ${state.sort === 'focus' ? 'selected' : ''}>Most focused</option></select></label>
         </div>
       </div>
       <div class="comm-body">

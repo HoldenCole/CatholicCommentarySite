@@ -87,7 +87,7 @@ export async function renderTopic(view, id) {
 
   // Writings
   const scores = await searchGroups(t.queries);
-  await renderResults(view.querySelector('#t-results'), scores, t.queries.flat(), { emptyHtml: '<p class="empty">No writings found for this teaching yet.</p>' });
+  await renderResults(view.querySelector('#t-results'), scores, t.queries.flat(), { emptyHtml: '<p class="empty">No writings found for this teaching yet.</p>', highlight: false });
 }
 
 export const tidy = (s) => s.replace(/^(Article|Paragraph|Chapter|Section) [\w]+\.?\s*/i, '').replace(/\s+/g, ' ').trim().replace(/^[A-Z\s"'\-,]+$/, (m) => m.toLowerCase().replace(/(^|\s|")\w/g, (x) => x.toUpperCase()));

@@ -93,7 +93,7 @@ async function renderChapter(view, book, chapter, params) {
         <select data-jump-chapter aria-label="Chapter">${chapters.map((c) => `<option value="${c}" ${c === chapter ? 'selected' : ''}>${book === 'PSA' && vulgPsalmLabel(c) !== String(c) ? `${c} (${vulgPsalmLabel(c)})` : c}</option>`).join('')}</select>
       </div>
     </div>
-    <div class="toolbar" style="margin:8px 0 10px"><div class="segmented" role="group" aria-label="Text"><button data-latin="0" aria-pressed="${!showLatin}">Douay-Rheims</button><button data-latin="1" aria-pressed="${showLatin}">Douay + Latin Vulgate</button></div></div>
+    <div class="toolbar" style="margin:8px 0 10px"><div class="segmented" role="group" aria-label="Text"><button data-latin="0" aria-pressed="${!showLatin}">Douay-Rheims</button><button data-latin="1" aria-pressed="${showLatin}">Latin Vulgate + Douay</button></div></div>
     <p class="hint">Tap a verse to read what the Fathers and saints wrote on it. <span class="has-key">Blue</span> verse numbers have commentary. <span class="desk-only">Shift-click to select several verses · ← → for chapters.</span></p>
     ${showLatin && latin
     ? `<div class="verses parallel">${nums.map((v) => `<div class="vrow"><span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${esc(verses[v])}</span><span class="la-verse" lang="la"><span class="vn">${v}</span>${esc(latin[v] || '')}</span></div>`).join('')}</div>`
