@@ -11,7 +11,7 @@ export async function renderPassage(view, refText) {
   if (!ranges.length) {
     view.innerHTML = `<h1 class="page-title">Search</h1>
       <div class="error">“${esc(refText)}” isn’t a passage I recognise. Try something like <a href="#/passage/Romans%208:3-6">Romans 8:3-6</a>, <a href="#/passage/John%206:51-58">John 6:51-58</a> or <a href="#/passage/Psalm%2023">Psalm 23</a>.</div>
-      <p class="hint" style="margin-top:16px">Searching by topic or Church teaching (the Eucharist, grace, Marian doctrine…) is the next phase of the site.</p>`;
+      <p class="hint" style="margin-top:16px">Or <a href="#/search?q=${encodeURIComponent(refText)}">search the teachings and writings for “${esc(refText)}”</a>.</p>`;
     return;
   }
   view.classList.add('wide');

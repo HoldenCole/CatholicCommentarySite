@@ -8,7 +8,7 @@ The preview rebuilds automatically on every push to `main` (see `.github/workflo
 
 ## Planned features
 1. **Bible reader.** Click any verse, or search a passage such as `Romans 8:3-6`, to see commentary and homilies on it.
-2. **Teaching and topic search.** Search a Church teaching (the Eucharist, items from the Catechism…) or a theme, and find letters, writings and homilies about it.
+2. **Teachings and topics.** There are 52 curated teaching pages, such as the Eucharist, Purgatory and the Papacy. Each one has a summary, Catechism paragraphs linked to vatican.va, the key passages of Scripture with their commentary, and a ranked list of writings from the Fathers and saints. Full-text search covers all of the commentary for any other word or theme, and `CCC 1030` looks up a Catechism paragraph.
 3. **Today's Mass readings.** Both the current calendar and the 1962 Missal (as used by the FSSP), with the same commentary links.
 
 Hosting: a static site on **Cloudflare Pages**. Pages Functions and D1 may be added later for full-text search.
@@ -22,6 +22,7 @@ Hosting: a static site on **Cloudflare Pages**. Pages Functions and D1 may be ad
 | Current calendar (USA): celebrations, ranks, colors | [Liturgical Calendar API](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI) | Apache-2.0 | `data/liturgy/of/<year>.json` |
 | Current calendar: daily reading citations | [Catholic Readings API](https://github.com/cpbjr/catholic-readings-api) (USCCB lectionary) | MIT | merged into `data/liturgy/of/` |
 | 1962 Missal: full propers (Latin + English) | [Missalemeum](https://github.com/mmolenda/Missalemeum) (from Divinum Officium) | MIT | `data/liturgy/ef/<year>.json` |
+| Catechism paragraph → page index (no text) | vatican.va | links only | `data/catechism.json` |
 | Verse-numbering mapping (Vulgate / Hebrew / English) | [STEPBible TVTMS](https://github.com/STEPBible/STEPBible-Data) | CC BY 4.0 | `src/lib/v11n-data.js` (generated) |
 
 NABRE and RSV-CE are copyrighted and need a license from their publishers. The translation layer is built so another version can be added later as an extra `data/bibles/<id>/` folder.
@@ -42,7 +43,7 @@ NABRE and RSV-CE are copyrighted and need a license from their publishers. The t
 ```sh
 npm install
 npm run import:commentary   # one-time: builds dist/data/commentary
-npm run build               # assembles dist/
+npm run build               # search index + assembles dist/
 npm run serve               # http://localhost:8080
 ```
 
@@ -65,6 +66,9 @@ src/lib/reference.js        reference parser / formatter
 src/lib/versification.js    numbering conversion (+ generated v11n-data.js)
 scripts/import-*.mjs        importers
 scripts/verify-data.mjs     end-to-end checks
+scripts/build-search.mjs    full-text search index
+scripts/import-catechism-index.mjs  CCC paragraph → vatican.va page index
+src/lib/topics.js           the curated teachings & topics
 scripts/build-site.mjs      assembles the static site into dist/
 src/index.html, src/js/     the site (plain ES modules, no framework or bundler)
 data/                       committed normalised data (Bible, liturgy, authors)
@@ -76,9 +80,12 @@ data/                       committed normalised data (Bible, liturgy, authors)
 - **Uneven upstream data.** In the current-calendar data, optional memorials often lack proper readings (the weekday readings are used instead). Christmas, Easter and similar days use the USCCB principal Mass, with alternate Masses from the Liturgical Calendar API where it has them.
 - **Esther additions.** These use the Vulgate placement (chapters 10–16) for both the Douay and the canonical numbering.
 - **Next phases:**
-  1. Feedback round on the preview UI (today's readings, Bible reader, commentary panel, passage search).
-  2. Topic and teaching search: a Catechism paragraph index and themes, likely using Cloudflare D1 full-text search.
+  1. Feedback round on the preview.
+  2. More teachings, better ranking and more sources (later saints, papal documents).
   3. Cloudflare Pages deployment.
+
+### How search works
+`scripts/build-search.mjs` builds a static inverted index (`dist/data/search/`): 97k de-duplicated excerpts, about 41k words, split into small files by the first two letters. The browser downloads only the files it needs. Rare words count for more than common ones, and short, focused passages rank above long texts that only mention the words in passing. Teaching pages are defined in `src/lib/topics.js`: each has a summary, Catechism ranges, Scripture passages, and search groups that decide which writings appear.
 
 ## Attribution
 Verse mapping data © STEPBible.org, CC BY 4.0. Commentary compilation by HistoricalChristianFaith.org. Liturgical data from the Liturgical Calendar API (Apache-2.0), the Catholic Readings API (MIT) and Missalemeum (MIT).

@@ -20,12 +20,13 @@ for (const f of fs.readdirSync(DIST)) {
 }
 fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
 for (const f of fs.readdirSync(path.join(DIST, 'data'))) {
-  if (f !== 'commentary') fs.rmSync(path.join(DIST, 'data', f), { recursive: true, force: true });
+  if (f !== 'commentary' && f !== 'search') fs.rmSync(path.join(DIST, 'data', f), { recursive: true, force: true });
 }
 
 fs.cpSync(SRC, DIST, { recursive: true });
 fs.cpSync(path.join(DATA, 'bibles', 'dra'), path.join(DIST, 'data', 'bibles', 'dra'), { recursive: true });
 fs.copyFileSync(path.join(DATA, 'authors.json'), path.join(DIST, 'data', 'authors.json'));
+fs.copyFileSync(path.join(DATA, 'catechism.json'), path.join(DIST, 'data', 'catechism.json'));
 
 const range = {};
 for (const form of ['of', 'ef']) {
@@ -50,5 +51,8 @@ writeJSON(path.join(DIST, 'build.json'), { built: new Date().toISOString(), comm
 
 if (!fs.existsSync(path.join(DIST, 'data', 'commentary', 'index.json'))) {
   console.warn('⚠ dist/data/commentary is missing – run `npm run import:commentary` first.');
+}
+if (!fs.existsSync(path.join(DIST, 'data', 'search', 'docs.json'))) {
+  console.warn('⚠ dist/data/search is missing – run `node scripts/build-search.mjs` first.');
 }
 console.log('Site built in dist/', range);

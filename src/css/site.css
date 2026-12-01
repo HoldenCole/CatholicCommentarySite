@@ -202,3 +202,26 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; marg
 .prose { font-size: 1.05rem; }
 .prose h2 { font-size: 1.5rem; margin: 28px 0 8px; }
 .prose li { margin: 4px 0; }
+
+/* ---------- teachings & search ---------- */
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.topic-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); }
+.topic-card:hover { border-color: var(--accent); }
+.topic-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--ink); }
+.topic-card:hover .topic-title { color: var(--accent); }
+.topic-sum { font-size: .88rem; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.topic-lead { font-family: var(--serif); font-size: 1.25rem; line-height: 1.55; color: var(--ink-2); max-width: 760px; margin: 4px 0 8px; }
+.topic-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.topic-side { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow: auto; padding-right: 4px; }
+.topic-side .subhead:first-child { margin-top: 28px; }
+@media (max-width: 900px) { .topic-layout { grid-template-columns: 1fr; } .topic-side { position: static; max-height: none; order: -1; } }
+.ccc-block { margin-bottom: 12px; }
+.ccc-range { font-weight: 600; color: var(--accent); font-size: .92rem; }
+.ccc-list { margin: 4px 0 0; padding-left: 18px; }
+.ccc-list li { margin: 3px 0; font-size: .95rem; }
+.scripture-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.sc-ref { font-family: var(--serif); font-size: 1.12rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+.sc-ref:hover { color: var(--accent); }
+.sc-text { font-family: var(--serif); color: var(--ink-2); font-size: 1rem; line-height: 1.45; margin: 4px 0 8px; }
+.small-btn { padding: 4px 11px; font-size: .84rem; }
+mark { background: var(--select); color: inherit; padding: 0 1px; border-radius: 2px; }

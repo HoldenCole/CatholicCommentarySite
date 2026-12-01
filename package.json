@@ -12,8 +12,10 @@
     "import:liturgy": "node scripts/import-liturgy.mjs",
     "import:all": "npm run import:bibles && npm run import:versification && npm run import:commentary && npm run import:liturgy",
     "check": "node scripts/check-versification.mjs && node scripts/verify-data.mjs",
-    "build": "node scripts/build-site.mjs",
-    "serve": "python3 -m http.server 8080 --directory dist"
+    "build": "node scripts/build-search.mjs && node scripts/build-site.mjs",
+    "serve": "python3 -m http.server 8080 --directory dist",
+    "import:catechism": "node scripts/import-catechism-index.mjs",
+    "build:search": "node scripts/build-search.mjs"
   },
   "dependencies": {
     "smol-toml": "^1.9.1"

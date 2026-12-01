@@ -3,27 +3,27 @@ import { authors, commentaryFor } from './data.js';
 import { esc, paragraphs, store, plural } from './util.js';
 import { formatRange } from '../lib/reference.js';
 
-const KINDS = [
+export const KINDS = [
   ['all', 'All'],
   ['commentary', 'Commentary'],
   ['homily', 'Homilies & sermons'],
   ['letter', 'Letters'],
   ['writing', 'Other writings'],
 ];
-const WHO = [
+export const WHO = [
   ['all', 'Everyone'],
   ['fathers', 'Church Fathers'],
   ['doctors', 'Doctors'],
   ['popes', 'Popes'],
   ['saints', 'Saints'],
 ];
-const DEFAULT_TRADITIONS = new Set(['catholic', 'scripture']);
+export const DEFAULT_TRADITIONS = new Set(['catholic', 'scripture']);
 const TRADITION_LABEL = {
   eastern: 'Eastern, not in communion', heterodox: 'Heterodox', protestant: 'Protestant', jewish: 'Jewish', apocryphal: 'Apocryphal', scripture: 'Scripture',
 };
 const FATHERS_UNTIL = 750; // through St John Damascene
 
-const whoMatch = {
+export const whoMatch = {
   all: () => true,
   fathers: (a) => a.year != null && a.year <= FATHERS_UNTIL && a.tradition === 'catholic',
   doctors: (a) => a.roles.includes('doctor'),
@@ -31,13 +31,13 @@ const whoMatch = {
   saints: (a) => a.roles.includes('saint') || a.roles.includes('blessed'),
 };
 
-function yearLabel(a) {
+export function yearLabel(a) {
   if (a.year == null || a.year >= 9000) return '';
   if (a.year < 0) return `c. ${-a.year} BC`;
   return a.tradition === 'scripture' ? `c. AD ${a.year}` : `fl. ${a.year}`;
 }
 
-function badges(a) {
+export function badges(a) {
   const out = [];
   if (a.roles.includes('pope')) out.push('<span class="badge pope">Pope</span>');
   if (a.roles.includes('doctor')) out.push('<span class="badge doctor">Doctor of the Church</span>');
@@ -49,7 +49,7 @@ function badges(a) {
   return out.join(' ');
 }
 
-const verseLabel = (e) => {
+export const verseLabel = (e) => {
   const [c1, v1] = e.s, [c2, v2] = e.e;
   const f = (c, v) => (v > 1000 ? `${c}:${v - 1000} (Song of the Three)` : `${c}:${v}`);
   if (c1 === c2 && v1 === v2) return f(c1, v1);
