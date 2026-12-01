@@ -85,3 +85,29 @@ export async function passageVerses(r) {
 
 export const liturgyMonth = (form, ym) => getJSON(`liturgy/${form}/${ym}.json`);
 export const liturgyRange = () => getJSON('liturgy/range.json');
+
+/** Compact spans of Catholic-tradition commentary for a chapter: [[id, sC, sV, eC, eV], …] */
+export async function spans(book, ch) {
+  try {
+    const flat = await getJSON(`spans/${book}/${ch}.json`);
+    const out = [];
+    for (let i = 0; i < flat.length; i += 5) out.push(flat.slice(i, i + 5));
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+/** Number of distinct Catholic-tradition commentary entries overlapping the canonical ranges. */
+export async function countFor(ranges) {
+  const ids = new Set();
+  for (const r of ranges) {
+    const last = Math.min(r.end[0], r.start[0] + 30);
+    const lists = await Promise.all(Array.from({ length: last - r.start[0] + 1 }, (_, i) => spans(r.book, r.start[0] + i)));
+    const a = r.start[0] * 10000 + r.start[1], z = r.end[0] * 10000 + r.end[1];
+    for (const list of lists) for (const [id, sc, sv, ec, ev] of list) {
+      if (sc * 10000 + sv <= z && a <= ec * 10000 + ev) ids.add(id);
+    }
+  }
+  return ids.size;
+}

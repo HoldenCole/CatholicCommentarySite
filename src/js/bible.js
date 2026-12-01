@@ -1,10 +1,10 @@
 // Bible reader (Douay-Rheims) with clickable verses.
 import { BOOKS, BOOK_BY_ID } from '../lib/books.js';
 import { toCanonical, vulgPsalmLabel } from '../lib/versification.js';
-import { formatRange } from '../lib/reference.js';
-import { bibleIndex, bibleBook, commentaryChapter, authors, BIBLE_SCHEME } from './data.js';
-import { openPanel } from './commentary.js';
-import { esc } from './util.js';
+import { bibleIndex, bibleBook, spans, BIBLE_SCHEME } from './data.js';
+import { openPanel, panelIsOpen } from './commentary.js';
+import { fmtRanges } from './format.js';
+import { esc, store } from './util.js';
 
 const GROUPS = [
   ['The Pentateuch', ['GEN', 'EXO', 'LEV', 'NUM', 'DEU']],
@@ -25,9 +25,13 @@ export async function renderBible(view, [book, chapter], params) {
 }
 
 function renderBooks(view) {
+  keyNav = null;
+  const last = (store('cc.last') || '').split('/');
+  const cont = BOOK_BY_ID[last[0]] && last[1] ? `<a class="continue" href="#/bible/${last[0]}/${last[1]}"><span class="muted small">Continue reading</span><span class="continue-ref">${esc(chapterName(last[0], +last[1]))} →</span></a>` : '';
   view.innerHTML = `
     <h1 class="page-title">The Holy Bible</h1>
     <p class="hint">Douay-Rheims, Challoner revision. Choose a book, or search a passage above. Douay names are shown under the modern names.</p>
+    ${cont}
     ${GROUPS.map(([title, ids]) => `
       <section class="book-section"><h2>${title}</h2>
         <div class="book-grid">${ids.map((id) => { const b = BOOK_BY_ID[id]; return `<a href="#/bible/${id}">${esc(b.name)}${b.drName ? `<span class="dr">${esc(b.drName)}</span>` : ''}</a>`; }).join('')}</div>
@@ -35,6 +39,7 @@ function renderBooks(view) {
 }
 
 async function renderChapters(view, book) {
+  keyNav = null;
   const b = BOOK_BY_ID[book];
   const idx = await bibleIndex();
   const chapters = idx.books.find((x) => x.id === book)?.chapters || [];
@@ -45,42 +50,66 @@ async function renderChapters(view, book) {
     <div class="chapter-grid">${chapters.map((c) => `<a href="#/bible/${book}/${c}">${c}${book === 'PSA' && vulgPsalmLabel(c) !== String(c) ? `<small>${vulgPsalmLabel(c)}</small>` : ''}</a>`).join('')}</div>`;
 }
 
+let keyNav = null; // current chapter's ←/→ handler
+document.addEventListener('keydown', (e) => {
+  if (!keyNav || panelIsOpen() || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
+  if (!location.hash.startsWith('#/bible/')) return;
+  if (e.key === 'ArrowLeft') keyNav(-1);
+  if (e.key === 'ArrowRight') keyNav(1);
+});
+
 async function renderChapter(view, book, chapter, params) {
   const b = BOOK_BY_ID[book];
-  const [data, idx, A] = await Promise.all([bibleBook(book), bibleIndex(), authors()]);
+  const [data, idx] = await Promise.all([bibleBook(book), bibleIndex()]);
   const verses = data.chapters[chapter];
   if (!verses) { view.innerHTML = '<div class="error">Chapter not found.</div>'; return; }
+  store('cc.last', `${book}/${chapter}`);
   const chapters = idx.books.find((x) => x.id === book).chapters;
+  const order = idx.books.map((x) => x.id);
   const ci = chapters.indexOf(chapter);
-  const prev = chapters[ci - 1], next = chapters[ci + 1];
+  // previous/next chapter, continuing into the neighbouring book
+  const neighbour = (dir) => {
+    if (chapters[ci + dir]) return [book, chapters[ci + dir]];
+    const nb = order[order.indexOf(book) + dir];
+    if (!nb) return null;
+    const nch = idx.books.find((x) => x.id === nb).chapters;
+    return [nb, dir > 0 ? nch[0] : nch[nch.length - 1]];
+  };
+  const prev = neighbour(-1), next = neighbour(1);
+  keyNav = (dir) => { const t = dir < 0 ? prev : next; if (t) location.hash = `#/bible/${t[0]}/${t[1]}`; };
   const nums = Object.keys(verses).map(Number).sort((x, y) => x - y);
   const canon = Object.fromEntries(nums.map((v) => [v, toCanonical(BIBLE_SCHEME, book, chapter, v)]));
+  const navLink = (t, dir) => (t ? `<a class="btn" href="#/bible/${t[0]}/${t[1]}" title="${dir < 0 ? 'Previous' : 'Next'} chapter (${dir < 0 ? '←' : '→'})">${dir < 0 ? '‹ ' : ''}${esc(chapterName(t[0], t[1]))}${dir > 0 ? ' ›' : ''}</a>` : '<span></span>');
 
   view.innerHTML = `
-    <div class="crumbs"><a href="#/bible">Bible</a> › <a href="#/bible/${book}">${esc(b.name)}</a> › ${chapter}</div>
-    <h1 class="page-title">${esc(chapterName(book, chapter))}</h1>
-    <div class="chapter-nav">
-      ${prev ? `<a class="btn" href="#/bible/${book}/${prev}">‹ ${prev}</a>` : '<span></span>'}
-      <span class="hint" style="margin:0;text-align:center">Tap a verse for commentary · <span style="color:var(--accent);font-weight:600">blue</span> numbers have some</span>
-      ${next ? `<a class="btn" href="#/bible/${book}/${next}">${next} ›</a>` : '<span></span>'}
+    <div class="crumbs"><a href="#/bible">Bible</a> › <a href="#/bible/${book}">${esc(b.name)}</a></div>
+    <div class="chapter-head">
+      <h1 class="page-title">${esc(chapterName(book, chapter))}</h1>
+      <div class="jump">
+        <select data-jump-book aria-label="Book">${idx.books.map((x) => `<option value="${x.id}" ${x.id === book ? 'selected' : ''}>${esc(BOOK_BY_ID[x.id].name)}</option>`).join('')}</select>
+        <select data-jump-chapter aria-label="Chapter">${chapters.map((c) => `<option value="${c}" ${c === chapter ? 'selected' : ''}>${book === 'PSA' && vulgPsalmLabel(c) !== String(c) ? `${c} (${vulgPsalmLabel(c)})` : c}</option>`).join('')}</select>
+      </div>
     </div>
+    <p class="hint">Tap a verse to read what the Fathers and saints wrote on it. <span class="has-key">Blue</span> verse numbers have commentary. <span class="desk-only">Shift-click to select several verses · ← → for chapters.</span></p>
     <div class="verses">${nums.map((v) => `<span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${esc(verses[v])}</span> `).join('')}</div>
     <div class="selbar" hidden><div class="inner"><span class="sel-label"></span><button data-open>Commentary</button><button class="x" data-clear aria-label="Clear selection">✕</button></div></div>
-    <div class="chapter-nav" style="margin-top:28px">
-      ${prev ? `<a class="btn" href="#/bible/${book}/${prev}">‹ ${esc(chapterName(book, prev))}</a>` : '<span></span>'}
-      ${next ? `<a class="btn" href="#/bible/${book}/${next}">${esc(chapterName(book, next))} ›</a>` : '<span></span>'}
-    </div>`;
+    <div class="chapter-nav" style="margin-top:32px">${navLink(prev, -1)}${navLink(next, 1)}</div>`;
 
-  // commentary counts per verse (Catholic tradition)
+  view.querySelector('[data-jump-book]').onchange = (e) => { location.hash = `#/bible/${e.target.value}`; };
+  view.querySelector('[data-jump-chapter]').onchange = (e) => { location.hash = `#/bible/${book}/${e.target.value}`; };
+
+  // verses with Catholic-tradition commentary get a blue number
   const canonChapters = [...new Set(Object.values(canon).map(([c]) => c))];
-  Promise.all(canonChapters.map((c) => commentaryChapter(book, c))).then((lists) => {
-    const entries = lists.flat().filter((e) => A[e.a] && ['catholic', 'scripture'].includes(A[e.a].tradition));
+  Promise.all(canonChapters.map((c) => spans(book, c))).then((lists) => {
+    const all = lists.flat();
     for (const v of nums) {
       const [c, cv] = canon[v];
       const k = c * 10000 + cv;
-      const n = entries.filter((e) => e.s[0] * 10000 + e.s[1] <= k && k <= e.e[0] * 10000 + e.e[1]).length;
+      const ids = new Set();
+      for (const [id, sc, sv, ec, ev] of all) if (sc * 10000 + sv <= k && k <= ec * 10000 + ev) ids.add(id);
       const el = view.querySelector(`[data-cc="${v}"]`);
-      if (el && n) { el.classList.add('has'); el.title = `${n} commentaries`; }
+      if (el && ids.size) { el.classList.add('has'); el.title = `${ids.size} commentaries`; }
     }
   });
 
@@ -100,7 +129,7 @@ async function renderChapter(view, book, chapter, params) {
     bar.hidden = !sel;
     if (sel) bar.querySelector('.sel-label').textContent = label();
   }
-  const open = () => openPanel(ranges(), { title: label(), subtitle: `Douay-Rheims · ${ranges().map(formatRange).join('; ')}` });
+  const open = () => openPanel(ranges(), { title: label(), subtitle: book === 'PSA' ? fmtRanges(ranges()) : '' });
 
   view.querySelector('.verses').onclick = (e) => {
     const el = e.target.closest('.verse');

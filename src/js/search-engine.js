@@ -69,22 +69,78 @@ export async function searchGroups(groups) {
   return scores;
 }
 
-/** Free-text query -> { scores, terms, partial } (AND first, then OR fallback). */
+/** Edit distance with transpositions, giving up early once it exceeds `max`. */
+export function editDistance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev2 = null;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (prev2 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+      cur[j] = v;
+      if (v < rowMin) rowMin = v;
+    }
+    if (rowMin > max) return max + 1;
+    prev2 = prev;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+/** Closest indexed word to a misspelt one (same first two letters), preferring common words. */
+async function suggestTerm(word) {
+  const t = normTerm(word);
+  if (!t || t.length < 4) return null;
+  let shard;
+  try { shard = await getJSON(`search/terms/${shardOf(t)}.json`); } catch { return null; }
+  if (shard[t]) return null;
+  const max = t.length >= 7 ? 2 : 1;
+  let best = null;
+  for (const [term, enc] of Object.entries(shard)) {
+    const d = editDistance(t, term, max);
+    if (d > max) continue;
+    const df = enc.split(',').length;
+    // a correction must be a word the writers actually use (not a one-off like "rotary" for "rosary"),
+    // unless the typed word is long and only one letter off
+    if (df < 2 && !(d === 1 && t.length >= 10)) continue;
+    if (!best || d < best.d || (d === best.d && df > best.df)) best = { term, d, df };
+  }
+  return best?.term || null;
+}
+
+const queryTerms = (words) => [...new Set(words.map((w) => {
+  if (w.endsWith('*')) return w;
+  const t = normTerm(w);
+  return t && t.length >= 6 ? `${t}*` : t;
+}).filter(Boolean))];
+
+/**
+ * Free-text query -> { scores, terms, partial, corrected }.
+ * All words must match; misspelt words are corrected; if still nothing, any word may match.
+ */
 export async function searchText(q) {
   const words = q.toLowerCase().split(/[^a-zÀ-ɏ*']+/i).filter(Boolean);
-  const terms = [...new Set(words.map((w) => {
-    if (w.endsWith('*')) return w;
-    const t = normTerm(w);
-    return t && t.length >= 6 ? `${t}*` : t;
-  }).filter(Boolean))];
-  if (!terms.length) return { scores: new Map(), terms, partial: false };
+  let terms = queryTerms(words);
+  if (!terms.length) return { scores: new Map(), terms, partial: false, corrected: null };
   let scores = await searchGroups([terms]);
+  let corrected = null;
+  if (!scores.size) {
+    const fixed = await Promise.all(words.map(async (w) => (await suggestTerm(w)) || w));
+    if (fixed.some((w, i) => w !== words[i])) {
+      const t2 = queryTerms(fixed);
+      const s2 = await searchGroups([t2]);
+      if (s2.size) { terms = t2; scores = s2; corrected = fixed.join(' '); }
+    }
+  }
   let partial = false;
   if (!scores.size && terms.length > 1) {
     scores = await searchGroups(terms.map((t) => [t]));
-    partial = true;
+    partial = scores.size > 0;
   }
-  return { scores, terms, partial };
+  return { scores, terms, partial, corrected };
 }
 
 /** Fetch full entries for document ids (grouped by chapter file). */

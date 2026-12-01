@@ -65,8 +65,22 @@ export async function renderSearch(view, q) {
     view.querySelector('#s-results').innerHTML = '<p class="muted">Enter words to search the writings.</p>';
     return;
   }
-  const { scores, terms, partial } = await searchText(q);
+  const { scores, terms, partial, corrected } = await searchText(q);
   const el = view.querySelector('#s-results');
-  if (partial && scores.size) el.insertAdjacentHTML('beforebegin', '<p class="note">No writing contains all of those words; showing writings that contain some of them.</p>');
-  await renderResults(el, scores, terms, { emptyText: 'No writings contain those words. Try a different word or a shorter search.' });
+  if (corrected) {
+    el.insertAdjacentHTML('beforebegin', `<p class="note">Showing results for <strong>${esc(corrected)}</strong>. No writings contain “${esc(q)}”.</p>`);
+    if (!topics.length) {
+      const more = matchTopics(corrected);
+      if (more.length) view.querySelector('#s-ccc').insertAdjacentHTML('beforebegin', `<h2 class="subhead">Teachings</h2><div class="topic-grid">${more.map(topicCard).join('')}</div>`);
+    }
+  }
+  if (partial) el.insertAdjacentHTML('beforebegin', '<p class="note">No writing contains all of those words, so these contain at least one of them.</p>');
+  const emptyHtml = `<div class="empty-help">
+    <p><strong>No writings contain “${esc(q)}”.</strong></p>
+    <ul>
+      <li>The Fathers and medieval saints wrote long before some later words and devotions (the Rosary, for example, or many modern terms). Try the older words they used: <em>full of grace</em> rather than <em>Hail Mary</em>, <em>the mysteries</em> or <em>the sacrifice</em> for the Mass.</li>
+      <li>Try a single key word, or check the spelling.</li>
+      <li>Browse the <a href="#/topics">Teachings</a>, which gather the right passages for each doctrine.</li>
+    </ul></div>`;
+  await renderResults(el, scores, terms, { emptyHtml });
 }

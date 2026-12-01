@@ -1,7 +1,10 @@
-// Commentary list: filters (kind, who, other traditions) + entries grouped by author.
-import { authors, commentaryFor } from './data.js';
-import { esc, paragraphs, store, plural } from './util.js';
-import { formatRange } from '../lib/reference.js';
+// Commentary list: filters (kind, who, writer, other traditions), sorting, focused excerpts.
+// The slide-over panel is driven by the URL (?c=<reference>) so Back closes it and links can be shared.
+import { authors, commentaryFor, countFor, passageVerses } from './data.js';
+import { esc, store, plural } from './util.js';
+import { fmtRanges, refString } from './format.js';
+import { excerpt, keywordMatcher, viaNote } from './excerpt.js';
+import { parseReference } from '../lib/reference.js';
 
 export const KINDS = [
   ['all', 'All'],
@@ -31,8 +34,10 @@ export const whoMatch = {
   saints: (a) => a.roles.includes('saint') || a.roles.includes('blessed'),
 };
 
+const isPseudo = (a) => /^Pseudo-/.test(a.folder || '');
+
 export function yearLabel(a) {
-  if (a.year == null || a.year >= 9000) return '';
+  if (a.year == null || a.year >= 9000) return isPseudo(a) ? 'date uncertain' : '';
   if (a.year < 0) return `c. ${-a.year} BC`;
   return a.tradition === 'scripture' ? `c. AD ${a.year}` : `fl. ${a.year}`;
 }
@@ -41,11 +46,20 @@ export function badges(a) {
   const out = [];
   if (a.roles.includes('doctor')) out.push('<span class="badge doctor">Doctor of the Church</span>');
   else if (a.roles.includes('pope')) out.push('<span class="badge pope">Pope</span>');
+  else if (isPseudo(a)) out.push(`<span class="badge caution" title="Writings once attributed to ${esc(a.folder.replace(/^Pseudo-/, ''))} but now known to be by an unknown author.">Pseudonymous</span>`);
   else if (a.tradition === 'catholic' && !a.roles.includes('saint') && !a.roles.includes('blessed') && a.year != null && a.year <= FATHERS_UNTIL) out.push('<span class="badge">Early Church writer</span>');
   if (!DEFAULT_TRADITIONS.has(a.tradition) || a.tradition === 'scripture') out.push(`<span class="badge trad">${esc(TRADITION_LABEL[a.tradition] || a.tradition)}</span>`);
   if (a.caution) out.push('<span class="badge caution" title="An orthodox writer some of whose opinions were later censured or are disputed; read with the Church.">Read with care</span>');
   return out.join('');
 }
+
+export const verseLabel = (e) => {
+  const [c1, v1] = e.s, [c2, v2] = e.e;
+  const f = (c, v) => (v > 1000 ? `${c}:${v - 1000} (Song of the Three)` : `${c}:${v}`);
+  if (c1 === c2 && v1 === v2) return f(c1, v1);
+  if (c1 === c2) return `${f(c1, v1)}–${v2 > 1000 ? v2 - 1000 : v2}`;
+  return `${f(c1, v1)}–${f(c2, v2)}`;
+};
 
 /** Filter rows shared by the commentary panel and search results. */
 export function filterRows(state, kindCount, whoCount, hidden) {
@@ -57,56 +71,77 @@ export function filterRows(state, kindCount, whoCount, hidden) {
   </div>`;
 }
 
-export const verseLabel = (e) => {
-  const [c1, v1] = e.s, [c2, v2] = e.e;
-  const f = (c, v) => (v > 1000 ? `${c}:${v - 1000} (Song of the Three)` : `${c}:${v}`);
-  if (c1 === c2 && v1 === v2) return f(c1, v1);
-  if (c1 === c2) return `${f(c1, v1)}–${v2 > 1000 ? v2 - 1000 : v2}`;
-  return `${f(c1, v1)}–${f(c2, v2)}`;
-};
+/** One excerpt: meta line (kind, verse, source, provenance) + focused text with "Read more". */
+export function entryHtml(e, a, idx, ex, { where = null } = {}) {
+  const via = viaNote(e);
+  const kind = a.tradition === 'scripture' ? 'Quoted in Scripture' : e.k;
+  return `<div class="entry">
+    <div class="entry-meta"><span class="kind">${esc(kind)}</span>
+      <span>on ${where || esc(verseLabel(e))}</span>
+      ${e.t ? `<span>${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)} ↗</a>` : esc(e.t)}</span>` : ''}
+      ${via ? `<span class="via">${esc(via)}</span>` : ''}</div>
+    <div class="quote">${ex.html}</div>
+    ${ex.focused ? `<button class="more" data-full="${idx}">Read the full passage (${Math.round(e.q.split(/\s+/).length / 10) * 10} words)</button>` : ''}
+  </div>`;
+}
+
+export function authorHead(a) {
+  return `<div class="author-head"><span class="author-name">${a.wiki ? `<a href="${esc(a.wiki)}" target="_blank" rel="noopener">${esc(a.name)}</a>` : esc(a.name)}</span>
+    <span class="author-year">${esc(yearLabel(a))}</span>${badges(a)}</div>`;
+}
 
 /**
  * Render commentary for `ranges` into `el`.
- * opts: { title, subtitle, onClose (shows close button), inline }
+ * opts: { title, subtitle, onClose (shows close button), inline, showText }
  */
 export async function renderCommentary(el, ranges, opts = {}) {
   el.innerHTML = '<div class="loading">Gathering commentary…</div>';
-  const [A, entries] = await Promise.all([authors(), commentaryFor(ranges)]);
+  const [A, entries, verses] = await Promise.all([authors(), commentaryFor(ranges), Promise.all(ranges.map(passageVerses))]);
+  const verseTexts = verses.flat().map((v) => v.text);
+  const match = keywordMatcher(verseTexts);
+  const refs = ranges.flatMap((r) => (r.start[0] === r.end[0] && r.end[1] - r.start[1] < 12 ? Array.from({ length: r.end[1] - r.start[1] + 1 }, (_, i) => `${r.start[0]}:${r.start[1] + i}`) : [`${r.start[0]}:${r.start[1]}`]));
   const state = {
     kind: 'all',
     who: 'all',
+    writer: 'all',
+    sort: store('cc.sort') === 'focus' ? 'focus' : 'date',
     others: store('cc.others') === '1',
-    expandedAuthors: 25,
+    limit: 25,
   };
-  const title = opts.title || ranges.map(formatRange).join('; ');
+  const title = opts.title || fmtRanges(ranges);
+  let shownEntries = [];
 
   function visible() {
-    return entries.filter((e) => {
-      const a = A[e.a];
-      if (!a) return false;
-      if (!state.others && !DEFAULT_TRADITIONS.has(a.tradition)) return false;
-      return true;
-    });
+    return entries.filter((e) => A[e.a] && (state.others || DEFAULT_TRADITIONS.has(A[e.a].tradition)));
   }
 
   function draw() {
     const base = visible();
     const byWho = base.filter((e) => whoMatch[state.who](A[e.a]));
-    const shown = byWho.filter((e) => state.kind === 'all' || e.k === state.kind);
+    const byKind = byWho.filter((e) => state.kind === 'all' || e.k === state.kind);
+    const shown = byKind.filter((e) => state.writer === 'all' || e.a === state.writer);
     const kindCount = (k) => byWho.filter((e) => k === 'all' || e.k === k).length;
     const whoCount = (w) => base.filter((e) => whoMatch[w](A[e.a])).length;
     const hiddenOthers = entries.length - base.length;
 
-    // group by author
-    const groups = new Map();
-    for (const e of shown) {
-      if (!groups.has(e.a)) groups.set(e.a, []);
-      groups.get(e.a).push(e);
-    }
-    // Fathers & saints in chronological order; Scripture cross-references (a NT book quoting the passage) last
+    // writers available under the current Type/From filters
+    const writers = new Map();
+    for (const e of byKind) writers.set(e.a, (writers.get(e.a) || 0) + 1);
+    const writerOpts = [...writers].sort(([x], [y]) => (A[x].year ?? 9999) - (A[y].year ?? 9999) || A[x].name.localeCompare(A[y].name));
+    if (state.writer !== 'all' && !writers.has(state.writer)) state.writer = 'all';
+
     const rank = (a) => (a.tradition === 'scripture' ? 1 : 0);
-    const ordered = [...groups.entries()].sort(([x], [y]) => rank(A[x]) - rank(A[y]) || (A[x].year ?? 9999) - (A[y].year ?? 9999) || A[x].name.localeCompare(A[y].name));
-    const limited = ordered.slice(0, state.expandedAuthors);
+    const byDate = (x, y) => rank(A[x.a]) - rank(A[y.a]) || (A[x.a].year ?? 9999) - (A[y.a].year ?? 9999) || A[x.a].name.localeCompare(A[y.a].name) || x.s[0] - y.s[0] || x.s[1] - y.s[1];
+    const width = (e) => (e.e[0] - e.s[0]) * 200 + (e.e[1] - e.s[1]);
+    const ordered = [...shown].sort(state.sort === 'focus' ? (x, y) => width(x) - width(y) || x.q.length - y.q.length || byDate(x, y) : byDate);
+    shownEntries = ordered.slice(0, state.limit);
+
+    // group consecutive entries by author (chronological view groups; focused view rarely repeats)
+    const blocks = [];
+    for (const e of shownEntries) {
+      const last = blocks[blocks.length - 1];
+      if (last && last.a === e.a) last.list.push(e); else blocks.push({ a: e.a, list: [e] });
+    }
 
     el.innerHTML = `
       <div class="comm-head">
@@ -117,83 +152,107 @@ export async function renderCommentary(el, ranges, opts = {}) {
           </div>
           ${opts.onClose ? '<button class="btn icon ghost" data-close aria-label="Close commentary">✕</button>' : ''}
         </div>
+        ${opts.showText && verseTexts.length ? `<div class="panel-text clamped" data-text>${esc(verseTexts.join(' '))}</div>` : ''}
         ${filterRows(state, kindCount, whoCount, hiddenOthers)}
+        <div class="sort-row">
+          <label>Writer <select data-writer><option value="all">All writers (${writers.size})</option>${writerOpts.map(([id, n]) => `<option value="${esc(id)}" ${state.writer === id ? 'selected' : ''}>${esc(A[id].name)} (${n})</option>`).join('')}</select></label>
+          <label>Order <select data-sort><option value="date" ${state.sort === 'date' ? 'selected' : ''}>Oldest first</option><option value="focus" ${state.sort === 'focus' ? 'selected' : ''}>Most focused on this verse</option></select></label>
+        </div>
       </div>
       <div class="comm-body">
-        ${limited.length ? limited.map(([id, list]) => authorBlock(A[id], list)).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : 'No commentary has been collected for this passage yet.'}</p>`}
-        ${ordered.length > limited.length ? `<p><button class="btn" data-more-authors>Show ${ordered.length - limited.length} more authors</button></p>` : ''}
+        ${blocks.length ? blocks.map((b) => `<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs }))).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : 'No commentary has been collected for this passage yet.'}</p>`}
+        ${ordered.length > shownEntries.length ? `<p><button class="btn" data-more-entries>Show ${Math.min(50, ordered.length - shownEntries.length)} more (${ordered.length - shownEntries.length} remaining)</button></p>` : ''}
       </div>`;
   }
 
-  function authorBlock(a, list) {
-    list.sort((x, y) => x.s[0] - y.s[0] || x.s[1] - y.s[1]);
-    return `<section class="author">
-      <div class="author-head"><span class="author-name">${a.wiki ? `<a href="${esc(a.wiki)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(a.name)}</a>` : esc(a.name)}</span>
-        <span class="author-year">${esc(yearLabel(a))}</span> ${badges(a)}</div>
-      ${list.map((e) => entryBlock(e)).join('')}
-    </section>`;
-  }
-
-  function entryBlock(e) {
-    const long = e.q.length > 900;
-    const kind = A[e.a]?.tradition === 'scripture' ? 'Quoted in Scripture' : e.k;
-    return `<div class="entry">
-      <div class="entry-meta"><span class="kind">${esc(kind)}</span>
-        <span>on ${esc(verseLabel(e))}</span>
-        ${e.t ? `<span>${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)} ↗</a>` : esc(e.t)}</span>` : ''}</div>
-      <div class="quote ${long ? 'clamped' : ''}">${paragraphs(e.q)}</div>
-      ${long ? '<button class="more" data-more>Read more</button>' : ''}
-    </div>`;
-  }
-
   el.onclick = (ev) => {
-    const t = ev.target.closest('button, input');
+    const t = ev.target.closest('button, input, [data-text]');
     if (!t) return;
-    if (t.dataset.kind) { state.kind = t.dataset.kind; draw(); }
-    else if (t.dataset.who) { state.who = t.dataset.who; draw(); }
+    if (t.dataset.kind) { state.kind = t.dataset.kind; state.limit = 25; draw(); }
+    else if (t.dataset.who) { state.who = t.dataset.who; state.limit = 25; draw(); }
     else if (t.hasAttribute('data-others')) { state.others = t.checked; store('cc.others', t.checked ? '1' : '0'); draw(); }
-    else if (t.hasAttribute('data-more-authors')) { state.expandedAuthors += 50; draw(); }
-    else if (t.hasAttribute('data-more')) {
-      const q = t.previousElementSibling;
-      const clamped = q.classList.toggle('clamped');
-      t.textContent = clamped ? 'Read more' : 'Show less';
+    else if (t.hasAttribute('data-more-entries')) { state.limit += 50; draw(); }
+    else if (t.hasAttribute('data-text')) t.classList.toggle('clamped');
+    else if (t.dataset.full != null) {
+      const e = shownEntries[+t.dataset.full];
+      t.previousElementSibling.innerHTML = excerpt(e.q, { match }).full?.() ?? t.previousElementSibling.innerHTML;
+      t.remove();
     } else if (t.hasAttribute('data-close')) opts.onClose?.();
+  };
+  el.onchange = (ev) => {
+    const t = ev.target;
+    if (t.matches('[data-writer]')) { state.writer = t.value; state.limit = 25; draw(); }
+    if (t.matches('[data-sort]')) { state.sort = t.value; store('cc.sort', t.value); draw(); }
   };
   draw();
 }
 
-/** Count Catholic-tradition commentary entries for ranges (for buttons). */
-export async function commentaryCount(ranges) {
-  const [A, entries] = await Promise.all([authors(), commentaryFor(ranges)]);
-  return entries.filter((e) => A[e.a] && DEFAULT_TRADITIONS.has(A[e.a].tradition)).length;
-}
+/** Count Catholic-tradition commentary entries for ranges (for buttons) – uses lightweight spans. */
+export const commentaryCount = (ranges) => countFor(ranges);
 
-// ---- slide-over panel ----
+// ---- slide-over panel, driven by the ?c= parameter in the URL ----
 const panel = () => document.getElementById('panel');
 const scrim = () => document.getElementById('scrim');
+let openRef = null;
+let pushedByUs = false;
+const pendingOpts = new Map();
 let lastFocus = null;
 
+/** Hash with a query parameter set (or removed when value is null). */
+function hashWith(key, value) {
+  const raw = location.hash.replace(/^#\/?/, '') || 'today';
+  const [path, query = ''] = raw.split('?');
+  const params = new URLSearchParams(query);
+  if (value == null) params.delete(key); else params.set(key, value);
+  const q = params.toString();
+  return `#/${path}${q ? `?${q}` : ''}`;
+}
+
+/** Open the commentary panel for ranges (adds ?c=… to the URL; Back closes it). */
 export function openPanel(ranges, opts = {}) {
+  const ref = refString(ranges);
+  pendingOpts.set(ref, opts);
   lastFocus = document.activeElement;
+  if (openRef === ref) return;
+  pushedByUs = true;
+  location.hash = hashWith('c', ref);
+}
+
+export function closePanel() {
+  if (!openRef) return;
+  if (pushedByUs) { pushedByUs = false; history.back(); }
+  else { history.replaceState(null, '', hashWith('c', null)); syncPanel(null); }
+}
+
+/** Called by the router on every navigation with the current ?c= value. */
+export function syncPanel(ref) {
   const p = panel();
+  if (!ref) {
+    if (!openRef) return;
+    openRef = null;
+    pushedByUs = false;
+    p.classList.remove('open');
+    p.setAttribute('aria-hidden', 'true');
+    scrim().hidden = true;
+    document.body.style.overflow = '';
+    lastFocus?.focus?.({ preventScroll: true });
+    return;
+  }
+  if (ref === openRef) return;
+  const ranges = parseReference(ref);
+  if (!ranges.length) return;
+  openRef = ref;
   p.classList.add('open');
   p.setAttribute('aria-hidden', 'false');
   scrim().hidden = false;
   document.body.style.overflow = 'hidden';
   const inner = document.getElementById('panel-inner');
   inner.scrollTop = 0;
-  renderCommentary(inner, ranges, { ...opts, onClose: closePanel }).then(() => inner.querySelector('[data-close]')?.focus());
+  const opts = pendingOpts.get(ref) || {};
+  renderCommentary(inner, ranges, { showText: true, ...opts, onClose: closePanel }).then(() => inner.focus({ preventScroll: true }));
 }
 
-export function closePanel() {
-  const p = panel();
-  if (!p.classList.contains('open')) return;
-  p.classList.remove('open');
-  p.setAttribute('aria-hidden', 'true');
-  scrim().hidden = true;
-  document.body.style.overflow = '';
-  lastFocus?.focus?.();
-}
+export const panelIsOpen = () => !!openRef;
 
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openRef) closePanel(); });
 document.addEventListener('click', (e) => { if (e.target.id === 'scrim') closePanel(); });

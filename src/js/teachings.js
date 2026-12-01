@@ -1,6 +1,7 @@
 // Teachings & topics: index page and individual topic pages.
 import { TOPICS, TOPIC_BY_ID, TOPIC_CATEGORIES } from '../lib/topics.js';
-import { parseReference, formatRange } from '../lib/reference.js';
+import { parseReference } from '../lib/reference.js';
+import { fmtRanges } from './format.js';
 import { getJSON, passageVerses } from './data.js';
 import { openPanel, commentaryCount } from './commentary.js';
 import { searchGroups } from './search-engine.js';
@@ -75,18 +76,18 @@ export async function renderTopic(view, id) {
       if (snippet.length > 220) snippet = `${snippet.slice(0, 220).replace(/\s+\S*$/, '')}…`;
       const card = document.createElement('div');
       card.className = 'scripture-card';
-      card.innerHTML = `<a class="sc-ref" href="#/passage/${encodeURIComponent(ref)}">${esc(ranges.map(formatRange).join('; '))}</a>
+      card.innerHTML = `<a class="sc-ref" href="#/passage/${encodeURIComponent(ref)}?ps=modern">${esc(fmtRanges(ranges))}</a>
         <div class="sc-text">${esc(snippet)}</div>
         <button class="comm-btn small-btn" data-comm>Commentary <span class="count">…</span></button>`;
-      card.querySelector('[data-comm]').onclick = () => openPanel(ranges, { title: ranges.map(formatRange).join('; '), subtitle: t.title });
-      commentaryCount(ranges).then((n) => { card.querySelector('.count').textContent = `(${n})`; });
+      card.querySelector('[data-comm]').onclick = () => openPanel(ranges, { title: fmtRanges(ranges), subtitle: t.title });
+      commentaryCount(ranges).then((n) => { card.querySelector('.count').textContent = n; });
       box.append(card);
     }
   })();
 
   // Writings
   const scores = await searchGroups(t.queries);
-  await renderResults(view.querySelector('#t-results'), scores, t.queries.flat(), { emptyText: 'No writings found for this teaching yet.' });
+  await renderResults(view.querySelector('#t-results'), scores, t.queries.flat(), { emptyHtml: '<p class="empty">No writings found for this teaching yet.</p>' });
 }
 
 export const tidy = (s) => s.replace(/^(Article|Paragraph|Chapter|Section) [\w]+\.?\s*/i, '').replace(/\s+/g, ' ').trim().replace(/^[A-Z\s"'\-,]+$/, (m) => m.toLowerCase().replace(/(^|\s|")\w/g, (x) => x.toUpperCase()));

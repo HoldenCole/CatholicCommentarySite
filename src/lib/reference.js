@@ -19,9 +19,11 @@ const BOOK_RE = /^\s*(?:cf\.?\s*)?((?:[1-4]|i{1,3}|iv)?\s*[a-z][a-z .,]*?)\s*(\d
  * Parse a reference string. Options:
  *   scheme: 'english' (default) | 'hebrew' | 'vulgate' – numbering used by the input
  *   book:   default book id when the string starts with a chapter (continuations)
+ *   psalmScheme: numbering used for Psalms only (e.g. 'vulgate' for Douay users), overrides scheme
  * Returns an array of ranges in canonical (english) numbering, or [] if unparseable.
  */
-export function parseReference(input, { scheme = 'english', book = null } = {}) {
+export function parseReference(input, { scheme = 'english', book = null, psalmScheme = null } = {}) {
+  const schemeFor = (b) => (b === 'PSA' && psalmScheme ? psalmScheme : scheme);
   const out = [];
   let curBook = book;
   let curCh = null;
@@ -46,7 +48,7 @@ export function parseReference(input, { scheme = 'english', book = null } = {}) 
       curCh = ONE_CHAPTER.has(found) && !/^\s*\d+:/.test(bm[2] || '') ? 1 : null;
       part = bm[2] || '';
       if (!part) {
-        out.push(range(scheme, curBook, 1, 1, WHOLE, WHOLE));
+        out.push(range(schemeFor(curBook), curBook, 1, 1, WHOLE, WHOLE));
         continue;
       }
     } else if (bm && /[a-z]/i.test(bm[1])) {
@@ -60,33 +62,33 @@ export function parseReference(input, { scheme = 'english', book = null } = {}) 
       let m;
       // one-chapter book written as "Jude 17:20-25" (sic) -> verses 17, 20-25
       if (ONE_CHAPTER.has(curBook) && (m = p.match(/^(\d+):(\d+)(?:-(\d+))?$/)) && +m[1] > 1) {
-        out.push(range(scheme, curBook, 1, +m[1], 1, +m[1]));
-        out.push(range(scheme, curBook, 1, +m[2], 1, m[3] ? +m[3] : +m[2]));
+        out.push(range(schemeFor(curBook), curBook, 1, +m[1], 1, +m[1]));
+        out.push(range(schemeFor(curBook), curBook, 1, +m[2], 1, m[3] ? +m[3] : +m[2]));
         curCh = 1;
         continue;
       }
       // c:v-c:v-v  ("Jonah 1:1-2:1-2" = 1:1 through 2:2)
       if ((m = p.match(/^(\d+):(\d+)-(\d+):(\d+)-(\d+)$/))) {
         curCh = +m[3];
-        out.push(range(scheme, curBook, +m[1], +m[2], +m[3], +m[5]));
+        out.push(range(schemeFor(curBook), curBook, +m[1], +m[2], +m[3], +m[5]));
       } else if (curCh != null && (m = p.match(/^(\d+)-(\d+):(\d+)$/))) {
         // v-c:v continuing the current chapter ("Numbers 13:1-2, 25-14:1")
-        out.push(range(scheme, curBook, curCh, +m[1], +m[2], +m[3]));
+        out.push(range(schemeFor(curBook), curBook, curCh, +m[1], +m[2], +m[3]));
         curCh = +m[2];
       } else if ((m = p.match(/^(\d+):(\d+)-(\d+):(\d+)$/))) {
         // c:v-c:v
         curCh = +m[3];
-        out.push(range(scheme, curBook, +m[1], +m[2], +m[3], +m[4]));
+        out.push(range(schemeFor(curBook), curBook, +m[1], +m[2], +m[3], +m[4]));
       } else if ((m = p.match(/^(\d+):(\d+)(?:-(\d+))?$/))) {
         curCh = +m[1];
-        out.push(range(scheme, curBook, curCh, +m[2], curCh, m[3] ? +m[3] : +m[2]));
+        out.push(range(schemeFor(curBook), curBook, curCh, +m[2], curCh, m[3] ? +m[3] : +m[2]));
       } else if ((m = p.match(/^(\d+)(?:-(\d+))?$/))) {
         if (curCh == null) {
           // chapter or chapter range: "John 3", "Psalms 1-2"
           const c2 = m[2] ? +m[2] : +m[1];
-          out.push(range(scheme, curBook, +m[1], 1, c2, WHOLE));
+          out.push(range(schemeFor(curBook), curBook, +m[1], 1, c2, WHOLE));
         } else {
-          out.push(range(scheme, curBook, curCh, +m[1], curCh, m[2] ? +m[2] : +m[1]));
+          out.push(range(schemeFor(curBook), curBook, curCh, +m[1], curCh, m[2] ? +m[2] : +m[1]));
         }
       }
     }

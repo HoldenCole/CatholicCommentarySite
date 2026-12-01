@@ -293,3 +293,28 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .prose { font-size: 1rem; line-height: 1.65; }
 .prose h2 { font-size: 1.4rem; margin: 32px 0 10px; }
 .prose li { margin: 6px 0; }
+
+/* ---------- study refinements ---------- */
+.settings-hint { font-size: .78rem; color: var(--ink-3); margin: 6px 2px 0; line-height: 1.4; }
+.settings { width: 320px; }
+.panel-text { font-family: var(--serif); font-size: 1rem; line-height: 1.6; color: var(--ink-2); margin-top: 12px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; max-height: 40vh; overflow: auto; }
+.panel-text.clamped { max-height: calc(1.6em * 3 + 10px); padding-bottom: 0; overflow: hidden; position: relative; border-bottom-width: 1px; }
+.panel-text.clamped { -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); }
+.panel-inner:focus { outline: none; }
+@media (hover: none) { .desk-only { display: none; } }
+.sort-row { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 10px; font-size: .84rem; color: var(--ink-3); }
+.sort-row label { display: inline-flex; align-items: center; gap: 8px; }
+.sort-row select, .jump select { font: inherit; font-size: .86rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; max-width: 230px; }
+.entry-meta .via { font-style: italic; }
+.quote.clamped { -webkit-line-clamp: unset; display: block; }
+.continue { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; margin: 4px 0 8px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; text-decoration: none; color: var(--ink); max-width: 420px; }
+.continue:hover { border-color: var(--accent); color: var(--ink); }
+.continue-ref { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
+.chapter-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.chapter-head .page-title { margin: 0; }
+.jump { display: flex; gap: 6px; }
+.has-key { color: var(--accent); font-weight: 600; }
+.hide-counts .has-key { color: inherit; font-weight: inherit; }
+.empty-help { color: var(--ink-2); padding: 8px 0; }
+.empty-help ul { padding-left: 20px; }
+.empty-help li { margin: 6px 0; }

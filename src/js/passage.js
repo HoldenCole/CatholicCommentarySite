@@ -1,13 +1,17 @@
 // Passage search result: Douay text + full commentary side by side.
-import { parseReference, formatRange } from '../lib/reference.js';
+import { parseReference } from '../lib/reference.js';
+import { BOOK_BY_ID } from '../lib/books.js';
+import { fromCanonical } from '../lib/versification.js';
 import { passageVerses } from './data.js';
 import { renderCommentary } from './commentary.js';
 import { verseHtml } from './today.js';
-import { esc } from './util.js';
-import { BOOK_BY_ID } from '../lib/books.js';
+import { fmtRanges, psalmMode } from './format.js';
+import { esc, store } from './util.js';
 
-export async function renderPassage(view, refText) {
-  const ranges = parseReference(refText);
+export async function renderPassage(view, refText, params = new URLSearchParams()) {
+  // ?ps=douay|modern overrides the reader's Psalm-numbering preference for this one search
+  const mode = params.get('ps') || psalmMode();
+  const ranges = parseReference(refText, { psalmScheme: mode === 'douay' ? 'vulgate' : null });
   if (!ranges.length) {
     view.innerHTML = `<h1 class="page-title">Search</h1>
       <div class="error">“${esc(refText)}” isn’t a passage I recognise. Try something like <a href="#/passage/Romans%208:3-6">Romans 8:3-6</a>, <a href="#/passage/John%206:51-58">John 6:51-58</a> or <a href="#/passage/Psalm%2023">Psalm 23</a>.</div>
@@ -15,10 +19,23 @@ export async function renderPassage(view, refText) {
     return;
   }
   view.classList.add('wide');
-  const title = ranges.map(formatRange).join('; ');
+  const title = fmtRanges(ranges);
+  const psalm = ranges.find((r) => r.book === 'PSA');
+  let psalmNote = '';
+  if (psalm) {
+    const other = mode === 'douay' ? 'modern' : 'douay';
+    const typed = refText.match(/(\d+)/)?.[1];
+    const [dc] = fromCanonical('vulgate', 'PSA', psalm.start[0], psalm.start[1]);
+    const differs = dc !== psalm.start[0];
+    psalmNote = differs ? `<p class="note">${mode === 'douay'
+      ? `Psalm numbers are read in the <strong>Douay</strong> numbering, so this is Psalm ${psalm.start[0]} in modern Bibles.`
+      : `Psalm numbers are read in the <strong>modern</strong> numbering used by most Bibles, so this is Psalm ${dc} in the Douay-Rheims.`}
+      ${typed ? `<a href="#/passage/${encodeURIComponent(refText)}?ps=${other}">Show ${other === 'douay' ? 'Douay' : 'modern'} Psalm ${esc(typed)} instead</a> · ` : ''}<button class="more" data-psalms="${other}">Always use ${other === 'douay' ? 'Douay' : 'modern'} numbering</button></p>` : '';
+  }
   view.innerHTML = `
     <div class="crumbs"><a href="#/bible">Bible</a> › Passage</div>
     <h1 class="page-title">${esc(title)}</h1>
+    ${psalmNote}
     <div class="passage-layout">
       <div class="scripture-col">
         <div class="reading">
@@ -26,15 +43,18 @@ export async function renderPassage(view, refText) {
           <div class="scripture" id="ptext"><div class="loading">Loading…</div></div>
           <div class="reading-foot" id="plinks"></div>
         </div>
-        ${ranges.some((r) => r.book === 'PSA') ? '<p class="note">Psalms are searched by their modern (Hebrew) number; the Douay number is shown in the text.</p>' : ''}
       </div>
       <div class="inline-comm" id="pcomm"></div>
     </div>`;
+  view.querySelector('[data-psalms]')?.addEventListener('click', (e) => {
+    store('cc.psalms', e.target.dataset.psalms);
+    location.hash = `#/passage/${encodeURIComponent(refText)}`;
+  });
   const parts = await Promise.all(ranges.map(passageVerses));
   view.querySelector('#ptext').innerHTML = parts.map((vs, i) => verseHtml(vs, ranges[i].book)).join('');
   const first = parts.flat()[0];
   if (first) {
-    view.querySelector('#plinks').innerHTML = `<a class="btn" href="#/bible/${ranges[0].book}/${first.c}?v=${first.v}">Open ${esc(BOOK_BY_ID[ranges[0].book].name)} ${first.c} in the reader</a>`;
+    view.querySelector('#plinks').innerHTML = `<a class="btn" href="#/bible/${ranges[0].book}/${first.c}?v=${first.v}">Read ${esc(BOOK_BY_ID[ranges[0].book].name)} ${first.c} in context</a>`;
   }
   renderCommentary(view.querySelector('#pcomm'), ranges, { title: 'Commentary & homilies', inline: true });
 }

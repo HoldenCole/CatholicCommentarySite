@@ -2,14 +2,25 @@
 import { liturgyMonth, liturgyRange, passageVerses } from './data.js';
 import { openPanel, commentaryCount } from './commentary.js';
 import { esc, store, isoDate, addDays, longDate } from './util.js';
-import { formatRange } from '../lib/reference.js';
+import { fmtRanges, refString } from './format.js';
 import { vulgPsalmLabel } from '../lib/versification.js';
 
-const OF_LABELS = {
-  first_reading: 'First Reading', responsorial_psalm: 'Responsorial Psalm', second_reading: 'Second Reading',
-  gospel_acclamation: 'Gospel Acclamation', gospel: 'Gospel',
-};
-const OF_ORDER = Object.keys(OF_LABELS);
+const ORDINAL = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth'];
+const NUM = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 };
+/** Label and liturgical order for a reading key (first_reading, responsorial_psalm_3, epistle, palm_gospel …). */
+function readingInfo(k) {
+  let m;
+  if (k === 'palm_gospel') return ['Gospel at the Procession with Palms', 0];
+  if ((m = k.match(/^(\w+)_reading$/)) && NUM[m[1]]) return [`${ORDINAL[NUM[m[1]]]} Reading`, NUM[m[1]] * 2 - 1];
+  if (k === 'responsorial_psalm') return ['Responsorial Psalm', 2];
+  if ((m = k.match(/^responsorial_psalm_(\d+)$/))) return ['Responsorial Psalm', +m[1] * 2];
+  if (k === 'epistle') return ['Epistle', 40];
+  if (k === 'responsorial_psalm_epistle') return ['Responsorial Psalm', 41];
+  if (k === 'gospel_acclamation') return ['Gospel Acclamation', 90];
+  if (k === 'gospel') return ['Gospel', 99];
+  return [k.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase()), 50];
+}
+const orderedKeys = (r) => Object.keys(r).sort((a, b) => readingInfo(a)[1] - readingInfo(b)[1]);
 const GRADES = ['Weekday', 'Commemoration', 'Optional Memorial', 'Memorial', 'Feast', 'Feast of the Lord', 'Solemnity', 'Solemnity'];
 const OF_COLORS = { purple: 'var(--lc-purple)', violet: 'var(--lc-purple)', white: 'var(--lc-white)', red: 'var(--lc-red)', green: 'var(--lc-green)', rose: 'var(--lc-rose)', pink: 'var(--lc-rose)', black: 'var(--lc-black)', gold: 'var(--lc-gold)' };
 const EF_COLORS = { v: 'purple', w: 'white', r: 'red', g: 'green', b: 'black', p: 'rose' };
@@ -92,7 +103,7 @@ async function renderOF(el, date, d) {
 
   const box = el.querySelector('#readings');
   if (d.readings) {
-    for (const k of OF_ORDER) if (d.readings[k]) box.append(await readingCard(OF_LABELS[k], d.readings[k]));
+    for (const k of orderedKeys(d.readings)) box.append(await readingCard(readingInfo(k)[0], d.readings[k]));
   }
   if (proper.length) {
     const wrap = el.querySelector('#proper');
@@ -105,7 +116,7 @@ async function renderOF(el, date, d) {
         det.addEventListener('toggle', async () => {
           if (!det.open || det.dataset.loaded) return;
           det.dataset.loaded = '1';
-          for (const k of OF_ORDER) if (m.readings[k]) det.append(await readingCard(OF_LABELS[k], m.readings[k]));
+          for (const k of orderedKeys(m.readings)) det.append(await readingCard(readingInfo(k)[0], m.readings[k]));
         });
         wrap.append(det);
       }
@@ -124,11 +135,11 @@ async function readingCard(label, citation) {
   async function draw() {
     const a = citation.alternatives[alt];
     const verses = (await Promise.all(a.ranges.map(passageVerses))).flat();
-    const cite = a.ranges.map(formatRange).join('; ');
+    const cite = fmtRanges(a.ranges);
     card.innerHTML = `
       <div class="reading-head">
         <div><div class="reading-label">${esc(label)}</div>
-        <div class="reading-cite"><a href="#/passage/${encodeURIComponent(a.text)}" title="Open passage">${esc(a.text)}</a></div></div>
+        <div class="reading-cite"><a href="#/passage/${encodeURIComponent(refString(a.ranges))}?ps=modern" title="Study this passage">${esc(a.text)}</a></div></div>
         <button class="comm-btn" data-comm>Commentary <span class="count">…</span></button>
       </div>
       ${citation.alternatives.length > 1 ? `<div class="alt-cite">or ${citation.alternatives.map((x, i) => i === alt ? '' : `<button class="more" data-alt="${i}">${esc(x.text)}</button>`).filter(Boolean).join(', ')}</div>` : ''}
@@ -180,7 +191,7 @@ async function renderEF(el, date, masses, sel = 0) {
     card.className = `proper ${isScripture ? 'major' : ''}`;
     card.innerHTML = `
       <div class="reading-head"><div><div class="reading-label">${esc(s.label)}</div>
-        ${s.citation ? `<div class="reading-cite" style="${isScripture ? '' : 'font-size:1.05rem'}"><a href="#/passage/${encodeURIComponent(s.citation.alternatives[0].ranges.map(formatRange).join('; '))}">${esc(s.citation.text)}</a></div>` : ''}</div>
+        ${s.citation ? `<div class="reading-cite" style="${isScripture ? '' : 'font-size:1.05rem'}"><a href="#/passage/${encodeURIComponent(refString(s.citation.alternatives[0].ranges))}?ps=modern">${esc(s.citation.text)}</a></div>` : ''}</div>
         ${s.citation ? '<button class="comm-btn" data-comm>Commentary <span class="count">…</span></button>' : ''}</div>
       <div class="proper-cols">
         <div class="proper-text en">${efText(s.en)}</div>
@@ -188,7 +199,7 @@ async function renderEF(el, date, masses, sel = 0) {
       </div>`;
     if (s.citation) {
       const ranges = s.citation.alternatives[0].ranges;
-      card.querySelector('[data-comm]').onclick = () => openPanel(ranges, { title: ranges.map(formatRange).join('; '), subtitle: s.label });
+      card.querySelector('[data-comm]').onclick = () => openPanel(ranges, { title: fmtRanges(ranges), subtitle: s.label });
       commentaryCount(ranges).then((n) => { card.querySelector('.count').textContent = n ? n : '—'; });
     }
     box.append(card);

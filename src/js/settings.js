@@ -20,9 +20,12 @@ function draw() {
   const theme = store('cc.theme') || 'auto';
   const scale = store('cc.scale') || '1';
   const counts = store('cc.counts') !== '0';
+  const psalms = store('cc.psalms') === 'douay' ? 'douay' : 'modern';
   pop.innerHTML = `
     <div class="row"><h3>Theme</h3><div class="opt-group">${THEMES.map(([k, l]) => `<button data-theme="${k}" aria-pressed="${theme === k}"><span class="theme-swatch" style="background:${SWATCH[k]}"></span>${l}</button>`).join('')}</div></div>
     <div class="row"><h3>Text size</h3><div class="opt-group">${SIZES.map(([k, l, fs]) => `<button data-scale="${k}" aria-pressed="${scale === k}" style="font-size:${fs}" aria-label="Text size ${k}">${l}</button>`).join('')}</div></div>
+    <div class="row"><h3>Psalm numbers</h3><div class="opt-group">${[['modern', 'Modern (Ps 23)'], ['douay', 'Douay (Ps 22)']].map(([k, l]) => `<button data-psalms="${k}" aria-pressed="${psalms === k}">${l}</button>`).join('')}</div>
+      <p class="settings-hint">How Psalm numbers you type are read. The Douay-Rheims and the 1962 Missal follow the Latin numbering.</p></div>
     <div class="row"><label class="toggle"><input type="checkbox" data-counts ${counts ? 'checked' : ''}> Highlight verse numbers that have commentary</label></div>`;
 }
 
@@ -32,6 +35,7 @@ pop.addEventListener('click', (e) => {
   if (b.dataset.theme) store('cc.theme', b.dataset.theme);
   if (b.dataset.scale) store('cc.scale', b.dataset.scale);
   if (b.hasAttribute('data-counts')) store('cc.counts', b.checked ? '1' : '0');
+  if (b.dataset.psalms) store('cc.psalms', b.dataset.psalms);
   apply();
   draw();
 });

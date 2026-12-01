@@ -123,11 +123,31 @@ async function importOF(year) {
     });
   }
   const out = {};
-  let noDaily = 0;
+  let noDaily = 0, vigil = 0, acclamations = 0;
+  const normCite = (c) => (c?.text || '').replace(/[^0-9a-z:,-]/gi, '').toLowerCase();
   for (const [date, list] of Object.entries(days)) {
     list.sort((a, b) => b.grade - a.grade);
     if (!daily[date]) noDaily++;
-    out[date] = { readings: daily[date]?.readings ?? null, usccb: daily[date]?.usccb, celebrations: list };
+    let readings = daily[date]?.readings ?? null;
+    // The daily list carries only four readings; when the day's principal celebration has a single
+    // Mass with a fuller set in the calendar data (the Easter Vigil), use that instead.
+    const main = list[0];
+    if (main && !main.vigil && main.masses.length === 1 && main.masses[0].label === '' && Object.keys(main.masses[0].readings).length > Object.keys(readings || {}).length + 2) {
+      readings = main.masses[0].readings;
+      main.masses = [];
+      vigil++;
+      if (process.env.DEBUG) console.log("  using calendar Mass for", date, main.key);
+    }
+    // Borrow the Gospel acclamation from the calendar data when it describes the same Mass.
+    if (readings && !readings.gospel_acclamation) {
+      for (const c of list) for (const m of c.masses) {
+        if (m.readings.gospel_acclamation && normCite(m.readings.gospel) === normCite(readings.gospel)) {
+          readings = { ...readings, gospel_acclamation: m.readings.gospel_acclamation };
+        }
+      }
+      if (readings.gospel_acclamation) acclamations++;
+    }
+    out[date] = { readings, usccb: daily[date]?.usccb, celebrations: list };
   }
   writeJSON(path.join(DATA, 'liturgy', 'of', `${year}.json`), {
     form: 'ordinary', calendar: 'USA', year,
@@ -135,7 +155,7 @@ async function importOF(year) {
     note: 'readings = the day\'s principal Mass (USCCB); celebrations[].masses = proper/alternative Masses where known',
     generated: new Date().toISOString().slice(0, 10), days: out,
   });
-  console.log(`OF ${year}: ${Object.keys(out).length} days, ${noDaily} days without daily readings, ${missing} celebrations without proper Masses`);
+  console.log(`OF ${year}: ${Object.keys(out).length} days, ${noDaily} days without daily readings, ${vigil} full-vigil days, ${acclamations} with Gospel acclamation`);
 }
 
 // ---------------------------------------------------------------- 1962 Missal

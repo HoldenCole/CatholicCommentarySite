@@ -5,6 +5,7 @@
 //   docs.json        – per document: [authorIndex, kindIndex, book, chapter, wordCount] + author list
 //   terms/<xx>.json  – inverted index shard: { term: "delta-encoded base36 doc ids" }
 // and each commentary entry gains `i` (its document id) so results can be located.
+// Also: dist/data/spans/<BOOK>/<ch>.json – compact verse spans for commentary counts.
 //
 // Identical quotes by the same author (filed under several verses) become one document.
 import fs from 'node:fs';
@@ -18,7 +19,11 @@ const OUT = path.join(ROOT, 'dist', 'data', 'search');
 const KINDS = ['commentary', 'homily', 'letter', 'writing'];
 const MAX_DF = 0.4; // ignore terms in more than 40% of documents (too common to narrow a search)
 
-const authors = readJSON(path.join(DATA, 'authors.json')).authors.map((a) => a.id);
+const authorList = readJSON(path.join(DATA, 'authors.json')).authors;
+const authors = authorList.map((a) => a.id);
+const DEFAULT_TRADITION = new Set(authorList.filter((a) => ['catholic', 'scripture'].includes(a.tradition)).map((a) => a.id));
+const SPANS = path.join(ROOT, 'dist', 'data', 'spans');
+fs.rmSync(SPANS, { recursive: true, force: true });
 const authorIdx = Object.fromEntries(authors.map((a, i) => [a, i]));
 const index = readJSON(path.join(COMM, 'index.json')).chapters;
 
@@ -46,6 +51,11 @@ for (const b of BOOKS) {
       e.i = id;
     }
     writeJSON(file, data);
+    // Lightweight verse spans of Catholic-tradition entries ([id, sC, sV, eC, eV] …) so pages can
+    // show commentary counts without downloading the full chapter of commentary.
+    const spans = [];
+    for (const e of data.entries) if (DEFAULT_TRADITION.has(e.a)) spans.push(e.i, e.s[0], e.s[1], e.e[0], e.e[1]);
+    writeJSON(path.join(SPANS, b.id, `${ch}.json`), spans);
   }
 }
 

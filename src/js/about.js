@@ -20,7 +20,9 @@ export function renderAbout(view) {
     <ul>
       <li>Commentary is shown from the Catholic tradition by default. Writers outside it (Eastern non-Catholic, Protestant, heterodox) can be included with the checkbox in the commentary panel.</li>
       <li>“Read with care” marks orthodox writers some of whose opinions were later censured or are disputed (e.g. Origen, Tertullian).</li>
-      <li>The Douay-Rheims numbers the Psalms after the Latin Vulgate (Psalm 22 = Psalm 23 in modern Bibles). The site converts between the numbering systems automatically.</li>
+      <li>The Douay-Rheims numbers the Psalms after the Latin Vulgate (Psalm 22 = Psalm 23 in modern Bibles). The site converts between the numbering systems automatically; choose how the Psalm numbers you type are read under <strong>Aa</strong> (reading settings).</li>
+      <li>Long writings open on the sentences most relevant to the verse; “Read the full passage” shows the whole text. Excerpts that reach us through another writer are marked (e.g. “via the Catena Aurea of St. Thomas Aquinas”, “preserved by St. Irenaeus”).</li>
+      <li>Every commentary view has its own link — copy the address to share it, and use Back to close it.</li>
       <li>Readings currently cover 2026–2027.</li>
     </ul>
     <h2>Sources</h2>
