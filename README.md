@@ -8,7 +8,7 @@ The preview rebuilds automatically on every push to `main` (see `.github/workflo
 
 ## Planned features
 1. **Bible reader.** Click any verse, or search a passage such as `Romans 8:3-6`, to see commentary and homilies on it.
-2. **Teachings and topics.** There are 52 curated teaching pages, such as the Eucharist, Purgatory and the Papacy. Each one has a summary, Catechism paragraphs linked to vatican.va, the key passages of Scripture with their commentary, and a ranked list of writings from the Fathers and saints. Full-text search covers all of the commentary for any other word or theme, and `CCC 1030` looks up a Catechism paragraph.
+2. **Teachings and topics.** There are 76 curated teaching pages, arranged as the Catechism is: I. the Profession of Faith, II. the Sacraments, III. Life in Christ (including the Ten Commandments), IV. Christian Prayer. Each one has a summary and the key passages of Scripture with their commentary. It also has the Catechism paragraphs (linked to vatican.va), the relevant questions of the *Summa Theologica*, and related teachings. Its ranked list of writings favours commentary on the key passages and spreads the writers out. The index has a finder and links to each part. Every Catechism range and *Summa* question in `src/lib/topics.js` has been checked against the Catechism index and the *Summa* contents. Full-text search covers all of the commentary for any other word or theme, and `CCC 1030` looks up a Catechism paragraph.
 3. **Today's Mass readings.** Both the current calendar and the 1962 Missal (as used by the FSSP), with the same commentary links.
 
 Hosting: a static site on **Cloudflare Pages**. Pages Functions and D1 may be added later for full-text search.

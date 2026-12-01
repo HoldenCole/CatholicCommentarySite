@@ -29,7 +29,7 @@ async function renderView(parts, params) {
       case 'today': await renderToday(view, params); document.title = 'Glossa · Today’s Mass'; break;
       case 'bible': await renderBible(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Bible'} · Glossa`; break;
       case 'passage': await renderPassage(view, parts.slice(1).join('/'), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Passage'} · Glossa`; break;
-      case 'topics': renderTopics(view); document.title = 'Teachings · Glossa'; break;
+      case 'topics': renderTopics(view, params); document.title = 'Teachings · Glossa'; break;
       case 'topic': await renderTopic(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Teaching'} · Glossa`; break;
       case 'search': await renderSearch(view, params.get('q') || ''); document.title = 'Search · Glossa'; break;
       case 'authors': await renderAuthors(view, params); document.title = 'Writers · Glossa'; break;

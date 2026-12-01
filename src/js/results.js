@@ -24,8 +24,20 @@ export function termMatcher(terms) {
   };
 }
 
+/** Reorder so that no writer has more than `per` places in any run of `window` results (keeps relative order). */
+export function diversify(order, authorOf, per = 2, window = 10) {
+  const out = [], waiting = [...order];
+  while (waiting.length) {
+    const recent = out.slice(-window + 1).map(authorOf);
+    const i = waiting.findIndex((id) => recent.filter((a) => a === authorOf(id)).length < per);
+    out.push(...waiting.splice(i < 0 ? 0 : i, 1));
+  }
+  return out;
+}
+
 /**
  * scores: Map(docId -> score); terms: words to highlight.
+ * opts.boost: Map(docId -> multiplier); opts.diversify: spread writers out near the top
  * opts: { emptyHtml }
  */
 export async function renderResults(el, scores, terms = [], opts = {}) {
@@ -41,10 +53,14 @@ export async function renderResults(el, scores, terms = [], opts = {}) {
   let entries = [];
   let token = 0;
 
-  const ranked = (list) => list
-    .map((id) => [id, scores.get(id) * AUTH_BONUS(authorOf(id))])
-    .sort((x, y) => y[1] - x[1] || (authorOf(x[0]).year ?? 9999) - (authorOf(y[0]).year ?? 9999))
-    .map(([id]) => id);
+  const ranked = (list) => {
+    const order = list
+      .map((id) => [id, scores.get(id) * AUTH_BONUS(authorOf(id)) * (opts.boost?.get(id) || 1)])
+      .sort((x, y) => y[1] - x[1] || (authorOf(x[0]).year ?? 9999) - (authorOf(y[0]).year ?? 9999))
+      .map(([id]) => id);
+    // only the top of the list needs spreading out (and this keeps long lists fast)
+    return opts.diversify ? [...diversify(order.slice(0, 300), (id) => meta.docs[id * STRIDE]), ...order.slice(300)] : order;
+  };
 
   async function draw() {
     const my = ++token;

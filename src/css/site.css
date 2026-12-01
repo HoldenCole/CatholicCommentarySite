@@ -383,6 +383,29 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .note-card .study-tools { margin-top: 4px; }
 
 /* print: just the reading and the commentary */
+/* Teachings */
+.part-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.part-nav .n { margin: 0 4px 0 0; font-family: var(--serif); font-weight: 600; color: var(--gold); }
+.part-section { margin-top: 34px; scroll-margin-top: 80px; }
+.part-title { font-size: 1.55rem; margin: 0 0 2px; }
+.part-num { display: block; font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+.section-label { font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 10px; }
+.topic-sum { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.topic-meta { font-size: .76rem; color: var(--ink-3); margin-top: auto; padding-top: 4px; }
+.topic-nav { margin: 4px 0 8px; flex-wrap: wrap; }
+.topic-layout .subhead[id], .topic-side .subhead[id] { scroll-margin-top: 80px; }
+.scripture-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.scripture-grid .scripture-card { margin: 0; display: flex; flex-direction: column; }
+.scripture-grid .sc-text { flex: 1; }
+.scripture-grid .comm-btn { align-self: flex-start; }
+.topic-areas { grid-template-areas: "scripture side" "writings side"; grid-template-rows: auto 1fr; }
+.area-scripture { grid-area: scripture; } .area-writings { grid-area: writings; } .area-side { grid-area: side; }
+@media (max-width: 920px) { .topic-areas { grid-template-areas: "scripture" "side" "writings"; } .topic-areas .topic-side { order: 0; } }
+.related-list { margin: 0; padding: 0; list-style: none; }
+.related-list li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.related-list li:last-child { border-bottom: 0; }
+.related-list a { text-decoration: none; }
+
 /* Writers */
 .writer-tools { margin: 14px 0 6px; }
 .writer-search { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; max-width: 520px; }
