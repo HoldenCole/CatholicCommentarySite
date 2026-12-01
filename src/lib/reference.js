@@ -22,7 +22,7 @@ const BOOK_RE = /^\s*(?:cf\.?\s*)?((?:[1-4]|i{1,3}|iv)?\s*[a-z][a-z .,]*?)\s*(\d
  *   psalmScheme: numbering used for Psalms only (e.g. 'vulgate' for Douay users), overrides scheme
  * Returns an array of ranges in canonical (english) numbering, or [] if unparseable.
  */
-export function parseReference(input, { scheme = 'english', book = null, psalmScheme = null } = {}) {
+export function parseReference(input, { scheme = 'english', book = null, psalmScheme = null, douayNames = false } = {}) {
   const schemeFor = (b) => (b === 'PSA' && psalmScheme ? psalmScheme : scheme);
   const out = [];
   let curBook = book;
@@ -42,7 +42,7 @@ export function parseReference(input, { scheme = 'english', book = null, psalmSc
   for (let part of s.split(/\s*;\s*/)) {
     if (!part) continue;
     const bm = part.match(BOOK_RE);
-    const found = bm && /[a-z]/i.test(bm[1]) && findBook(bm[1].replace(/[,\s]+$/, ''), { douay: scheme === 'vulgate' });
+    const found = bm && /[a-z]/i.test(bm[1]) && findBook(bm[1].replace(/[,\s]+$/, ''), { douay: douayNames || scheme === 'vulgate' });
     if (found) {
       curBook = found;
       curCh = ONE_CHAPTER.has(found) && !/^\s*\d+:/.test(bm[2] || '') ? 1 : null;

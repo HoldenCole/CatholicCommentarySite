@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseReference } from '../src/lib/reference.js';
+import { findBook } from '../src/lib/books.js';
 import { CACHE, DATA, fetchRetry, readJSON, writeJSON, sleep } from './lib/util.mjs';
 
 // chapters that exist in each book (Douay; Psalms 1-150 either way) – rejects "(col. 696)" etc.
@@ -70,6 +71,32 @@ function shortTitle(t) {
     .split(/:\s/)[0].replace(/^["“'‘]+|["”'’]+$/g, '').trim();
 }
 
+const ROMAN = { i: 1, v: 5, x: 10, l: 50, c: 100 };
+function romanToInt(r) {
+  let n = 0;
+  const t = r.toLowerCase();
+  for (let i = 0; i < t.length; i++) {
+    const a = ROMAN[t[i]], b = ROMAN[t[i + 1]] || 0;
+    n += a < b ? -a : a;
+  }
+  return n;
+}
+
+/**
+ * Older documents cite "Matth. IX, 37-38", "Ps. xviii. 5", "I Kings xvi, 7" (Douay names before 1960).
+ * Rewrite such references as "Matth. 9:37-38" so the reference parser can read them.
+ */
+function modernizeRefs(text, douay) {
+  text = text.replace(/\b((?:[1-4]|I{1,3})\s*)?([A-Z][a-z]{1,10})\.?\s+(\d{1,3})\.(\d{1,3})\b/g, (m, num, name, c, v) => (findBook(`${num ? `${num.trim()} ` : ''}${name}`, { douay }) ? `${num || ''}${name}. ${c}:${v}` : m));
+  return text.replace(/\b((?:[1-4]|I{1,3}|IV)\s*)?([A-Z][a-z]{1,10})\.?\s+([ivxlc]{1,8}|[IVXLC]{1,8})\s*[,.:]\s*(\d{1,3})/g, (m, num, name, roman, verse) => {
+    const book = `${num ? `${num.trim()} ` : ''}${name}`;
+    if (!findBook(book, { douay })) return m;
+    const ch = romanToInt(roman);
+    if (!ch || ch > 150) return m;
+    return `${book} ${ch}:${verse}`;
+  });
+}
+
 const citations = [];
 const docs = [];
 for (const pope of POPES) {
@@ -82,17 +109,19 @@ for (const pope of POPES) {
       let html;
       try { html = await get(url); } catch { continue; }
       const meta = docMeta(html, url);
-      const opts = { psalmScheme: pope.vulgatePsalms ? 'vulgate' : null };
-      const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => textOf(m[1])).filter(Boolean)
-        .flatMap((p) => p.split(/\s(?=\d{1,3}\.\s+(?:cf\.?\s*)?(?:[1-4I]{1,3}\s*)?[A-Z][a-z]{1,12}\.?\s+\d+\s*[:,.])/i)); // notes run together
+      const opts = { psalmScheme: pope.vulgatePsalms ? 'vulgate' : null, douayNames: !!pope.vulgatePsalms };
+      const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => modernizeRefs(textOf(m[1]), !!pope.vulgatePsalms)).filter(Boolean)
+        .flatMap((p) => p.split(/\s(?=(?:\d{1,3}\.|\(\d{1,3}[a-z]?\))\s+(?:cf\.?\s*)?(?:[1-4I]{1,3}\s*)?[A-Z][a-z]{1,12}\.?\s+\d+\s*[:,.])/i)); // notes run together: "15. Acts 20:28" / "(2) Matt. 28.20" 
       // footnotes that are Scripture references (the last occurrence of each number wins)
       const notes = {};
       const isNote = new Set();
       paras.forEach((p, i) => {
-        const m = p.match(/^(\d{1,3})\.\s+(.{3,260})$/);
-        if (!m || !NOTE_REF.test(m[2])) return;
-        const ranges = parseReference(m[2].replace(/^(cf\.?|see)\s*/i, '').replace(/\.\s*$/, ''), opts);
-        if (plausible(ranges)) { notes[+m[1]] = ranges; isNote.add(i); }
+        const m = p.match(/^(?:(\d{1,3})\.|\((\d{1,3})\))\s+(.{3,260})$/);
+        const num = +(m?.[1] || m?.[2]);
+        const body = m?.[3];
+        if (!m || !NOTE_REF.test(body)) return;
+        const ranges = parseReference(body.replace(/^(cf\.?|see)\s*/i, '').replace(/\.\s*$/, ''), opts);
+        if (plausible(ranges)) { notes[num] = ranges; isNote.add(i); }
       });
       let section = null;
       let n = 0;
@@ -110,7 +139,7 @@ for (const pope of POPES) {
         const num = para.match(/^(\d{1,3})\.\s/);
         if (num) section = +num[1];
         // footnote markers "(15)" pointing at Scripture notes
-        for (const fm of para.matchAll(/\((\d{1,3})\)/g)) if (notes[+fm[1]]) cite(para, fm.index + fm[0].length, notes[+fm[1]]);
+        for (const fm of para.matchAll(/\((\d{1,3})\)|\[(\d{1,3})\]/g)) { const k = +(fm[1] || fm[2]); if (notes[k]) cite(para, fm.index + fm[0].length, notes[k]); }
         for (const pm of para.matchAll(/\(([^()]{3,160})\)/g)) {
           const inner = pm[1].replace(/^\s*(cf\.?|see|compare)\s*/i, '').trim();
           if (!/[a-z]/i.test(inner) || !/\d+\s*[:,.]\s*\d+|\b\d+\b/.test(inner)) continue;
