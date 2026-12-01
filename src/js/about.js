@@ -15,6 +15,7 @@ export function renderAbout(view) {
       <li><strong>Prepare for Sunday</strong>: next Sunday’s readings with the best homilies and commentaries on each.</li>
       <li><strong>Bible</strong>: the Douay-Rheims, with the Latin Vulgate alongside if you like. Tap any verse for commentary, related passages and Haydock’s notes.</li>
       <li><strong>Teachings</strong>: 52 doctrines, each with the Catechism, the key Scripture and what the Fathers, saints and Popes wrote.</li>
+      <li><strong>Summa Theologica</strong>: the whole <a href="#/summa">Summa</a> of St. Thomas Aquinas to read, and every verse it cites shown in that verse’s commentary.</li>
       <li><strong>Writers</strong>: every Father, Doctor, Pope, saint and commentator, with everything of theirs in Bible order.</li>
       <li><strong>Search</strong>: a passage (<a href="#/passage/Romans%208:3-6">Romans 8:3-6</a>), a teaching, any word or theme (<a href="#/search?q=real%20presence">real presence</a>), or a Catechism paragraph (<a href="#/search?q=CCC%201030">CCC 1030</a>).</li>
       <li><strong>My Study</strong> (☆): save excerpts, bookmark passages, keep notes, copy with citations, print. Saved in your browser; export to keep a copy.</li>
@@ -35,6 +36,7 @@ export function renderAbout(view) {
       <li>Fathers and medieval commentary: <a href="https://github.com/HistoricalChristianFaith/commentaries-database">Historical Christian Faith commentaries database</a></li>
       <li>Haydock’s Catholic Bible Commentary (1859), Challoner’s notes, saints’ quotations and profiles, Roman Martyrology, cross-references: <a href="https://github.com/faustogq/seventy-three">Seventy-Three</a> (texts public domain; profiles CC BY 4.0)</li>
       <li>Cross-references: <a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a> (CC BY 4.0)</li>
+      <li>St. Thomas Aquinas, <em>Summa Theologica</em>, tr. Fathers of the English Dominican Province (1920): <a href="https://www.gutenberg.org/">Project Gutenberg</a>, public domain</li>
       <li>Matins homilies (Roman Breviary): <a href="https://github.com/DivinumOfficium/divinum-officium">Divinum Officium</a> (MIT)</li>
       <li>Papal documents: Scripture citations indexed from <a href="https://www.vatican.va/">vatican.va</a> (short excerpts; full texts © Libreria Editrice Vaticana)</li>
       <li>Current calendar: <a href="https://litcal.johnromanodorazio.com/">Liturgical Calendar API</a>; daily citations: <a href="https://github.com/cpbjr/catholic-readings-api">Catholic Readings API</a> (USCCB, 2026–27) and Seventy-Three (2028–30), then computed from those years and the <a href="https://github.com/jayarathina/Tamil-Catholic-Lectionary">Tamil Catholic Lectionary</a> (public domain), which also gives the Gospel acclamations</li>

@@ -14,6 +14,7 @@ export const KINDS = [
   ['homily', 'Homilies'],
   ['letter', 'Letters'],
   ['papal', 'Papal teaching'],
+  ['summa', 'Summa'],
   ['writing', 'Other'],
 ];
 export const WHO = [
@@ -86,7 +87,7 @@ export function filterRows(state, kindCount, whoCount, hidden, { who = true } = 
 /** One excerpt: meta line (kind, verse, source, provenance) + focused text with "Read more". */
 export function entryHtml(e, a, idx, ex, { where = null, book = null } = {}) {
   const via = viaNote(e);
-  const kind = a.tradition === 'scripture' ? 'Quoted in Scripture' : e.k === 'papal' ? 'Papal teaching' : e.k;
+  const kind = a.tradition === 'scripture' ? 'Quoted in Scripture' : e.k === 'papal' ? 'Papal teaching' : e.k === 'summa' ? 'Summa Theologica' : e.k;
   const key = e.i != null ? String(e.i) : `${e.a}:${e.s}:${e.q.length}`;
   const b = book || e.book;
   const ref = b ? refString([{ book: b, start: e.s, end: e.e[0] === e.s[0] && e.e[1] > 900 ? e.s : e.e }]) : '';
@@ -94,7 +95,7 @@ export function entryHtml(e, a, idx, ex, { where = null, book = null } = {}) {
   return `<div class="entry" data-url="${esc(e.u || '')}" data-ref="${esc(ref)}">
     <div class="entry-meta">${e.b ? '<span class="brev-tag">Roman Breviary · Matins</span>' : ''}<span class="kind">${esc(kind)}</span>
       <span>on ${where || esc(verseLabel(e))}</span>
-      ${e.t ? `<span>${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)} ↗</a>` : esc(e.t)}</span>` : ''}
+      ${e.t ? `<span>${e.u ? (e.u.startsWith('#') ? `<a href="${esc(e.u)}">${esc(e.t)}</a>` : `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)} ↗</a>`) : esc(e.t)}</span>` : ''}
       ${via ? `<span class="via">${esc(via)}</span>` : ''}</div>
     <div class="quote">${ex.html}</div>
     ${ex.focused ? `<button class="more" data-full="${idx}">Read the full passage (${Math.round(e.q.split(/\s+/).length / 10) * 10} words)</button>` : ''}

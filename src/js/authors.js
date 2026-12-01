@@ -47,7 +47,7 @@ export async function renderAuthor(view, id) {
   view.innerHTML = `
     <div class="crumbs"><a href="#/authors">Writers</a></div>
     <h1 class="page-title">${esc(a.name)}</h1>
-    <div class="author-intro">${esc(yearLabel(a))}${badges(a)}${a.wiki ? ` <a href="${esc(a.wiki)}" target="_blank" rel="noopener" class="small">About ${esc(a.folder || a.name)} ↗</a>` : ''}</div>
+    <div class="author-intro">${esc(yearLabel(a))}${badges(a)}${a.wiki ? ` <a href="${esc(a.wiki)}" target="_blank" rel="noopener" class="small">About ${esc(a.folder || a.name)} ↗</a>` : ''}${a.id === 'thomas-aquinas' ? ' · <a href="#/summa" class="small">Read the <em>Summa Theologica</em></a>' : ''}</div>
     ${!DEFAULT_TRADITIONS.has(a.tradition) ? '<p class="note">This writer is outside the Catholic tradition and is shown for reference.</p>' : ''}
     <p class="hint">${scores.size.toLocaleString()} passages on Scripture, in the order of the Bible.</p>
     <div id="a-results"></div>`;

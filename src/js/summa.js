@@ -1,0 +1,85 @@
+// St. Thomas Aquinas, Summa Theologica: contents (#/summa) and one question with its articles (#/summa/I-II/3?a=2).
+import { getJSON } from './data.js';
+import { esc } from './util.js';
+import { refString, fmtRanges } from './format.js';
+import { mapCitations } from '../lib/summa-refs.js';
+
+const index = () => getJSON('summa/index.json');
+const question = (part, q) => getJSON(`summa/${part}/${q}.json`);
+const PART_NAME = { I: 'I', 'I-II': 'I-II', 'II-II': 'II-II', III: 'III' };
+
+const LABELS = [
+  [/^(Objection|Obj\.)\s*(\d+)\s*:\s*/, (m) => `Objection ${m[2]}`],
+  [/^On the contrary,?\s*/, () => 'On the contrary'],
+  [/^I answer that,?\s*/, () => 'I answer that'],
+  [/^Reply (?:to )?Obj(?:ection|\.)?s?\s*([\d, and]+?)\s*:\s*/, (m) => `Reply to Objection ${m[1].trim()}`],
+];
+const CLASS = { o: 'obj', s: 'sc', r: 'resp', a: 'reply' };
+
+/** Escaped paragraph text, with Scripture citations linked to their passage and footnotes set apart */
+function prose(text) {
+  const parts = [];
+  const html = mapCitations(text, (m, ranges) => {
+    parts.push(`<a class="scrip" href="#/passage/${encodeURIComponent(refString(ranges))}" title="${esc(fmtRanges(ranges))}">${esc(m)}</a>`);
+    return `\u0000${parts.length - 1}\u0000`;
+  });
+  return esc(html)
+    .replace(/\[\*([^\]]*)\]/g, '<span class="fn">[$1]</span>')
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => parts[+i])
+    .split(/\n\n/).join('</p><p>');
+}
+
+function paragraph(p) {
+  let text = p.t, label = '';
+  for (const [re, fn] of LABELS) {
+    const m = text.match(re);
+    if (m) { label = fn(m); text = text.slice(m[0].length); break; }
+  }
+  return `<div class="st-para ${CLASS[p.k[0]] || ''}">${label ? `<span class="st-label">${esc(label)}.</span> ` : ''}<p>${prose(text)}</p></div>`;
+}
+
+export async function renderSumma(view, args, params) {
+  const ix = await index();
+  if (!args[0]) return renderContents(view, ix);
+  const part = ix.parts.find((p) => p.id === args[0]);
+  const qn = +args[1];
+  if (!part || !qn) { view.innerHTML = '<div class="error">Unknown part of the Summa. <a href="#/summa">See the contents</a>.</div>'; return; }
+  let Q;
+  try { Q = await question(part.id, qn); } catch { view.innerHTML = `<div class="error">Question not found. <a href="#/summa">See the contents</a>.</div>`; return; }
+  const all = part.treatises.flatMap((t) => t.questions.map((q) => q[0]));
+  const i = all.indexOf(qn);
+  const nav = (n, label) => (n ? `<a class="btn" href="#/summa/${part.id}/${n}">${label}</a>` : '<span></span>');
+  view.innerHTML = `<div class="summa-page">
+    <div class="crumbs"><a href="#/summa">Summa Theologica</a> › ${esc(part.title)} › ${esc(Q.treatise || '')}</div>
+    <h1 class="page-title">${esc(Q.title)}</h1>
+    <p class="muted">St. Thomas Aquinas · <em>Summa Theologica</em> ${PART_NAME[part.id]}, question ${qn} · ${Q.articles.length} article${Q.articles.length === 1 ? '' : 's'}</p>
+    ${Q.intro.length ? `<div class="st-intro">${Q.intro.map((t) => `<p>${prose(t)}</p>`).join('')}</div>` : ''}
+    ${Q.articles.length > 1 ? `<ol class="st-toc">${Q.articles.map((a) => `<li><a href="#/summa/${part.id}/${qn}?a=${a.a}" data-art="${a.a}">${esc(a.title)}</a></li>`).join('')}</ol>` : ''}
+    ${Q.articles.map((a) => `<section class="st-article" id="art-${a.a}">
+      <h2><span class="st-num">Article ${a.a}</span> ${esc(a.title)}</h2>
+      ${a.paras.map(paragraph).join('')}
+    </section>`).join('')}
+    <div class="chapter-nav">${nav(all[i - 1], '‹ Question ' + all[i - 1])}${nav(all[i + 1], 'Question ' + all[i + 1] + ' ›')}</div>
+    <p class="note">Translated by the Fathers of the English Dominican Province (2nd ed., 1920), public domain, from Project Gutenberg. Scripture references follow the Douay numbering; tap one to read the passage with its commentary.</p>
+  </div>`;
+  const a = +params.get('a');
+  if (a) {
+    const el = view.querySelector(`#art-${a}`);
+    if (el) { el.classList.add('target'); requestAnimationFrame(() => el.scrollIntoView({ block: 'start' })); }
+  }
+}
+
+function renderContents(view, ix) {
+  view.innerHTML = `<div class="summa-page">
+    <h1 class="page-title">Summa Theologica</h1>
+    <p class="hint">St. Thomas Aquinas (1225–1274), Doctor of the Church. The whole of theology in ${ix.parts.reduce((n, p) => n + p.treatises.reduce((m, t) => m + t.questions.length, 0), 0)} questions: each article states the objections, the authority “on the contrary”, St. Thomas’s answer and his reply to each objection. Every verse he cites also appears in that verse’s commentary.</p>
+    ${ix.parts.map((p) => `<section class="st-part">
+      <h2 class="subhead">${esc(p.title)} <span class="muted">· ${esc(p.latin)}</span></h2>
+      ${p.treatises.map((t) => `<details class="st-treatise"${p.id === 'I' && t === p.treatises[0] ? ' open' : ''}>
+        <summary>${esc(t.title)} <span class="muted small">q. ${t.questions[0][0]}–${t.questions[t.questions.length - 1][0]}</span></summary>
+        <ol class="st-qs">${t.questions.map(([n, title, arts]) => `<li value="${n}"><a href="#/summa/${p.id}/${n}">${esc(title)}</a> <span class="muted small">${arts} art.</span></li>`).join('')}</ol>
+      </details>`).join('')}
+    </section>`).join('')}
+    <p class="note">${esc(ix.source)}.</p>
+  </div>`;
+}

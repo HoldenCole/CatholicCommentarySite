@@ -188,6 +188,53 @@ let papal = 0;
   }
 }
 
+// 3e. St. Thomas Aquinas, Summa Theologica: every article citing the verse (scripts/import-summa.mjs).
+//     A verse cited in an objection comes with St. Thomas's reply to that objection, and vice versa.
+let summa = 0;
+{
+  const file = path.join(DATA, 'summa', 'citations.json');
+  const AQ = 'thomas-aquinas';
+  if (fs.existsSync(file) && authors[AQ]) {
+    const qcache = new Map();
+    const question = (part, q) => {
+      const k = `${part}/${q}`;
+      if (!qcache.has(k)) qcache.set(k, readJSON(path.join(DATA, 'summa', part, `${q}.json`)));
+      return qcache.get(k);
+    };
+    const LABEL = { sc: 'On the contrary', r: 'I answer that' };
+    const seen = new Set();
+    for (const [[book, start, end], part, qn, an, kind, pi] of readJSON(file).citations) {
+      const Q = question(part, qn);
+      const art = Q.articles.find((x) => x.a === an);
+      if (!art) continue;
+      const n = kind.slice(1);
+      const pair = kind[0] === 'o' || kind[0] === 'a';
+      const key = `${book}${start}${end}|${part}.${qn}.${an}|${pair ? 'p' + n : kind}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      let q;
+      if (pair) {
+        const obj = art.paras.find((p) => p.k === 'o' + n);
+        const rep = art.paras.find((p) => p.k === 'a' + n);
+        q = [obj?.t, rep?.t].filter(Boolean).join('\n\n') || art.paras[pi].t;
+      } else q = art.paras[pi].t;
+      const e = {
+        a: AQ, s: start, e: end, k: 'summa', q,
+        t: `Summa Theologica ${part}, q. ${qn}, a. ${an}: ${art.title}${pair ? ` (objection ${n} and reply)` : kind === 'sc' ? ` (${LABEL.sc})` : ''}`,
+        u: `#/summa/${part}/${qn}?a=${an}`,
+      };
+      for (let ch = start[0]; ch <= Math.min(end[0], start[0] + 3); ch++) {
+        const k = `${book}/${ch}`;
+        if (!chapters.has(k)) chapters.set(k, []);
+        chapters.get(k).push(e);
+      }
+      authors[AQ].count++;
+      entries++;
+      summa++;
+    }
+  }
+}
+
 // 4. write output
 fs.rmSync(OUT, { recursive: true, force: true });
 let bytes = 0;
@@ -210,7 +257,7 @@ writeJSON(path.join(DATA, 'authors.json'), {
 
 const byTradition = {};
 for (const a of Object.values(authors)) byTradition[a.tradition] = (byTradition[a.tradition] || 0) + a.count;
-console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations, ${papal} papal citations), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
+console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations, ${papal} papal citations, ${summa} Summa articles), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
 console.log('entries by tradition', byTradition);
 
 /** Map a Seventy-Three saint account to one of our author ids (or a new one). */

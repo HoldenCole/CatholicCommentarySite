@@ -24,6 +24,7 @@ export function renderTopics(view) {
   view.innerHTML = `
     <h1 class="page-title">Teachings &amp; Topics</h1>
     <p class="hint">Each teaching gathers the Catechism, the key passages of Scripture, and what the Fathers, Doctors, Popes and saints wrote about it. You can also type any word or theme into the search box above — e.g. <a href="#/search?q=real%20presence">real presence</a>, <a href="#/search?q=guardian%20angel">guardian angel</a>, <a href="#/search?q=CCC%201030">CCC 1030</a>.</p>
+    <p class="hint"><a href="#/summa">Read the <em>Summa Theologica</em> of St. Thomas Aquinas →</a></p>
     ${TOPIC_CATEGORIES.map(([label, cat]) => `
       <section class="book-section"><h2>${esc(label)}</h2>
         <div class="topic-grid">${TOPICS.filter((t) => t.cat === cat).map(topicCard).join('')}</div>

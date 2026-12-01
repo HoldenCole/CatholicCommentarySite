@@ -375,6 +375,30 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .note-card .study-tools { margin-top: 4px; }
 
 /* print: just the reading and the commentary */
+/* Summa Theologica */
+.summa-page { max-width: 760px; margin: 0 auto; }
+.st-part { margin-top: 8px; }
+.st-treatise { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 0 0 10px; }
+.st-treatise summary { cursor: pointer; padding: 12px 16px; font-weight: 600; list-style-position: inside; }
+.st-qs { margin: 0; padding: 4px 16px 14px 52px; line-height: 1.5; }
+.st-qs li { margin: 4px 0; }
+.st-qs a, .st-toc a { text-decoration: none; }
+.st-qs a:hover, .st-toc a:hover { text-decoration: underline; }
+.st-intro { color: var(--ink-2); font-family: var(--serif); }
+.st-toc { margin: 18px 0 8px; padding-left: 22px; line-height: 1.5; }
+.st-article { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.st-article.target h2 { background: var(--hl, rgba(214, 170, 60, .18)); border-radius: 6px; }
+.st-article h2 { font-size: 1.3rem; line-height: 1.3; margin: 0 0 14px; }
+.st-num { display: block; font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2, var(--ink-3)); margin-bottom: 4px; }
+.st-para { font-family: var(--serif); font-size: 1.05rem; line-height: 1.7; margin: 0 0 14px; }
+.st-para p { display: inline; margin: 0; }
+.st-para p + p { display: block; margin-top: 10px; }
+.st-label { font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+.st-para.obj { color: var(--ink-2); }
+.st-para.resp { padding-left: 14px; border-left: 3px solid var(--accent, var(--line-2)); }
+.st-para .fn { font-size: .85em; color: var(--ink-3); }
+a.scrip { white-space: nowrap; }
+
 @media print {
   :root { --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --line: #ccc; }
   .site-header, .site-footer, .settings, .scrim, .filters, .toggle, .sort-row, .entry-actions, .study-tools button, .chapter-nav, .jump, .toolbar, .selbar, .more, .xrefs, .comm-btn, .btn, .hint, .note { display: none !important; }

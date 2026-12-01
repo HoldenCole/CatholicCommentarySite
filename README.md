@@ -22,6 +22,7 @@ Hosting: a static site on **Cloudflare Pages**. Pages Functions and D1 may be ad
 | Haydock's Commentary (1859), Challoner's notes, saints' quotations & profiles, Roman Martyrology, cross-references | [Seventy-Three](https://github.com/faustogq/seventy-three) (cross-refs from [OpenBible.info](https://www.openbible.info/labs/cross-references/)) | texts PD; profiles & cross-refs CC BY 4.0 | generated + `data/saints/` |
 | Matins homilies (Roman Breviary, 1960) | [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) | MIT | `data/breviary/` |
 | Papal teaching: Scripture citations in 249 encyclicals & exhortations | vatican.va | short excerpts + links | `data/papal/citations.json` |
+| St. Thomas Aquinas, *Summa Theologica* (Dominican tr., 1920): full text + ~8k Scripture citations | [Project Gutenberg](https://www.gutenberg.org/) #17611, #17897, #18755, #19950 | Public domain | `data/summa/` (`scripts/import-summa.mjs`) |
 | Author curation (saint/doctor/pope, tradition) | this repo | — | `config/authors.mjs` → `data/authors.json` |
 | Current calendar (USA) | [Liturgical Calendar API](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI) + [Catholic Readings API](https://github.com/cpbjr/catholic-readings-api) | Apache-2.0 / MIT | `data/liturgy/of/` |
 | 1962 Missal propers (Latin + English) | [Missalemeum](https://github.com/mmolenda/Missalemeum) | MIT | `data/liturgy/ef/` |

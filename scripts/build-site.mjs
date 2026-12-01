@@ -28,6 +28,7 @@ for (const t of ['dra', 'vul']) fs.cpSync(path.join(DATA, 'bibles', t), path.joi
 fs.copyFileSync(path.join(DATA, 'authors.json'), path.join(DIST, 'data', 'authors.json'));
 fs.copyFileSync(path.join(DATA, 'catechism.json'), path.join(DIST, 'data', 'catechism.json'));
 if (fs.existsSync(path.join(DATA, 'saints'))) fs.cpSync(path.join(DATA, 'saints'), path.join(DIST, 'data', 'saints'), { recursive: true });
+if (fs.existsSync(path.join(DATA, 'summa'))) fs.cpSync(path.join(DATA, 'summa'), path.join(DIST, 'data', 'summa'), { recursive: true, filter: (f) => !f.endsWith('citations.json') });
 if (fs.existsSync(path.join(DATA, 'breviary'))) fs.cpSync(path.join(DATA, 'breviary'), path.join(DIST, 'data', 'breviary'), { recursive: true });
 
 const range = {};
