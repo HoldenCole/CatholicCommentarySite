@@ -2,7 +2,7 @@
 import { parseReference } from '../lib/reference.js';
 import { BOOK_BY_ID } from '../lib/books.js';
 import { fromCanonical } from '../lib/versification.js';
-import { passageVerses } from './data.js';
+import { passageVerses, latinBook } from './data.js';
 import { renderCommentary } from './commentary.js';
 import { verseHtml } from './today.js';
 import { fmtRanges, psalmMode } from './format.js';
@@ -39,7 +39,8 @@ export async function renderPassage(view, refText, params = new URLSearchParams(
     <div class="passage-layout">
       <div class="scripture-col">
         <div class="reading">
-          <div class="reading-label">Douay-Rheims</div>
+          <div class="reading-head" style="margin-bottom:8px"><div class="reading-label">Douay-Rheims</div>
+            <label class="toggle"><input type="checkbox" data-vulgate ${store('cc.vulgate') === '1' ? 'checked' : ''}> Latin Vulgate</label></div>
           <div class="scripture" id="ptext"><div class="loading">Loading…</div></div>
           <div class="reading-foot" id="plinks"></div>
         </div>
@@ -51,7 +52,14 @@ export async function renderPassage(view, refText, params = new URLSearchParams(
     location.hash = `#/passage/${encodeURIComponent(refText)}`;
   });
   const parts = await Promise.all(ranges.map(passageVerses));
-  view.querySelector('#ptext').innerHTML = parts.map((vs, i) => verseHtml(vs, ranges[i].book)).join('');
+  const drawText = async () => {
+    const latin = store('cc.vulgate') === '1';
+    if (!latin) { view.querySelector('#ptext').innerHTML = parts.map((vs, i) => verseHtml(vs, ranges[i].book)).join(''); return; }
+    const books = await Promise.all(ranges.map((r) => latinBook(r.book).catch(() => null)));
+    view.querySelector('#ptext').innerHTML = parts.map((vs, i) => `<div class="parallel-passage">${vs.map((v) => `<div class="vrow"><span><span class="vn">${v.c}:${v.v}</span>${esc(v.text)}</span><span class="la-verse" lang="la"><span class="vn">${v.c}:${v.v}</span>${esc(books[i]?.chapters?.[v.c]?.[v.v] || '')}</span></div>`).join('')}</div>`).join('');
+  };
+  await drawText();
+  view.querySelector('[data-vulgate]').onchange = (e) => { store('cc.vulgate', e.target.checked ? '1' : '0'); drawText(); };
   const first = parts.flat()[0];
   if (first) {
     view.querySelector('#plinks').innerHTML = `<a class="btn" href="#/bible/${ranges[0].book}/${first.c}?v=${first.v}">Read ${esc(BOOK_BY_ID[ranges[0].book].name)} ${first.c} in context</a>`;

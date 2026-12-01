@@ -324,3 +324,13 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .matins-text { white-space: normal; }
 .matins-text p { margin: 0 0 .8em; }
 .brev-tag { font-size: .7rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 4px; padding: 1px 6px; }
+
+/* Latin Vulgate in parallel */
+.verses.parallel, .parallel-passage { max-width: none; }
+.vrow { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 6px 0; border-bottom: 1px solid var(--line); line-height: 1.65; }
+.vrow:last-child { border-bottom: 0; }
+.la-verse { font-style: italic; color: var(--ink-2); }
+.la-verse .vn { font-style: normal; }
+.parallel-passage .vrow { font-size: 1.05rem; gap: 18px; }
+@media (max-width: 720px) { .vrow { grid-template-columns: 1fr; gap: 4px; } .la-verse { padding-left: 12px; border-left: 2px solid var(--line); } }
+.la-verse .vn, .parallel-passage .vn { font-family: var(--sans); font-style: normal; font-size: .6em; color: var(--ink-3); vertical-align: .55em; margin: 0 4px 0 0; font-weight: 600; }

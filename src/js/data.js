@@ -20,6 +20,8 @@ export const BIBLE_SCHEME = 'vulgate';
 
 export const bibleIndex = () => getJSON(`bibles/${BIBLE}/index.json`);
 export const bibleBook = (id) => getJSON(`bibles/${BIBLE}/${id}.json`);
+/** Clementine Vulgate, same (Vulgate) numbering as the Douay-Rheims. */
+export const latinBook = (id) => getJSON(`bibles/vul/${id}.json`);
 
 let authorsPromise;
 export function authors() {

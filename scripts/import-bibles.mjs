@@ -45,6 +45,10 @@ async function importVPL(id, src) {
       console.warn(`  [${id}] missing ${b.id}`);
       continue;
     }
+    if (src.language === 'la') {
+      // the Clementine edition marks canticles and quotations with [ ] – not part of the text
+      for (const ch of Object.values(chapters)) for (const v of Object.keys(ch)) ch[v] = ch[v].replace(/[[\]]/g, '').replace(/\s+/g, ' ').trim();
+    }
     out[b.id] = chapters;
   }
   return out;

@@ -1,7 +1,7 @@
 // Bible reader (Douay-Rheims) with clickable verses.
 import { BOOKS, BOOK_BY_ID } from '../lib/books.js';
 import { toCanonical, vulgPsalmLabel } from '../lib/versification.js';
-import { bibleIndex, bibleBook, spans, BIBLE_SCHEME } from './data.js';
+import { bibleIndex, bibleBook, latinBook, spans, BIBLE_SCHEME } from './data.js';
 import { openPanel, panelIsOpen } from './commentary.js';
 import { fmtRanges } from './format.js';
 import { esc, store } from './util.js';
@@ -78,6 +78,8 @@ async function renderChapter(view, book, chapter, params) {
   };
   const prev = neighbour(-1), next = neighbour(1);
   keyNav = (dir) => { const t = dir < 0 ? prev : next; if (t) location.hash = `#/bible/${t[0]}/${t[1]}`; };
+  const showLatin = store('cc.vulgate') === '1';
+  const latin = showLatin ? (await latinBook(book).catch(() => null))?.chapters?.[chapter] : null;
   const nums = Object.keys(verses).map(Number).sort((x, y) => x - y);
   const canon = Object.fromEntries(nums.map((v) => [v, toCanonical(BIBLE_SCHEME, book, chapter, v)]));
   const navLink = (t, dir) => (t ? `<a class="btn" href="#/bible/${t[0]}/${t[1]}" title="${dir < 0 ? 'Previous' : 'Next'} chapter (${dir < 0 ? '←' : '→'})">${dir < 0 ? '‹ ' : ''}${esc(chapterName(t[0], t[1]))}${dir > 0 ? ' ›' : ''}</a>` : '<span></span>');
@@ -91,11 +93,15 @@ async function renderChapter(view, book, chapter, params) {
         <select data-jump-chapter aria-label="Chapter">${chapters.map((c) => `<option value="${c}" ${c === chapter ? 'selected' : ''}>${book === 'PSA' && vulgPsalmLabel(c) !== String(c) ? `${c} (${vulgPsalmLabel(c)})` : c}</option>`).join('')}</select>
       </div>
     </div>
+    <div class="toolbar" style="margin:8px 0 10px"><div class="segmented" role="group" aria-label="Text"><button data-latin="0" aria-pressed="${!showLatin}">Douay-Rheims</button><button data-latin="1" aria-pressed="${showLatin}">Douay + Latin Vulgate</button></div></div>
     <p class="hint">Tap a verse to read what the Fathers and saints wrote on it. <span class="has-key">Blue</span> verse numbers have commentary. <span class="desk-only">Shift-click to select several verses · ← → for chapters.</span></p>
-    <div class="verses">${nums.map((v) => `<span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${esc(verses[v])}</span> `).join('')}</div>
+    ${showLatin && latin
+    ? `<div class="verses parallel">${nums.map((v) => `<div class="vrow"><span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${esc(verses[v])}</span><span class="la-verse" lang="la"><span class="vn">${v}</span>${esc(latin[v] || '')}</span></div>`).join('')}</div>`
+    : `<div class="verses">${nums.map((v) => `<span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${esc(verses[v])}</span> `).join('')}</div>`}
     <div class="selbar" hidden><div class="inner"><span class="sel-label"></span><button data-open>Commentary</button><button class="x" data-clear aria-label="Clear selection">✕</button></div></div>
     <div class="chapter-nav" style="margin-top:32px">${navLink(prev, -1)}${navLink(next, 1)}</div>`;
 
+  view.querySelectorAll('[data-latin]').forEach((b) => { b.onclick = () => { store('cc.vulgate', b.dataset.latin); renderChapter(view, book, chapter, params); }; });
   view.querySelector('[data-jump-book]').onchange = (e) => { location.hash = `#/bible/${e.target.value}`; };
   view.querySelector('[data-jump-chapter]').onchange = (e) => { location.hash = `#/bible/${book}/${e.target.value}`; };
 

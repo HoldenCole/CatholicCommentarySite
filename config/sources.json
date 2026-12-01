@@ -8,6 +8,16 @@
       "download": "https://ebible.org/Scriptures/engDRA_vpl.zip",
       "format": "ebible-vpl",
       "versification": "vulgate"
+    },
+    "vul": {
+      "name": "Clementine Vulgate (1598)",
+      "abbr": "Vulgate",
+      "license": "Public domain",
+      "source": "https://ebible.org/latVUC/",
+      "download": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+      "format": "ebible-vpl",
+      "versification": "vulgate",
+      "language": "la"
     }
   },
   "commentary": {
