@@ -1,34 +1,35 @@
 export function renderAbout(view) {
   view.innerHTML = `<div class="prose">
     <h1 class="page-title">About this preview</h1>
-    <p>This is an early preview of a single place to read Scripture with what the Church Fathers, Doctors, Popes and saints said about it.</p>
-    <h2>What works now</h2>
+    <p>One place to read Scripture with what the Church Fathers, Doctors, Popes and saints said about it.</p>
+    <h2>What you can do</h2>
     <ul>
-      <li><strong>Today’s Mass</strong>: the readings for the current (post-Vatican II) calendar or the 1962 Missal, with commentary and homilies for each reading.</li>
-      <li><strong>Bible</strong>: the Douay-Rheims. Tap any verse to see commentary on it; shift-click to select a range.</li>
-      <li><strong>Passage search</strong>: type a reference such as <a href="#/passage/Romans%208:3-6">Romans 8:3-6</a> in the search box.</li>
-      <li><strong>Teachings</strong>: 52 teachings, each with the Catechism, the key Scripture and what the Fathers and saints wrote about it.</li>
-      <li><strong>Topic search</strong>: type any word or theme (<a href="#/search?q=real%20presence">real presence</a>, <a href="#/search?q=guardian%20angel">guardian angel</a>) or a Catechism paragraph (<a href="#/search?q=CCC%201030">CCC 1030</a>).</li>
-    </ul>
-    <h2>Coming next</h2>
-    <ul>
-      <li>More teachings and better ranking, based on your feedback.</li>
-      <li>Fuller homily collections, more Popes and later saints.</li>
-      <li>NABRE / RSV-CE, if licensing allows.</li>
+      <li><strong>Today’s Mass</strong>: the readings for the current calendar or the 1962 Missal, each with commentary and homilies; the Father’s homily read at Matins that day (1962); and the saints of the day with their own words and the Roman Martyrology.</li>
+      <li><strong>Prepare for Sunday</strong>: next Sunday’s readings with the best homilies and commentaries on each.</li>
+      <li><strong>Bible</strong>: the Douay-Rheims, with the Latin Vulgate alongside if you like. Tap any verse for commentary, related passages and Haydock’s notes.</li>
+      <li><strong>Teachings</strong>: 52 doctrines, each with the Catechism, the key Scripture and what the Fathers, saints and Popes wrote.</li>
+      <li><strong>Writers</strong>: every Father, Doctor, Pope, saint and commentator, with everything of theirs in Bible order.</li>
+      <li><strong>Search</strong>: a passage (<a href="#/passage/Romans%208:3-6">Romans 8:3-6</a>), a teaching, any word or theme (<a href="#/search?q=real%20presence">real presence</a>), or a Catechism paragraph (<a href="#/search?q=CCC%201030">CCC 1030</a>).</li>
+      <li><strong>My Study</strong> (☆): save excerpts, bookmark passages, keep notes, copy with citations, print. Saved in your browser; export to keep a copy.</li>
     </ul>
     <h2>Notes</h2>
     <ul>
-      <li>Commentary is shown from the Catholic tradition by default. Writers outside it (Eastern non-Catholic, Protestant, heterodox) can be included with the checkbox in the commentary panel.</li>
-      <li>“Read with care” marks orthodox writers some of whose opinions were later censured or are disputed (e.g. Origen, Tertullian).</li>
-      <li>The Douay-Rheims numbers the Psalms after the Latin Vulgate (Psalm 22 = Psalm 23 in modern Bibles). The site converts between the numbering systems automatically; choose how the Psalm numbers you type are read under <strong>Aa</strong> (reading settings).</li>
-      <li>Long writings open on the sentences most relevant to the verse; “Read the full passage” shows the whole text. Excerpts that reach us through another writer are marked (e.g. “via the Catena Aurea of St. Thomas Aquinas”, “preserved by St. Irenaeus”).</li>
-      <li>Every commentary view has its own link — copy the address to share it, and use Back to close it.</li>
+      <li>Commentary is shown from the Catholic tradition by default; writers outside it can be included with the checkbox in the commentary panel.</li>
+      <li>“Read with care” marks orthodox writers some of whose opinions were later censured or are disputed (e.g. Origen, Tertullian). “Pseudonymous” marks writings once attributed to a famous Father but by an unknown author.</li>
+      <li>The Douay-Rheims numbers the Psalms after the Latin Vulgate (Psalm 22 = Psalm 23 in modern Bibles). The site converts automatically; choose how Psalm numbers you type are read under <strong>Aa</strong>.</li>
+      <li>Long writings open on the sentences most relevant to the verse; “Read the full passage” shows everything. Excerpts that reach us through another writer are marked (“via the Catena Aurea”, “preserved by St. Irenaeus”).</li>
+      <li>Papal teaching shows short excerpts of the paragraph citing the verse; follow the link to read the whole document on vatican.va.</li>
+      <li>Every commentary view has its own link — copy the address to share it; Back closes it.</li>
       <li>Readings currently cover 2026–2027.</li>
     </ul>
     <h2>Sources</h2>
     <ul>
-      <li>Douay-Rheims Bible (1899 American edition): <a href="https://ebible.org/engDRA/">ebible.org</a>, public domain</li>
-      <li>Commentary: <a href="https://github.com/HistoricalChristianFaith/commentaries-database">Historical Christian Faith commentaries database</a></li>
+      <li>Douay-Rheims Bible (1899 American ed.) and Clementine Vulgate (1598): <a href="https://ebible.org/">ebible.org</a>, public domain</li>
+      <li>Fathers and medieval commentary: <a href="https://github.com/HistoricalChristianFaith/commentaries-database">Historical Christian Faith commentaries database</a></li>
+      <li>Haydock’s Catholic Bible Commentary (1859), Challoner’s notes, saints’ quotations and profiles, Roman Martyrology, cross-references: <a href="https://github.com/faustogq/seventy-three">Seventy-Three</a> (texts public domain; profiles CC BY 4.0)</li>
+      <li>Cross-references: <a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a> (CC BY 4.0)</li>
+      <li>Matins homilies (Roman Breviary): <a href="https://github.com/DivinumOfficium/divinum-officium">Divinum Officium</a> (MIT)</li>
+      <li>Papal documents: Scripture citations indexed from <a href="https://www.vatican.va/">vatican.va</a> (short excerpts; full texts © Libreria Editrice Vaticana)</li>
       <li>Current calendar: <a href="https://litcal.johnromanodorazio.com/">Liturgical Calendar API</a>; daily citations: <a href="https://github.com/cpbjr/catholic-readings-api">Catholic Readings API</a> (USCCB)</li>
       <li>1962 Missal: <a href="https://www.missalemeum.com/">Missalemeum</a> (from Divinum Officium)</li>
       <li>Catechism: paragraph links to <a href="https://www.vatican.va/archive/ENG0015/_INDEX.HTM">vatican.va</a></li>

@@ -27,6 +27,7 @@ fs.cpSync(SRC, DIST, { recursive: true });
 for (const t of ['dra', 'vul']) fs.cpSync(path.join(DATA, 'bibles', t), path.join(DIST, 'data', 'bibles', t), { recursive: true });
 fs.copyFileSync(path.join(DATA, 'authors.json'), path.join(DIST, 'data', 'authors.json'));
 fs.copyFileSync(path.join(DATA, 'catechism.json'), path.join(DIST, 'data', 'catechism.json'));
+if (fs.existsSync(path.join(DATA, 'saints'))) fs.cpSync(path.join(DATA, 'saints'), path.join(DIST, 'data', 'saints'), { recursive: true });
 if (fs.existsSync(path.join(DATA, 'breviary'))) fs.cpSync(path.join(DATA, 'breviary'), path.join(DIST, 'data', 'breviary'), { recursive: true });
 
 const range = {};

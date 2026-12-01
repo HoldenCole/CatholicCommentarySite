@@ -13,17 +13,20 @@ The preview rebuilds automatically on every push to `main` (see `.github/workflo
 
 Hosting: a static site on **Cloudflare Pages**. Pages Functions and D1 may be added later for full-text search.
 
-## Status: data foundation ✅
+## What's in it
 | Data | Source | License | Where |
 |---|---|---|---|
-| Douay-Rheims Bible (Challoner, 1899) | [ebible.org](https://ebible.org/engDRA/) | Public domain | `data/bibles/dra/` (committed) |
-| Commentary and homilies: about 104k excerpts from 325 authors | [HistoricalChristianFaith commentaries-database](https://github.com/HistoricalChristianFaith/commentaries-database) | PD dedication + fair-use excerpts | `dist/data/commentary/` (generated, ~146 MB) |
+| Douay-Rheims Bible (Challoner, 1899) | [ebible.org](https://ebible.org/engDRA/) | Public domain | `data/bibles/dra/` |
+| Clementine Vulgate (1598) | [ebible.org](https://ebible.org/latVUC/) | Public domain | `data/bibles/vul/` |
+| Fathers & medieval commentary (~104k excerpts) | [HistoricalChristianFaith commentaries-database](https://github.com/HistoricalChristianFaith/commentaries-database) | PD dedication + fair-use excerpts | generated: `dist/data/commentary/` |
+| Haydock's Commentary (1859), Challoner's notes, saints' quotations & profiles, Roman Martyrology, cross-references | [Seventy-Three](https://github.com/faustogq/seventy-three) (cross-refs from [OpenBible.info](https://www.openbible.info/labs/cross-references/)) | texts PD; profiles & cross-refs CC BY 4.0 | generated + `data/saints/` |
+| Matins homilies (Roman Breviary, 1960) | [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) | MIT | `data/breviary/` |
+| Papal teaching: Scripture citations in 249 encyclicals & exhortations | vatican.va | short excerpts + links | `data/papal/citations.json` |
 | Author curation (saint/doctor/pope, tradition) | this repo | — | `config/authors.mjs` → `data/authors.json` |
-| Current calendar (USA): celebrations, ranks, colors | [Liturgical Calendar API](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI) | Apache-2.0 | `data/liturgy/of/<year>.json` |
-| Current calendar: daily reading citations | [Catholic Readings API](https://github.com/cpbjr/catholic-readings-api) (USCCB lectionary) | MIT | merged into `data/liturgy/of/` |
-| 1962 Missal: full propers (Latin + English) | [Missalemeum](https://github.com/mmolenda/Missalemeum) (from Divinum Officium) | MIT | `data/liturgy/ef/<year>.json` |
+| Current calendar (USA) | [Liturgical Calendar API](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI) + [Catholic Readings API](https://github.com/cpbjr/catholic-readings-api) | Apache-2.0 / MIT | `data/liturgy/of/` |
+| 1962 Missal propers (Latin + English) | [Missalemeum](https://github.com/mmolenda/Missalemeum) | MIT | `data/liturgy/ef/` |
 | Catechism paragraph → page index (no text) | vatican.va | links only | `data/catechism.json` |
-| Verse-numbering mapping (Vulgate / Hebrew / English) | [STEPBible TVTMS](https://github.com/STEPBible/STEPBible-Data) | CC BY 4.0 | `src/lib/v11n-data.js` (generated) |
+| Verse-numbering mapping | [STEPBible TVTMS](https://github.com/STEPBible/STEPBible-Data) | CC BY 4.0 | `src/lib/v11n-data.js` |
 
 NABRE and RSV-CE are copyrighted and need a license from their publishers. The translation layer is built so another version can be added later as an extra `data/bibles/<id>/` folder.
 
@@ -42,7 +45,8 @@ NABRE and RSV-CE are copyrighted and need a license from their publishers. The t
 ## Running the site locally
 ```sh
 npm install
-npm run import:commentary   # one-time: builds dist/data/commentary
+npm run import:commentary   # one-time: builds dist/data/commentary (clones two source datasets)
+node scripts/build-xrefs.mjs
 npm run build               # search index + assembles dist/
 npm run serve               # http://localhost:8080
 ```
@@ -67,6 +71,10 @@ src/lib/versification.js    numbering conversion (+ generated v11n-data.js)
 scripts/import-*.mjs        importers
 scripts/verify-data.mjs     end-to-end checks
 scripts/build-search.mjs    full-text search index
+scripts/build-xrefs.mjs     cross-references per chapter
+scripts/import-breviary.mjs Matins homilies (Divinum Officium)
+scripts/import-papal.mjs    papal Scripture citations (vatican.va)
+scripts/import-saints.mjs   saints of the day, quotations, martyrology
 scripts/import-catechism-index.mjs  CCC paragraph → vatican.va page index
 src/lib/topics.js           the curated teachings & topics
 scripts/build-site.mjs      assembles the static site into dist/

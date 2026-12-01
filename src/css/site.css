@@ -400,3 +400,18 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .prep-picks .author:first-child { padding-top: 10px; }
 .prep-date { font-weight: 600; font-size: .95rem; padding: 0 6px; }
 #prep-matins .matins { margin-bottom: 8px; }
+
+/* saints of the day */
+.saints { margin-top: 20px; padding-top: 4px; border-top: 1px solid var(--line); }
+.saint { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+.saint-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; }
+.saint-head h3 { font-size: 1.3rem; }
+.saint-bio { margin: 0 0 8px; color: var(--ink-2); line-height: 1.6; }
+.saint-patron { margin: 0 0 10px; font-size: .88rem; color: var(--ink-2); }
+.saint-quote { font-family: var(--serif); font-size: 1.1rem; line-height: 1.6; margin: 12px 0; padding-left: 14px; border-left: 3px solid var(--gold); color: var(--ink); }
+.saint-quote cite { display: block; font-family: var(--sans); font-style: normal; font-size: .78rem; color: var(--ink-3); margin-top: 6px; }
+.saint-links { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 8px; }
+.saint-more { flex-basis: 100%; }
+.saint-more > summary, .martyrology > summary { cursor: pointer; color: var(--ink-2); font-size: .9rem; font-weight: 500; }
+.martyrology { margin: 12px 0; }
+.martyrology p { font-family: var(--serif); line-height: 1.6; color: var(--ink-2); }

@@ -5,6 +5,7 @@ import { openPanel, commentaryCount } from './commentary.js';
 import { esc, store, isoDate, addDays, longDate } from './util.js';
 import { fmtRanges, refString } from './format.js';
 import { vulgPsalmLabel } from '../lib/versification.js';
+import { renderSaints } from './saints.js';
 
 const ORDINAL = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth'];
 const NUM = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 };
@@ -101,7 +102,9 @@ async function renderOF(el, date, d) {
     </div>
     <p class="note">Scripture is shown in the Douay-Rheims. In the United States the Mass uses the NABRE, so wording differs; the passages are the same. ${d.usccb ? `<a href="${esc(d.usccb)}" target="_blank" rel="noopener">USCCB readings ↗</a>` : ''}</p>
     <div id="readings"></div>
-    ${proper.length ? '<div id="proper"></div>' : ''}`;
+    ${proper.length ? '<div id="proper"></div>' : ''}
+    <section id="saints" class="saints" hidden></section>`;
+  renderSaints(el.querySelector('#saints'), date);
 
   const box = el.querySelector('#readings');
   if (d.readings) {
@@ -184,7 +187,9 @@ async function renderEF(el, date, masses, sel = 0) {
     ${masses.length > 1 ? `<div class="tabs" role="tablist">${masses.map((x, i) => `<button role="tab" data-mass="${i}" aria-selected="${i === sel}">${esc(x.title)}</button>`).join('')}</div>` : ''}
     <div class="toolbar" style="margin-bottom:8px"><p class="note" style="margin:0">Propers of the Mass from the 1962 Missale Romanum.</p>
       <div class="segmented" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${!latin}">English</button><button data-lang="both" aria-pressed="${latin}">English + Latin</button></div></div>
-    <div id="propers" class="${latin ? 'show-latin' : ''}"></div>`;
+    <div id="propers" class="${latin ? 'show-latin' : ''}"></div>
+    <section id="saints" class="saints" hidden></section>`;
+  if (m.saints?.length) renderSaints(el.querySelector('#saints'), date, m.saints);
 
   const box = el.querySelector('#propers');
   for (const s of m.sections) {
