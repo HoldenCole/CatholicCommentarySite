@@ -74,3 +74,10 @@ document.getElementById('search-form').addEventListener('submit', (e) => {
 
 window.addEventListener('hashchange', route);
 route();
+
+// A shorter search prompt where the box is narrow
+const searchInput = document.getElementById('search-input');
+const narrow = matchMedia('(max-width: 600px)');
+const setPlaceholder = () => { searchInput.placeholder = narrow.matches ? 'Search' : 'Search a passage, teaching or topic'; };
+narrow.addEventListener('change', setPlaceholder);
+setPlaceholder();

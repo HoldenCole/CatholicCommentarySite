@@ -34,7 +34,8 @@ const colorDot = (c) => `<span class="color-dot" style="background:${OF_COLORS[c
 export async function renderToday(view, params) {
   const form = params.get('form') || store('cc.form') || 'of';
   store('cc.form', form);
-  const date = params.get('date') || isoDate(new Date());
+  const asked = params.get('date');
+  const date = asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) && !isNaN(Date.parse(asked)) ? asked : isoDate(new Date());
   const go = (p) => {
     const q = new URLSearchParams({ form, date, ...p });
     location.hash = `#/today?${q}`;
@@ -68,7 +69,7 @@ export async function renderToday(view, params) {
   const range = await liturgyRange().catch(() => null);
   const r = range?.[form];
   if (r && (date < r.min || date > r.max)) {
-    day.innerHTML = `<div class="error">Readings for ${esc(longDate(date))} are not loaded yet. This preview covers ${esc(longDate(r.min))} to ${esc(longDate(r.max))}.</div>`;
+    day.innerHTML = `<div class="error">Readings for ${esc(longDate(date))} aren’t available. The site covers ${esc(longDate(r.min))} to ${esc(longDate(r.max))}; later years are added automatically as they come within three years.</div>`;
     return;
   }
   try {
@@ -100,7 +101,7 @@ async function renderOF(el, date, d) {
       <a class="prep-link" href="#/sunday?form=of">Prepare for Sunday →</a>
       ${others.length ? `<div class="also">Also: ${others.map((c) => `${esc(c.name)} <span class="muted small">(${esc(GRADES[c.grade] || '')})</span>`).join('; ')}</div>` : ''}
     </div>
-    <p class="note">Scripture is shown in the Douay-Rheims. In the United States the Mass uses the NABRE, so wording differs; the passages are the same.${d.engine ? ' No published reading list covers this day yet, so these citations were worked out from the Lectionary; where it offers a choice, your parish may use the other option.' : ''} ${d.usccb ? `<a href="${esc(d.usccb)}" target="_blank" rel="noopener">USCCB readings ↗</a>` : ''}</p>
+    <p class="note">Shown in the Douay-Rheims; Mass in the US uses the NABRE, so the wording differs but the passages are the same.${d.engine ? ' No published reading list covers this day yet, so these citations were worked out from the Lectionary; where it offers a choice, your parish may use the other option.' : ''} ${d.usccb ? `<a href="${esc(d.usccb)}" target="_blank" rel="noopener">USCCB readings ↗</a>` : ''}</p>
     <div id="readings"></div>
     ${proper.length ? '<div id="proper"></div>' : ''}
     <section id="saints" class="saints" hidden></section>`;
