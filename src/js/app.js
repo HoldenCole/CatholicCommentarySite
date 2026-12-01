@@ -1,5 +1,5 @@
 // Hash router: #/today?form=of&date=…, #/bible/BOOK/CH?v=3-6, #/passage/<ref>, #/topics, #/topic/<id>,
-// #/search?q=…, #/summa[/PART/Q?a=N], #/brief?form=&date=, #/about. Any route may carry ?c=<reference> to show the commentary panel on top.
+// #/search?q=…, #/summa[/PART/Q?a=N], #/brief?form=&date=, #/library, #/gueranger[/id], #/goffine[/id], #/about. Any route may carry ?c=<reference> to show the commentary panel on top.
 import { renderToday } from './today.js';
 import { renderBible } from './bible.js';
 import { renderPassage } from './passage.js';
@@ -19,6 +19,9 @@ import { renderBrief } from './brief.js';
 import { renderGueranger } from './gueranger.js';
 import { renderImitation } from './imitation.js';
 import { renderDaily } from './daily.js';
+import { renderLibrary } from './library.js';
+import { renderGoffine } from './goffine.js';
+import { initSuggest } from './suggest.js';
 import { registerServiceWorker } from './offline.js';
 
 const view = document.getElementById('view');
@@ -26,7 +29,7 @@ let lastViewKey = null;
 
 async function renderView(parts, params) {
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'today', summa: 'topics', brief: 'today', gueranger: 'today', imitation: 'topics' }[parts[0]] || parts[0];
+  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', study: 'library', about: 'library' }[parts[0]] || parts[0];
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
   try {
     switch (parts[0]) {
@@ -43,6 +46,8 @@ async function renderView(parts, params) {
       case 'gueranger': await renderGueranger(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'The Liturgical Year'} · Glossa`; break;
       case 'imitation': await renderImitation(view, parts.slice(1)); document.title = `${document.querySelector('.page-title')?.textContent || 'The Imitation of Christ'} · Glossa`; break;
       case 'daily': await renderDaily(view, params); document.title = 'My daily reading · Glossa'; break;
+      case 'library': renderLibrary(view); document.title = 'Library · Glossa'; break;
+      case 'goffine': await renderGoffine(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Devout Instructions'} · Glossa`; break;
       case 'brief': await renderBrief(view, params); document.title = 'Print a brief · Glossa'; break;
       case 'study': renderStudy(view); document.title = 'My Study · Glossa'; break;
       case 'about': renderAbout(view); document.title = 'About · Glossa'; break;
@@ -93,4 +98,5 @@ const setPlaceholder = () => { searchInput.placeholder = narrow.matches ? 'Searc
 narrow.addEventListener('change', setPlaceholder);
 setPlaceholder();
 
+initSuggest(searchInput, document.getElementById('search-form'));
 registerServiceWorker();

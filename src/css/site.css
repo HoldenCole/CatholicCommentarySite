@@ -657,10 +657,10 @@ a.scrip { white-space: nowrap; }
   .brand-text { display: none; }
   .header-tools { order: 0; flex: 1 1 auto; margin-left: 0; }
   .search input { padding: 8px 6px; }
-  .main-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+  .main-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
     background: color-mix(in srgb, var(--surface) 96%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
     padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
-  .main-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: .7rem; font-weight: 600; border-radius: 10px; color: var(--ink-3); }
+  .main-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; font-size: .66rem; letter-spacing: -.01em; font-weight: 600; border-radius: 10px; color: var(--ink-3); }
   .main-nav a.active { background: transparent; color: var(--accent); }
   .main-nav a:hover { background: transparent; }
   .nav-ico { display: block; }
@@ -710,3 +710,29 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 .brand-text { display: flex; flex-direction: column; line-height: 1.05; font-size: 1.3rem; letter-spacing: .01em; }
 .brand-tag { font-family: var(--sans); font-size: .66rem; font-weight: 500; letter-spacing: .04em; color: var(--ink-3); margin-top: 2px; }
 @media (max-width: 1100px) { .brand-tag { display: none; } }
+.wider-head { font-size: 1rem; margin: 1.6rem 0 .4rem; padding-top: .8rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: .15rem; }
+
+/* Library */
+.lede { font-size: 1.05rem; color: var(--ink-2); max-width: 70ch; }
+.lib-how { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 14px 0 8px; }
+.lib-how > div { background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.lib-card { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); box-shadow: var(--shadow-sm); transition: border-color .15s; }
+.lib-card:hover { border-color: var(--accent); }
+.lib-name { font-family: var(--serif); font-size: 1.12rem; font-weight: 600; color: var(--accent); }
+.lib-sub { font-size: .82rem; color: var(--ink-3); }
+.lib-text { font-size: .9rem; color: var(--ink-2); margin-top: 4px; }
+.toc-list { list-style: none; padding: 0; margin: 8px 0 14px; display: grid; gap: 4px; }
+.toc-list.cols { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.toc-list li[hidden] { display: none; }
+.toc-filter { width: 100%; max-width: 360px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; margin: 6px 0; }
+
+/* Search suggestions */
+.suggest { position: absolute; top: calc(100% + 4px); left: 0; right: 0; min-width: min(420px, 92vw); z-index: 60; background: var(--surface); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: var(--shadow-lg); padding: 4px; max-height: 70vh; overflow: auto; }
+.suggest .sg { display: grid; grid-template-columns: 64px 1fr; column-gap: 8px; align-items: baseline; width: 100%; text-align: left; padding: 7px 9px; border-radius: 7px; text-decoration: none; color: var(--ink); background: none; border: 0; font: inherit; cursor: pointer; }
+.suggest .sg.on, .suggest .sg:hover { background: var(--accent-soft); }
+.sg-kind { font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); grid-row: span 2; }
+.sg-name { font-weight: 600; }
+.sg-sub { font-size: .8rem; color: var(--ink-3); grid-column: 2; }
+.sg-all { border-top: 1px solid var(--line) !important; border-radius: 0 0 7px 7px !important; margin-top: 2px; }
+@media (max-width: 720px) { .suggest { position: fixed; top: 56px; left: 8px; right: 8px; min-width: 0; max-height: 60vh; } }

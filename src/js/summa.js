@@ -50,7 +50,7 @@ export async function renderSumma(view, args, params) {
   const i = all.indexOf(qn);
   const nav = (n, label) => (n ? `<a class="btn" href="#/summa/${part.id}/${n}">${label}</a>` : '<span></span>');
   view.innerHTML = `<div class="summa-page">
-    <div class="crumbs"><a href="#/summa">Summa Theologica</a> › ${esc(part.title)} › ${esc(Q.treatise || '')}</div>
+    <div class="crumbs"><a href="#/library">Library</a> › <a href="#/summa">Summa Theologica</a> › ${esc(part.title)} › ${esc(Q.treatise || '')}</div>
     <h1 class="page-title">${esc(Q.title)}</h1>
     <p class="muted">St. Thomas Aquinas · <em>Summa Theologica</em> ${PART_NAME[part.id]}, question ${qn} · ${Q.articles.length} article${Q.articles.length === 1 ? '' : 's'}</p>
     ${Q.intro.length ? `<div class="st-intro">${Q.intro.map((t) => `<p>${prose(t)}</p>`).join('')}</div>` : ''}
@@ -71,6 +71,7 @@ export async function renderSumma(view, args, params) {
 
 function renderContents(view, ix) {
   view.innerHTML = `<div class="summa-page">
+    <div class="crumbs"><a href="#/library">Library</a> ›</div>
     <h1 class="page-title">Summa Theologica</h1>
     <p class="hint">St. Thomas Aquinas (1225–1274), Doctor of the Church. The whole of theology in ${ix.parts.reduce((n, p) => n + p.treatises.reduce((m, t) => m + t.questions.length, 0), 0)} questions: each article states the objections, the authority “on the contrary”, St. Thomas’s answer and his reply to each objection. Every verse he cites also appears in that verse’s commentary.</p>
     ${ix.parts.map((p) => `<section class="st-part">

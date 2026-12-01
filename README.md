@@ -117,6 +117,8 @@ Requested in the persona review (parish priest, traditional priest, Dominican, s
 5. **Goffine's *Devout Instructions*** for the 1962 Sundays and feasts.
 6. **Dom Guéranger's *The Liturgical Year***: 351 chapters, about 77% of days.
 7. **The mystics in their own words**, with a *Mystics* filter.
+8. **Finding things**: a *Library* tab (`#/library`) listing every work and tool; suggestions under the search box for books, writers, teachings and works ("/" focuses it); contents pages for Guéranger (`#/gueranger`) and Goffine (`#/goffine`).
+9. **Relevance checks**: the sentence citing the verse is highlighted; writing on a whole section is listed under "On the wider passage"; chapter-only citations and duplicated Matins homilies are dropped at import.
 
 Still to do:
 - **St. Catherine's *Dialogue* and Ruysbroeck:** their CCEL texts don't mark Scripture, so references would have to be found by matching quotations.

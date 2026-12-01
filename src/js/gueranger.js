@@ -37,8 +37,23 @@ export async function guerangerSection(date, title) {
   return `<section class="gueranger"><h2 class="subhead">Dom Guéranger, <em>The Liturgical Year</em></h2>${parts.join('')}</section>`;
 }
 
+/** The contents: the fifteen volumes, each with its days */
+async function renderContents(view) {
+  const list = (await index()).chapters;
+  const vols = new Map();
+  for (const c of list) (vols.get(c[3]) || vols.set(c[3], { title: c[4], days: [] }).get(c[3])).days.push(c);
+  view.innerHTML = `<div class="gu-page">
+    <div class="crumbs"><a href="#/library">Library</a> ›</div>
+    <h1 class="page-title">The Liturgical Year</h1>
+    <p class="lede">Dom Prosper Guéranger, O.S.B. (1805–1875), abbot of Solesmes: the Mass and feasts of the traditional Roman year explained day by day, in fifteen volumes. Each day’s chapter is also shown with the 1962 Mass on <a href="#/today?form=ef">Today</a>.</p>
+    ${[...vols].map(([n, v]) => `<details class="collapsible"${n === 1 ? ' open' : ''}><summary>Vol. ${n}: ${esc(v.title)} <span class="muted small">${v.days.length} chapters</span></summary>
+      <ul class="toc-list">${v.days.map((c) => `<li><a href="#/gueranger/${c[0]}">${esc(tidyTitle(c[2]))}</a></li>`).join('')}</ul></details>`).join('')}
+  </div>`;
+}
+
 export async function renderGueranger(view, id) {
   view.classList.add('wide');
+  if (!id) { await renderContents(view); return; }
   let ch, ix;
   try { [ch, ix] = await Promise.all([getJSON(`gueranger/${+id}.json`), index()]); } catch { view.innerHTML = '<div class="error">Chapter not found.</div>'; return; }
   const list = ix.chapters;
@@ -51,7 +66,7 @@ export async function renderGueranger(view, id) {
     return `<p>${esc(p)}</p>`;
   }).join('');
   view.innerHTML = `<div class="gu-page">
-    <div class="crumbs">Dom Guéranger, <em>The Liturgical Year</em> › ${esc(ch.volTitle)} (vol. ${ch.vol})</div>
+    <div class="crumbs"><a href="#/library">Library</a> › <a href="#/gueranger">Dom Guéranger, <em>The Liturgical Year</em></a> › ${esc(ch.volTitle)} (vol. ${ch.vol})</div>
     <h1 class="page-title">${esc(tidyTitle(ch.title))}</h1>
     <p class="note">From the English translation by Dom Laurence Shepherd and the Benedictines of Stanbrook (editions of 1900–1912, public domain), read from scans of the printed books. Some words may be misread, and the beginning or end of a chapter may run into its neighbour.</p>
     <div class="gu-body">${body}</div>

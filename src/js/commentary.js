@@ -7,6 +7,7 @@ import { excerpt, keywordMatcher, viaNote , isLong } from './excerpt.js';
 import { passageTools, isSaved } from './study.js';
 import { BOOK_BY_ID } from '../lib/books.js';
 import { parseReference } from '../lib/reference.js';
+import { fromCanonical } from '../lib/versification.js';
 
 export const KINDS = [
   ['all', 'All'],
@@ -120,7 +121,9 @@ export async function renderCommentary(el, ranges, opts = {}) {
   const [A, entries, verses, xrefs] = await Promise.all([authors(), commentaryFor(ranges), Promise.all(ranges.map(passageVerses)), crossRefs(ranges)]);
   const verseTexts = verses.flat().map((v) => v.text);
   const match = keywordMatcher(verseTexts);
-  const refs = ranges.flatMap((r) => (r.start[0] === r.end[0] && r.end[1] - r.start[1] < 12 ? Array.from({ length: r.end[1] - r.start[1] + 1 }, (_, i) => `${r.start[0]}:${r.start[1] + i}`) : [`${r.start[0]}:${r.start[1]}`]));
+  // the verses as a writer may cite them: in our numbering and in the Vulgate's (St. Thomas's "Ps. 22:1" is our Psalm 23:1)
+  const refs = [...new Set(ranges.flatMap((r) => (r.start[0] === r.end[0] && r.end[1] - r.start[1] < 12 ? Array.from({ length: r.end[1] - r.start[1] + 1 }, (_, i) => [r.start[0], r.start[1] + i]) : [r.start])
+    .flatMap(([c, v]) => [`${c}:${v}`, fromCanonical('vulgate', r.book, c, v).join(':')])))];
   const state = {
     kind: opts.kind || 'all',
     who: opts.who || 'all',
@@ -130,6 +133,11 @@ export async function renderCommentary(el, ranges, opts = {}) {
     limit: 25,
   };
   const title = opts.title || fmtRanges(ranges);
+  // how many verses an entry or the selection covers ("8:1–8:999" is the whole chapter)
+  const span = (s, e) => (e[0] - s[0]) * 30 + Math.min(e[1], 40) - Math.min(s[1], 40) + 1;
+  const width = (e) => span(e.s, e.e);
+  const selWidth = ranges.reduce((n, r) => n + span(r.start, r.end), 0);
+  const broad = (e) => width(e) > Math.max(20, selWidth * 4 + 5);
   let shownEntries = [];
 
   function visible() {
@@ -152,9 +160,9 @@ export async function renderCommentary(el, ranges, opts = {}) {
     if (state.writer !== 'all' && !writers.has(state.writer)) state.writer = 'all';
 
     // Homilies the Church appoints at Matins come first; Scripture cross-quotations last
-    const rank = (e) => (e.b ? -1 : A[e.a].tradition === 'scripture' ? 1 : 0);
+    // …and writing on a whole section (a prologue, a sermon on ten chapters) after what is on these verses
+    const rank = (e) => (e.b ? -1 : A[e.a].tradition === 'scripture' ? 2 : broad(e) ? 1 : 0);
     const byDate = (x, y) => rank(x) - rank(y) || (A[x.a].year ?? 9999) - (A[y.a].year ?? 9999) || A[x.a].name.localeCompare(A[y.a].name) || x.s[0] - y.s[0] || x.s[1] - y.s[1];
-    const width = (e) => (e.e[0] - e.s[0]) * 200 + (e.e[1] - e.s[1]);
     const ordered = [...shown].sort(state.sort === 'focus' ? (x, y) => width(x) - width(y) || x.q.length - y.q.length || byDate(x, y) : byDate);
     shownEntries = ordered.slice(0, state.limit);
 
@@ -162,8 +170,10 @@ export async function renderCommentary(el, ranges, opts = {}) {
     const blocks = [];
     for (const e of shownEntries) {
       const last = blocks[blocks.length - 1];
-      if (last && last.a === e.a) last.list.push(e); else blocks.push({ a: e.a, list: [e] });
+      const wide = state.sort === 'date' && broad(e) && A[e.a].tradition !== 'scripture';
+      if (last && last.a === e.a && last.wide === wide) last.list.push(e); else blocks.push({ a: e.a, list: [e], wide });
     }
+    const firstWide = blocks.findIndex((b) => b.wide);
 
     el.innerHTML = `
       <div class="comm-top">
@@ -185,7 +195,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
         </div>
       </div>
       <div class="comm-body">
-        ${blocks.length ? blocks.map((b) => `<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs, long: isLong(e) }), { book: ranges[0].book })).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : (navigator.onLine ? 'No commentary has been collected for this passage yet.' : 'You’re offline, and the commentary on this passage hasn’t been saved on this device yet. It will be kept once you open it while online.')}</p>`}
+        ${blocks.length ? blocks.map((b, i) => `${i === firstWide ? '<h3 class="wider-head">On the wider passage <span class="muted small">These speak of a whole section or book, not of these verses especially.</span></h3>' : ''}<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs, long: isLong(e) }), { book: ranges[0].book })).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : (navigator.onLine ? 'No commentary has been collected for this passage yet.' : 'You’re offline, and the commentary on this passage hasn’t been saved on this device yet. It will be kept once you open it while online.')}</p>`}
         ${ordered.length > shownEntries.length ? `<p><button class="btn" data-more-entries>Show ${Math.min(50, ordered.length - shownEntries.length)} more (${ordered.length - shownEntries.length} remaining)</button></p>` : ''}
       </div>`;
   }

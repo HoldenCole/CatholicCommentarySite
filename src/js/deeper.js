@@ -35,6 +35,9 @@ export async function renderDeeper(el, readings, date) {
   if (!readings.length) return;
   const A = await authors();
   const gospel = readings[readings.length - 1];
+  const span = (s, e) => (e[0] - s[0]) * 30 + Math.min(e[1], 40) - Math.min(s[1], 40) + 1;
+  const sel = gospel.ranges.reduce((n, r) => n + span(r.start, r.end), 0);
+  const broad = (e) => span(e.s, e.e) > Math.max(20, sel * 4 + 5);
   const all = (await commentaryFor(gospel.ranges)).filter((e) => A[e.a] && DEFAULT_TRADITIONS.has(A[e.a].tradition) && A[e.a].tradition !== 'scripture');
   const cards = [];
   const usedWriters = new Set();
@@ -42,7 +45,7 @@ export async function renderDeeper(el, readings, date) {
     const list = all.filter((e) => g.test(e, A[e.a]));
     if (!list.length) continue;
     // feature something substantial but not too long, a homily first, and a writer no other card has shown
-    const ranked = [...list].sort((x, y) => (y.b ? 3 : 0) + (y.k === 'homily' ? 1 : 0) + (g.id === 'popes' && y.k === 'papal' ? 2 : 0) - ((x.b ? 3 : 0) + (x.k === 'homily' ? 1 : 0) + (g.id === 'popes' && x.k === 'papal' ? 2 : 0)) || Math.abs(x.q.length - 700) - Math.abs(y.q.length - 700));
+    const ranked = [...list].sort((x, y) => broad(x) - broad(y) || (y.b ? 3 : 0) + (y.k === 'homily' ? 1 : 0) + (g.id === 'popes' && y.k === 'papal' ? 2 : 0) - ((x.b ? 3 : 0) + (x.k === 'homily' ? 1 : 0) + (g.id === 'popes' && x.k === 'papal' ? 2 : 0)) || Math.abs(x.q.length - 700) - Math.abs(y.q.length - 700));
     const pick = ranked.find((e) => !usedWriters.has(e.a)) || ranked[0];
     usedWriters.add(pick.a);
     cards.push(`<article class="dp-card">

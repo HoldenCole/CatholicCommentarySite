@@ -28,7 +28,8 @@ const splitSentences = (p) => p.match(/[^.!?;]+[.!?;]+["'’”)\]]*\s*|[^.!?;]+
 export function excerpt(text, { match = () => false, highlight = null, refs = [], long = false } = {}) {
   const paras = String(text).split(/\n\s*\n|\n/).map((p) => p.trim()).filter(Boolean);
   // the sentence that cites the verse being read is marked, so it is clear why the passage is here
-  const refRe = refs.length ? new RegExp(`(^|[^\\d:])(${refs.map((r) => r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\d])`) : null;
+  // "8:10", and the verse inside a list or span ("1:14, 16", "12:8-10" is left to the first verse)
+  const refRe = refs.length ? new RegExp(`(^|[^\\d:])(${refs.map((r) => { const [c, v] = r.split(':'); return `${c}:(?:\\d+, ?)*${v}`; }).join('|')})(?![\\d])`) : null;
   const markCite = (html, raw) => {
     if (!refRe || !refRe.test(raw)) return html;
     return splitSentences(raw).map((s) => (refRe.test(s) ? `<span class="cites">${markWords(s, highlight)}</span>` : markWords(s, highlight))).join('');

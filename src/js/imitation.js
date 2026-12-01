@@ -28,7 +28,7 @@ export async function renderImitation(view, args) {
   const i = all.findIndex(([x, y]) => x === b && y === c);
   const nav = (p, label) => (p ? `<a class="btn" href="#/imitation/${p[0]}/${p[1]}">${label}</a>` : '<span></span>');
   view.innerHTML = `<div class="im-page">
-    <div class="crumbs"><a href="#/imitation">The Imitation of Christ</a> › Book ${b}: ${esc(ch.bookTitle)}</div>
+    <div class="crumbs"><a href="#/library">Library</a> › <a href="#/imitation">The Imitation of Christ</a> › Book ${b}: ${esc(ch.bookTitle)}</div>
     <h1 class="page-title"><span class="st-num">Chapter ${c}</span>${esc(ch.title)}</h1>
     ${ch.latinTitle ? `<p class="im-latin-title">${esc(ch.latinTitle)}</p>` : ''}
     <div class="im-layout">
@@ -63,6 +63,7 @@ export async function renderImitation(view, args) {
 async function contents(view, ix) {
   const today = await chapterForDay(new Date().toISOString().slice(0, 10));
   view.innerHTML = `<div class="summa-page">
+    <div class="crumbs"><a href="#/library">Library</a> ›</div>
     <h1 class="page-title">The Imitation of Christ</h1>
     <p class="hint">Thomas à Kempis (c. 1380–1471), Canon Regular. The most read book of devotion after the Bible, written almost entirely in the words of Scripture. Each chapter shows the verses it uses, and each verse what the Fathers, Doctors and saints say on it.</p>
     <a class="gu-card im-today" href="#/imitation/${today.book}/${today.chapter}"><span class="muted small">Today’s chapter</span><span class="gu-title">Book ${today.book}, Chapter ${today.chapter}: ${esc(today.title)}</span></a>
