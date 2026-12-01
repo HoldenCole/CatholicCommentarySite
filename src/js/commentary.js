@@ -6,13 +6,13 @@ import { formatRange } from '../lib/reference.js';
 export const KINDS = [
   ['all', 'All'],
   ['commentary', 'Commentary'],
-  ['homily', 'Homilies & sermons'],
+  ['homily', 'Homilies'],
   ['letter', 'Letters'],
-  ['writing', 'Other writings'],
+  ['writing', 'Other'],
 ];
 export const WHO = [
-  ['all', 'Everyone'],
-  ['fathers', 'Church Fathers'],
+  ['all', 'All'],
+  ['fathers', 'Fathers'],
   ['doctors', 'Doctors'],
   ['popes', 'Popes'],
   ['saints', 'Saints'],
@@ -39,14 +39,22 @@ export function yearLabel(a) {
 
 export function badges(a) {
   const out = [];
-  if (a.roles.includes('pope')) out.push('<span class="badge pope">Pope</span>');
   if (a.roles.includes('doctor')) out.push('<span class="badge doctor">Doctor of the Church</span>');
-  else if (a.roles.includes('saint')) out.push('<span class="badge">Saint</span>');
-  else if (a.roles.includes('blessed')) out.push('<span class="badge">Blessed</span>');
-  else if (a.tradition === 'catholic' && a.year != null && a.year <= FATHERS_UNTIL) out.push('<span class="badge">Early Church writer</span>');
+  else if (a.roles.includes('pope')) out.push('<span class="badge pope">Pope</span>');
+  else if (a.tradition === 'catholic' && !a.roles.includes('saint') && !a.roles.includes('blessed') && a.year != null && a.year <= FATHERS_UNTIL) out.push('<span class="badge">Early Church writer</span>');
   if (!DEFAULT_TRADITIONS.has(a.tradition) || a.tradition === 'scripture') out.push(`<span class="badge trad">${esc(TRADITION_LABEL[a.tradition] || a.tradition)}</span>`);
   if (a.caution) out.push('<span class="badge caution" title="An orthodox writer some of whose opinions were later censured or are disputed; read with the Church.">Read with care</span>');
-  return out.join(' ');
+  return out.join('');
+}
+
+/** Filter rows shared by the commentary panel and search results. */
+export function filterRows(state, kindCount, whoCount, hidden) {
+  const row = (label, items, key, count) => `<div class="chip-row"><span class="chip-label">${label}</span><div class="chips">${items.map(([k, l]) => { const n = count(k); return `<button class="chip" data-${key}="${k}" aria-pressed="${state[key] === k}" ${n || k === 'all' ? '' : 'disabled'}>${l}<span class="n">${n}</span></button>`; }).join('')}</div></div>`;
+  return `<div class="filters">
+    ${row('Type', KINDS, 'kind', kindCount)}
+    ${row('From', WHO, 'who', whoCount)}
+    <label class="toggle"><input type="checkbox" data-others ${state.others ? 'checked' : ''}> Include writers outside the Catholic tradition${!state.others && hidden ? ` (${hidden})` : ''}</label>
+  </div>`;
 }
 
 export const verseLabel = (e) => {
@@ -105,19 +113,11 @@ export async function renderCommentary(el, ranges, opts = {}) {
         <div class="comm-head-top">
           <div>
             <h2 class="comm-title">${esc(title)}</h2>
-            <div class="comm-sub">${esc(opts.subtitle || '')}${opts.subtitle ? ' · ' : ''}${plural(base.length, 'passage')} from ${plural(new Set(base.map((e) => e.a)).size, 'author')}</div>
+            <div class="comm-sub">${esc(opts.subtitle || '')}${opts.subtitle ? ' · ' : ''}${plural(base.length, 'excerpt')} from ${plural(new Set(base.map((e) => e.a)).size, 'writer')}</div>
           </div>
           ${opts.onClose ? '<button class="btn icon ghost" data-close aria-label="Close commentary">✕</button>' : ''}
         </div>
-        <div class="filters">
-          <div class="chips" role="group" aria-label="Kind of writing">
-            ${KINDS.map(([k, l]) => { const n = kindCount(k); return `<button class="chip" data-kind="${k}" aria-pressed="${state.kind === k}" ${n || k === 'all' ? '' : 'disabled'}>${l}<span class="n">${n}</span></button>`; }).join('')}
-          </div>
-          <div class="chips" role="group" aria-label="Who">
-            ${WHO.map(([w, l]) => { const n = whoCount(w); return `<button class="chip" data-who="${w}" aria-pressed="${state.who === w}" ${n || w === 'all' ? '' : 'disabled'}>${l}<span class="n">${n}</span></button>`; }).join('')}
-          </div>
-          <label class="toggle"><input type="checkbox" data-others ${state.others ? 'checked' : ''}> Include writers outside the Catholic tradition${!state.others && hiddenOthers ? ` (${hiddenOthers} more)` : ''}</label>
-        </div>
+        ${filterRows(state, kindCount, whoCount, hiddenOthers)}
       </div>
       <div class="comm-body">
         ${limited.length ? limited.map(([id, list]) => authorBlock(A[id], list)).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : 'No commentary has been collected for this passage yet.'}</p>`}

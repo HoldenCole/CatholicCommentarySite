@@ -1,0 +1,47 @@
+// Reader settings: theme, text size, commentary markers. Stored per browser.
+import { store } from './util.js';
+
+const THEMES = [['auto', 'Auto'], ['light', 'Light'], ['sepia', 'Sepia'], ['dark', 'Dark']];
+const SWATCH = { auto: 'linear-gradient(135deg,#f7f6f3 50%,#16181b 50%)', light: '#f7f6f3', sepia: '#f3ead8', dark: '#16181b' };
+const SIZES = [['0.9', 'A', '.85rem'], ['1', 'A', '1rem'], ['1.12', 'A', '1.15rem'], ['1.25', 'A', '1.3rem']];
+
+const root = document.documentElement;
+const pop = document.getElementById('settings');
+const btn = document.getElementById('settings-btn');
+
+function apply() {
+  const theme = store('cc.theme') || 'auto';
+  if (theme === 'auto') delete root.dataset.theme; else root.dataset.theme = theme;
+  root.style.setProperty('--scale', store('cc.scale') || '1');
+  root.classList.toggle('hide-counts', store('cc.counts') === '0');
+}
+
+function draw() {
+  const theme = store('cc.theme') || 'auto';
+  const scale = store('cc.scale') || '1';
+  const counts = store('cc.counts') !== '0';
+  pop.innerHTML = `
+    <div class="row"><h3>Theme</h3><div class="opt-group">${THEMES.map(([k, l]) => `<button data-theme="${k}" aria-pressed="${theme === k}"><span class="theme-swatch" style="background:${SWATCH[k]}"></span>${l}</button>`).join('')}</div></div>
+    <div class="row"><h3>Text size</h3><div class="opt-group">${SIZES.map(([k, l, fs]) => `<button data-scale="${k}" aria-pressed="${scale === k}" style="font-size:${fs}" aria-label="Text size ${k}">${l}</button>`).join('')}</div></div>
+    <div class="row"><label class="toggle"><input type="checkbox" data-counts ${counts ? 'checked' : ''}> Highlight verse numbers that have commentary</label></div>`;
+}
+
+pop.addEventListener('click', (e) => {
+  const b = e.target.closest('button, input');
+  if (!b) return;
+  if (b.dataset.theme) store('cc.theme', b.dataset.theme);
+  if (b.dataset.scale) store('cc.scale', b.dataset.scale);
+  if (b.hasAttribute('data-counts')) store('cc.counts', b.checked ? '1' : '0');
+  apply();
+  draw();
+});
+
+function toggle(open = pop.hidden) {
+  pop.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) draw();
+}
+btn.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) toggle(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) toggle(false); });
+apply();

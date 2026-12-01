@@ -61,10 +61,10 @@ async function renderChapter(view, book, chapter, params) {
     <h1 class="page-title">${esc(chapterName(book, chapter))}</h1>
     <div class="chapter-nav">
       ${prev ? `<a class="btn" href="#/bible/${book}/${prev}">‹ ${prev}</a>` : '<span></span>'}
-      <span class="hint" style="margin:0">Tap a verse for commentary · Shift-click to select several</span>
+      <span class="hint" style="margin:0;text-align:center">Tap a verse for commentary · <span style="color:var(--accent);font-weight:600">blue</span> numbers have some</span>
       ${next ? `<a class="btn" href="#/bible/${book}/${next}">${next} ›</a>` : '<span></span>'}
     </div>
-    <div class="verses">${nums.map((v) => `<span class="verse" data-v="${v}"><span class="vn">${v}</span>${esc(verses[v])}<span class="cc" data-cc="${v}"></span></span> `).join('')}</div>
+    <div class="verses">${nums.map((v) => `<span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${esc(verses[v])}</span> `).join('')}</div>
     <div class="selbar" hidden><div class="inner"><span class="sel-label"></span><button data-open>Commentary</button><button class="x" data-clear aria-label="Clear selection">✕</button></div></div>
     <div class="chapter-nav" style="margin-top:28px">
       ${prev ? `<a class="btn" href="#/bible/${book}/${prev}">‹ ${esc(chapterName(book, prev))}</a>` : '<span></span>'}
@@ -80,7 +80,7 @@ async function renderChapter(view, book, chapter, params) {
       const k = c * 10000 + cv;
       const n = entries.filter((e) => e.s[0] * 10000 + e.s[1] <= k && k <= e.e[0] * 10000 + e.e[1]).length;
       const el = view.querySelector(`[data-cc="${v}"]`);
-      if (el && n) { el.textContent = n; el.title = `${n} commentaries`; }
+      if (el && n) { el.classList.add('has'); el.title = `${n} commentaries`; }
     }
   });
 

@@ -7,8 +7,16 @@
   <meta name="description" content="Daily Mass readings and the Douay-Rheims Bible with commentary and homilies from the Church Fathers, Doctors, Popes and saints.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
+  <script>
+    // apply saved reader settings before first paint (theme, text size, counts)
+    try {
+      var t = localStorage.getItem('cc.theme'); if (t && t !== 'auto') document.documentElement.dataset.theme = t;
+      var z = localStorage.getItem('cc.scale'); if (z) document.documentElement.style.setProperty('--scale', z);
+      if (localStorage.getItem('cc.counts') === '0') document.documentElement.classList.add('hide-counts');
+    } catch (e) {}
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%238b1e2d'/><path d='M14 6h4v6h6v4h-6v10h-4V16H8v-4h6z' fill='%23f6efe2'/></svg>">
 </head>
 <body>
@@ -24,14 +32,18 @@
         <a href="#/topics" data-nav="topics">Teachings</a>
         <a href="#/about" data-nav="about">About</a>
       </nav>
-      <form class="search" id="search-form" role="search">
-        <input id="search-input" type="search" placeholder="Search a passage, teaching or topic" aria-label="Search a passage, teaching or topic" autocomplete="off">
-        <button type="submit" aria-label="Search">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </form>
+      <div class="header-tools">
+        <form class="search" id="search-form" role="search">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search-input" type="search" placeholder="Search a passage, teaching or topic" aria-label="Search a passage, teaching or topic" autocomplete="off">
+          <button type="submit" aria-label="Search">Go</button>
+        </form>
+        <button class="icon-btn" id="settings-btn" aria-label="Reading settings" aria-expanded="false" aria-controls="settings">Aa</button>
+      </div>
     </div>
   </header>
+
+  <div class="settings" id="settings" hidden></div>
 
   <main id="view" class="view" tabindex="-1"></main>
 

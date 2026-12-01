@@ -16,7 +16,7 @@ const EF_COLORS = { v: 'purple', w: 'white', r: 'red', g: 'green', b: 'black', p
 const EF_RANK = { 1: 'I class', 2: 'II class', 3: 'III class', 4: 'IV class' };
 const EF_SCRIPTURE = /^(Lectio|Evangelium)/;
 
-const colorDot = (c) => `<span class="color-dot" style="background:${OF_COLORS[c] || 'var(--line)'}" title="${esc(c)}"></span>`;
+const colorDot = (c) => `<span class="color-dot" style="background:${OF_COLORS[c] || 'var(--line)'}"></span>`;
 
 export async function renderToday(view, params) {
   const form = params.get('form') || store('cc.form') || 'of';
@@ -79,9 +79,10 @@ async function renderOF(el, date, d) {
       <div class="day-date">${esc(longDate(date))}</div>
       <h1 class="day-title">${esc(main.name)}</h1>
       <div class="day-meta">
-        <span>${(main.color || []).map(colorDot).join('')}${esc(GRADES[main.grade] || '')}</span>
-        ${main.season ? `<span>${esc(titleCase(main.season))}</span>` : ''}
-        ${main.cycle ? `<span>${esc(cycleLabel(main.cycle))}</span>` : ''}
+        <span class="meta-pill">${(main.color || []).map(colorDot).join('')}${esc(titleCase((main.color || [])[0] || ''))}</span>
+        <span class="meta-pill">${esc(GRADES[main.grade] || '')}</span>
+        ${main.season ? `<span class="meta-pill">${esc(titleCase(main.season))}</span>` : ''}
+        ${main.cycle ? `<span class="meta-pill">${esc(cycleLabel(main.cycle))}</span>` : ''}
       </div>
       ${others.length ? `<div class="also">Also: ${others.map((c) => `${esc(c.name)} <span class="muted small">(${esc(GRADES[c.grade] || '')})</span>`).join('; ')}</div>` : ''}
     </div>
@@ -128,14 +129,12 @@ async function readingCard(label, citation) {
       <div class="reading-head">
         <div><div class="reading-label">${esc(label)}</div>
         <div class="reading-cite"><a href="#/passage/${encodeURIComponent(a.text)}" title="Open passage">${esc(a.text)}</a></div></div>
+        <button class="comm-btn" data-comm>Commentary <span class="count">…</span></button>
       </div>
       ${citation.alternatives.length > 1 ? `<div class="alt-cite">or ${citation.alternatives.map((x, i) => i === alt ? '' : `<button class="more" data-alt="${i}">${esc(x.text)}</button>`).filter(Boolean).join(', ')}</div>` : ''}
-      <div class="scripture">${verseHtml(verses, a.ranges[0]?.book)}</div>
-      <div class="reading-foot">
-        <button class="comm-btn" data-comm>Commentary &amp; homilies <span class="count">…</span></button>
-      </div>`;
+      <div class="scripture">${verseHtml(verses, a.ranges[0]?.book)}</div>`;
     card.querySelector('[data-comm]').onclick = () => openPanel(a.ranges, { title: cite, subtitle: label });
-    commentaryCount(a.ranges).then((n) => { const c = card.querySelector('.count'); if (c) c.textContent = n ? `(${n})` : '(none yet)'; });
+    commentaryCount(a.ranges).then((n) => { const c = card.querySelector('.count'); if (c) c.textContent = n ? n : '—'; });
   }
   card.onclick = (e) => { const b = e.target.closest('[data-alt]'); if (b) { alt = +b.dataset.alt; draw(); } };
   await draw();
@@ -164,36 +163,42 @@ async function renderEF(el, date, masses, sel = 0) {
       <div class="day-date">${esc(longDate(date))}</div>
       <h1 class="day-title">${esc(m.title)}</h1>
       <div class="day-meta">
-        <span>${(m.colors || []).map((c) => colorDot(EF_COLORS[c] || c)).join('')}${esc(EF_RANK[m.rank] || '')}</span>
-        ${m.commemorations?.length ? `<span>Commemoration: ${esc(m.commemorations.join('; '))}</span>` : ''}
+        <span class="meta-pill">${(m.colors || []).map((c) => colorDot(EF_COLORS[c] || c)).join('')}${esc(titleCase(EF_COLORS[(m.colors || [])[0]] || ''))}</span>
+        <span class="meta-pill">${esc(EF_RANK[m.rank] || '')}</span>
       </div>
+      ${m.commemorations?.length ? `<div class="also">Commemoration: ${esc(m.commemorations.join('; '))}</div>` : ''}
     </div>
     ${masses.length > 1 ? `<div class="tabs" role="tablist">${masses.map((x, i) => `<button role="tab" data-mass="${i}" aria-selected="${i === sel}">${esc(x.title)}</button>`).join('')}</div>` : ''}
-    <div class="toolbar"><p class="note" style="margin:0">Propers of the Mass from the 1962 Missale Romanum, in English with the Latin alongside.</p>
-      <label class="toggle"><input type="checkbox" data-latin ${latin ? 'checked' : ''}> Show Latin</label></div>
+    <div class="toolbar" style="margin-bottom:8px"><p class="note" style="margin:0">Propers of the Mass from the 1962 Missale Romanum.</p>
+      <div class="segmented" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${!latin}">English</button><button data-lang="both" aria-pressed="${latin}">English + Latin</button></div></div>
     <div id="propers" class="${latin ? 'show-latin' : ''}"></div>`;
 
   const box = el.querySelector('#propers');
   for (const s of m.sections) {
     const isScripture = EF_SCRIPTURE.test(s.id);
     const card = document.createElement('section');
-    card.className = `proper ${isScripture ? '' : 'minor'}`;
+    card.className = `proper ${isScripture ? 'major' : ''}`;
     card.innerHTML = `
-      <div class="reading-head"><div class="reading-label">${esc(s.label)}</div>
-        ${s.citation ? `<div class="reading-cite small"><a href="#/passage/${encodeURIComponent(s.citation.alternatives[0].ranges.map(formatRange).join('; '))}">${esc(s.citation.text)}</a></div>` : ''}</div>
+      <div class="reading-head"><div><div class="reading-label">${esc(s.label)}</div>
+        ${s.citation ? `<div class="reading-cite" style="${isScripture ? '' : 'font-size:1.05rem'}"><a href="#/passage/${encodeURIComponent(s.citation.alternatives[0].ranges.map(formatRange).join('; '))}">${esc(s.citation.text)}</a></div>` : ''}</div>
+        ${s.citation ? '<button class="comm-btn" data-comm>Commentary <span class="count">…</span></button>' : ''}</div>
       <div class="proper-cols">
         <div class="proper-text en">${efText(s.en)}</div>
         <div class="proper-text la">${efText(s.la)}</div>
-      </div>
-      ${s.citation ? `<div class="reading-foot"><button class="comm-btn" data-comm>Commentary &amp; homilies <span class="count">…</span></button></div>` : ''}`;
+      </div>`;
     if (s.citation) {
       const ranges = s.citation.alternatives[0].ranges;
       card.querySelector('[data-comm]').onclick = () => openPanel(ranges, { title: ranges.map(formatRange).join('; '), subtitle: s.label });
-      commentaryCount(ranges).then((n) => { card.querySelector('.count').textContent = n ? `(${n})` : '(none yet)'; });
+      commentaryCount(ranges).then((n) => { card.querySelector('.count').textContent = n ? n : '—'; });
     }
     box.append(card);
   }
-  el.querySelector('[data-latin]').onchange = (e) => { store('cc.latin', e.target.checked ? '1' : '0'); box.classList.toggle('show-latin', e.target.checked); };
+  el.querySelectorAll('[data-lang]').forEach((b) => { b.onclick = () => {
+    const on = b.dataset.lang === 'both';
+    store('cc.latin', on ? '1' : '0');
+    box.classList.toggle('show-latin', on);
+    el.querySelectorAll('[data-lang]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }; });
   el.querySelector('.tabs')?.addEventListener('click', (e) => { const b = e.target.closest('[data-mass]'); if (b) renderEF(el, date, masses, +b.dataset.mass); });
 }
 

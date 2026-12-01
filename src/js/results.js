@@ -1,7 +1,7 @@
 // Ranked list of writings (from a search or a topic) with the same filters as the commentary panel.
 import { authors } from './data.js';
 import { docsMeta, loadDocs, STRIDE } from './search-engine.js';
-import { KINDS, WHO, DEFAULT_TRADITIONS, whoMatch, badges, yearLabel, verseLabel } from './commentary.js';
+import { DEFAULT_TRADITIONS, whoMatch, badges, yearLabel, verseLabel, filterRows } from './commentary.js';
 import { esc, store, plural } from './util.js';
 import { normTerm } from '../lib/search-text.js';
 import { BOOK_BY_ID } from '../lib/books.js';
@@ -42,12 +42,8 @@ export async function renderResults(el, scores, terms = [], opts = {}) {
     const entries = await loadDocs(page);
     if (token !== renderToken) return;
     el.innerHTML = `
-      <div class="filters" style="margin-bottom:8px">
-        <div class="chips">${KINDS.map(([k, l]) => { const n = kindCount(k); return `<button class="chip" data-kind="${k}" aria-pressed="${state.kind === k}" ${n || k === 'all' ? '' : 'disabled'}>${l}<span class="n">${n}</span></button>`; }).join('')}</div>
-        <div class="chips">${WHO.map(([w, l]) => { const n = whoCount(w); return `<button class="chip" data-who="${w}" aria-pressed="${state.who === w}" ${n || w === 'all' ? '' : 'disabled'}>${l}<span class="n">${n}</span></button>`; }).join('')}</div>
-        <label class="toggle"><input type="checkbox" data-others ${state.others ? 'checked' : ''}> Include writers outside the Catholic tradition${!state.others && hidden ? ` (${hidden} more)` : ''}</label>
-      </div>
-      <p class="muted small">${plural(order.length, 'writing')}${order.length ? ', most relevant first' : ''}</p>
+      ${filterRows(state, kindCount, whoCount, hidden)}
+      <p class="result-count">${plural(order.length, 'writing')}${order.length ? ' · most relevant first' : ''}</p>
       <div class="comm-body" style="padding:0">
         ${entries.length ? entries.map((e) => resultBlock(e, A[e.a], hl)).join('') : `<p class="empty">${esc(opts.emptyText || 'No writings match.')}</p>`}
       </div>

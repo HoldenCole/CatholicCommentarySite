@@ -3,6 +3,7 @@ import { renderToday } from './today.js';
 import { renderBible } from './bible.js';
 import { renderPassage } from './passage.js';
 import { renderAbout } from './about.js';
+import './settings.js';
 import { renderTopics, renderTopic } from './teachings.js';
 import { renderSearch } from './search.js';
 import { closePanel } from './commentary.js';
