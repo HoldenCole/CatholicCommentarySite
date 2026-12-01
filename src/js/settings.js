@@ -1,5 +1,6 @@
 // Reader settings: theme, text size, commentary markers. Stored per browser.
-import { store } from './util.js';
+import { store, esc } from './util.js';
+import { isInstalled, canPrompt, isIOS, promptInstall, saveForOffline, savedOn, storedMB, onAppStateChange } from './offline.js';
 
 const THEMES = [['auto', 'Auto'], ['light', 'Light'], ['sepia', 'Sepia'], ['dark', 'Dark']];
 const SWATCH = { auto: 'linear-gradient(135deg,#f7f6f3 50%,#16181b 50%)', light: '#f7f6f3', sepia: '#f3ead8', dark: '#16181b' };
@@ -26,8 +27,26 @@ function draw() {
     <div class="row"><h3>Text size</h3><div class="opt-group">${SIZES.map(([k, l, fs]) => `<button data-scale="${k}" aria-pressed="${scale === k}" style="font-size:${fs}" aria-label="Text size ${k}">${l}</button>`).join('')}</div></div>
     <div class="row"><h3>Psalm numbers</h3><div class="opt-group">${[['modern', 'Modern (Ps 23)'], ['douay', 'Douay (Ps 22)']].map(([k, l]) => `<button data-psalms="${k}" aria-pressed="${psalms === k}">${l}</button>`).join('')}</div>
       <p class="settings-hint">How Psalm numbers you type are read. The Douay-Rheims and the 1962 Missal follow the Latin numbering.</p></div>
-    <div class="row"><label class="toggle"><input type="checkbox" data-counts ${counts ? 'checked' : ''}> Highlight verse numbers that have commentary</label></div>`;
+    <div class="row"><label class="toggle"><input type="checkbox" data-counts ${counts ? 'checked' : ''}> Highlight verse numbers that have commentary</label></div>
+    <div class="row"><h3>App &amp; offline</h3>${appRow()}</div>`;
+  storedMB().then((mb) => { const el = pop.querySelector('[data-usage]'); if (el && mb) el.textContent = ` · about ${mb} MB stored`; });
 }
+
+let saving = null;
+function appRow() {
+  const install = isInstalled()
+    ? '<p class="settings-hint">Glossa is installed on this device.</p>'
+    : canPrompt()
+      ? '<button class="btn" data-install>Install Glossa as an app</button>'
+      : isIOS()
+        ? '<p class="settings-hint">To install: in Safari tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</p>'
+        : '<p class="settings-hint">To install, use your browser’s menu: <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>';
+  const when = savedOn();
+  return `${install}
+    <button class="btn" data-offline ${saving ? 'disabled' : ''}>${saving ? esc(saving) : when ? 'Update offline copy' : 'Save for offline'}</button>
+    <p class="settings-hint">Stores the whole Bible (English and Latin) and the next three months of readings. Commentary you open is kept too.${when ? ` Saved ${esc(when)}` : ''}<span data-usage></span></p>`;
+}
+onAppStateChange(() => { if (!pop.hidden) draw(); });
 
 pop.addEventListener('click', (e) => {
   const b = e.target.closest('button, input');
@@ -36,6 +55,18 @@ pop.addEventListener('click', (e) => {
   if (b.dataset.scale) store('cc.scale', b.dataset.scale);
   if (b.hasAttribute('data-counts')) store('cc.counts', b.checked ? '1' : '0');
   if (b.dataset.psalms) store('cc.psalms', b.dataset.psalms);
+  if (b.hasAttribute('data-install')) { promptInstall(); return; }
+  if (b.hasAttribute('data-offline')) {
+    if (saving) return;
+    saving = 'Preparing…';
+    draw();
+    saveForOffline((done, total) => {
+      saving = `Saving… ${Math.round((100 * done) / total)}%`;
+      const el = pop.querySelector('[data-offline]');
+      if (el) el.textContent = saving;
+    }).finally(() => { saving = null; draw(); });
+    return;
+  }
   apply();
   draw();
 });

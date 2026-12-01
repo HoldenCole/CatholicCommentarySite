@@ -296,6 +296,7 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .prose li { margin: 6px 0; }
 
 /* ---------- study refinements ---------- */
+.settings .btn { margin-top: 8px; }
 .settings-hint { font-size: .78rem; color: var(--ink-3); margin: 6px 2px 0; line-height: 1.4; }
 .settings { width: 320px; }
 .panel-text { font-family: var(--serif); font-size: 1rem; line-height: 1.6; color: var(--ink-2); margin-top: 12px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; max-height: 40vh; overflow: auto; }

@@ -83,6 +83,25 @@ src/index.html, src/js/     the site (plain ES modules, no framework or bundler)
 data/                       committed normalised data (Bible, liturgy, authors)
 ```
 
+## Installable and offline
+The site is a Progressive Web App (`src/manifest.webmanifest`, `src/sw.js`, `src/icons/`). `build-site.mjs` stamps the service worker with the build version and the list of app files.
+- **App files** (HTML, CSS, scripts, icons) are stored for each published version; old versions are deleted.
+- **Data** (`data/…`) is served from the device first and refreshed in the background.
+- **"Save for offline"** under **Aa** stores the whole Bible (Douay-Rheims and Vulgate), the next three months of readings for both forms, and the saints and martyrology (about 14 MB).
+- **Commentary** is stored as it is opened. If it hasn't been saved and you're offline, the panel says so.
+
+## Roadmap
+Planned, in rough order:
+1. **Reading plans**: the Bible in a year (73 books), the Gospels in Lent, the Psalms in a month. Progress is kept in the browser, and each day links to its commentary.
+2. **Latin word lookup**: tap a Vulgate word for its meaning and grammatical form (Whitaker's Words).
+3. **Councils and the Catechism of Trent**: Scripture cited by Trent, Vatican I and II, and the *Roman Catechism* (1923 tr., public domain), indexed by verse like the Popes.
+4. **Greek and Hebrew beneath the English**: the original word under each word of the text, with Strong's dictionary definitions (openly licensed texts).
+5. **Guided Lectio Divina** on the day's Gospel: *lectio*, *meditatio*, *oratio*, *contemplatio*, with one line from a Father at each step.
+6. **The full 1962 Breviary for the day** (Lauds, Vespers, Compline), in Latin and English, from Divinum Officium.
+7. **Share a passage as an image**: a card with the verse and a Father's line.
+
+Not planned without a licence: NABRE, RSV-CE and Knox texts; ICEL texts (current Mass prayers, Liturgy of the Hours). Audio is postponed until verse-aligned recordings are found.
+
 ## Known limitations / next steps
 - **Author classification is a first pass.** Review `config/authors.mjs` before launch.
 - **Readings stay three years ahead automatically.** `.github/workflows/refresh-liturgy.yml` runs `scripts/refresh-liturgy.mjs` on the 2nd of each month. It imports any missing year (current year + 3) for both forms, re-imports an engine-computed year once a published list covers it, commits to `main` and rebuilds the preview.

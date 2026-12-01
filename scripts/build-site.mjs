@@ -52,6 +52,22 @@ let commit = 'local';
 try { commit = execFileSync('git', ['-C', ROOT, 'rev-parse', '--short', 'HEAD']).toString().trim(); } catch { /* no git */ }
 writeJSON(path.join(DIST, 'build.json'), { built: new Date().toISOString(), commit });
 
+// Service worker: the app shell to store for offline use, versioned by build
+{
+  const shell = ['./'];
+  const walk = (dir) => {
+    for (const f of fs.readdirSync(path.join(SRC, dir))) {
+      const rel = dir ? `${dir}/${f}` : f;
+      if (fs.statSync(path.join(SRC, rel)).isDirectory()) walk(rel);
+      else if (rel !== 'sw.js') shell.push(rel);
+    }
+  };
+  walk('');
+  const version = `${commit}-${Date.now().toString(36)}`;
+  const sw = fs.readFileSync(path.join(SRC, 'sw.js'), 'utf8').replace('__VERSION__', version).replace('__SHELL__', JSON.stringify(shell));
+  fs.writeFileSync(path.join(DIST, 'sw.js'), sw);
+}
+
 if (!fs.existsSync(path.join(DIST, 'data', 'commentary', 'index.json'))) {
   console.warn('⚠ dist/data/commentary is missing – run `npm run import:commentary` first.');
 }

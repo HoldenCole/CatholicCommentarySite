@@ -182,7 +182,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
         </div>
       </div>
       <div class="comm-body">
-        ${blocks.length ? blocks.map((b) => `<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs }), { book: ranges[0].book })).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : 'No commentary has been collected for this passage yet.'}</p>`}
+        ${blocks.length ? blocks.map((b) => `<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs }), { book: ranges[0].book })).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : (navigator.onLine ? 'No commentary has been collected for this passage yet.' : 'You’re offline, and the commentary on this passage hasn’t been saved on this device yet. It will be kept once you open it while online.')}</p>`}
         ${ordered.length > shownEntries.length ? `<p><button class="btn" data-more-entries>Show ${Math.min(50, ordered.length - shownEntries.length)} more (${ordered.length - shownEntries.length} remaining)</button></p>` : ''}
       </div>`;
   }

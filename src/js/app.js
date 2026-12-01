@@ -15,6 +15,7 @@ import './settings.js';
 import { renderStudy } from './study.js';
 import { renderSunday } from './sunday.js';
 import { renderSumma } from './summa.js';
+import { registerServiceWorker } from './offline.js';
 
 const view = document.getElementById('view');
 let lastViewKey = null;
@@ -83,3 +84,5 @@ const narrow = matchMedia('(max-width: 600px)');
 const setPlaceholder = () => { searchInput.placeholder = narrow.matches ? 'Search' : 'Search a passage, teaching or topic'; };
 narrow.addEventListener('change', setPlaceholder);
 setPlaceholder();
+
+registerServiceWorker();
