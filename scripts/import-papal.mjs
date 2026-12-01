@@ -87,6 +87,8 @@ function romanToInt(r) {
  * Rewrite such references as "Matth. 9:37-38" so the reference parser can read them.
  */
 function modernizeRefs(text, douay) {
+  // "Ps 23 [22]:1, 4" – modern Psalm number with the Vulgate number in brackets: keep the modern one
+  text = text.replace(/\b(Ps(?:alms?)?\.?\s*\d{1,3})\s*\[\d{1,3}\]/g, '$1');
   text = text.replace(/\b((?:[1-4]|I{1,3})\s*)?([A-Z][a-z]{1,10})\.?\s+(\d{1,3})\.(\d{1,3})\b/g, (m, num, name, c, v) => (findBook(`${num ? `${num.trim()} ` : ''}${name}`, { douay }) ? `${num || ''}${name}. ${c}:${v}` : m));
   return text.replace(/\b((?:[1-4]|I{1,3}|IV)\s*)?([A-Z][a-z]{1,10})\.?\s+([ivxlc]{1,8}|[IVXLC]{1,8})\s*[,.:]\s*(\d{1,3})/g, (m, num, name, roman, verse) => {
     const book = `${num ? `${num.trim()} ` : ''}${name}`;
@@ -109,6 +111,11 @@ for (const pope of POPES) {
       let html;
       try { html = await get(url); } catch { continue; }
       const meta = docMeta(html, url);
+      // Notes laid out as table rows (<td><sup>9</sup></td><td>Rom. X, 16.</td>) -> "<p>9. Rom. X, 16.</p>",
+      // and superscript note markers in the text -> "[9]"
+      html = html
+        .replace(/<td[^>]*>\s*(?:<[^>]+>\s*)*?<sup>\s*(?:<[^>]+>\s*)*(\d{1,3})(?:\s*<\/[^>]+>)*\s*<\/sup>(?:\s*<\/[^>]+>)*\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/gi, '<p>$1. $2</p>')
+        .replace(/<sup>\s*(?:<[^>]+>\s*)*(\d{1,3})(?:\s*<\/[^>]+>)*\s*<\/sup>/gi, '[$1]');
       const opts = { psalmScheme: pope.vulgatePsalms ? 'vulgate' : null, douayNames: !!pope.vulgatePsalms };
       const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => modernizeRefs(textOf(m[1]), !!pope.vulgatePsalms)).filter(Boolean)
         .flatMap((p) => p.split(/\s(?=(?:\d{1,3}\.|\(\d{1,3}[a-z]?\))\s+(?:cf\.?\s*)?(?:[1-4I]{1,3}\s*)?[A-Z][a-z]{1,12}\.?\s+\d+\s*[:,.])/i)); // notes run together: "15. Acts 20:28" / "(2) Matt. 28.20" 
@@ -140,7 +147,8 @@ for (const pope of POPES) {
         if (num) section = +num[1];
         // footnote markers "(15)" pointing at Scripture notes
         for (const fm of para.matchAll(/\((\d{1,3})\)|\[(\d{1,3})\]/g)) { const k = +(fm[1] || fm[2]); if (notes[k]) cite(para, fm.index + fm[0].length, notes[k]); }
-        for (const pm of para.matchAll(/\(([^()]{3,160})\)/g)) {
+        // inline references in ( … ) or [ … ] ("[ Mark xvi, 15]", "( John xx:21]")
+        for (const pm of para.matchAll(/[([]([^()[\]]{3,160})[)\]]/g)) {
           const inner = pm[1].replace(/^\s*(cf\.?|see|compare)\s*/i, '').trim();
           if (!/[a-z]/i.test(inner) || !/\d+\s*[:,.]\s*\d+|\b\d+\b/.test(inner)) continue;
           const ranges = parseReference(inner, opts);

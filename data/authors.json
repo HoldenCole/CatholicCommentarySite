@@ -4645,7 +4645,7 @@
         "pope"
       ],
       "kind": "person",
-      "count": 72
+      "count": 102
     },
     {
       "id": "gk-chesterton",
@@ -4685,7 +4685,7 @@
         "pope"
       ],
       "kind": "person",
-      "count": 364
+      "count": 374
     },
     {
       "id": "cs-lewis",
@@ -4739,7 +4739,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 297
+      "count": 298
     },
     {
       "id": "pope-john-paul-ii",
@@ -4754,7 +4754,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 2980
+      "count": 2986
     },
     {
       "id": "douglas-wilson",
@@ -4780,7 +4780,7 @@
         "pope"
       ],
       "kind": "person",
-      "count": 907
+      "count": 917
     },
     {
       "id": "pope-francis",
