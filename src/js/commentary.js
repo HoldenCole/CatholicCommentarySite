@@ -92,14 +92,14 @@ export function entryHtml(e, a, idx, ex, { where = null, book = null } = {}) {
   const b = book || e.book;
   const ref = b ? refString([{ book: b, start: e.s, end: e.e[0] === e.s[0] && e.e[1] > 900 ? e.s : e.e }]) : '';
   const saved = isSaved(key);
-  return `<div class="entry" data-url="${esc(e.u || '')}" data-ref="${esc(ref)}">
+  return `<div class="entry" data-url="${esc(e.u || '')}" data-ref="${esc(ref)}" data-a="${esc(e.a)}" data-t="${esc(e.t || '')}" data-k="${esc(e.k)}"${e.b ? ' data-b="1"' : ''}>
     <div class="entry-meta">${e.b ? '<span class="brev-tag">Roman Breviary · Matins</span>' : ''}<span class="kind">${esc(kind)}</span>
       <span>on ${where || esc(verseLabel(e))}</span>
       ${e.t ? `<span>${e.u ? (e.u.startsWith('#') ? `<a href="${esc(e.u)}">${esc(e.t)}</a>` : `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)} ↗</a>`) : esc(e.t)}</span>` : ''}
       ${via ? `<span class="via">${esc(via)}</span>` : ''}</div>
     <div class="quote">${ex.html}</div>
     ${ex.focused ? `<button class="more" data-full="${idx}">Read the full passage (${Math.round(e.q.split(/\s+/).length / 10) * 10} words)</button>` : ''}
-    <div class="entry-actions"><button class="act" data-star="${esc(key)}" aria-pressed="${saved}">${saved ? '★ Saved' : '☆ Save'}</button><button class="act" data-copy title="Copy with citation">Copy</button></div>
+    <div class="entry-actions"><button class="act" data-star="${esc(key)}" aria-pressed="${saved}">${saved ? '★ Saved' : '☆ Save'}</button><button class="act" data-copy title="Copy the passage with its source">Copy</button><button class="act" data-cite title="Footnote and bibliography for papers">Cite</button></div>
   </div>`;
 }
 

@@ -1,5 +1,7 @@
 // Personal study tools, kept in this browser (localStorage): saved excerpts, bookmarked passages,
-// notes on passages; copy-with-citation; the "My Study" page with export / import.
+// notes on passages; copy-with-citation; footnote / bibliography citations (cite.js); the "My Study" page with export / import.
+import { citation, citeHtml, citePlain } from './cite.js';
+import { authors } from './data.js';
 import { esc, store, paragraphs } from './util.js';
 import { parseReference } from '../lib/reference.js';
 import { fmtRanges } from './format.js';
@@ -74,7 +76,7 @@ async function copy(text, btn) {
 
 // one delegated handler for every page
 document.addEventListener('click', async (ev) => {
-  const btn = ev.target.closest('[data-star], [data-copy], [data-bookmark], [data-note-toggle], [data-print]');
+  const btn = ev.target.closest('[data-star], [data-copy], [data-cite], [data-cite-copy], [data-bookmark], [data-note-toggle], [data-print]');
   if (!btn) return;
   if (btn.hasAttribute('data-print')) { window.print(); return; }
   if (btn.hasAttribute('data-bookmark') || btn.hasAttribute('data-note-toggle')) {
@@ -95,6 +97,16 @@ document.addEventListener('click', async (ev) => {
   if (!entry) return;
   const x = excerptFromDom(entry);
   if (btn.hasAttribute('data-copy')) { copy(citationText(x), btn); return; }
+  if (btn.hasAttribute('data-cite-copy')) { copy(citePlain(btn.closest('.cite-row').querySelector('.cite-text').dataset.plain), btn); return; }
+  if (btn.hasAttribute('data-cite')) {
+    const open = entry.querySelector('.cite-box');
+    if (open) { open.remove(); return; }
+    const A = await authors();
+    const c = citation({ a: A[entry.dataset.a], t: entry.dataset.t, k: entry.dataset.k, u: entry.dataset.url, b: !!entry.dataset.b, on: x.on });
+    const row = (label, text) => `<div class="cite-row"><span class="cite-label">${label}</span><span class="cite-text" data-plain="${esc(text)}">${citeHtml(text, esc)}</span><button class="act" data-cite-copy>Copy</button></div>`;
+    btn.closest('.entry-actions').insertAdjacentHTML('afterend', `<div class="cite-box">${row('Footnote', c.note)}${row('Bibliography', c.bib)}<p class="muted small">Chicago style. Check the edition before submitting; online sources are cited with today’s date.</p></div>`);
+    return;
+  }
   const key = btn.dataset.star;
   const d = load();
   const i = d.excerpts.findIndex((e) => e.key === key);

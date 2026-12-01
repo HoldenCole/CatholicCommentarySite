@@ -383,6 +383,14 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .note-card .study-tools { margin-top: 4px; }
 
 /* print: just the reading and the commentary */
+/* Citations */
+.cite-box { margin: 8px 0 4px; padding: 10px 12px; background: var(--surface-2); border-radius: 8px; font-size: .86rem; }
+.cite-row { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 4px 0; }
+.cite-label { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding-top: 2px; }
+.cite-text { line-height: 1.5; overflow-wrap: anywhere; }
+.cite-box p { margin: 6px 0 0; }
+@media (max-width: 600px) { .cite-row { grid-template-columns: minmax(0, 1fr) auto; } .cite-label { grid-column: 1 / -1; } }
+
 /* Teachings */
 .part-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .part-nav .n { margin: 0 4px 0 0; font-family: var(--serif); font-weight: 600; color: var(--gold); }
