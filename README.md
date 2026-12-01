@@ -102,16 +102,34 @@ The site is a Progressive Web App (`src/manifest.webmanifest`, `src/sw.js`, `src
 **Icon** (`scripts/make-icons.py`, `src/icons/`): an open book laid out like a page of the *Glossa Ordinaria*, with Scripture in the central column and the gloss in the margins, under the Dominican cross fleury, in the black and white of the Dominican habit. The **Dominican** reading theme (under **Aa**) uses the same black, white and gold.
 
 ## Roadmap
-Planned, in rough order:
-1. **Reading plans**: the Bible in a year (73 books), the Gospels in Lent, the Psalms in a month. Progress is kept in the browser, and each day links to its commentary.
-2. **Latin word lookup**: tap a Vulgate word for its meaning and grammatical form (Whitaker's Words).
-3. **Councils and the Catechism of Trent**: Scripture cited by Trent, Vatican I and II, and the *Roman Catechism* (1923 tr., public domain), indexed by verse like the Popes.
-4. **Greek and Hebrew beneath the English**: the original word under each word of the text, with Strong's dictionary definitions (openly licensed texts).
-5. **Guided Lectio Divina** on the day's Gospel: *lectio*, *meditatio*, *oratio*, *contemplatio*, with one line from a Father at each step.
-6. **The full 1962 Breviary for the day** (Lauds, Vespers, Compline), in Latin and English, from Divinum Officium.
-7. **Share a passage as an image**: a card with the verse and a Father's line.
+Requested in the persona review (parish priest, traditional priest, Dominican, seminarian, contemplative). Smaller items come first.
 
-Not planned without a licence: NABRE, RSV-CE and Knox texts; ICEL texts (current Mass prayers, Liturgy of the Hours). Audio is postponed until verse-aligned recordings are found.
+**In progress**
+1. **Proper citations** (seminarian): a *Cite* button on every excerpt, giving a footnote and a bibliography entry.
+2. **Religious-order tags** (Dominican): Dominican, Franciscan, Benedictine, Carmelite, Jesuit…, on writers and saints, with a filter.
+3. **The Catechism for each Sunday** (parish priest): the paragraphs the *Homiletic Directory* links to each Sunday and feast.
+4. **A customizable one-page brief** (parish priest, the start of the homily workbench): choose any day on a calendar and pick which readings, saints, homilies and excerpts to include, then print.
+5. **Goffine's *Devout Instructions*** (traditional priest): the Epistle and Gospel of every Sunday and feast of the 1962 calendar explained.
+6. **Dom Guéranger's *The Liturgical Year*** (traditional priest): the day's liturgy explained, day by day.
+7. **The mystics in their own words** (contemplative): St. John of the Cross, St. Teresa of Ávila, St. Catherine of Siena and others, indexed by the Scripture they cite.
+
+**Next**
+
+8. **A homily workbench**: the brief grows into a workspace with outline, chosen quotes, Catechism, notes and print.
+9. ***The Imitation of Christ*** with its Gospel connections, to read and meditate on.
+10. **My daily reading**: a customizable daily page that can combine the Mass readings, a Father on the Gospel, a chapter of the *Imitation*, the saint and the Martyrology. It connects all the pieces for full study and meditation of Scripture, and includes a study/meditate mode (guided *lectio divina*).
+11. **A more interactive, customizable site**: more tabs, the user's own layout and default sources.
+12. **Reading plans**: the Bible in a year (73 books), the Gospels in Lent, the Psalms in a month.
+13. **Latin word lookup**: tap a Vulgate word for its meaning and grammatical form (Whitaker's Words).
+14. **Councils and the Catechism of Trent**: Scripture cited by Trent, Vatican I and II, and the *Roman Catechism* (1923 tr., public domain), indexed by verse like the Popes.
+15. **Greek and Hebrew beneath the English**, with Strong's dictionary definitions.
+16. **Share a passage as an image**.
+
+**Not planned**
+- **The Divine Office / Breviary:** decided against, for good. The Matins homily stays.
+- **Monastic-specific features.**
+- **Texts that need a licence:** NABRE, RSV-CE and Knox; ICEL texts (current Mass prayers, Liturgy of the Hours).
+- **Audio:** postponed until recordings matched to each verse are found.
 
 ## Known limitations / next steps
 - **Author classification is a first pass.** Review `config/authors.mjs` before launch.
