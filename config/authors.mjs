@@ -127,6 +127,7 @@ export const EXTRA_AUTHORS = [
   { id: 'john-ruysbroeck', name: 'Bl. John Ruysbroeck', year: 1381, roles: ['blessed'], wiki: 'https://en.wikipedia.org/wiki/John_of_Ruusbroec' },
   { id: 'julian-of-norwich', name: 'Julian of Norwich', year: 1416, roles: [], wiki: 'https://en.wikipedia.org/wiki/Julian_of_Norwich' },
   { id: 'walter-hilton', name: 'Walter Hilton', year: 1396, roles: [], wiki: 'https://en.wikipedia.org/wiki/Walter_Hilton' },
+  { id: 'thomas-a-kempis', name: 'Thomas à Kempis', year: 1471, roles: [], wiki: 'https://en.wikipedia.org/wiki/Thomas_%C3%A0_Kempis' },
   { id: 'brother-lawrence', name: 'Brother Lawrence of the Resurrection', year: 1691, roles: [], wiki: 'https://en.wikipedia.org/wiki/Brother_Lawrence' },
 ].map((a) => ({ folder: a.name.replace(/^St\. /, ''), era: null, tradition: 'catholic', ...a }));
 
@@ -257,7 +258,7 @@ export const ORDERS = {
     Anselm of Canterbury|Berengaudus`),
   Cistercian: list(`Bernard of Clairvaux|Aelred of Rievaulx`),
   Premonstratensian: list(`Leonard Goffine`),
-  Augustinian: list(`Augustine of Hippo*|Richard of Saint Victor|Bl. John Ruysbroeck|Walter Hilton`),
+  Augustinian: list(`Augustine of Hippo*|Richard of Saint Victor|Bl. John Ruysbroeck|Walter Hilton|Thomas à Kempis`),
   Dominican: list(`Thomas Aquinas|Albert the Great|Hugh of Saint-Cher|Nicholas of Gorran|Vincent Ferrer|Catherine of Siena|Bl. Henry Suso`),
   Franciscan: list(`Francis of Assisi*|Clare of Assisi*|Anthony of Padua|Bonaventure|Peter Olivi|Nicholas of Lyra|Bernardine of Siena`),
   Carmelite: list(`John of the Cross*|Teresa of Ávila*|Thérèse of Lisieux|Brother Lawrence of the Resurrection`),
@@ -287,7 +288,7 @@ export function orderOf(folder) {
 }
 
 // The mystics and masters of the spiritual life, for the "Mystics" filter (by upstream folder name)
-export const MYSTICS = list(`John of the Cross|Teresa of Ávila|Catherine of Siena|Bl. Henry Suso|Bl. John Ruysbroeck|Julian of Norwich|
+export const MYSTICS = list(`Thomas à Kempis|John of the Cross|Teresa of Ávila|Catherine of Siena|Bl. Henry Suso|Bl. John Ruysbroeck|Julian of Norwich|
   Walter Hilton|Brother Lawrence of the Resurrection|Francis de Sales|Bernard of Clairvaux|Richard of Saint Victor|Thérèse of Lisieux|
   Bonaventure|Isaac of Nineveh|John of Dalyatha|Symeon the New Theologian|Gregory Palamas|Diadochos of Photiki|Bridget of Sweden|
   Aelred of Rievaulx|Pseudo-Dionysius the Areopagite|Pseudo-Macarius|John Climacus|Maximus the Confessor`);

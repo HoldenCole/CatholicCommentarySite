@@ -42,7 +42,7 @@ export function renderTopics(view, params = new URLSearchParams()) {
       <nav class="part-nav" aria-label="Parts of the Catechism">${TOPIC_PARTS.map(([id, name]) => `<button class="chip" data-part="${id}"><span class="n">${PART_NUM[id]}</span> ${esc(name)}</button>`).join('')}</nav>
     </div>
     <div id="t-list"></div>
-    <p class="hint">Any other word or theme can be searched in the box at the top (e.g. <a href="#/search?q=guardian%20angel">guardian angel</a>, <a href="#/search?q=CCC%201030">CCC 1030</a>). Or read the <a href="#/summa"><em>Summa Theologica</em></a> of St. Thomas Aquinas.</p>`;
+    <p class="hint">Any other word or theme can be searched in the box at the top (e.g. <a href="#/search?q=guardian%20angel">guardian angel</a>, <a href="#/search?q=CCC%201030">CCC 1030</a>). Or read the <a href="#/summa"><em>Summa Theologica</em></a> of St. Thomas Aquinas, or <a href="#/imitation"><em>The Imitation of Christ</em></a> with the Scripture in each chapter.</p>`;
 
   const draw = (q) => {
     const words = fold(q).split(/\s+/).filter(Boolean);

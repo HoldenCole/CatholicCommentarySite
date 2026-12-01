@@ -270,6 +270,11 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .quote.clamped p + p::before { content: " ¶ "; color: var(--ink-3); }
 .more { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 6px 0 0; font-weight: 600; font-size: .85rem; }
 .more:hover { text-decoration: underline; }
+.more-btn { display: inline-block; margin-top: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.more-btn:hover { border-color: var(--accent); text-decoration: none; }
+.quote.focused { position: relative; }
+.quote.focused::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.2em; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
+.panel .quote.focused::after { background: linear-gradient(to bottom, transparent, var(--surface)); }
 .empty { color: var(--ink-3); padding: 28px 0; }
 .result-count { font-size: .85rem; color: var(--ink-3); margin: 8px 0 0; }
 
@@ -384,6 +389,32 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .note-card .study-tools { margin-top: 4px; }
 
 /* print: just the reading and the commentary */
+/* Go deeper */
+.deeper { margin: 26px 0 10px; }
+.dp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+.dp-card { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.dp-link { text-decoration: none; color: var(--ink); }
+.dp-link:hover { border-color: var(--accent); }
+.dp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.dp-title { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; }
+.dp-count { font-size: .8rem; color: var(--ink-3); font-variant-numeric: tabular-nums; background: var(--surface-2); border-radius: 999px; padding: 1px 8px; }
+.dp-quote { font-family: var(--serif); font-size: .95rem; line-height: 1.55; color: var(--ink-2); margin: 4px 0 6px; flex: 1; }
+.dp-quote cite { display: block; font-family: var(--sans); font-style: normal; font-size: .76rem; color: var(--ink-3); margin-top: 6px; }
+.dp-card .btn { align-self: flex-start; }
+.dp-more { margin: 10px 0 0; font-size: .9rem; }
+
+/* The Imitation of Christ */
+.im-page { max-width: 1080px; margin: 0 auto; }
+.im-latin-title { font-style: italic; color: var(--ink-3); margin: -4px 0 14px; }
+.im-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.im-text p { font-family: var(--serif); font-size: 1.08rem; line-height: 1.75; margin: 0 0 14px; }
+.im-latin p { font-family: var(--serif); font-style: italic; color: var(--ink-2); line-height: 1.65; }
+.im-side { position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow: auto; }
+.im-side .scripture-card { margin-bottom: 10px; }
+.im-phrase { font-style: italic; margin: -4px 0 8px; }
+.im-today { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); margin: 14px 0 6px; }
+@media (max-width: 920px) { .im-layout { grid-template-columns: minmax(0, 1fr); } .im-side { position: static; max-height: none; } }
+
 /* Guéranger */
 .gueranger { margin: 8px 0 18px; }
 .gu-card { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }

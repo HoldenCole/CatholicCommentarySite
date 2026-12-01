@@ -26,6 +26,7 @@ Hosting: a static site on **Cloudflare Pages**. Pages Functions and D1 may be ad
 | Goffine's *Devout Instructions on the Epistles and Gospels* (1896), 193 instructions | [Internet Archive](https://archive.org/details/goffinesdevoutin00goffuoft) OCR, cleaned by `scripts/import-goffine.mjs` | Public domain | `data/goffine/` |
 | Dom Guéranger, *The Liturgical Year* (15 vols., 1900–1912 eds.): 351 chapters for 345 days | [Internet Archive](https://archive.org/details/V01TheLiturgicalYear) OCR; cut by each volume's contents and page numbers, OCR words repaired (`scripts/import-gueranger.mjs`, `src/lib/gueranger-keys.js`) | Public domain | `data/gueranger/` |
 | The mystics in their own words: 1,251 passages from 11 works that cite Scripture (St. John of the Cross, St. Teresa, St. Francis de Sales, Hilton, Suso, Julian, Br. Lawrence) | [CCEL](https://ccel.org/) ThML (`scripts/import-mystics.mjs`) | public-domain translations only | `data/mystics/` |
+| Thomas à Kempis, *The Imitation of Christ* (tr. Croft & Bolton, 1940) with the Latin; 209 uses of Scripture found by matching the Latin with the Vulgate | [CCEL](https://ccel.org/ccel/kempis/imitation.html), [The Latin Library](https://www.thelatinlibrary.com/kempis.html) (`scripts/import-imitation.mjs`) | public domain | `data/imitation/` |
 | Catechism paragraphs for each Sunday and holy day | Homiletic Directory (2014), Appendix I (`scripts/import-homiletic.mjs`) | numbers + themes only | `data/liturgy/ccc-sundays.json` |
 | Author curation (saint/doctor/pope, tradition) | this repo | — | `config/authors.mjs` → `data/authors.json` |
 | Current calendar (USA) | [Liturgical Calendar API](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI) + [Catholic Readings API](https://github.com/cpbjr/catholic-readings-api) | Apache-2.0 / MIT | `data/liturgy/of/` |
@@ -124,7 +125,7 @@ Still to do:
 **Next**
 
 8. **A homily workbench**: the brief grows into a workspace with outline, chosen quotes, Catechism, notes and print.
-9. ***The Imitation of Christ*** with its Gospel connections, to read and meditate on.
+9. ***The Imitation of Christ***: done (`#/imitation`, a chapter for each day, the Scripture in each chapter). Next: meditation mode with the day's Gospel.
 10. **My daily reading**: a customizable daily page that can combine the Mass readings, a Father on the Gospel, a chapter of the *Imitation*, the saint and the Martyrology. It connects all the pieces for full study and meditation of Scripture, and includes a study/meditate mode (guided *lectio divina*).
 11. **A more interactive, customizable site**: more tabs, the user's own layout and default sources.
 12. **Reading plans**: the Bible in a year (73 books), the Gospels in Lent, the Psalms in a month.

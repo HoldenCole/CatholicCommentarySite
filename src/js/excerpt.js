@@ -2,8 +2,12 @@
 import { esc } from './util.js';
 import { normTerm, tokenize } from '../lib/search-text.js';
 
-const LIMIT = 1400;   // show whole text below this many characters
-const WINDOW = 950;   // target length of a focused excerpt
+const LIMIT = 2000;   // show whole text below this many characters
+const WINDOW = 1300;  // target length of a focused excerpt
+const LONG_LIMIT = 5200; // homilies are read whole up to this length
+
+/** Homilies (and the homilies read at Matins) are shown whole unless very long */
+export const isLong = (e) => e.k === 'homily' || !!e.b;
 
 // words too common in Scripture to tell passages apart
 const COMMON = new Set(['lord', 'god', 'said', 'saith', 'shall', 'come', 'came', 'thing', 'man', 'men', 'unto', 'say', 'day', 'also', 'one', 'made', 'make', 'son', 'people', 'hath', 'thee', 'thou', 'thy', 'among', 'went', 'like', 'every', 'great', 'know']);
@@ -21,10 +25,10 @@ const splitSentences = (p) => p.match(/[^.!?;]+[.!?;]+["'’”)\]]*\s*|[^.!?;]+
  * was shortened. match(word) scores relevance; highlight(word) marks words (optional).
  * refs: strings like "8:28" that indicate the passage is discussed.
  */
-export function excerpt(text, { match = () => false, highlight = null, refs = [] } = {}) {
+export function excerpt(text, { match = () => false, highlight = null, refs = [], long = false } = {}) {
   const paras = String(text).split(/\n\s*\n|\n/).map((p) => p.trim()).filter(Boolean);
   const render = (ps) => ps.map((p) => `<p>${markWords(p, highlight)}</p>`).join('');
-  if (text.length <= LIMIT) return { html: render(paras), focused: false };
+  if (text.length <= (long ? LONG_LIMIT : LIMIT)) return { html: render(paras), focused: false };
 
   // sentences with paragraph boundaries
   const units = [];
@@ -38,7 +42,7 @@ export function excerpt(text, { match = () => false, highlight = null, refs = []
   let best = { score: -1, a: 0, z: 0 };
   for (let a = 0; a < units.length; a++) {
     let len = 0, sc = 0, z = a;
-    for (; z < units.length && len < WINDOW; z++) { len += units[z].s.length; sc += score[z]; }
+    for (; z < units.length && len < (long ? WINDOW * 2 : WINDOW); z++) { len += units[z].s.length; sc += score[z]; }
     if (sc > best.score) best = { score: sc, a, z };
   }
   if (best.score <= 0) best = { a: 0, z: units.findIndex((_, i) => units.slice(0, i + 1).reduce((l, u) => l + u.s.length, 0) >= WINDOW) + 1 || units.length };

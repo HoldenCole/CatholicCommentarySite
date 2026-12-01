@@ -59,6 +59,12 @@ if (fs.existsSync(path.join(DATA, 'gueranger', 'chapters.json'))) {
   writeJSON(path.join(DIST, 'data', 'gueranger', 'index.json'), { source, chapters: chapters.map((c) => [c.id, c.key, c.title, c.vol, c.volTitle]) });
   for (const c of chapters) writeJSON(path.join(DIST, 'data', 'gueranger', `${c.id}.json`), c);
 }
+// The Imitation of Christ: contents and one file per chapter
+if (fs.existsSync(path.join(DATA, 'imitation', 'imitation.json'))) {
+  const { source, books } = readJSON(path.join(DATA, 'imitation', 'imitation.json'));
+  writeJSON(path.join(DIST, 'data', 'imitation', 'index.json'), { source, books: books.map((b) => ({ n: b.n, title: b.title, chapters: b.chapters.map((c) => [c.n, c.title, c.refs.length]) })) });
+  for (const b of books) for (const c of b.chapters) writeJSON(path.join(DIST, 'data', 'imitation', `${b.n}-${c.n}.json`), { book: b.n, bookTitle: b.title, ...c });
+}
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
 let commit = 'local';

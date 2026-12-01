@@ -2,6 +2,7 @@
 import { cccSection } from './ccc-sunday.js';
 import { goffineSection } from './goffine.js';
 import { guerangerSection } from './gueranger.js';
+import { renderDeeper } from './deeper.js';
 import { liturgyMonth, liturgyRange, passageVerses, getJSON, authors } from './data.js';
 import { paragraphs } from './util.js';
 import { openPanel, commentaryCount } from './commentary.js';
@@ -107,6 +108,7 @@ async function renderOF(el, date, d) {
     <p class="note">Shown in the Douay-Rheims; Mass in the US uses the NABRE, so the wording differs but the passages are the same.${d.engine ? ' No published reading list covers this day yet, so these citations were worked out from the Lectionary; where it offers a choice, your parish may use the other option.' : ''} ${d.usccb ? `<a href="${esc(d.usccb)}" target="_blank" rel="noopener">USCCB readings ↗</a>` : ''}</p>
     <div id="readings"></div>
     <div id="ccc-day"></div>
+    <div id="deeper"></div>
     ${proper.length ? '<div id="proper"></div>' : ''}
     <section id="saints" class="saints" hidden></section>`;
   renderSaints(el.querySelector('#saints'), date);
@@ -115,6 +117,11 @@ async function renderOF(el, date, d) {
   const box = el.querySelector('#readings');
   if (d.readings) {
     for (const k of orderedKeys(d.readings)) box.append(await readingCard(readingInfo(k)[0], d.readings[k]));
+  }
+  if (d.readings) {
+    const rs = orderedKeys(d.readings).filter((k) => !/acclamation|palm/.test(k)).map((k) => ({ label: readingInfo(k)[0], ranges: d.readings[k].alternatives[0].ranges }));
+    const g = rs.findIndex((r) => /Gospel/.test(r.label));
+    if (g >= 0) renderDeeper(el.querySelector('#deeper'), [...rs.filter((_, i) => i !== g), rs[g]], date).catch(() => {});
   }
   if (proper.length) {
     const wrap = el.querySelector('#proper');
@@ -201,7 +208,12 @@ async function renderEF(el, date, masses, sel = 0) {
       <div class="segmented" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${!latin}">English</button><button data-lang="both" aria-pressed="${latin}">Latin + English</button></div></div>
     <div id="propers" class="${latin ? 'show-latin' : ''}"></div>
     <div id="gueranger"></div>
+    <div id="deeper"></div>
     <section id="saints" class="saints" hidden></section>`;
+  {
+    const rs = (m.sections || []).filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation).map((x) => ({ label: x.label, ranges: x.citation.alternatives[0].ranges }));
+    if (rs.some((r) => /Gospel|Evangel/i.test(r.label))) renderDeeper(el.querySelector('#deeper'), rs, date).catch(() => {});
+  }
   guerangerSection(date, m.title).then((html) => { const g = el.querySelector('#gueranger'); if (g) g.innerHTML = html; });
   const goffineP = goffineSection((m.sections || []).filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation).map((x) => ({ kind: x.id.startsWith('Evangelium') ? 'Gospel' : 'Epistle', ranges: x.citation.alternatives[0].ranges })))
   if (m.saints?.length) renderSaints(el.querySelector('#saints'), date, m.saints);

@@ -4590,6 +4590,21 @@
       "order": "Franciscan"
     },
     {
+      "folder": "Thomas à Kempis",
+      "era": null,
+      "tradition": "catholic",
+      "id": "thomas-a-kempis",
+      "name": "Thomas à Kempis",
+      "year": 1471,
+      "roles": [],
+      "wiki": "https://en.wikipedia.org/wiki/Thomas_%C3%A0_Kempis",
+      "kind": "person",
+      "count": 70,
+      "region": "west",
+      "order": "Augustinian",
+      "mystic": true
+    },
+    {
       "id": "ulrich-zwingli",
       "name": "Ulrich Zwingli",
       "folder": "Ulrich Zwingli",

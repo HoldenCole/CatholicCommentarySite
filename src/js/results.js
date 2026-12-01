@@ -2,7 +2,7 @@
 import { authors } from './data.js';
 import { docsMeta, loadDocs, STRIDE } from './search-engine.js';
 import { DEFAULT_TRADITIONS, whoMatch, verseLabel, filterRows, authorHead, entryHtml } from './commentary.js';
-import { excerpt } from './excerpt.js';
+import { excerpt , isLong } from './excerpt.js';
 import { esc, store, plural } from './util.js';
 import { normTerm } from '../lib/search-text.js';
 import { BOOK_BY_ID } from '../lib/books.js';
@@ -88,8 +88,8 @@ export async function renderResults(el, scores, terms = [], opts = {}) {
     const where = `${b.id === 'PSA' ? 'Psalm' : b.name} ${verseLabel(e)}`;
     const ref = `${b.name} ${e.s[0]}:${e.s[1] > 1000 ? 1 : e.s[1]}${e.e[0] === e.s[0] && e.e[1] !== e.s[1] && e.e[1] < 1000 ? `-${e.e[1]}` : ''}`;
     const link = `<a href="#/passage/${encodeURIComponent(ref)}?ps=modern">${esc(where)}</a>`;
-    if (opts.hideAuthor) return `<section class="author"><div class="ref-head">${link}</div>${entryHtml(e, a, i, excerpt(e.q, { match, highlight }), { where: link, book: e.book })}</section>`;
-    return `<section class="author">${authorHead(a)}${entryHtml(e, a, i, excerpt(e.q, { match, highlight }), { where: link, book: e.book })}</section>`;
+    if (opts.hideAuthor) return `<section class="author"><div class="ref-head">${link}</div>${entryHtml(e, a, i, excerpt(e.q, { match, highlight, long: isLong(e) }), { where: link, book: e.book })}</section>`;
+    return `<section class="author">${authorHead(a)}${entryHtml(e, a, i, excerpt(e.q, { match, highlight, long: isLong(e) }), { where: link, book: e.book })}</section>`;
   }
 
   el.onclick = (ev) => {
@@ -101,7 +101,8 @@ export async function renderResults(el, scores, terms = [], opts = {}) {
     else if (t.hasAttribute('data-more-results')) { state.shown += PAGE; draw(); }
     else if (t.dataset.full != null) {
       const e = entries[+t.dataset.full];
-      t.previousElementSibling.innerHTML = excerpt(e.q, { match, highlight }).full();
+      t.previousElementSibling.innerHTML = excerpt(e.q, { match, highlight, long: isLong(e) }).full();
+      t.previousElementSibling.classList.remove('focused');
       t.remove();
     }
   };

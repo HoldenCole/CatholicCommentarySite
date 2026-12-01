@@ -211,6 +211,27 @@ let mystics = 0;
   }
 }
 
+// 3c'''. The Imitation of Christ: each chapter under the verses it uses (scripts/import-imitation.mjs)
+let imitation = 0;
+{
+  const file = path.join(DATA, 'imitation', 'imitation.json');
+  if (fs.existsSync(file) && authors['thomas-a-kempis']) {
+    for (const b of readJSON(file).books) for (const c of b.chapters) {
+      if (!c.refs.length) continue;
+      const base = { a: 'thomas-a-kempis', k: 'writing', q: c.paras.join('\n\n'), t: `The Imitation of Christ, Book ${b.n}, Chapter ${c.n}: ${c.title}`, u: `#/imitation/${b.n}/${c.n}` };
+      for (const [bk, s0, e0] of c.refs) {
+        const e = { ...base, s: s0, e: e0 };
+        const key = `${bk}/${s0[0]}`;
+        if (!chapters.has(key)) chapters.set(key, []);
+        chapters.get(key).push(e);
+      }
+      authors['thomas-a-kempis'].count++;
+      entries++;
+      imitation++;
+    }
+  }
+}
+
 // 3d. Papal teaching: Scripture citations in encyclicals and apostolic exhortations (scripts/import-papal.mjs)
 let papal = 0;
 {
@@ -321,7 +342,7 @@ writeJSON(path.join(DATA, 'authors.json'), {
 
 const byTradition = {};
 for (const a of Object.values(authors)) byTradition[a.tradition] = (byTradition[a.tradition] || 0) + a.count;
-console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations, ${papal} papal citations, ${summa} Summa articles, ${goffine} Goffine instructions, ${mystics} mystics' passages), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
+console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations, ${papal} papal citations, ${summa} Summa articles, ${goffine} Goffine instructions, ${mystics} mystics' passages, ${imitation} Imitation chapters), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
 console.log('entries by tradition', byTradition);
 
 /** Map a Seventy-Three saint account to one of our author ids (or a new one). */

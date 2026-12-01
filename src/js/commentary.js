@@ -3,7 +3,7 @@
 import { authors, commentaryFor, countFor, passageVerses, crossRefs } from './data.js';
 import { esc, store, plural } from './util.js';
 import { fmtRanges, fmtRange, refString } from './format.js';
-import { excerpt, keywordMatcher, viaNote } from './excerpt.js';
+import { excerpt, keywordMatcher, viaNote , isLong } from './excerpt.js';
 import { passageTools, isSaved } from './study.js';
 import { BOOK_BY_ID } from '../lib/books.js';
 import { parseReference } from '../lib/reference.js';
@@ -100,8 +100,8 @@ export function entryHtml(e, a, idx, ex, { where = null, book = null } = {}) {
       <span>on ${where || esc(verseLabel(e))}</span>
       ${e.t ? `<span>${e.u ? (e.u.startsWith('#') ? `<a href="${esc(e.u)}">${esc(e.t)}</a>` : `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)} ↗</a>`) : esc(e.t)}</span>` : ''}
       ${via ? `<span class="via">${esc(via)}</span>` : ''}</div>
-    <div class="quote">${ex.html}</div>
-    ${ex.focused ? `<button class="more" data-full="${idx}">Read the full passage (${Math.round(e.q.split(/\s+/).length / 10) * 10} words)</button>` : ''}
+    <div class="quote${ex.focused ? ' focused' : ''}">${ex.html}</div>
+    ${ex.focused ? `<button class="more more-btn" data-full="${idx}">Continue reading: the whole ${isLong(e) ? 'homily' : 'passage'} (${Math.round(e.q.split(/\s+/).length / 10) * 10} words) ↓</button>` : ''}
     <div class="entry-actions"><button class="act" data-star="${esc(key)}" aria-pressed="${saved}">${saved ? '★ Saved' : '☆ Save'}</button><button class="act" data-copy title="Copy the passage with its source">Copy</button><button class="act" data-cite title="Footnote and bibliography for papers">Cite</button></div>
   </div>`;
 }
@@ -122,9 +122,9 @@ export async function renderCommentary(el, ranges, opts = {}) {
   const match = keywordMatcher(verseTexts);
   const refs = ranges.flatMap((r) => (r.start[0] === r.end[0] && r.end[1] - r.start[1] < 12 ? Array.from({ length: r.end[1] - r.start[1] + 1 }, (_, i) => `${r.start[0]}:${r.start[1] + i}`) : [`${r.start[0]}:${r.start[1]}`]));
   const state = {
-    kind: 'all',
-    who: 'all',
-    writer: 'all',
+    kind: opts.kind || 'all',
+    who: opts.who || 'all',
+    writer: opts.writer || 'all',
     sort: store('cc.sort') === 'focus' ? 'focus' : 'date',
     others: store('cc.others') === '1',
     limit: 25,
@@ -185,7 +185,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
         </div>
       </div>
       <div class="comm-body">
-        ${blocks.length ? blocks.map((b) => `<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs }), { book: ranges[0].book })).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : (navigator.onLine ? 'No commentary has been collected for this passage yet.' : 'You’re offline, and the commentary on this passage hasn’t been saved on this device yet. It will be kept once you open it while online.')}</p>`}
+        ${blocks.length ? blocks.map((b) => `<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs, long: isLong(e) }), { book: ranges[0].book })).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : (navigator.onLine ? 'No commentary has been collected for this passage yet.' : 'You’re offline, and the commentary on this passage hasn’t been saved on this device yet. It will be kept once you open it while online.')}</p>`}
         ${ordered.length > shownEntries.length ? `<p><button class="btn" data-more-entries>Show ${Math.min(50, ordered.length - shownEntries.length)} more (${ordered.length - shownEntries.length} remaining)</button></p>` : ''}
       </div>`;
   }
@@ -215,7 +215,8 @@ export async function renderCommentary(el, ranges, opts = {}) {
     else if (t.hasAttribute('data-text')) t.classList.toggle('clamped');
     else if (t.dataset.full != null) {
       const e = shownEntries[+t.dataset.full];
-      t.previousElementSibling.innerHTML = excerpt(e.q, { match }).full?.() ?? t.previousElementSibling.innerHTML;
+      t.previousElementSibling.innerHTML = excerpt(e.q, { match, long: isLong(e) }).full?.() ?? t.previousElementSibling.innerHTML;
+      t.previousElementSibling.classList.remove('focused');
       t.remove();
     } else if (t.hasAttribute('data-close')) opts.onClose?.();
   };
