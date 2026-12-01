@@ -4467,7 +4467,7 @@
       ],
       "wiki": "https://en.wikipedia.org/wiki/Henry_Suso",
       "kind": "person",
-      "count": 5,
+      "count": 3,
       "region": "west",
       "order": "Dominican",
       "mystic": true
@@ -4536,7 +4536,7 @@
       "roles": [],
       "wiki": "https://en.wikipedia.org/wiki/Walter_Hilton",
       "kind": "person",
-      "count": 109,
+      "count": 11,
       "region": "west",
       "order": "Augustinian",
       "mystic": true
@@ -4551,7 +4551,7 @@
       "roles": [],
       "wiki": "https://en.wikipedia.org/wiki/Julian_of_Norwich",
       "kind": "person",
-      "count": 6,
+      "count": 3,
       "region": "west",
       "mystic": true
     },
@@ -4772,7 +4772,7 @@
       ],
       "wiki": "https://en.wikipedia.org/wiki/Teresa_of_%C3%81vila",
       "kind": "person",
-      "count": 134,
+      "count": 131,
       "region": "west",
       "order": "Carmelite",
       "founder": true,
@@ -4808,7 +4808,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 544,
+      "count": 542,
       "region": "west",
       "saint": "john_of_the_cross_priest",
       "order": "Carmelite",
@@ -4899,7 +4899,7 @@
       ],
       "wiki": "https://en.wikipedia.org/wiki/Francis_de_Sales",
       "kind": "person",
-      "count": 458,
+      "count": 431,
       "region": "west",
       "saint": "francis_de_sales_bishop",
       "order": "Visitation",

@@ -39,7 +39,7 @@ function refs(parsed) {
   for (const part of parsed.split(';')) {
     const [, b, c1, v1, c2, v2] = part.split('|');
     const book = OSIS[b];
-    if (!book || !+c1) continue;
+    if (!book || !+c1 || !+v1) continue; // a whole chapter ("Romans 8") is too vague to file under its verses
     const name = BOOK_BY_ID[book].name;
     const spec = `${name} ${c1}${+v1 ? `:${v1}` : ''}${+c2 ? `-${+c2 !== +c1 ? `${c2}:` : ''}${v2 || ''}` : ''}`.replace(/-$/, '');
     for (const r of parseReference(spec, { scheme: book === 'PSA' ? 'vulgate' : 'english' })) out.push([r.book, r.start, r.end]);

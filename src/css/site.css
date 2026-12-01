@@ -272,6 +272,7 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .more:hover { text-decoration: underline; }
 .more-btn { display: inline-block; margin-top: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
 .more-btn:hover { border-color: var(--accent); text-decoration: none; }
+.quote .cites { background: var(--select); border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 2px; }
 .quote.focused { position: relative; }
 .quote.focused::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.2em; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
 .panel .quote.focused::after { background: linear-gradient(to bottom, transparent, var(--surface)); }

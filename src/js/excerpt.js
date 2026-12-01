@@ -27,7 +27,13 @@ const splitSentences = (p) => p.match(/[^.!?;]+[.!?;]+["'’”)\]]*\s*|[^.!?;]+
  */
 export function excerpt(text, { match = () => false, highlight = null, refs = [], long = false } = {}) {
   const paras = String(text).split(/\n\s*\n|\n/).map((p) => p.trim()).filter(Boolean);
-  const render = (ps) => ps.map((p) => `<p>${markWords(p, highlight)}</p>`).join('');
+  // the sentence that cites the verse being read is marked, so it is clear why the passage is here
+  const refRe = refs.length ? new RegExp(`(^|[^\\d:])(${refs.map((r) => r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\d])`) : null;
+  const markCite = (html, raw) => {
+    if (!refRe || !refRe.test(raw)) return html;
+    return splitSentences(raw).map((s) => (refRe.test(s) ? `<span class="cites">${markWords(s, highlight)}</span>` : markWords(s, highlight))).join('');
+  };
+  const render = (ps) => ps.map((p) => `<p>${markCite(markWords(p, highlight), p)}</p>`).join('');
   if (text.length <= (long ? LONG_LIMIT : LIMIT)) return { html: render(paras), focused: false };
 
   // sentences with paragraph boundaries
@@ -53,7 +59,7 @@ export function excerpt(text, { match = () => false, highlight = null, refs = []
     if (!cur || cur.pi !== u.pi) { cur = { pi: u.pi, t: '' }; out.push(cur); }
     cur.t += u.s;
   }
-  const html = out.map((p, i) => `<p>${i === 0 && best.a > 0 ? '… ' : ''}${markWords(p.t.trim(), highlight)}${i === out.length - 1 && best.z < units.length ? ' …' : ''}</p>`).join('');
+  const html = out.map((p, i) => `<p>${i === 0 && best.a > 0 ? '… ' : ''}${markCite(markWords(p.t.trim(), highlight), p.t.trim())}${i === out.length - 1 && best.z < units.length ? ' …' : ''}</p>`).join('');
   return { html, focused: true, full: () => render(paras) };
 }
 
