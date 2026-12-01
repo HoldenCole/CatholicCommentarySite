@@ -15,8 +15,6 @@ Hosting: a static site on **Cloudflare Pages**. Pages Functions and D1 may be ad
 | Douay-Rheims (1899) | ebible.org | Public domain | Imported (`data/bibles/dra`) |
 | NABRE | USCCB / CCD | © license required | Pending permission |
 | RSV-CE | NCC / Ignatius Press | © license required | Pending permission |
-| CPDV (interim) | sacredbible.org | Public domain | Imported (`data/bibles/cpdv`) |
-| WEB Catholic Ed. (interim) | ebible.org | Public domain | Imported (`data/bibles/webc`) |
 | Fathers/saints commentary | HistoricalChristianFaith commentaries-database | PD + fair use | Source identified |
 | Ordinary Form calendar and readings | Liturgical Calendar API | Apache-2.0 | Source identified |
 | 1962 Missal propers | Missalemeum | MIT | Source identified |
@@ -25,7 +23,7 @@ Hosting: a static site on **Cloudflare Pages**. Pages Functions and D1 may be ad
 - `config/sources.json`: pinned data sources
 - `src/lib/books.js`: the 73-book Catholic canon, names and aliases
 - `src/lib/versification.js`: mapping between Vulgate (DR / 1962), Hebrew (NABRE / lectionary) and English verse numbering
-- `scripts/import-bibles.mjs`: downloads and normalises the Bibles into `data/bibles/`
+- `scripts/import-bibles.mjs`: downloads and normalises the Douay-Rheims into `data/bibles/`
 
 ## Usage
 ```sh
