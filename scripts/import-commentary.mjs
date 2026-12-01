@@ -11,7 +11,8 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parse as parseToml } from 'smol-toml';
 import { BOOKS } from '../src/lib/books.js';
-import { classifyAuthor, EXTRA_AUTHORS } from '../config/authors.mjs';
+import { classifyAuthor, EXTRA_AUTHORS, DR_COMMENTATORS } from '../config/authors.mjs';
+import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
 import { ROOT, CACHE, DATA, SOURCES, readJSON, writeJSON } from './lib/util.mjs';
 
 const SRC = SOURCES.commentary.hcf;
@@ -118,6 +119,51 @@ if (fs.existsSync(path.join(BREV, 'index.json'))) {
   }
 }
 
+// 3c. Haydock's commentary, Challoner's notes, and saints' own words linked to verses (Seventy-Three)
+ensureS73({ fetch: !process.argv.includes('--no-fetch') });
+let drNotes = 0, quotes = 0;
+{
+  for (const a of DR_COMMENTATORS) authors[a.id] = { ...a, count: 0 };
+  const add = (e, book, sc, ec) => {
+    for (let ch = sc; ch <= Math.min(ec, sc + 3); ch++) {
+      const key = `${book}/${ch}`;
+      if (!chapters.has(key)) chapters.set(key, []);
+      chapters.get(key).push(e);
+    }
+    authors[e.a].count++;
+    entries++;
+  };
+  const dir = path.join(ensureS73({ fetch: false }), 'data', 'fathers');
+  for (const f of fs.readdirSync(dir)) {
+    if (f.startsWith('_')) continue;
+    for (const [g, list] of Object.entries(readJSON(path.join(dir, f)).v)) {
+      for (const [src, , text, cite, , end] of list) {
+        if (src !== 'haydock' && src !== 'challoner') continue;
+        const a = gToCanonical(+g);
+        const z = end ? gToCanonical(end) : a;
+        if (!a || !z || z.book !== a.book) continue;
+        const e = { a: src, s: [a.c, a.v], e: z.c * 10000 + z.v >= a.c * 10000 + a.v ? [z.c, z.v] : [a.c, a.v], k: 'commentary', q: text, t: src === 'haydock' ? "Haydock's Catholic Bible Commentary (1859)" : "Challoner's notes to the Douay-Rheims" };
+        add(e, a.book, a.c, e.e[0]);
+        drNotes++;
+      }
+    }
+  }
+  // saints' own words (public-domain translations only – the AI-assisted translations are left out)
+  const saintsData = s73('saints.json');
+  const saintById = Object.fromEntries([...saintsData.saints, ...saintsData.extra].map((x) => [x.id, x]));
+  const ourBySlug = new Map(Object.values(authors).map((x) => [x.id, x.id]));
+  for (const q of s73('quotes.json').q) {
+    if (q.xl || q.g < 0) continue;
+    const at = gToCanonical(q.g);
+    const saint = saintById[q.s];
+    if (!at || !saint) continue;
+    const id = authorForSaint(saint, ourBySlug);
+    if (!authors[id]) authors[id] = saintAuthor(saint, id);
+    add({ a: id, s: [at.c, at.v], e: [at.c, at.v], k: 'writing', q: q.t, t: [q.w, q.l].filter(Boolean).join(', ') + (q.tr ? ` (tr. ${q.tr}${q.y ? `, ${q.y}` : ''})` : '') }, at.book, at.c, at.c);
+    quotes++;
+  }
+}
+
 // 4. write output
 fs.rmSync(OUT, { recursive: true, force: true });
 let bytes = 0;
@@ -140,5 +186,24 @@ writeJSON(path.join(DATA, 'authors.json'), {
 
 const byTradition = {};
 for (const a of Object.values(authors)) byTradition[a.tradition] = (byTradition[a.tradition] || 0) + a.count;
-console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
+console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
 console.log('entries by tradition', byTradition);
+
+/** Map a Seventy-Three saint account to one of our author ids (or a new one). */
+function authorForSaint(saint, ourIds) {
+  const base = saint.id.replace(/^a:/, '').replace(/_(bishop|priest|pope|virgin|abbot|abbess|deacon|religious|martyr|martyrs|hermit|monk|nun|doctor|king|queen|layman|laywoman)$/, '').replace(/_/g, '-');
+  const aliases = { 'basil-the-great': 'basil-of-caesarea', 'gregory-nazianzen': 'gregory-of-nazianzus', 'cyprian-of-carthage': 'cyprian', 'jerome-of-stridon': 'jerome', 'bede-the-venerable': 'bede', 'gregory-the-great': 'gregory-the-dialogist', 'leo-the-great': 'leo-the-great', 'clement-i': 'clement-of-rome', 'irenaeus-of-lyon': 'irenaeus', 'john-of-damascus': 'john-damascene', 'peter-chrysologus': 'peter-chrysologus',
+    justin: 'justin-martyr', 'gregory-thaumaturgus': 'gregory-of-neocaesarea', methodius: 'methodius-of-olympus', 'leo-i-the-great': 'leo-the-great',
+    'gregory-i-the-great': 'gregory-the-dialogist', 'bonaventure-of-bagnoregio': 'bonaventure', 'ambrose-of-milan': 'ambrose-of-milan', 'augustine-of-hippo': 'augustine-of-hippo' };
+  const id = aliases[base] || base;
+  return ourIds.has(id) ? id : id;
+}
+
+function saintAuthor(saint, id) {
+  const year = +(String(saint.d || saint.y || '').match(/\d{3,4}/g) || []).pop() || null;
+  const roles = [];
+  if (saint.t === 'doctor') roles.push('doctor');
+  if (saint.t === 'pope') roles.push('pope');
+  if (saint.lv === 'Blessed') roles.push('blessed'); else if (saint.lv === 'Saint' || /^St\.? /.test(saint.n)) roles.push('saint');
+  return { id, name: saint.n.replace(/^St /, 'St. '), folder: saint.n.replace(/^(St\.?|Bl\.?) /, ''), year, era: null, wiki: saint.w || null, tradition: 'catholic', roles, count: 0 };
+}

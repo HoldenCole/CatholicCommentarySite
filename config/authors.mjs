@@ -118,3 +118,9 @@ export const EXTRA_AUTHORS = [
   { id: 'albert-the-great', name: 'St. Albert the Great', year: 1280, roles: ['doctor', 'saint'], wiki: 'https://en.wikipedia.org/wiki/Albertus_Magnus' },
   { id: 'germanus-of-constantinople', name: 'St. Germanus of Constantinople', year: 733, roles: ['saint'], wiki: 'https://en.wikipedia.org/wiki/Germanus_I_of_Constantinople' },
 ].map((a) => ({ folder: a.name.replace(/^St\. /, ''), era: null, tradition: 'catholic', ...a }));
+
+/** Commentators from the Seventy-Three dataset (Douay-Rheims notes). */
+export const DR_COMMENTATORS = [
+  { id: 'haydock', name: 'Fr. George Leo Haydock', folder: 'George Leo Haydock', year: 1859, roles: [], tradition: 'catholic', era: 'Reformation & Modern', wiki: 'https://en.wikipedia.org/wiki/George_Leo_Haydock' },
+  { id: 'challoner', name: 'Bp. Richard Challoner', folder: 'Richard Challoner', year: 1781, roles: [], tradition: 'catholic', era: 'Reformation & Modern', wiki: 'https://en.wikipedia.org/wiki/Richard_Challoner' },
+];

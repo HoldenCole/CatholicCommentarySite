@@ -19,6 +19,7 @@ export const WHO = [
   ['doctors', 'Doctors'],
   ['popes', 'Popes'],
   ['saints', 'Saints'],
+  ['douay', 'Haydock'],
 ];
 export const DEFAULT_TRADITIONS = new Set(['catholic', 'scripture']);
 const TRADITION_LABEL = {
@@ -32,6 +33,7 @@ export const whoMatch = {
   doctors: (a) => a.roles.includes('doctor'),
   popes: (a) => a.roles.includes('pope'),
   saints: (a) => a.roles.includes('saint') || a.roles.includes('blessed'),
+  douay: (a) => a.id === 'haydock' || a.id === 'challoner',
 };
 
 const isPseudo = (a) => /^Pseudo-/.test(a.folder || '');

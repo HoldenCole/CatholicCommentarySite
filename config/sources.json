@@ -16,6 +16,12 @@
       "license": "Public-domain dedication for the compilation and PD excerpts; some modern excerpts are fair-use (see upstream LICENSE)",
       "repo": "https://github.com/HistoricalChristianFaith/commentaries-database",
       "ref": "master"
+    },
+    "seventythree": {
+      "name": "Seventy-Three (faustogq/seventy-three): Haydock's Commentary (1859), Challoner's notes, saints' quotations, saint profiles, Roman Martyrology, cross-references",
+      "license": "Texts public domain; code MIT; saint profiles CC BY 4.0; OpenBible cross-references CC BY 4.0",
+      "repo": "https://github.com/faustogq/seventy-three",
+      "ref": "main"
     }
   },
   "liturgy": {

@@ -245,7 +245,7 @@
         "pope",
         "saint"
       ],
-      "count": 131
+      "count": 132
     },
     {
       "id": "book-of-biblical-antiquities",
@@ -267,7 +267,7 @@
       "wiki": "https://en.wikipedia.org/wiki/Didache",
       "tradition": "catholic",
       "roles": [],
-      "count": 55
+      "count": 63
     },
     {
       "id": "josephus",
@@ -291,7 +291,7 @@
       "roles": [
         "saint"
       ],
-      "count": 247
+      "count": 248
     },
     {
       "id": "odes-of-solomon",
@@ -383,7 +383,7 @@
       "roles": [
         "saint"
       ],
-      "count": 56
+      "count": 58
     },
     {
       "id": "shepherd-of-hermas",
@@ -407,7 +407,7 @@
       "roles": [
         "saint"
       ],
-      "count": 172
+      "count": 175
     },
     {
       "id": "abercius",
@@ -706,7 +706,7 @@
       "roles": [
         "saint"
       ],
-      "count": 718
+      "count": 725
     },
     {
       "id": "pope-anterus",
@@ -827,7 +827,7 @@
       "roles": [
         "saint"
       ],
-      "count": 889
+      "count": 892
     },
     {
       "id": "dionysius-of-alexandria",
@@ -840,7 +840,7 @@
       "roles": [
         "saint"
       ],
-      "count": 49
+      "count": 50
     },
     {
       "id": "pope-dionysius",
@@ -867,7 +867,7 @@
       "roles": [
         "saint"
       ],
-      "count": 32
+      "count": 39
     },
     {
       "id": "theognostus-of-alexandria",
@@ -1018,7 +1018,7 @@
       "roles": [
         "saint"
       ],
-      "count": 206
+      "count": 210
     },
     {
       "id": "peter-of-alexandria",
@@ -1031,7 +1031,7 @@
       "roles": [
         "saint"
       ],
-      "count": 27
+      "count": 32
     },
     {
       "id": "lucius-caecilius-firmianus-lactantius",
@@ -1256,7 +1256,7 @@
         "doctor",
         "saint"
       ],
-      "count": 763
+      "count": 766
     },
     {
       "id": "theodorus-of-tabennese",
@@ -1318,7 +1318,7 @@
         "doctor",
         "saint"
       ],
-      "count": 617
+      "count": 619
     },
     {
       "id": "ephrem-the-syrian",
@@ -1332,7 +1332,7 @@
         "doctor",
         "saint"
       ],
-      "count": 791
+      "count": 796
     },
     {
       "id": "titus-of-bostra",
@@ -1357,7 +1357,7 @@
         "doctor",
         "saint"
       ],
-      "count": 1185
+      "count": 1191
     },
     {
       "id": "macrina-the-younger",
@@ -1450,7 +1450,7 @@
         "doctor",
         "saint"
       ],
-      "count": 317
+      "count": 320
     },
     {
       "id": "diodorus-of-tarsus",
@@ -1498,7 +1498,7 @@
         "doctor",
         "saint"
       ],
-      "count": 515
+      "count": 516
     },
     {
       "id": "optatus-of-milevis",
@@ -1574,7 +1574,7 @@
       "roles": [
         "saint"
       ],
-      "count": 418
+      "count": 419
     },
     {
       "id": "ammonas-of-egypt",
@@ -1599,7 +1599,7 @@
         "doctor",
         "saint"
       ],
-      "count": 4387
+      "count": 4390
     },
     {
       "id": "philastrius-of-brescia",
@@ -1755,7 +1755,7 @@
         "doctor",
         "saint"
       ],
-      "count": 7468
+      "count": 7473
     },
     {
       "id": "prudentius",
@@ -1896,7 +1896,7 @@
         "doctor",
         "saint"
       ],
-      "count": 10348
+      "count": 10355
     },
     {
       "id": "paulinus-of-milan",
@@ -1954,7 +1954,7 @@
         "doctor",
         "saint"
       ],
-      "count": 9229
+      "count": 9240
     },
     {
       "id": "marcus-eremita",
@@ -2004,7 +2004,7 @@
       "roles": [
         "saint"
       ],
-      "count": 868
+      "count": 872
     },
     {
       "id": "acacius-of-beroea",
@@ -2064,7 +2064,7 @@
         "doctor",
         "saint"
       ],
-      "count": 2525
+      "count": 2551
     },
     {
       "id": "vincent-of-lerins",
@@ -2077,7 +2077,7 @@
       "roles": [
         "saint"
       ],
-      "count": 9
+      "count": 12
     },
     {
       "id": "proclus-of-constantinople",
@@ -2305,7 +2305,7 @@
         "pope",
         "saint"
       ],
-      "count": 460
+      "count": 465
     },
     {
       "id": "patrick-of-ireland",
@@ -2318,7 +2318,7 @@
       "roles": [
         "saint"
       ],
-      "count": 3
+      "count": 5
     },
     {
       "id": "shenoute-the-archimandrite",
@@ -2741,7 +2741,7 @@
       "roles": [
         "saint"
       ],
-      "count": 9
+      "count": 14
     },
     {
       "id": "cosmas-indicopleustes",
@@ -2918,7 +2918,7 @@
         "pope",
         "saint"
       ],
-      "count": 3398
+      "count": 3402
     },
     {
       "id": "paterius",
@@ -3105,6 +3105,19 @@
       "count": 1
     },
     {
+      "id": "adomnan",
+      "name": "St. Adomnan of Iona",
+      "folder": "Adomnan of Iona",
+      "year": 704,
+      "era": null,
+      "wiki": null,
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 1
+    },
+    {
       "id": "jacob-of-edessa",
       "name": "Jacob of Edessa",
       "folder": "Jacob of Edessa",
@@ -3140,7 +3153,7 @@
         "doctor",
         "saint"
       ],
-      "count": 7094
+      "count": 7097
     },
     {
       "id": "andrew-of-crete",
@@ -3167,7 +3180,20 @@
         "doctor",
         "saint"
       ],
-      "count": 428
+      "count": 431
+    },
+    {
+      "id": "boniface-of-mainz",
+      "name": "St. Boniface",
+      "folder": "Boniface",
+      "year": 754,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Saint_Boniface",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 3
     },
     {
       "id": "cosmas-of-maiuma",
@@ -3422,6 +3448,19 @@
       "count": 1
     },
     {
+      "id": "margaret-of-scotland",
+      "name": "St. Margaret of Scotland",
+      "folder": "Margaret of Scotland",
+      "year": 1093,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Saint_Margaret_of_Scotland",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 1
+    },
+    {
       "id": "theophylact-of-ohrid",
       "name": "Theophylact of Ohrid",
       "folder": "Theophylact of Ohrid",
@@ -3444,7 +3483,7 @@
         "doctor",
         "saint"
       ],
-      "count": 1
+      "count": 5
     },
     {
       "id": "anselm-of-laon",
@@ -3480,7 +3519,33 @@
         "doctor",
         "saint"
       ],
-      "count": 293
+      "count": 294
+    },
+    {
+      "id": "aelred-of-rievaulx",
+      "name": "St. Aelred of Rievaulx",
+      "folder": "Aelred of Rievaulx",
+      "year": 1167,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Aelred_of_Rievaulx",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 6
+    },
+    {
+      "id": "thomas-becket",
+      "name": "St. Thomas Becket",
+      "folder": "Thomas Becket",
+      "year": 1170,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Thomas_Becket",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 11
     },
     {
       "id": "dionysius-bar-salibi",
@@ -3516,6 +3581,46 @@
       "count": 10
     },
     {
+      "id": "francis-of-assisi",
+      "name": "St. Francis of Assisi",
+      "folder": "Francis of Assisi",
+      "year": 1226,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Francis_of_Assisi",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 4
+    },
+    {
+      "id": "anthony-of-padua",
+      "name": "St. Anthony of Padua",
+      "folder": "Anthony of Padua",
+      "year": 1231,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Anthony_of_Padua",
+      "tradition": "catholic",
+      "roles": [
+        "doctor",
+        "saint"
+      ],
+      "count": 3
+    },
+    {
+      "id": "clare-of-assisi",
+      "name": "St. Clare of Assisi",
+      "folder": "Clare of Assisi",
+      "year": 1253,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Clare_of_Assisi",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 2
+    },
+    {
       "id": "bonaventure",
       "name": "St. Bonaventure",
       "folder": "Bonaventure",
@@ -3527,7 +3632,7 @@
         "doctor",
         "saint"
       ],
-      "count": 4816
+      "count": 4819
     },
     {
       "id": "hugh-of-saint-cher",
@@ -3574,7 +3679,7 @@
         "doctor",
         "saint"
       ],
-      "count": 7359
+      "count": 7362
     },
     {
       "folder": "Albert the Great",
@@ -3647,6 +3752,45 @@
       "count": 6
     },
     {
+      "id": "bridget-of-sweden",
+      "name": "St. Bridget of Sweden",
+      "folder": "Bridget of Sweden",
+      "year": 1373,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Bridget_of_Sweden",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 4
+    },
+    {
+      "id": "vincent-ferrer",
+      "name": "St. Vincent Ferrer",
+      "folder": "Vincent Ferrer",
+      "year": 1419,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Vincent_Ferrer",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 2
+    },
+    {
+      "id": "bernardine-of-siena",
+      "name": "St. Bernardine of Siena",
+      "folder": "Bernardine of Siena",
+      "year": 1444,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Bernardino_of_Siena",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 2
+    },
+    {
       "id": "ulrich-zwingli",
       "name": "Ulrich Zwingli",
       "folder": "Ulrich Zwingli",
@@ -3656,6 +3800,32 @@
       "tradition": "protestant",
       "roles": [],
       "count": 3
+    },
+    {
+      "id": "john-fisher",
+      "name": "St. John Fisher",
+      "folder": "John Fisher",
+      "year": 1535,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/John_Fisher",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 2
+    },
+    {
+      "id": "thomas-more",
+      "name": "St. Thomas More",
+      "folder": "Thomas More",
+      "year": 1535,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Thomas_More",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 1
     },
     {
       "id": "erasmus-of-rotterdam",
@@ -3681,6 +3851,32 @@
       "count": 6
     },
     {
+      "id": "cajetan-of-thiene",
+      "name": "St. Cajetan",
+      "folder": "Cajetan",
+      "year": 1547,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Saint_Cajetan",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 2
+    },
+    {
+      "id": "francis-xavier",
+      "name": "St. Francis Xavier",
+      "folder": "Francis Xavier",
+      "year": 1552,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Francis_Xavier",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 4
+    },
+    {
       "id": "john-calvin",
       "name": "John Calvin",
       "folder": "John Calvin",
@@ -3690,6 +3886,46 @@
       "tradition": "protestant",
       "roles": [],
       "count": 7
+    },
+    {
+      "id": "john-of-avila",
+      "name": "St. John of Ávila",
+      "folder": "John of Ávila",
+      "year": 1569,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/John_of_%C3%81vila",
+      "tradition": "catholic",
+      "roles": [
+        "doctor",
+        "saint"
+      ],
+      "count": 1
+    },
+    {
+      "id": "edmund-campion",
+      "name": "St. Edmund Campion",
+      "folder": "Edmund Campion",
+      "year": 1581,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Edmund_Campion",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 1
+    },
+    {
+      "id": "aloysius-gonzaga",
+      "name": "St. Aloysius Gonzaga",
+      "folder": "Aloysius Gonzaga",
+      "year": 1591,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Aloysius_Gonzaga",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 2
     },
     {
       "id": "john-of-the-cross",
@@ -3703,7 +3939,20 @@
         "doctor",
         "saint"
       ],
-      "count": 2
+      "count": 3
+    },
+    {
+      "id": "robert-southwell",
+      "name": "St. Robert Southwell",
+      "folder": "Robert Southwell",
+      "year": 1595,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Robert_Southwell_(priest)",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 1
     },
     {
       "folder": "Peter Canisius",
@@ -3720,6 +3969,19 @@
       "count": 2
     },
     {
+      "id": "camillus-de-lellis",
+      "name": "St. Camillus de Lellis",
+      "folder": "Camillus de Lellis",
+      "year": 1614,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Camillus_de_Lellis",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 1
+    },
+    {
       "folder": "Robert Bellarmine",
       "era": null,
       "tradition": "catholic",
@@ -3731,7 +3993,7 @@
         "saint"
       ],
       "wiki": "https://en.wikipedia.org/wiki/Robert_Bellarmine",
-      "count": 2
+      "count": 14
     },
     {
       "folder": "Francis de Sales",
@@ -3745,6 +4007,109 @@
         "saint"
       ],
       "wiki": "https://en.wikipedia.org/wiki/Francis_de_Sales",
+      "count": 4
+    },
+    {
+      "id": "jane-frances-de-chantal",
+      "name": "St. Jane Frances de Chantal",
+      "folder": "Jane Frances de Chantal",
+      "year": 1641,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Jane_Frances_de_Chantal",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 2
+    },
+    {
+      "id": "john-de-brebeuf",
+      "name": "St. John de Brébeuf",
+      "folder": "John de Brébeuf",
+      "year": 1649,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Jean_de_Br%C3%A9beuf",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 2
+    },
+    {
+      "id": "vincent-de-paul",
+      "name": "St. Vincent de Paul",
+      "folder": "Vincent de Paul",
+      "year": 1660,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Vincent_de_Paul",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 1
+    },
+    {
+      "id": "louis-grignion-de-montfort",
+      "name": "St. Louis de Montfort",
+      "folder": "Louis de Montfort",
+      "year": 1716,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Louis_de_Montfort",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 1
+    },
+    {
+      "id": "john-baptist-de-la-salle",
+      "name": "St. John Baptist de la Salle",
+      "folder": "John Baptist de la Salle",
+      "year": 1719,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Jean-Baptiste_de_La_Salle",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 3
+    },
+    {
+      "id": "paul-of-the-cross",
+      "name": "St. Paul of the Cross",
+      "folder": "Paul of the Cross",
+      "year": 1775,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Paul_of_the_Cross",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 2
+    },
+    {
+      "id": "challoner",
+      "name": "Bp. Richard Challoner",
+      "folder": "Richard Challoner",
+      "year": 1781,
+      "roles": [],
+      "tradition": "catholic",
+      "era": "Reformation & Modern",
+      "wiki": "https://en.wikipedia.org/wiki/Richard_Challoner",
+      "count": 2055
+    },
+    {
+      "id": "alphonsus-mary-liguori",
+      "name": "St. Alphonsus Liguori",
+      "folder": "Alphonsus Liguori",
+      "year": 1787,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Alphonsus_Liguori",
+      "tradition": "catholic",
+      "roles": [
+        "doctor",
+        "saint"
+      ],
       "count": 1
     },
     {
@@ -3759,6 +4124,56 @@
       "count": 4
     },
     {
+      "id": "elizabeth-ann-seton",
+      "name": "St. Elizabeth Ann Seton",
+      "folder": "Elizabeth Ann Seton",
+      "year": 1821,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Elizabeth_Ann_Seton",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 1
+    },
+    {
+      "id": "peter-chanel",
+      "name": "St. Peter Chanel",
+      "folder": "Peter Chanel",
+      "year": 1841,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Peter_Chanel",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 2
+    },
+    {
+      "id": "haydock",
+      "name": "Fr. George Leo Haydock",
+      "folder": "George Leo Haydock",
+      "year": 1859,
+      "roles": [],
+      "tradition": "catholic",
+      "era": "Reformation & Modern",
+      "wiki": "https://en.wikipedia.org/wiki/George_Leo_Haydock",
+      "count": 20894
+    },
+    {
+      "id": "jean-theophane-venard",
+      "name": "St. Théophane Vénard",
+      "folder": "Théophane Vénard",
+      "year": 1861,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Th%C3%A9ophane_V%C3%A9nard",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 1
+    },
+    {
       "id": "jb-lightfoot",
       "name": "JB Lightfoot",
       "folder": "JB Lightfoot",
@@ -3768,6 +4183,60 @@
       "tradition": "protestant",
       "roles": [],
       "count": 4
+    },
+    {
+      "id": "damien-de-veuster",
+      "name": "St. Damien of Molokai",
+      "folder": "Damien of Molokai",
+      "year": 1889,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Father_Damien",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 3
+    },
+    {
+      "id": "john-henry-newman",
+      "name": "St. John Henry Newman",
+      "folder": "John Henry Newman",
+      "year": 1890,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/John_Henry_Newman",
+      "tradition": "catholic",
+      "roles": [
+        "doctor",
+        "saint"
+      ],
+      "count": 3
+    },
+    {
+      "id": "therese-of-the-child-jesus-and-the-holy-face-of-lisieux",
+      "name": "St. Thérèse of Lisieux",
+      "folder": "Thérèse of Lisieux",
+      "year": 1897,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Th%C3%A9r%C3%A8se_of_Lisieux",
+      "tradition": "catholic",
+      "roles": [
+        "doctor",
+        "saint"
+      ],
+      "count": 2
+    },
+    {
+      "id": "frances-xavier-cabrini",
+      "name": "St. Frances Xavier Cabrini",
+      "folder": "Frances Xavier Cabrini",
+      "year": 1917,
+      "era": null,
+      "wiki": "https://en.wikipedia.org/wiki/Frances_Xavier_Cabrini",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "count": 1
     },
     {
       "id": "gk-chesterton",
