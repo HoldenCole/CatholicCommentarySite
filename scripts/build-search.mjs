@@ -71,7 +71,7 @@ for (const b of BOOKS) {
         seen.set(key, id);
         const toks = tokenize(`${e.q} ${e.t || ''}`);
         docs.push([authorIdx[e.a], KINDS.indexOf(e.k), BOOKS.indexOf(b), ch, toks.length]);
-        const w = workOf(e.t);
+        const w = /ccel\.org/.test(e.u || '') ? (e.t || '').split(', ')[0] : workOf(e.t); // the mystics: the book, not its chapter
         if (w && !workIdx.has(w)) workIdx.set(w, workIdx.size);
         docWork.push(w ? workIdx.get(w) : -1);
         for (const t of new Set(toks)) {

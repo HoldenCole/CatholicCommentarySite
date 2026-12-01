@@ -13,6 +13,7 @@ const WHO = [
   ['doctors', 'Doctors', whoMatch.doctors],
   ['popes', 'Popes', whoMatch.popes],
   ['saints', 'Saints', whoMatch.saints],
+  ['mystics', 'Mystics', whoMatch.mystics],
   ['commentators', 'Commentators', (a) => a.kind === 'person' && (a.year ?? 0) > 750 && !a.roles.includes('pope')],
   ['councils', 'Councils & liturgies', (a) => ['council', 'liturgy', 'document', 'compilation'].includes(a.kind) && a.tradition !== 'apocryphal'],
   ['attributed', 'Attributed writings', (a) => a.kind === 'pseudonymous'],

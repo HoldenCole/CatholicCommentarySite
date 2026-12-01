@@ -23,6 +23,7 @@ export const WHO = [
   ['doctors', 'Doctors'],
   ['popes', 'Popes'],
   ['saints', 'Saints'],
+  ['mystics', 'Mystics'],
   ['douay', 'Haydock'],
 ];
 export const DEFAULT_TRADITIONS = new Set(['catholic', 'scripture']);
@@ -38,6 +39,7 @@ export const whoMatch = {
   doctors: (a) => a.roles.includes('doctor'),
   popes: (a) => a.roles.includes('pope'),
   saints: (a) => a.roles.includes('saint') || a.roles.includes('blessed'),
+  mystics: (a) => !!a.mystic,
   douay: (a) => a.id === 'haydock' || a.id === 'challoner',
 };
 

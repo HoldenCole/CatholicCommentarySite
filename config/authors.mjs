@@ -120,6 +120,14 @@ export const EXTRA_AUTHORS = [
   { id: 'peter-canisius', name: 'St. Peter Canisius', year: 1597, roles: ['doctor', 'saint'], wiki: 'https://en.wikipedia.org/wiki/Peter_Canisius' },
   { id: 'albert-the-great', name: 'St. Albert the Great', year: 1280, roles: ['doctor', 'saint'], wiki: 'https://en.wikipedia.org/wiki/Albertus_Magnus' },
   { id: 'germanus-of-constantinople', name: 'St. Germanus of Constantinople', year: 733, roles: ['saint'], wiki: 'https://en.wikipedia.org/wiki/Germanus_I_of_Constantinople' },
+  // the mystics (scripts/import-mystics.mjs)
+  { id: 'teresa-of-avila', name: 'St. Teresa of Ávila', year: 1582, roles: ['doctor', 'saint'], wiki: 'https://en.wikipedia.org/wiki/Teresa_of_%C3%81vila' },
+  { id: 'catherine-of-siena', name: 'St. Catherine of Siena', year: 1380, roles: ['doctor', 'saint'], wiki: 'https://en.wikipedia.org/wiki/Catherine_of_Siena' },
+  { id: 'henry-suso', name: 'Bl. Henry Suso', year: 1366, roles: ['blessed'], wiki: 'https://en.wikipedia.org/wiki/Henry_Suso' },
+  { id: 'john-ruysbroeck', name: 'Bl. John Ruysbroeck', year: 1381, roles: ['blessed'], wiki: 'https://en.wikipedia.org/wiki/John_of_Ruusbroec' },
+  { id: 'julian-of-norwich', name: 'Julian of Norwich', year: 1416, roles: [], wiki: 'https://en.wikipedia.org/wiki/Julian_of_Norwich' },
+  { id: 'walter-hilton', name: 'Walter Hilton', year: 1396, roles: [], wiki: 'https://en.wikipedia.org/wiki/Walter_Hilton' },
+  { id: 'brother-lawrence', name: 'Brother Lawrence of the Resurrection', year: 1691, roles: [], wiki: 'https://en.wikipedia.org/wiki/Brother_Lawrence' },
 ].map((a) => ({ folder: a.name.replace(/^St\. /, ''), era: null, tradition: 'catholic', ...a }));
 
 /** Commentators from the Seventy-Three dataset (Douay-Rheims notes). */
@@ -249,10 +257,10 @@ export const ORDERS = {
     Anselm of Canterbury|Berengaudus`),
   Cistercian: list(`Bernard of Clairvaux|Aelred of Rievaulx`),
   Premonstratensian: list(`Leonard Goffine`),
-  Augustinian: list(`Augustine of Hippo*|Richard of Saint Victor`),
-  Dominican: list(`Thomas Aquinas|Albert the Great|Hugh of Saint-Cher|Nicholas of Gorran|Vincent Ferrer`),
+  Augustinian: list(`Augustine of Hippo*|Richard of Saint Victor|Bl. John Ruysbroeck|Walter Hilton`),
+  Dominican: list(`Thomas Aquinas|Albert the Great|Hugh of Saint-Cher|Nicholas of Gorran|Vincent Ferrer|Catherine of Siena|Bl. Henry Suso`),
   Franciscan: list(`Francis of Assisi*|Clare of Assisi*|Anthony of Padua|Bonaventure|Peter Olivi|Nicholas of Lyra|Bernardine of Siena`),
-  Carmelite: list(`John of the Cross*|Thérèse of Lisieux`),
+  Carmelite: list(`John of the Cross*|Teresa of Ávila*|Thérèse of Lisieux|Brother Lawrence of the Resurrection`),
   Jesuit: list(`Francis Xavier|Edmund Campion|Aloysius Gonzaga|Robert Southwell|Peter Canisius|Robert Bellarmine|John de Brébeuf|Pope Francis`),
   Bridgettine: list(`Bridget of Sweden*`),
   Theatine: list(`Cajetan*`),
@@ -277,3 +285,9 @@ export function orderOf(folder) {
   }
   return null;
 }
+
+// The mystics and masters of the spiritual life, for the "Mystics" filter (by upstream folder name)
+export const MYSTICS = list(`John of the Cross|Teresa of Ávila|Catherine of Siena|Bl. Henry Suso|Bl. John Ruysbroeck|Julian of Norwich|
+  Walter Hilton|Brother Lawrence of the Resurrection|Francis de Sales|Bernard of Clairvaux|Richard of Saint Victor|Thérèse of Lisieux|
+  Bonaventure|Isaac of Nineveh|John of Dalyatha|Symeon the New Theologian|Gregory Palamas|Diadochos of Photiki|Bridget of Sweden|
+  Aelred of Rievaulx|Pseudo-Dionysius the Areopagite|Pseudo-Macarius|John Climacus|Maximus the Confessor`);

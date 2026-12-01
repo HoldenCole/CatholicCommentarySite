@@ -1,0 +1,83 @@
+// The mystics in their own words: every passage of their works that cites Scripture, indexed by the verse.
+// Texts from the Christian Classics Ethereal Library (ThML, with each Scripture reference already marked up),
+// limited to translations that are in the public domain.
+//
+// Output (committed): data/mystics/citations.json  [{ a, work, section, url, text, refs: [[book, [c,v], [c,v]]] }]
+//   node scripts/import-mystics.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseReference } from '../src/lib/reference.js';
+import { BOOK_BY_ID, BOOKS } from '../src/lib/books.js';
+import { CACHE, DATA, fetchRetry, writeJSON } from './lib/util.mjs';
+
+// [CCEL path, writer id, work title, translation (for the credit)]
+const WORKS = [
+  ['j/john_cross/ascent', 'john-of-the-cross', 'Ascent of Mount Carmel', 'tr. E. Allison Peers, from the uncopyrighted 1962 Image Books edition'],
+  ['j/john_cross/dark_night', 'john-of-the-cross', 'Dark Night of the Soul', 'tr. E. Allison Peers, from the uncopyrighted 1959 Image Books edition'],
+  ['j/john_cross/canticle', 'john-of-the-cross', 'A Spiritual Canticle of the Soul', 'tr. David Lewis, ed. Benedict Zimmerman (1909)'],
+  ['t/teresa/castle2', 'teresa-of-avila', 'The Interior Castle', 'tr. the Benedictines of Stanbrook (3rd ed., 1921)'],
+  ['t/teresa/life', 'teresa-of-avila', 'The Life of St. Teresa of Jesus', 'tr. David Lewis (1904)'],
+  ['c/catherine/dialog', 'catherine-of-siena', 'The Dialogue', 'tr. Algar Thorold (1907)'],
+  ['d/desales/love', 'francis-de-sales', 'Treatise on the Love of God', 'tr. Henry Benedict Mackey (1884)'],
+  ['s/suso/wisdom', 'henry-suso', 'A Little Book of Eternal Wisdom', 'tr. (1910)'],
+  ['r/ruysbroeck/adornment', 'john-ruysbroeck', 'The Adornment of the Spiritual Marriage', 'tr. C. A. Wynschenk Dom (1916)'],
+  ['j/julian/revelations', 'julian-of-norwich', 'Revelations of Divine Love', 'ed. Grace Warrack (1901)'],
+  ['h/hilton/ladder', 'walter-hilton', 'The Scale (or Ladder) of Perfection', 'ed. (1869–70)'],
+  ['l/lawrence/practice', 'brother-lawrence', 'The Practice of the Presence of God', 'tr. (1895)'],
+];
+const DIR = path.join(CACHE, 'ccel');
+
+// OSIS book abbreviations (as CCEL marks them up) -> our book ids
+const OSIS = { Gen: 'GEN', Exod: 'EXO', Lev: 'LEV', Num: 'NUM', Deut: 'DEU', Josh: 'JOS', Judg: 'JDG', Ruth: 'RUT', '1Sam': '1SA', '2Sam': '2SA', '1Kgs': '1KI', '2Kgs': '2KI', '1Chr': '1CH', '2Chr': '2CH', Ezra: 'EZR', Neh: 'NEH', Tob: 'TOB', Jdt: 'JDT', Esth: 'EST', '1Macc': '1MA', '2Macc': '2MA', Job: 'JOB', Ps: 'PSA', Prov: 'PRO', Eccl: 'ECC', Song: 'SNG', Wis: 'WIS', Sir: 'SIR', Isa: 'ISA', Jer: 'JER', Lam: 'LAM', Bar: 'BAR', Ezek: 'EZK', Dan: 'DAN', Hos: 'HOS', Joel: 'JOL', Amos: 'AMO', Obad: 'OBA', Jonah: 'JON', Mic: 'MIC', Nah: 'NAM', Hab: 'HAB', Zeph: 'ZEP', Hag: 'HAG', Zech: 'ZEC', Mal: 'MAL', Matt: 'MAT', Mark: 'MRK', Luke: 'LUK', John: 'JHN', Acts: 'ACT', Rom: 'ROM', '1Cor': '1CO', '2Cor': '2CO', Gal: 'GAL', Eph: 'EPH', Phil: 'PHP', Col: 'COL', '1Thess': '1TH', '2Thess': '2TH', '1Tim': '1TI', '2Tim': '2TI', Titus: 'TIT', Phlm: 'PHM', Heb: 'HEB', Jas: 'JAS', '1Pet': '1PE', '2Pet': '2PE', '1John': '1JN', '2John': '2JN', '3John': '3JN', Jude: 'JUD', Rev: 'REV' };
+
+const strip = (h) => h.replace(/<note\b[\s\S]*?<\/note>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCharCode(parseInt(n, 16))).replace(/\s+/g, ' ').trim();
+
+/** "|Matt|7|14|0|0" -> canonical ranges. These writers cite the Vulgate (the Psalms numbered as in the Douay). */
+function refs(parsed) {
+  const out = [];
+  for (const part of parsed.split(';')) {
+    const [, b, c1, v1, c2, v2] = part.split('|');
+    const book = OSIS[b];
+    if (!book || !+c1) continue;
+    const name = BOOK_BY_ID[book].name;
+    const spec = `${name} ${c1}${+v1 ? `:${v1}` : ''}${+c2 ? `-${+c2 !== +c1 ? `${c2}:` : ''}${v2 || ''}` : ''}`.replace(/-$/, '');
+    for (const r of parseReference(spec, { scheme: book === 'PSA' ? 'vulgate' : 'english' })) out.push([r.book, r.start, r.end]);
+  }
+  return out;
+}
+
+const citations = [];
+for (const [p, a, work, tr] of WORKS) {
+  const file = path.join(DIR, `${p.replace(/\//g, '_')}.xml`);
+  if (!fs.existsSync(file)) {
+    fs.mkdirSync(DIR, { recursive: true });
+    fs.writeFileSync(file, await (await fetchRetry(`https://ccel.org/ccel/${p}.xml`)).text());
+  }
+  const xml = fs.readFileSync(file, 'utf8');
+  const [, auth, name] = p.split('/');
+  // section titles: the nearest div with a title before each paragraph
+  const divs = [...xml.matchAll(/<div(\d)\b[^>]*\btitle="([^"]*)"[^>]*\bid="([^"]*)"/g)].map((m) => ({ at: m.index, level: +m[1], title: strip(m[2]), id: m[3] }));
+  let n = 0;
+  for (const m of xml.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)) {
+    const body = m[1];
+    if (!body.includes('<scripRef')) continue;
+    const found = [];
+    for (const r of body.matchAll(/<scripRef\b[^>]*\bparsed="([^"]+)"/g)) found.push(...refs(r[1]));
+    if (!found.length) continue;
+    const text = strip(body);
+    if (text.length < 120) continue;
+    const before = divs.filter((d) => d.at < m.index);
+    const chain = [];
+    for (let i = before.length - 1; i >= 0 && chain.length < 2; i--) if (!chain.length || before[i].level < chain[0].level) chain.unshift(before[i]);
+    const short = (t) => (t.length > 40 ? t.split(/[.:;]/)[0] : t).replace(/\bThe First\b/, 'I').replace(/\bThe Second\b/, 'II').replace(/\bThe Third\b/, 'III').trim();
+    const sect = chain.map((d) => short(d.title)).filter((t) => t && t !== work).join(', ');
+    const id = chain[chain.length - 1]?.id;
+    const seen = new Set();
+    const uniq = found.filter((r) => { const k = JSON.stringify(r); if (seen.has(k)) return false; seen.add(k); return true; });
+    citations.push({ a, work, tr, section: sect, url: `https://ccel.org/ccel/${auth}/${name}/${name}.${id}.html`, text, refs: uniq });
+    n++;
+  }
+  console.log(`${work}: ${n} passages citing Scripture`);
+}
+writeJSON(path.join(DATA, 'mystics', 'citations.json'), { source: 'Christian Classics Ethereal Library (public-domain translations)', citations }, { pretty: false });
+console.log(`${citations.length} passages, ${citations.reduce((s, c) => s + c.refs.length, 0)} verse references`);

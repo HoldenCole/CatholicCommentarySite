@@ -2841,7 +2841,8 @@
       ],
       "kind": "person",
       "count": 3,
-      "region": "greek"
+      "region": "greek",
+      "mystic": true
     },
     {
       "id": "faustus-of-riez",
@@ -3093,7 +3094,8 @@
       "roles": [],
       "kind": "pseudonymous",
       "count": 14,
-      "region": "greek"
+      "region": "greek",
+      "mystic": true
     },
     {
       "id": "fulgentius-of-ruspe",
@@ -3122,7 +3124,8 @@
       "roles": [],
       "kind": "pseudonymous",
       "count": 7,
-      "region": "greek"
+      "region": "greek",
+      "mystic": true
     },
     {
       "id": "eugippius",
@@ -3550,7 +3553,8 @@
       ],
       "kind": "person",
       "count": 23,
-      "region": "greek"
+      "region": "greek",
+      "mystic": true
     },
     {
       "id": "fructuosus-of-braga",
@@ -3638,7 +3642,8 @@
       ],
       "kind": "person",
       "count": 215,
-      "region": "syriac"
+      "region": "syriac",
+      "mystic": true
     },
     {
       "id": "adamnan-of-iona",
@@ -3776,7 +3781,8 @@
       "roles": [],
       "kind": "person",
       "count": 3,
-      "region": "syriac"
+      "region": "syriac",
+      "mystic": true
     },
     {
       "id": "pseudo-ephrem",
@@ -4029,7 +4035,8 @@
       ],
       "kind": "person",
       "count": 61,
-      "region": "greek"
+      "region": "greek",
+      "mystic": true
     },
     {
       "id": "papias-the-lexicographer",
@@ -4176,7 +4183,8 @@
       "count": 295,
       "region": "west",
       "saint": "bernard_of_clairvaux_abbot",
-      "order": "Cistercian"
+      "order": "Cistercian",
+      "mystic": true
     },
     {
       "id": "aelred-of-rievaulx",
@@ -4193,7 +4201,8 @@
       "count": 6,
       "region": "west",
       "saint": "aelred_of_rievaulx_abbot",
-      "order": "Cistercian"
+      "order": "Cistercian",
+      "mystic": true
     },
     {
       "id": "thomas-becket",
@@ -4236,7 +4245,8 @@
       "kind": "person",
       "count": 1,
       "region": "west",
-      "order": "Augustinian"
+      "order": "Augustinian",
+      "mystic": true
     },
     {
       "id": "nerses-of-lambron",
@@ -4321,7 +4331,8 @@
       "count": 4819,
       "region": "west",
       "saint": "bonaventure_of_bagnoregio_bishop",
-      "order": "Franciscan"
+      "order": "Franciscan",
+      "mystic": true
     },
     {
       "id": "hugh-of-saint-cher",
@@ -4441,7 +4452,25 @@
       "roles": [],
       "kind": "person",
       "count": 6,
-      "region": "greek"
+      "region": "greek",
+      "mystic": true
+    },
+    {
+      "folder": "Bl. Henry Suso",
+      "era": null,
+      "tradition": "catholic",
+      "id": "henry-suso",
+      "name": "Bl. Henry Suso",
+      "year": 1366,
+      "roles": [
+        "blessed"
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Henry_Suso",
+      "kind": "person",
+      "count": 5,
+      "region": "west",
+      "order": "Dominican",
+      "mystic": true
     },
     {
       "id": "bridget-of-sweden",
@@ -4459,7 +4488,72 @@
       "region": "west",
       "saint": "bridget_of_sweden_religious",
       "order": "Bridgettine",
-      "founder": true
+      "founder": true,
+      "mystic": true
+    },
+    {
+      "folder": "Catherine of Siena",
+      "era": null,
+      "tradition": "catholic",
+      "id": "catherine-of-siena",
+      "name": "St. Catherine of Siena",
+      "year": 1380,
+      "roles": [
+        "doctor",
+        "saint"
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Catherine_of_Siena",
+      "kind": "person",
+      "count": 0,
+      "region": "west",
+      "order": "Dominican",
+      "mystic": true
+    },
+    {
+      "folder": "Bl. John Ruysbroeck",
+      "era": null,
+      "tradition": "catholic",
+      "id": "john-ruysbroeck",
+      "name": "Bl. John Ruysbroeck",
+      "year": 1381,
+      "roles": [
+        "blessed"
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/John_of_Ruusbroec",
+      "kind": "person",
+      "count": 0,
+      "region": "west",
+      "order": "Augustinian",
+      "mystic": true
+    },
+    {
+      "folder": "Walter Hilton",
+      "era": null,
+      "tradition": "catholic",
+      "id": "walter-hilton",
+      "name": "Walter Hilton",
+      "year": 1396,
+      "roles": [],
+      "wiki": "https://en.wikipedia.org/wiki/Walter_Hilton",
+      "kind": "person",
+      "count": 109,
+      "region": "west",
+      "order": "Augustinian",
+      "mystic": true
+    },
+    {
+      "folder": "Julian of Norwich",
+      "era": null,
+      "tradition": "catholic",
+      "id": "julian-of-norwich",
+      "name": "Julian of Norwich",
+      "year": 1416,
+      "roles": [],
+      "wiki": "https://en.wikipedia.org/wiki/Julian_of_Norwich",
+      "kind": "person",
+      "count": 6,
+      "region": "west",
+      "mystic": true
     },
     {
       "id": "vincent-ferrer",
@@ -4651,6 +4745,25 @@
       "order": "Jesuit"
     },
     {
+      "folder": "Teresa of Ávila",
+      "era": null,
+      "tradition": "catholic",
+      "id": "teresa-of-avila",
+      "name": "St. Teresa of Ávila",
+      "year": 1582,
+      "roles": [
+        "doctor",
+        "saint"
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Teresa_of_%C3%81vila",
+      "kind": "person",
+      "count": 134,
+      "region": "west",
+      "order": "Carmelite",
+      "founder": true,
+      "mystic": true
+    },
+    {
       "id": "aloysius-gonzaga",
       "name": "St. Aloysius Gonzaga",
       "folder": "Aloysius Gonzaga",
@@ -4680,11 +4793,12 @@
         "saint"
       ],
       "kind": "person",
-      "count": 3,
+      "count": 544,
       "region": "west",
       "saint": "john_of_the_cross_priest",
       "order": "Carmelite",
-      "founder": true
+      "founder": true,
+      "mystic": true
     },
     {
       "id": "robert-southwell",
@@ -4770,11 +4884,12 @@
       ],
       "wiki": "https://en.wikipedia.org/wiki/Francis_de_Sales",
       "kind": "person",
-      "count": 4,
+      "count": 344,
       "region": "west",
       "saint": "francis_de_sales_bishop",
       "order": "Visitation",
-      "founder": true
+      "founder": true,
+      "mystic": true
     },
     {
       "id": "jane-frances-de-chantal",
@@ -4828,6 +4943,21 @@
       "saint": "vincent_de_paul_priest",
       "order": "Vincentian",
       "founder": true
+    },
+    {
+      "folder": "Brother Lawrence of the Resurrection",
+      "era": null,
+      "tradition": "catholic",
+      "id": "brother-lawrence",
+      "name": "Brother Lawrence of the Resurrection",
+      "year": 1691,
+      "roles": [],
+      "wiki": "https://en.wikipedia.org/wiki/Brother_Lawrence",
+      "kind": "person",
+      "count": 2,
+      "region": "west",
+      "order": "Carmelite",
+      "mystic": true
     },
     {
       "id": "louis-grignion-de-montfort",
@@ -5071,7 +5201,8 @@
       "count": 2,
       "region": "west",
       "saint": "therese_of_the_child_jesus_and_the_holy_face_of_lisieux_virgin",
-      "order": "Carmelite"
+      "order": "Carmelite",
+      "mystic": true
     },
     {
       "id": "pope-leo-xiii",

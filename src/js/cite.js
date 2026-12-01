@@ -74,6 +74,13 @@ export function citation(x) {
     };
   }
   const work = t ? `*${t}*` : '';
+  if (/ccel\.org/.test(x.u || '')) {
+    const [w, ...rest] = t.split(', ');
+    return {
+      note: `${name}, *${w}*${rest.length ? `, ${rest.join(', ')}` : ''}${on}, Christian Classics Ethereal Library, ${web(x.u)}.`,
+      bib: `${bname}. *${w}*. Christian Classics Ethereal Library. ${x.u}.`,
+    };
+  }
   return {
     note: `${name}${work ? `, ${work}` : ''}${on}, ${HCF}${x.u && /^https?:/.test(x.u) ? `, ${web(x.u)}` : ''}.`.replace(/, ,/g, ','),
     bib: `${bname}. ${work ? `${work}. ` : ''}${HCF}.${x.u && /^https?:/.test(x.u) ? ` ${x.u}.` : ''}`,

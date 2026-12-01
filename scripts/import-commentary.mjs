@@ -11,7 +11,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parse as parseToml } from 'smol-toml';
 import { BOOKS } from '../src/lib/books.js';
-import { classifyAuthor, refineAuthor, regionOf, orderOf, EXTRA_AUTHORS, DR_COMMENTATORS } from '../config/authors.mjs';
+import { classifyAuthor, refineAuthor, regionOf, orderOf, MYSTICS, EXTRA_AUTHORS, DR_COMMENTATORS } from '../config/authors.mjs';
 import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
 import { ROOT, CACHE, DATA, SOURCES, readJSON, writeJSON } from './lib/util.mjs';
 
@@ -186,6 +186,31 @@ let goffine = 0;
   }
 }
 
+// 3c''. The mystics in their own words (scripts/import-mystics.mjs)
+let mystics = 0;
+{
+  const file = path.join(DATA, 'mystics', 'citations.json');
+  if (fs.existsSync(file)) {
+    for (const c of readJSON(file).citations) {
+      if (!authors[c.a]) continue;
+      const [book, start, end] = c.refs[0];
+      const e = { a: c.a, s: start, e: end, k: 'writing', q: c.text, t: `${c.work}${c.section ? `, ${c.section}` : ''}`, u: c.url };
+      // one entry per passage, filed under each verse it cites
+      for (const [b, s0, e0] of c.refs) {
+        const ent = b === book && s0 === start ? e : { ...e, s: s0, e: e0 };
+        for (let ch = s0[0]; ch <= Math.min(e0[0], s0[0] + 3); ch++) {
+          const key = `${b}/${ch}`;
+          if (!chapters.has(key)) chapters.set(key, []);
+          chapters.get(key).push(ent);
+        }
+      }
+      authors[c.a].count++;
+      entries++;
+      mystics++;
+    }
+  }
+}
+
 // 3d. Papal teaching: Scripture citations in encyclicals and apostolic exhortations (scripts/import-papal.mjs)
 let papal = 0;
 {
@@ -285,6 +310,7 @@ writeJSON(path.join(OUT, 'index.json'), { upstream: SRC.repo, sha: upstreamSha, 
     if (profile[a.id]) a.saint = profile[a.id];
     const o = orderOf(a.folder);
     if (o) { a.order = o.order; if (o.founder) a.founder = true; }
+    if (MYSTICS.includes(a.folder)) a.mystic = true;
   }
 }
 writeJSON(path.join(DATA, 'authors.json'), {
@@ -295,7 +321,7 @@ writeJSON(path.join(DATA, 'authors.json'), {
 
 const byTradition = {};
 for (const a of Object.values(authors)) byTradition[a.tradition] = (byTradition[a.tradition] || 0) + a.count;
-console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations, ${papal} papal citations, ${summa} Summa articles, ${goffine} Goffine instructions), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
+console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations, ${papal} papal citations, ${summa} Summa articles, ${goffine} Goffine instructions, ${mystics} mystics' passages), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
 console.log('entries by tradition', byTradition);
 
 /** Map a Seventy-Three saint account to one of our author ids (or a new one). */
