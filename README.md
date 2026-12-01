@@ -126,7 +126,7 @@ Still to do:
 
 8. **A homily workbench**: the brief grows into a workspace with outline, chosen quotes, Catechism, notes and print.
 9. ***The Imitation of Christ***: done (`#/imitation`, a chapter for each day, the Scripture in each chapter). Next: meditation mode with the day's Gospel.
-10. **My daily reading**: a customizable daily page that can combine the Mass readings, a Father on the Gospel, a chapter of the *Imitation*, the saint and the Martyrology. It connects all the pieces for full study and meditation of Scripture, and includes a study/meditate mode (guided *lectio divina*).
+10. **My daily reading** (done: `#/daily`): a customizable daily page that can combine the Mass readings, a Father on the Gospel, a chapter of the *Imitation*, the saint and the Martyrology. It connects all the pieces for full study and meditation of Scripture, and includes a study/meditate mode (guided *lectio divina*).
 11. **A more interactive, customizable site**: more tabs, the user's own layout and default sources.
 12. **Reading plans**: the Bible in a year (73 books), the Gospels in Lent, the Psalms in a month.
 13. **Latin word lookup**: tap a Vulgate word for its meaning and grammatical form (Whitaker's Words).

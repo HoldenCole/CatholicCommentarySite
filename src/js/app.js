@@ -18,6 +18,7 @@ import { renderSumma } from './summa.js';
 import { renderBrief } from './brief.js';
 import { renderGueranger } from './gueranger.js';
 import { renderImitation } from './imitation.js';
+import { renderDaily } from './daily.js';
 import { registerServiceWorker } from './offline.js';
 
 const view = document.getElementById('view');
@@ -41,6 +42,7 @@ async function renderView(parts, params) {
       case 'summa': await renderSumma(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Summa Theologica'} · Glossa`; break;
       case 'gueranger': await renderGueranger(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'The Liturgical Year'} · Glossa`; break;
       case 'imitation': await renderImitation(view, parts.slice(1)); document.title = `${document.querySelector('.page-title')?.textContent || 'The Imitation of Christ'} · Glossa`; break;
+      case 'daily': await renderDaily(view, params); document.title = 'My daily reading · Glossa'; break;
       case 'brief': await renderBrief(view, params); document.title = 'Print a brief · Glossa'; break;
       case 'study': renderStudy(view); document.title = 'My Study · Glossa'; break;
       case 'about': renderAbout(view); document.title = 'About · Glossa'; break;

@@ -389,6 +389,33 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .note-card .study-tools { margin-top: 4px; }
 
 /* print: just the reading and the commentary */
+/* My daily reading */
+.daily-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 20px; }
+.daily-head .page-title { margin: 0; }
+.daily-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.daily-custom, .lectio { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin: 14px 0; }
+.custom-list { list-style: none; margin: 0; padding: 0; }
+.custom-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.custom-list li:last-child { border-bottom: 0; }
+.custom-list label { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; cursor: pointer; }
+.custom-move { display: flex; gap: 4px; flex-shrink: 0; }
+.d-day { margin: 10px 0 0; font-size: .9rem; }
+#d-body { max-width: 760px; }
+.d-sec { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.d-title { font-size: 1.3rem; margin: 0 0 10px; }
+.d-sub { font-family: var(--serif); font-size: 1.05rem; margin: 14px 0 6px; }
+.d-text { font-family: var(--serif); font-size: 1.05rem; line-height: 1.7; }
+.d-text p { margin: 0 0 10px; }
+.d-cite { font-size: .8rem; color: var(--ink-3); margin-top: 6px; }
+.d-foot { font-size: .86rem; margin-top: 10px; color: var(--ink-3); }
+.d-voice + .d-voice { margin-top: 14px; }
+.d-journal { width: 100%; font: inherit; font-family: var(--serif); font-size: 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: vertical; }
+.lectio-steps { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.lectio-steps span { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); }
+.lectio-steps span.on { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.lectio-in { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); margin-top: 8px; }
+.lectio-nav { display: flex; justify-content: space-between; margin-top: 14px; }
+
 /* Go deeper */
 .deeper { margin: 26px 0 10px; }
 .dp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
@@ -629,7 +656,7 @@ a.scrip { white-space: nowrap; }
   .brand-text { display: none; }
   .header-tools { order: 0; flex: 1 1 auto; margin-left: 0; }
   .search input { padding: 8px 6px; }
-  .main-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  .main-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
     background: color-mix(in srgb, var(--surface) 96%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
     padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
   .main-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: .7rem; font-weight: 600; border-radius: 10px; color: var(--ink-3); }

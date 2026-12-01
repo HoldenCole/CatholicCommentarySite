@@ -1,0 +1,271 @@
+// My daily reading (#/daily?date=): a page each reader composes from the day's Gospel and readings, the Fathers,
+// a homily, the Imitation of Christ, the saint and the Martyrology, a psalm, Proverbs, a teaching, the Catechism,
+// Guéranger and Goffine (1962), and a journal; with a guided way to pray with the Gospel (lectio divina).
+// Choices are kept in this browser (cc.daily); the journal per day (cc.daily.note.<date>).
+import { liturgyMonth, liturgyRange, passageVerses, getJSON, commentaryFor, authors } from './data.js';
+import { verseHtml, orderedKeys, readingInfo } from './today.js';
+import { best } from './sunday.js';
+import { openPanel } from './commentary.js';
+import { excerpt, keywordMatcher } from './excerpt.js';
+import { chapterForDay } from './imitation.js';
+import { cccSection } from './ccc-sunday.js';
+import { guerangerFor, preview as guPreview } from './gueranger.js';
+import { goffineFor, goffineHtml } from './goffine.js';
+import { TOPICS } from '../lib/topics.js';
+import { parseReference } from '../lib/reference.js';
+import { fmtRanges, refString } from './format.js';
+import { esc, store, isoDate, addDays, longDate, paragraphs } from './util.js';
+
+const SECTIONS = [
+  ['gospel', 'Today’s Gospel', 'The Gospel of the day’s Mass'],
+  ['readings', 'The other readings', 'First reading, psalm and second reading (or the Epistle)'],
+  ['father', 'A Father on the Gospel', 'The best homily or commentary on today’s Gospel'],
+  ['more', 'More voices on the Gospel', 'Two more writers on it: Doctors, Popes, mystics'],
+  ['matins', 'The homily at Matins', '1962 calendar: the Father read at Matins'],
+  ['imitation', 'The Imitation of Christ', 'A chapter a day, the whole book about three times a year'],
+  ['saint', 'The saint of the day', 'Life and their own words'],
+  ['martyrology', 'The Roman Martyrology', 'The saints remembered today'],
+  ['psalm', 'A psalm', 'The Psalter in order, a psalm a day'],
+  ['proverbs', 'A chapter of Proverbs', 'The chapter for the day of the month'],
+  ['teaching', 'A teaching', 'One of the Church’s teachings, in turn'],
+  ['catechism', 'The Catechism on the readings', 'Sundays and holy days (current calendar)'],
+  ['gueranger', 'Dom Guéranger', '1962 calendar: The Liturgical Year for today'],
+  ['goffine', 'Goffine on the Gospel', '1962 calendar: Devout Instructions'],
+  ['journal', 'My journal', 'Your notes for today, kept in this browser'],
+];
+const DEFAULT = { form: 'of', order: ['gospel', 'father', 'imitation', 'saint', 'psalm', 'journal', 'readings', 'more', 'matins', 'martyrology', 'proverbs', 'teaching', 'catechism', 'gueranger', 'goffine'], on: ['gospel', 'father', 'imitation', 'saint', 'journal'] };
+const prefs = () => { try { return { ...DEFAULT, ...JSON.parse(store('cc.daily') || '{}') }; } catch { return { ...DEFAULT }; } };
+const savePrefs = (p) => store('cc.daily', JSON.stringify(p));
+const dayOfYear = (iso) => { const d = new Date(`${iso}T12:00:00`); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); };
+const saintFile = (id) => `saints/s/${id.replace(/[^a-z0-9_-]/gi, '_')}.json`;
+
+async function dayData(form, date) {
+  const month = await liturgyMonth(form, date.slice(0, 7));
+  const d = month.days[date];
+  if (!d) return null;
+  const out = { title: '', readings: [], saints: [], matins: null, celebrations: null, efTitle: null, efReadings: [] };
+  if (form === 'of') {
+    out.title = d.celebrations[0].name;
+    out.celebrations = d.celebrations;
+    for (const k of orderedKeys(d.readings || {})) {
+      if (/acclamation|palm/.test(k)) continue;
+      const a = d.readings[k].alternatives[0];
+      out.readings.push({ label: readingInfo(k)[0], cite: a.text, ranges: a.ranges, gospel: k === 'gospel' });
+    }
+    const day = await getJSON(`saints/of/${date.slice(5)}.json`).catch(() => []);
+    const universal = day.filter(([, gr]) => gr).map(([id]) => id);
+    out.saintIds = (universal.length ? universal : day.slice(0, 1).map(([id]) => id)).slice(0, 2);
+  } else {
+    const m = d[0];
+    out.title = out.efTitle = m.title;
+    for (const s of m.sections.filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation)) {
+      const a = s.citation.alternatives[0];
+      out.readings.push({ label: s.label, cite: s.citation.text, ranges: a.ranges, gospel: s.id.startsWith('Evangelium') });
+    }
+    out.saintIds = (m.saints || []).slice(0, 2);
+    out.homily = m.homily;
+  }
+  return out;
+}
+
+export async function renderDaily(view, params) {
+  view.classList.add('wide');
+  const p = prefs();
+  const date = params.get('date') || isoDate(new Date());
+  const form = params.get('form') || p.form;
+  const go = (q) => { location.hash = `#/daily?${new URLSearchParams({ date, form, ...q })}`; };
+  view.innerHTML = `
+    <div class="daily-head">
+      <div><div class="day-date">${esc(longDate(date))}</div><h1 class="page-title">My daily reading</h1></div>
+      <div class="daily-tools">
+        <div class="segmented" role="group" aria-label="Calendar"><button data-form="of" aria-pressed="${form === 'of'}">Current calendar</button><button data-form="ef" aria-pressed="${form === 'ef'}">1962 Missal</button></div>
+        <div class="datenav"><button class="btn icon" data-day="-1" aria-label="Previous day">‹</button><button class="btn" data-today>Today</button><button class="btn icon" data-day="1" aria-label="Next day">›</button></div>
+        <button class="btn" data-customize aria-expanded="false">⚙ Customize</button>
+        <button class="btn primary" data-pray>✠ Pray with the Gospel</button>
+      </div>
+    </div>
+    <div id="d-custom" class="daily-custom" hidden></div>
+    <div id="d-pray" class="lectio" hidden></div>
+    <div id="d-body"><div class="loading">Gathering today’s reading…</div></div>`;
+  view.querySelector('.segmented').onclick = (e) => { const b = e.target.closest('[data-form]'); if (b) { savePrefs({ ...p, form: b.dataset.form }); go({ form: b.dataset.form }); } };
+  view.querySelector('.datenav').onclick = (e) => {
+    const b = e.target.closest('[data-day]'); if (b) go({ date: addDays(date, +b.dataset.day) });
+    if (e.target.closest('[data-today]')) go({ date: isoDate(new Date()) });
+  };
+
+  const range = await liturgyRange().catch(() => null);
+  const body = view.querySelector('#d-body');
+  if (range?.[form] && (date < range[form].min || date > range[form].max)) { body.innerHTML = '<div class="error">That day is not available.</div>'; return; }
+  const day = await dayData(form, date).catch(() => null);
+  if (!day) { body.innerHTML = '<div class="error">No readings found for that day.</div>'; return; }
+  const gospel = day.readings.find((r) => r.gospel);
+
+  // --- customize
+  const custom = view.querySelector('#d-custom');
+  const drawCustom = () => {
+    const pr = prefs();
+    custom.innerHTML = `<p class="hint">Choose what your daily reading includes and the order. Saved in this browser.</p>
+      <ol class="custom-list">${pr.order.map((id, i) => { const s = SECTIONS.find((x) => x[0] === id); return s ? `<li><label><input type="checkbox" data-sec="${id}" ${pr.on.includes(id) ? 'checked' : ''}> <b>${esc(s[1])}</b> <span class="muted small">${esc(s[2])}</span></label>
+        <span class="custom-move"><button class="btn icon" data-up="${i}" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button><button class="btn icon" data-down="${i}" aria-label="Move down" ${i < pr.order.length - 1 ? '' : 'disabled'}>↓</button></span></li>` : ''; }).join('')}</ol>
+      <p><button class="btn" data-reset>Back to the default</button></p>`;
+  };
+  view.querySelector('[data-customize]').onclick = (e) => { custom.hidden = !custom.hidden; e.currentTarget.setAttribute('aria-expanded', String(!custom.hidden)); if (!custom.hidden) drawCustom(); };
+  custom.addEventListener('change', (e) => {
+    const id = e.target.dataset?.sec; if (!id) return;
+    const pr = prefs(); pr.on = e.target.checked ? [...new Set([...pr.on, id])] : pr.on.filter((x) => x !== id); savePrefs(pr); draw();
+  });
+  custom.addEventListener('click', (e) => {
+    const pr = prefs();
+    const up = e.target.closest('[data-up]'), down = e.target.closest('[data-down]');
+    if (up || down) { const i = +(up ? up.dataset.up : down.dataset.down), j = up ? i - 1 : i + 1; [pr.order[i], pr.order[j]] = [pr.order[j], pr.order[i]]; savePrefs(pr); drawCustom(); draw(); }
+    if (e.target.closest('[data-reset]')) { savePrefs({ ...DEFAULT, form: pr.form }); drawCustom(); draw(); }
+  });
+
+  // --- the sections
+  const A = await authors();
+  const fatherPicks = gospel ? await best(gospel.ranges, 6).catch(() => ({ picked: [] })) : { picked: [] };
+  const block = (id, title, inner, foot = '') => `<section class="d-sec" data-sec="${id}"><h2 class="d-title">${title}</h2>${inner}${foot ? `<div class="d-foot">${foot}</div>` : ''}</section>`;
+  const textOf = async (r) => verseHtml((await Promise.all(r.ranges.map(passageVerses))).flat(), r.ranges[0]?.book);
+  const quote = (e, match) => {
+    const ex = excerpt(e.q, { match, long: e.k === 'homily' || !!e.b });
+    return `<div class="quote${ex.focused ? ' focused' : ''}">${ex.html}</div>${ex.focused ? `<button class="more more-btn" data-whole="${esc(e.a)}">Continue reading ↓</button>` : ''}
+      <div class="d-cite">${esc(A[e.a]?.name || '')}${e.t ? `, ${esc(e.t.replace(/\s+[—–-]\s+read at Matins.*$/i, ''))}` : ''}</div>`;
+  };
+  const RENDER = {
+    gospel: async () => gospel && block('gospel', `Today’s Gospel <span class="muted small">${esc(gospel.cite)}</span>`, `<div class="scripture d-text">${await textOf(gospel)}</div>`, `<button class="linklike" data-comm="gospel">All the commentary on this Gospel</button>`),
+    readings: async () => {
+      const rs = day.readings.filter((r) => !r.gospel);
+      if (!rs.length) return '';
+      const parts = await Promise.all(rs.map(async (r) => `<h3 class="d-sub">${esc(r.label)} <span class="muted small">${esc(r.cite)}</span></h3><div class="scripture d-text">${await textOf(r)}</div>`));
+      return block('readings', 'The other readings', parts.join(''));
+    },
+    father: async () => {
+      const e = fatherPicks.picked[0];
+      return e && block('father', `${esc(A[e.a]?.name || 'A Father')} on the Gospel`, quote(e, fatherPicks.match));
+    },
+    more: async () => {
+      const es = fatherPicks.picked.slice(1, 3);
+      return es.length ? block('more', 'More voices on the Gospel', es.map((e) => `<div class="d-voice"><h3 class="d-sub">${esc(A[e.a]?.name || '')}</h3>${quote(e, fatherPicks.match)}</div>`).join('')) : '';
+    },
+    matins: async () => {
+      if (form !== 'ef' || !day.homily) return '';
+      const h = await getJSON(`breviary/${day.homily}.json`).catch(() => null);
+      return h && block('matins', `The homily at Matins <span class="muted small">${esc(h.preacherName || '')}</span>`, `<div class="d-text">${paragraphs(h.text)}</div>`, esc(h.work || ''));
+    },
+    imitation: async () => {
+      const t = await chapterForDay(date).catch(() => null);
+      if (!t) return '';
+      const ch = await getJSON(`imitation/${t.book}-${t.chapter}.json`).catch(() => null);
+      return ch && block('imitation', `The Imitation of Christ <span class="muted small">Book ${t.book}, Chapter ${t.chapter}</span>`, `<h3 class="d-sub">${esc(ch.title)}</h3><div class="d-text">${ch.paras.map((x) => `<p>${esc(x)}</p>`).join('')}</div>`,
+        `${ch.refs.length ? `Scripture in this chapter: ${ch.refs.map(([b, s, e]) => { const r = [{ book: b, start: s, end: e }]; return `<a href="#/passage/${encodeURIComponent(refString(r))}">${esc(fmtRanges(r))}</a>`; }).join(' · ')} · ` : ''}<a href="#/imitation/${t.book}/${t.chapter}">Open the chapter</a>`);
+    },
+    saint: async () => {
+      const ss = (await Promise.all(day.saintIds.map((id) => getJSON(saintFile(id)).catch(() => null)))).filter(Boolean);
+      if (!ss.length) return '';
+      return block('saint', ss.length > 1 ? 'The saints of the day' : 'The saint of the day', ss.map((s) => {
+        const q = s.quotes.length ? s.quotes[dayOfYear(date) % s.quotes.length] : null;
+        return `<div class="d-voice"><h3 class="d-sub">${esc(s.name)}</h3><p>${esc(s.bio)}</p>${q ? `<blockquote class="saint-quote">“${esc(q.t)}”<cite>${esc([q.w, q.l].filter(Boolean).join(', '))}</cite></blockquote>` : ''}${s.author ? `<a class="small" href="#/author/${esc(s.author)}">Their writings on Scripture</a>` : ''}</div>`;
+      }).join(''));
+    },
+    martyrology: async () => {
+      const m = await getJSON(`saints/mart/${date.slice(5)}.json`).catch(() => []);
+      return m.length ? block('martyrology', 'The Roman Martyrology', `<div class="d-text">${m.map((x) => `<p>${esc(x)}</p>`).join('')}</div>`, 'English translation of 1908.') : '';
+    },
+    psalm: async () => {
+      const n = ((dayOfYear(date) - 1) % 150) + 1;
+      const r = parseReference(`Psalm ${n}`)[0];
+      return block('psalm', `A psalm <span class="muted small">Psalm ${n} · day ${((dayOfYear(date) - 1) % 150) + 1} of 150</span>`, `<div class="scripture d-text">${verseHtml(await passageVerses(r), 'PSA')}</div>`, `<button class="linklike" data-psalm="${n}">The Fathers on this psalm</button>`);
+    },
+    proverbs: async () => {
+      const n = Math.min(+date.slice(8), 31);
+      const r = parseReference(`Proverbs ${n}`)[0];
+      return block('proverbs', `Proverbs <span class="muted small">chapter ${n}</span>`, `<div class="scripture d-text">${verseHtml(await passageVerses(r), 'PRO')}</div>`);
+    },
+    teaching: async () => {
+      const t = TOPICS[dayOfYear(date) % TOPICS.length];
+      return block('teaching', `A teaching: ${esc(t.title)}`, `<p class="d-text">${esc(t.summary)}</p>`, `<a href="#/topic/${t.id}">The Scripture, the Catechism and the Fathers on it</a>`);
+    },
+    catechism: async () => (form === 'of' && day.celebrations ? (await cccSection(day.celebrations, { title: 'The Catechism on the readings' })).replace('<section class="ccc-sunday">', '<section class="d-sec ccc-sunday" data-sec="catechism">') : ''),
+    gueranger: async () => {
+      if (form !== 'ef') return '';
+      const cs = await guerangerFor(date, day.efTitle).catch(() => []);
+      if (!cs.length) return '';
+      const parts = await Promise.all(cs.map(async (c) => { const ch = await getJSON(`gueranger/${c.id}.json`).catch(() => null); return ch ? `<h3 class="d-sub">${esc(c.title)}</h3><p class="d-text">${esc(guPreview(ch.paras))}</p><a class="small" href="#/gueranger/${c.id}">Read the whole chapter</a>` : ''; }));
+      return block('gueranger', 'Dom Guéranger, The Liturgical Year', parts.join(''));
+    },
+    goffine: async () => {
+      if (form !== 'ef') return '';
+      const g = (await goffineFor(day.readings.map((r) => ({ kind: r.gospel ? 'Gospel' : 'Epistle', ranges: r.ranges }))).catch(() => [])).find((x) => x.kind === 'Gospel');
+      return g ? block('goffine', `Goffine on the Gospel <span class="muted small">${esc(g.ref)}</span>`, `<div class="goffine-text">${goffineHtml(g.instruction)}</div>`) : '';
+    },
+    journal: async () => block('journal', 'My journal', `<textarea class="d-journal" data-journal rows="5" placeholder="What struck you today? A word to carry, a resolution, a prayer.">${esc(store(`cc.daily.note.${date}`) || '')}</textarea><p class="muted small" data-saved>Saved in this browser as you type.</p>`),
+  };
+
+  async function draw() {
+    const pr = prefs();
+    const ids = pr.order.filter((id) => pr.on.includes(id));
+    body.innerHTML = `<div class="d-day muted">${esc(day.title)}</div>${ids.map((id) => `<div data-slot="${id}"></div>`).join('')}${ids.length ? '' : '<p class="empty">Nothing chosen. Use Customize.</p>'}`;
+    await Promise.all(ids.map(async (id) => {
+      const html = await RENDER[id]?.().catch(() => '');
+      const slot = body.querySelector(`[data-slot="${id}"]`);
+      if (slot) slot.outerHTML = html || '';
+    }));
+  }
+  body.addEventListener('click', (e) => {
+    if (e.target.closest('[data-comm]') && gospel) openPanel(gospel.ranges, { title: fmtRanges(gospel.ranges), subtitle: 'Today’s Gospel' });
+    const ps = e.target.closest('[data-psalm]');
+    if (ps) { const r = parseReference(`Psalm ${ps.dataset.psalm}`); openPanel(r, { title: fmtRanges(r) }); }
+    const w = e.target.closest('[data-whole]');
+    if (w) {
+      const e2 = fatherPicks.picked.find((x) => x.a === w.dataset.whole);
+      if (e2) { const q = w.previousElementSibling; q.innerHTML = excerpt(e2.q, { match: fatherPicks.match, long: true }).full?.() || q.innerHTML; q.classList.remove('focused'); w.remove(); }
+    }
+  });
+  body.addEventListener('input', (e) => {
+    if (!e.target.matches('[data-journal]')) return;
+    store(`cc.daily.note.${date}`, e.target.value);
+  });
+  await draw();
+
+  // --- pray with the Gospel: lectio divina in four steps
+  const pray = view.querySelector('#d-pray');
+  view.querySelector('[data-pray]').onclick = async () => {
+    if (!pray.hidden) { pray.hidden = true; return; }
+    if (!gospel) return;
+    const text = await textOf(gospel);
+    const father = fatherPicks.picked[0];
+    const steps = [
+      ['Lectio', 'Read', `<p class="hint">Read the Gospel slowly, aloud if you can. Notice the word or phrase that stays with you.</p><div class="scripture d-text">${text}</div><input class="lectio-in" data-word placeholder="The word that stays with me…">`],
+      ['Meditatio', 'Ponder', `<p class="hint">Turn that word over in your heart. What is the Lord saying to you through it? Let the Church’s voice help you.</p>${father ? `<blockquote class="bs-quote">${esc((father.q.match(/[^.!?]+[.!?]+/g) || [father.q]).slice(0, 3).join(' ').slice(0, 600))}<cite>— ${esc(A[father.a]?.name || '')}</cite></blockquote>` : ''}`],
+      ['Oratio', 'Pray', '<p class="hint">Speak to God about what you have heard: thanksgiving, sorrow, a request, a promise.</p><textarea class="d-journal" data-prayer rows="4" placeholder="Lord…"></textarea>'],
+      ['Contemplatio', 'Rest', '<p class="hint">Now be still. Rest in God’s presence without words, as long as you can.</p><button class="btn" data-timer>Begin five minutes of silence</button> <span class="muted" data-left></span>'],
+    ];
+    let i = 0;
+    const show = () => {
+      const [lat, en, html] = steps[i];
+      pray.innerHTML = `<div class="lectio-steps">${steps.map(([l], k) => `<span class="${k === i ? 'on' : ''}">${l}</span>`).join('')}</div>
+        <h2 class="d-title">${lat} <span class="muted small">${en}</span></h2>${html}
+        <div class="lectio-nav">${i ? '<button class="btn" data-prev>‹ Back</button>' : '<span></span>'}${i < steps.length - 1 ? '<button class="btn primary" data-next>Next ›</button>' : '<button class="btn primary" data-done>Amen: save to my journal</button>'}</div>`;
+    };
+    const answers = {};
+    pray.onclick = (e) => {
+      const w = pray.querySelector('[data-word]'); if (w) answers.word = w.value;
+      const t = pray.querySelector('[data-prayer]'); if (t) answers.prayer = t.value;
+      if (e.target.closest('[data-next]')) { i++; show(); }
+      if (e.target.closest('[data-prev]')) { i--; show(); }
+      if (e.target.closest('[data-timer]')) {
+        let left = 300; const out = pray.querySelector('[data-left]'); e.target.disabled = true;
+        const tick = setInterval(() => { left--; if (out) out.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; if (left <= 0 || pray.hidden) { clearInterval(tick); if (out) out.textContent = 'Amen.'; } }, 1000);
+      }
+      if (e.target.closest('[data-done]')) {
+        const note = [store(`cc.daily.note.${date}`) || '', `— Lectio on ${gospel.cite}${answers.word ? `\nWord: ${answers.word}` : ''}${answers.prayer ? `\nPrayer: ${answers.prayer}` : ''}`].filter(Boolean).join('\n\n');
+        store(`cc.daily.note.${date}`, note);
+        const j = body.querySelector('[data-journal]'); if (j) j.value = note;
+        pray.hidden = true;
+      }
+    };
+    show();
+    pray.hidden = false;
+    pray.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+}
