@@ -384,6 +384,16 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .note-card .study-tools { margin-top: 4px; }
 
 /* print: just the reading and the commentary */
+/* Guéranger */
+.gueranger { margin: 8px 0 18px; }
+.gu-card { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+.gu-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 6px; }
+.gu-title { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; }
+.gu-preview { font-family: var(--serif); line-height: 1.65; margin: 0 0 10px; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.gu-page { max-width: 760px; margin: 0 auto; }
+.gu-body p { font-family: var(--serif); font-size: 1.05rem; line-height: 1.7; margin: 0 0 14px; }
+.gu-h { font-family: var(--sans); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 22px 0 8px; }
+
 /* Goffine */
 .goffine { margin-top: 18px; }
 .goffine-part summary { font-weight: 600; }

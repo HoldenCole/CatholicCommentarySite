@@ -53,6 +53,12 @@ if (fs.existsSync(path.join(DATA, 'goffine', 'sections.json'))) {
   writeJSON(path.join(DIST, 'data', 'goffine', 'index.json'), { source, sections: sections.map(({ id, day, kind, ref, ranges }) => ({ id, day, kind, ref, ranges })) });
   for (const x of sections) writeJSON(path.join(DIST, 'data', 'goffine', `${x.id}.json`), x);
 }
+// Guéranger: an index of chapters and one file per chapter
+if (fs.existsSync(path.join(DATA, 'gueranger', 'chapters.json'))) {
+  const { source, chapters } = readJSON(path.join(DATA, 'gueranger', 'chapters.json'));
+  writeJSON(path.join(DIST, 'data', 'gueranger', 'index.json'), { source, chapters: chapters.map((c) => [c.id, c.key, c.title, c.vol, c.volTitle]) });
+  for (const c of chapters) writeJSON(path.join(DIST, 'data', 'gueranger', `${c.id}.json`), c);
+}
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
 let commit = 'local';

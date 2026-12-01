@@ -1,6 +1,7 @@
 // Today's Mass: Ordinary Form (current calendar, USA) or 1962 Missal.
 import { cccSection } from './ccc-sunday.js';
 import { goffineSection } from './goffine.js';
+import { guerangerSection } from './gueranger.js';
 import { liturgyMonth, liturgyRange, passageVerses, getJSON, authors } from './data.js';
 import { paragraphs } from './util.js';
 import { openPanel, commentaryCount } from './commentary.js';
@@ -199,7 +200,9 @@ async function renderEF(el, date, masses, sel = 0) {
     <div class="toolbar" style="margin-bottom:8px"><p class="note" style="margin:0">Propers of the Mass from the 1962 Missale Romanum.</p>
       <div class="segmented" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${!latin}">English</button><button data-lang="both" aria-pressed="${latin}">Latin + English</button></div></div>
     <div id="propers" class="${latin ? 'show-latin' : ''}"></div>
+    <div id="gueranger"></div>
     <section id="saints" class="saints" hidden></section>`;
+  guerangerSection(date, m.title).then((html) => { const g = el.querySelector('#gueranger'); if (g) g.innerHTML = html; });
   const goffineP = goffineSection((m.sections || []).filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation).map((x) => ({ kind: x.id.startsWith('Evangelium') ? 'Gospel' : 'Epistle', ranges: x.citation.alternatives[0].ranges })))
   if (m.saints?.length) renderSaints(el.querySelector('#saints'), date, m.saints);
 

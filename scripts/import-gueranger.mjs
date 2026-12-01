@@ -1,0 +1,225 @@
+// Dom Prosper Guéranger, O.S.B., The Liturgical Year (tr. Laurence Shepherd and the Benedictines of Stanbrook;
+// 15 vols., editions of 1900–1912; public domain), from the Internet Archive scans V01…V15TheLiturgicalYear.
+//
+// The OCR text is cleaned (page numbers, broken words) and cut into chapters by the running heads at the top of
+// each page ("DEC. 7. ST. AMBROSE.", "WEDNESDAY, FOURTH WEEK OF LENT"); each chapter is keyed to a day of the
+// 1962 calendar by src/lib/gueranger-keys.js (a date "12-07" for the saints, a seasonal key for the rest).
+//
+// Output (committed): data/gueranger/chapters.json  [{ id, key, title, vol, paras: [text | "## heading"] }]
+//   node scripts/import-gueranger.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { gKey } from '../src/lib/gueranger-keys.js';
+import { CACHE, DATA, fetchRetry, writeJSON } from './lib/util.mjs';
+
+const DIR = path.join(CACHE, 'gueranger');
+const VOLS = Array.from({ length: 15 }, (_, i) => String(i + 1).padStart(2, '0'));
+const VOL_TITLE = ['Advent', 'Christmas I', 'Christmas II', 'Septuagesima', 'Lent', 'Passiontide and Holy Week', 'Paschal Time I', 'Paschal Time II', 'Paschal Time III', 'Time after Pentecost I', 'Time after Pentecost II', 'Time after Pentecost III', 'Time after Pentecost IV', 'Time after Pentecost V', 'Time after Pentecost VI'];
+
+async function volume(v) {
+  const file = path.join(DIR, `${v}.txt`);
+  if (!fs.existsSync(file)) {
+    fs.mkdirSync(DIR, { recursive: true });
+    const id = `V${v}TheLiturgicalYear`;
+    fs.writeFileSync(file, await (await fetchRetry(`https://archive.org/download/${id}/${id}_djvu.txt`)).text());
+  }
+  return fs.readFileSync(file, 'utf8');
+}
+
+// a running head: capitals with the page number before or after it
+const HEAD = /^(\d{1,4}\s+)?([A-Z][A-Z0-9 ,.'’"“”&()-]{5,}?)\.?(\s+\d{1,4})?$/;
+const isHead = (l) => HEAD.test(l) && (/^\d{1,4}\s/.test(l) || /\s\d{1,4}$/.test(l));
+const label = (l) => l.replace(/^\d{1,4}\s+/, '').replace(/\s+\d{1,4}$/, '').replace(/[.,]+$/, '').trim();
+// sub-headings inside a chapter (kept as headings, never a new chapter)
+const SUBHEAD = /^(LET US PRAY|PRAYER|HYMN|SEQUENCE|ANTIPHON|RESPONSORY|RESPONSE|OFFERTORY|COMMUNION|POSTCOMMUNION|COLLECT|SECRET|EPISTLE|LESSON|GOSPEL|GRADUAL|TRACT|ALLELUIA|INTROIT|PREFACE|CAPITULUM|CONTESTATION|PSALM|CANTICLE|THE ORDINARY|ORDINARY OF|IN THE |AT |FOR THE |FROM THE |OF THE |THE SAME DAY|PRACTICE|MYSTERY|HISTORY|MORNING|NIGHT|EVENING|BEFORE|AFTER|ACT OF|SUPPLICATION|GENERAL|VERSICLE|LITANY|ANTHEM)/;
+
+const STOP = new Set('the of and to in that is a his he which for with as this by it be was not are from her him our we they their on at all who but have so us shall will these into when what you thou thy may has its them were had then there or an i my me'.split(' '));
+/** share of common English words (the Latin of the parallel columns has almost none) */
+const english = (p) => { const ws = p.toLowerCase().match(/[a-z]+/g) || []; return ws.length ? ws.filter((w) => STOP.has(w)).length / ws.length : 0; };
+const MONTH_NAMES = 'January|February|March|April|May|June|July|August|September|October|November|December';
+const SKIP_WORDS = new Set('saint saints st the of and martyr martyrs bishop confessor virgin pope abbot doctor church queen king widow apostle apostles evangelist commemoration'.split(' '));
+const sig = (s) => new Set((s.toLowerCase().match(/[a-z]+/g) || []).filter((w) => w.length > 2 && !SKIP_WORDS.has(w)));
+
+// ---------------------------------------------------------------- contents and pages
+const SUBPART = /^(Mass|Vespers|First Vespers|Second Vespers|Matins|Lauds|Compline|Prime|Tierce|Sext|None|The Office|Procession|Blessing|Office of|Vespers of the Dead|Morning|Evening|Night|Mass of|Benediction|Litany|Hymn|Prayer)\b/i;
+const WEEKDAY = /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)\b/i;
+
+/** The contents: [{ title, page }] in order, wrapped titles joined, weekdays given their week ("Tuesday" → "Tuesday of the first week of Lent") */
+function contents(raw) {
+  const startIdx = raw.findIndex((l) => /^CONTENTS\b/i.test(l));
+  if (startIdx < 0) return { entries: [], end: 0 };
+  const entries = [];
+  let buf = '', end = startIdx, prose = 0;
+  for (let i = startIdx + 1; i < Math.min(raw.length, startIdx + 1500); i++) {
+    const l = raw[i];
+    if (!l || /^(PAGE|PAdK|Page|HAPTBR PAGE|CHAPTER PAGE|[ivxl]+ CONTENTS\.?|CONTENTS\.?( [IVXL]+)?)$/i.test(l)) continue;
+    const m = l.match(/^(.*?)[\s.,…]*\b(\d{1,4})\s*$/);
+    if (m && m[1].length > 1) {
+      const title = `${buf} ${m[1]}`.replace(/[\s.,—–-]+$/, '').replace(/\s+/g, ' ').trim()
+        .replace(/^.*?\b(?:PA[GOD][EK]|Page)\s+/, '') // "vii PAGE The Second Sunday…"
+        .replace(/^(?:[A-Z]{2,}[A-Z.,'’]*\s+)+(?=[A-Z][a-z])/, '') // "PROPER OF THE TIME The First Sunday…"
+        .replace(/^(?:[ivxlc]+\.?\s+)(?=[A-Z])/, '');
+      buf = '';
+      entries.push({ title, page: +m[2] });
+      end = i; prose = 0;
+      continue;
+    }
+    if (l.length > 70 && /[a-z]{4,} [a-z]{3,} [a-z]{3,}/.test(l)) { if (++prose > 4) break; } // the body has begun
+    buf = `${buf} ${l.replace(/-$/, '')}`.trim();
+    if (buf.length > 200) buf = '';
+  }
+  // a synopsis followed by the day ("… On schism. Fifth Sunday"): keep the day; "Fifth Sunday" takes the season of the entries around it
+  let season = null;
+  for (const e of entries) {
+    const tail = e.title.match(/(?:^|[.;?!—)]\s*)((?:The )?[A-Z][a-z]+(?:-[A-Za-z]+)? "?Sunday(?: (?:of|after|in) (?:the )?[A-Z][a-z]+)?)$/);
+    if (e.title.length > 45 && tail) e.title = tail[1].replace(/"/g, '');
+    const sm = e.title.match(/(after Pentecost|after (?:the )?Epiphany|of Advent|of Lent|after Easter)/i);
+    if (sm) season = sm[1];
+    else if (/^(?:The )?[A-Z][a-z]+(?:-[A-Za-z]+)? Sunday$/.test(e.title) && season) e.title = `${e.title} ${season}`;
+  }
+  // weekdays listed bare after a full entry inherit its week
+  let ctx = null;
+  for (const e of entries) {
+    const full = e.title.match(/(?:of|in) the (\w+) week of (\w+)/i) || e.title.match(/in (Passion|Holy|Easter) Week/i);
+    if (full) ctx = full[2] ? `of the ${full[1]} week of ${full[2]}` : `in ${full[1]} Week`;
+    else if (WEEKDAY.test(e.title) && ctx && !/week|octave|after|before|within/i.test(e.title)) e.title = `${e.title.match(WEEKDAY)[1]} ${ctx}${/ember/i.test(e.title) ? ' (Ember Day)' : ''}`;
+    if (/Ember/i.test(e.title) && !/Advent|Lent|September|Pentecost/i.test(e.title) && ctx) e.title = `${e.title} of ${ctx.match(/(Advent|Lent|Pentecost)/i)?.[1] || ''}`.trim();
+    if (/Sunday/i.test(e.title) && !full) ctx = /Advent|Lent/i.test(e.title) ? `of the week of ${e.title.match(/Advent|Lent/i)[0]}` : null;
+  }
+  return { entries, end };
+}
+
+function chaptersOf(v, text) {
+  const raw = text.split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => !/^Digitized\s+by|^Google$/i.test(l));
+  const vocab = new Map();
+  for (const l of raw) for (const w of l.toLowerCase().match(/[a-z]+/g) || []) vocab.set(w, (vocab.get(w) || 0) + 1);
+  const { entries, end } = contents(raw);
+  // days: entries with a key; the sub-parts (Mass, Vespers…) stay with their day
+  const days = [];
+  for (const e of entries) {
+    if (SUBPART.test(e.title) && days.length) continue;
+    days.push({ ...e, key: gKey(e.title.replace(/^([A-Za-z]+)\s+(\d{1,2})\.?\s*\d?\s*[^A-Za-z0-9]*/, '$1 $2 ')) });
+  }
+  // the page of every body line, from the printed page numbers (alone on a line or in a running head)
+  const pageOf = new Array(raw.length).fill(0);
+  let page = 0;
+  for (let i = end + 1; i < raw.length; i++) {
+    const l = raw[i];
+    const m = l.match(/^(\d{1,4})$/) || l.match(/^(\d{1,4})\s+[A-Z]/) || l.match(/[A-Z.]\s+(\d{1,4})$/);
+    // accept the next page number, or resynchronise after a run of pages the OCR missed (confirmed by the following number)
+    if (m) {
+      const n = +m[1];
+      if (n > page && n - page <= 3) page = n;
+      else if (n > page && n - page <= 40) {
+        const after = raw.slice(i + 1, i + 160).map((x) => (x.match(/^(\d{1,4})$/) || x.match(/^(\d{1,4})\s+[A-Z]/) || x.match(/[A-Z.]\s+(\d{1,4})$/))?.[1]).filter(Boolean).map(Number);
+        if (after.some((x) => x > n && x - n <= 3)) page = n;
+      }
+    }
+    pageOf[i] = page;
+  }
+  const out = [];
+  days.forEach((d, k) => {
+    if (!d.key) return;
+    const last = days.slice(k + 1).find((x) => x.page > d.page)?.page ?? Infinity;
+    // the chapter's first page rarely has a running head (its number is missed): start at its title on the page before
+    const words = sig(d.title);
+    let from = raw.findIndex((l, i) => i > end && pageOf[i] >= d.page);
+    if (from > 0 && words.size) {
+      for (let i = from - 1; i > end && pageOf[i] >= d.page - 3 && from - i < 500; i--) {
+        const w = sig(raw[i]);
+        if (/^[A-Z][A-Z .,'’—-]{4,}$/.test(raw[i]) && [...words].filter((x) => w.has(x)).length >= Math.min(2, words.size)) { from = i; }
+      }
+    }
+    const lines = [];
+    for (let i = Math.max(from, end + 1); i < raw.length && pageOf[i] < last; i++) lines.push(raw[i]);
+    const paras = paragraphs(lines, vocab);
+    if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: d.key, title: d.title, paras });
+  });
+  return out;
+}
+
+/** cleaned paragraphs; capitals lines become "## headings"; running heads, page numbers and Latin columns dropped */
+function paragraphs(lines, vocab) {
+  const paras = [];
+  let buf = [];
+  const flush = () => {
+    if (!buf.length) return;
+    const joined = buf.reduce((acc, l) => {
+      if (!acc) return l;
+      const a = acc.match(/([A-Za-z]+)-?$/)?.[1] || '', b = l.match(/^([a-z]+)/)?.[1] || '';
+      if (a && b && vocab.has((a + b).toLowerCase()) && (!vocab.has(a.toLowerCase()) || !vocab.has(b) || acc.endsWith('-'))) return acc.replace(/-?$/, '') + l;
+      return `${acc.replace(/-$/, '')} ${l}`;
+    }, '').replace(/\s+([,;:.!?])/g, '$1').trim();
+    buf = [];
+    if (!joined || (joined.length > 60 && english(joined) < 0.12) || (joined.length < 40 && !/[a-z]{3,}.*[.!?]$/.test(joined)) || /^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}\.?$/.test(joined)) return;
+    const last = paras[paras.length - 1];
+    if (last && !last.startsWith('## ') && !/[.!?:;"'”’)]$/.test(last) && /^[a-z]/.test(joined)) paras[paras.length - 1] = `${last} ${joined}`;
+    else paras.push(joined);
+  };
+  for (const l of lines) {
+    if (!l) { flush(); continue; }
+    if (/^\d{1,4}$/.test(l) || isHead(l)) continue;
+    if (/^[A-Z][A-Z0-9 ,.'’;:-]{4,}$/.test(l) && /[A-Z]{3}/.test(l) && l.length < 80) { flush(); if (paras[paras.length - 1] !== `## ${label(l)}`) paras.push(`## ${label(l)}`); continue; }
+    buf.push(l);
+  }
+  flush();
+  // a heading repeated as a running head on every page: keep only its first appearance
+  const seen = new Map();
+  for (const p of paras) if (p.startsWith('## ')) seen.set(p, (seen.get(p) || 0) + 1);
+  const shown = new Set();
+  return paras.filter((p) => !p.startsWith('## ') || (seen.get(p) < 3 || !shown.has(p)) && shown.add(p));
+}
+
+// ---------------------------------------------------------------- OCR word repair
+// A word the books never otherwise use is replaced by the common word one confusable-letter swap away
+// ("oonsider" → "consider", "Churoh" → "Church", "Aones" → "Agnes").
+const SWAPS = [['o', 'c'], ['c', 'o'], ['c', 'e'], ['e', 'c'], ['b', 'h'], ['h', 'b'], ['rn', 'm'], ['m', 'rn'], ['li', 'h'], ['8', 's'], ['0', 'o'], ['1', 'l'], ['o', 'g'], ['e', 'o'], ['n', 'u'], ['u', 'n'], ['B', 'R'], ['E', 'R']];
+let VOCAB = null;
+function repair(text) {
+  if (!text.startsWith('## ') && english(text) < 0.15) return text; // leave the Latin alone
+  return text.replace(/[A-Za-z0-9]*[A-Za-z][A-Za-z0-9]*/g, (w) => {
+    const lw = w.toLowerCase();
+    const own = VOCAB.get(lw) || 0;
+    if (w.length < 4 || own >= 400) return w;
+    let best = null, n = 0;
+    for (const [a, b] of SWAPS) {
+      for (let i = w.indexOf(a); i >= 0; i = w.indexOf(a, i + 1)) {
+        const cand = w.slice(0, i) + b + w.slice(i + a.length);
+        const c = VOCAB.get(cand.toLowerCase()) || 0;
+        if (c > n) { n = c; best = cand; }
+      }
+    }
+    return n >= 50 && n > 5 * own ? best : w;
+  });
+}
+
+const titleCase = (s) => s.toLowerCase().replace(/(^|[\s(-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Of|The|And|In|On|After|To|For|At|Within)\b/g, (w, _x, i) => (i ? w.toLowerCase() : w)).replace(/\bSt\b/g, 'St.');
+VOCAB = new Map();
+for (const v of VOLS) for (const w of (await volume(v)).toLowerCase().match(/[a-z]+/g) || []) VOCAB.set(w, (VOCAB.get(w) || 0) + 1);
+const chapters = [];
+for (const v of VOLS) {
+  const list = chaptersOf(v, await volume(v));
+  // merge consecutive pieces of the same day
+  for (const c of list) {
+    const prev = chapters[chapters.length - 1];
+    if (prev && prev.key === c.key && prev.vol === c.vol) { prev.paras.push(...c.paras.map(repair)); continue; }
+    chapters.push({ id: chapters.length + 1, key: c.key, title: repair(titleCase(c.title || c.label)), vol: c.vol, volTitle: VOL_TITLE[c.vol - 1], paras: c.paras.map(repair) });
+  }
+  console.log(`vol ${v}: ${list.length} chapter pieces`);
+}
+writeJSON(path.join(DATA, 'gueranger', 'chapters.json'), { source: 'Dom Prosper Guéranger, The Liturgical Year, tr. L. Shepherd and the Benedictines of Stanbrook (1900–1912 eds.), public domain; https://archive.org/details/V01TheLiturgicalYear …V15', chapters }, { pretty: false });
+const keys = new Set(chapters.map((c) => c.key));
+console.log(`${chapters.length} chapters, ${keys.size} days (${[...keys].filter((k) => /^\d/.test(k)).length} dates, ${[...keys].filter((k) => !/^\d/.test(k)).length} seasonal)`);
+if (process.env.DEBUG_VOL) {
+  const raw = (await volume(process.env.DEBUG_VOL)).split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => !/^Digitized\s+by|^Google$/i.test(l));
+  const { entries, end } = contents(raw);
+  console.log('contents entries', entries.length, 'end line', end);
+  console.log(entries.slice(0, 40).map((e) => `${e.page} ${e.title} → ${gKey(e.title.replace(/^([A-Za-z]+)\s+(\d{1,2})\.?\s*\d?\s*[^A-Za-z0-9]*/, '$1 $2 '))}`).join('\n'));
+  let page = 0, marks = 0;
+  const days = entries.filter((e) => gKey(e.title));
+  console.log('keyed entries', days.length, days.slice(0, 12).map((d) => `${d.page}:${gKey(d.title)}`).join(' '));
+  const pages = [];
+  for (let i = end + 1; i < raw.length; i++) { const l = raw[i]; const m = l.match(/^(\d{1,4})$/) || l.match(/^(\d{1,4})\s+[A-Z]/) || l.match(/[A-Z.]\s+(\d{1,4})$/); if (m) pages.push(+m[1]); }
+  console.log('page-number candidates', pages.length, pages.slice(0, 60).join(','));
+  console.log('chapters', chaptersOf(process.env.DEBUG_VOL, raw.join('\n')).length);
+}
