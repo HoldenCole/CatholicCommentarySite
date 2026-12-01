@@ -4226,6 +4226,33 @@
       "count": 2
     },
     {
+      "id": "pope-leo-xiii",
+      "name": "Pope Leo XIII",
+      "folder": "Pope Leo XIII",
+      "year": 1903,
+      "era": "Popes",
+      "wiki": null,
+      "tradition": "catholic",
+      "roles": [
+        "pope"
+      ],
+      "count": 171
+    },
+    {
+      "id": "pope-pius-x",
+      "name": "Pope St. Pius X",
+      "folder": "Pope Pius X",
+      "year": 1914,
+      "era": "Popes",
+      "wiki": null,
+      "tradition": "catholic",
+      "roles": [
+        "pope",
+        "saint"
+      ],
+      "count": 3
+    },
+    {
       "id": "frances-xavier-cabrini",
       "name": "St. Frances Xavier Cabrini",
       "folder": "Frances Xavier Cabrini",
@@ -4239,6 +4266,19 @@
       "count": 1
     },
     {
+      "id": "pope-benedict-xv",
+      "name": "Pope Benedict XV",
+      "folder": "Pope Benedict XV",
+      "year": 1922,
+      "era": "Popes",
+      "wiki": null,
+      "tradition": "catholic",
+      "roles": [
+        "pope"
+      ],
+      "count": 19
+    },
+    {
       "id": "gk-chesterton",
       "name": "GK Chesterton",
       "folder": "GK Chesterton",
@@ -4248,6 +4288,19 @@
       "tradition": "catholic",
       "roles": [],
       "count": 714
+    },
+    {
+      "id": "pope-pius-xii",
+      "name": "Ven. Pope Pius XII",
+      "folder": "Pope Pius XII",
+      "year": 1958,
+      "era": "Popes",
+      "wiki": null,
+      "tradition": "catholic",
+      "roles": [
+        "pope"
+      ],
+      "count": 134
     },
     {
       "id": "cs-lewis",
@@ -4261,6 +4314,20 @@
       "count": 1173
     },
     {
+      "id": "pope-john-xxiii",
+      "name": "Pope St. John XXIII",
+      "folder": "Pope John XXIII",
+      "year": 1963,
+      "era": "Popes",
+      "wiki": null,
+      "tradition": "catholic",
+      "roles": [
+        "pope",
+        "saint"
+      ],
+      "count": 6
+    },
+    {
       "id": "jrr-tolkien",
       "name": "JRR Tolkien",
       "folder": "JRR Tolkien",
@@ -4272,6 +4339,34 @@
       "count": 11
     },
     {
+      "id": "pope-paul-vi",
+      "name": "Pope St. Paul VI",
+      "folder": "Pope Paul VI",
+      "year": 1978,
+      "era": "Popes",
+      "wiki": null,
+      "tradition": "catholic",
+      "roles": [
+        "pope",
+        "saint"
+      ],
+      "count": 173
+    },
+    {
+      "id": "pope-john-paul-ii",
+      "name": "Pope St. John Paul II",
+      "folder": "Pope John Paul II",
+      "year": 2005,
+      "era": "Popes",
+      "wiki": null,
+      "tradition": "catholic",
+      "roles": [
+        "pope",
+        "saint"
+      ],
+      "count": 2978
+    },
+    {
       "id": "douglas-wilson",
       "name": "Douglas Wilson",
       "folder": "Douglas Wilson",
@@ -4281,6 +4376,45 @@
       "tradition": "protestant",
       "roles": [],
       "count": 16
+    },
+    {
+      "id": "pope-benedict-xvi",
+      "name": "Pope Benedict XVI",
+      "folder": "Pope Benedict XVI",
+      "year": 2022,
+      "era": "Popes",
+      "wiki": null,
+      "tradition": "catholic",
+      "roles": [
+        "pope"
+      ],
+      "count": 907
+    },
+    {
+      "id": "pope-francis",
+      "name": "Pope Francis",
+      "folder": "Pope Francis",
+      "year": 2025,
+      "era": "Popes",
+      "wiki": null,
+      "tradition": "catholic",
+      "roles": [
+        "pope"
+      ],
+      "count": 890
+    },
+    {
+      "id": "pope-leo-xiv",
+      "name": "Pope Leo XIV",
+      "folder": "Pope Leo XIV",
+      "year": 2026,
+      "era": "Popes",
+      "wiki": null,
+      "tradition": "catholic",
+      "roles": [
+        "pope"
+      ],
+      "count": 105
     },
     {
       "id": "pseudo-athanasius",

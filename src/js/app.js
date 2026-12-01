@@ -6,6 +6,7 @@ import { renderPassage } from './passage.js';
 import { renderAbout } from './about.js';
 import { renderTopics, renderTopic } from './teachings.js';
 import { renderSearch } from './search.js';
+import { renderAuthors, renderAuthor } from './authors.js';
 import { syncPanel } from './commentary.js';
 import { psalmScheme } from './format.js';
 import { esc } from './util.js';
@@ -17,7 +18,7 @@ let lastViewKey = null;
 
 async function renderView(parts, params) {
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'topics' }[parts[0]] || parts[0];
+  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors' }[parts[0]] || parts[0];
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
   try {
     switch (parts[0]) {
@@ -27,6 +28,8 @@ async function renderView(parts, params) {
       case 'topics': renderTopics(view); document.title = 'Teachings · Catholic Commentary'; break;
       case 'topic': await renderTopic(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Teaching'} · Catholic Commentary`; break;
       case 'search': await renderSearch(view, params.get('q') || ''); document.title = 'Search · Catholic Commentary'; break;
+      case 'authors': await renderAuthors(view); document.title = 'Writers · Catholic Commentary'; break;
+      case 'author': await renderAuthor(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Writer'} · Catholic Commentary`; break;
       case 'about': renderAbout(view); document.title = 'About · Catholic Commentary'; break;
       default: view.innerHTML = '<div class="error">Page not found. <a href="#/today">Go to today’s Mass</a>.</div>';
     }

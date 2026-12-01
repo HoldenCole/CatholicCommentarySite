@@ -164,6 +164,30 @@ let drNotes = 0, quotes = 0;
   }
 }
 
+// 3d. Papal teaching: Scripture citations in encyclicals and apostolic exhortations (scripts/import-papal.mjs)
+let papal = 0;
+{
+  const file = path.join(DATA, 'papal', 'citations.json');
+  if (fs.existsSync(file)) {
+    const data = readJSON(file);
+    for (const p of data.popes) authors[p.id] = { id: p.id, name: p.name, folder: p.name.replace(/^(Ven\. )?Pope (St\. )?/, 'Pope '), year: p.year, era: 'Popes', wiki: null, tradition: 'catholic', roles: p.roles, count: 0 };
+    for (const c of data.citations) {
+      for (const r of c.ranges) {
+        const e = { a: c.pope, s: r.start, e: r.end[1] === 999 ? [r.end[0], 199] : r.end, k: 'papal', q: c.excerpt, t: `${c.doc} (${c.kind}${c.year ? `, ${c.year}` : ''})${c.section ? `, §${c.section}` : ''}`, u: c.url };
+        for (let ch = r.start[0]; ch <= Math.min(r.end[0], r.start[0] + 3); ch++) {
+          const key = `${r.book}/${ch}`;
+          if (!chapters.has(key)) chapters.set(key, []);
+          chapters.get(key).push(e);
+        }
+        authors[c.pope].count++;
+        entries++;
+        papal++;
+      }
+    }
+    for (const p of data.popes) if (!authors[p.id].count) delete authors[p.id];
+  }
+}
+
 // 4. write output
 fs.rmSync(OUT, { recursive: true, force: true });
 let bytes = 0;
@@ -186,7 +210,7 @@ writeJSON(path.join(DATA, 'authors.json'), {
 
 const byTradition = {};
 for (const a of Object.values(authors)) byTradition[a.tradition] = (byTradition[a.tradition] || 0) + a.count;
-console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
+console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations, ${papal} papal citations), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
 console.log('entries by tradition', byTradition);
 
 /** Map a Seventy-Three saint account to one of our author ids (or a new one). */

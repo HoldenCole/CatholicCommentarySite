@@ -34,7 +34,7 @@ export async function renderResults(el, scores, terms = [], opts = {}) {
   const authorOf = (id) => A[meta.authors[meta.docs[id * STRIDE]]];
   const kindOf = (id) => meta.kinds[meta.docs[id * STRIDE + 1]];
   const all = [...scores.keys()].filter((id) => authorOf(id));
-  const state = { kind: 'all', who: 'all', others: store('cc.others') === '1', shown: PAGE };
+  const state = { kind: 'all', who: 'all', others: opts.others || store('cc.others') === '1', shown: PAGE };
   const match = termMatcher(terms);
   let entries = [];
   let token = 0;
@@ -58,7 +58,7 @@ export async function renderResults(el, scores, terms = [], opts = {}) {
     entries = loaded;
     el.innerHTML = `
       ${all.length ? filterRows(state, kindCount, whoCount, all.length - base.length) : ''}
-      ${all.length ? `<p class="result-count">${plural(order.length, 'writing')}${order.length ? ' · most relevant first' : ''}</p>` : ''}
+      ${all.length ? `<p class="result-count">${plural(order.length, 'writing')}${order.length ? ` · ${opts.orderLabel || 'most relevant first'}` : ''}</p>` : ''}
       <div class="comm-body" style="padding:0">
         ${entries.length ? entries.map((e, i) => resultBlock(e, A[e.a], i)).join('') : opts.emptyHtml || '<p class="empty">No writings match.</p>'}
       </div>

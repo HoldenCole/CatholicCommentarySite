@@ -16,7 +16,7 @@ import { ROOT, DATA, readJSON, writeJSON } from './lib/util.mjs';
 
 const COMM = path.join(ROOT, 'dist', 'data', 'commentary');
 const OUT = path.join(ROOT, 'dist', 'data', 'search');
-const KINDS = ['commentary', 'homily', 'letter', 'writing'];
+const KINDS = ['commentary', 'homily', 'letter', 'writing', 'papal'];
 const MAX_DF = 0.4; // ignore terms in more than 40% of documents (too common to narrow a search)
 
 const authorList = readJSON(path.join(DATA, 'authors.json')).authors;

@@ -11,6 +11,7 @@ export const KINDS = [
   ['commentary', 'Commentary'],
   ['homily', 'Homilies'],
   ['letter', 'Letters'],
+  ['papal', 'Papal teaching'],
   ['writing', 'Other'],
 ];
 export const WHO = [
@@ -76,7 +77,7 @@ export function filterRows(state, kindCount, whoCount, hidden) {
 /** One excerpt: meta line (kind, verse, source, provenance) + focused text with "Read more". */
 export function entryHtml(e, a, idx, ex, { where = null } = {}) {
   const via = viaNote(e);
-  const kind = a.tradition === 'scripture' ? 'Quoted in Scripture' : e.k;
+  const kind = a.tradition === 'scripture' ? 'Quoted in Scripture' : e.k === 'papal' ? 'Papal teaching' : e.k;
   return `<div class="entry">
     <div class="entry-meta">${e.b ? '<span class="brev-tag">Roman Breviary · Matins</span>' : ''}<span class="kind">${esc(kind)}</span>
       <span>on ${where || esc(verseLabel(e))}</span>
@@ -88,7 +89,7 @@ export function entryHtml(e, a, idx, ex, { where = null } = {}) {
 }
 
 export function authorHead(a) {
-  return `<div class="author-head"><span class="author-name">${a.wiki ? `<a href="${esc(a.wiki)}" target="_blank" rel="noopener">${esc(a.name)}</a>` : esc(a.name)}</span>
+  return `<div class="author-head"><span class="author-name"><a href="#/author/${esc(a.id)}" title="Everything by ${esc(a.name)}">${esc(a.name)}</a></span>
     <span class="author-year">${esc(yearLabel(a))}</span>${badges(a)}</div>`;
 }
 
