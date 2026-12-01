@@ -108,14 +108,18 @@ The site is a Progressive Web App (`src/manifest.webmanifest`, `src/sw.js`, `src
 ## Roadmap
 Requested in the persona review (parish priest, traditional priest, Dominican, seminarian, contemplative). Smaller items come first.
 
-**In progress**
-1. **Proper citations** (seminarian): a *Cite* button on every excerpt, giving a footnote and a bibliography entry.
-2. **Religious-order tags** (Dominican): Dominican, Franciscan, Benedictine, Carmelite, Jesuit…, on writers and saints, with a filter.
-3. **The Catechism for each Sunday** (parish priest): the paragraphs the *Homiletic Directory* links to each Sunday and feast.
-4. **A customizable one-page brief** (parish priest, the start of the homily workbench): choose any day on a calendar and pick which readings, saints, homilies and excerpts to include, then print.
-5. **Goffine's *Devout Instructions*** (traditional priest): the Epistle and Gospel of every Sunday and feast of the 1962 calendar explained.
-6. **Dom Guéranger's *The Liturgical Year*** (traditional priest): the day's liturgy explained, day by day.
-7. **The mystics in their own words** (contemplative): St. John of the Cross, St. Teresa of Ávila, St. Catherine of Siena and others, indexed by the Scripture they cite.
+**Done** (from the persona review)
+1. **Proper citations**: *Cite* on every excerpt gives a footnote and a bibliography entry (Chicago).
+2. **Religious-order tags**: 22 orders and congregations, with founders; filter on Writers.
+3. **The Catechism for each Sunday**: from the *Homiletic Directory*, Appendix I.
+4. **A customizable one-page brief** (`#/brief`).
+5. **Goffine's *Devout Instructions*** for the 1962 Sundays and feasts.
+6. **Dom Guéranger's *The Liturgical Year***: 351 chapters, about 77% of days.
+7. **The mystics in their own words**, with a *Mystics* filter.
+
+Still to do:
+- **St. Catherine's *Dialogue* and Ruysbroeck:** their CCEL texts don't mark Scripture, so references would have to be found by matching quotations.
+- ***The Way of Perfection*, the *Introduction to the Devout Life* and *On Loving God*:** waiting until the rights to their translations are confirmed.
 
 **Next**
 
