@@ -27,6 +27,7 @@ fs.cpSync(SRC, DIST, { recursive: true });
 fs.cpSync(path.join(DATA, 'bibles', 'dra'), path.join(DIST, 'data', 'bibles', 'dra'), { recursive: true });
 fs.copyFileSync(path.join(DATA, 'authors.json'), path.join(DIST, 'data', 'authors.json'));
 fs.copyFileSync(path.join(DATA, 'catechism.json'), path.join(DIST, 'data', 'catechism.json'));
+if (fs.existsSync(path.join(DATA, 'breviary'))) fs.cpSync(path.join(DATA, 'breviary'), path.join(DIST, 'data', 'breviary'), { recursive: true });
 
 const range = {};
 for (const form of ['of', 'ef']) {

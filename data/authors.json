@@ -1256,7 +1256,7 @@
         "doctor",
         "saint"
       ],
-      "count": 758
+      "count": 763
     },
     {
       "id": "theodorus-of-tabennese",
@@ -1318,7 +1318,7 @@
         "doctor",
         "saint"
       ],
-      "count": 616
+      "count": 617
     },
     {
       "id": "ephrem-the-syrian",
@@ -1332,7 +1332,7 @@
         "doctor",
         "saint"
       ],
-      "count": 790
+      "count": 791
     },
     {
       "id": "titus-of-bostra",
@@ -1357,7 +1357,7 @@
         "doctor",
         "saint"
       ],
-      "count": 1184
+      "count": 1185
     },
     {
       "id": "macrina-the-younger",
@@ -1599,7 +1599,7 @@
         "doctor",
         "saint"
       ],
-      "count": 4360
+      "count": 4387
     },
     {
       "id": "philastrius-of-brescia",
@@ -1755,7 +1755,7 @@
         "doctor",
         "saint"
       ],
-      "count": 7454
+      "count": 7468
     },
     {
       "id": "prudentius",
@@ -1896,7 +1896,7 @@
         "doctor",
         "saint"
       ],
-      "count": 10327
+      "count": 10348
     },
     {
       "id": "paulinus-of-milan",
@@ -1954,7 +1954,7 @@
         "doctor",
         "saint"
       ],
-      "count": 9174
+      "count": 9229
     },
     {
       "id": "marcus-eremita",
@@ -1991,7 +1991,7 @@
       "roles": [
         "saint"
       ],
-      "count": 23
+      "count": 24
     },
     {
       "id": "john-cassian",
@@ -2204,7 +2204,7 @@
         "doctor",
         "saint"
       ],
-      "count": 160
+      "count": 162
     },
     {
       "id": "quodvultdeus",
@@ -2305,7 +2305,7 @@
         "pope",
         "saint"
       ],
-      "count": 454
+      "count": 460
     },
     {
       "id": "patrick-of-ireland",
@@ -2918,7 +2918,7 @@
         "pope",
         "saint"
       ],
-      "count": 3360
+      "count": 3398
     },
     {
       "id": "paterius",
@@ -3116,6 +3116,19 @@
       "count": 1
     },
     {
+      "folder": "Germanus of Constantinople",
+      "era": null,
+      "tradition": "catholic",
+      "id": "germanus-of-constantinople",
+      "name": "St. Germanus of Constantinople",
+      "year": 733,
+      "roles": [
+        "saint"
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Germanus_I_of_Constantinople",
+      "count": 1
+    },
+    {
       "id": "bede",
       "name": "St. Bede",
       "folder": "Bede",
@@ -3127,7 +3140,7 @@
         "doctor",
         "saint"
       ],
-      "count": 7087
+      "count": 7094
     },
     {
       "id": "andrew-of-crete",
@@ -3154,7 +3167,7 @@
         "doctor",
         "saint"
       ],
-      "count": 427
+      "count": 428
     },
     {
       "id": "cosmas-of-maiuma",
@@ -3467,7 +3480,7 @@
         "doctor",
         "saint"
       ],
-      "count": 289
+      "count": 293
     },
     {
       "id": "dionysius-bar-salibi",
@@ -3514,7 +3527,7 @@
         "doctor",
         "saint"
       ],
-      "count": 4814
+      "count": 4816
     },
     {
       "id": "hugh-of-saint-cher",
@@ -3562,6 +3575,20 @@
         "saint"
       ],
       "count": 7359
+    },
+    {
+      "folder": "Albert the Great",
+      "era": null,
+      "tradition": "catholic",
+      "id": "albert-the-great",
+      "name": "St. Albert the Great",
+      "year": 1280,
+      "roles": [
+        "doctor",
+        "saint"
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Albertus_Magnus",
+      "count": 1
     },
     {
       "id": "nicholas-of-gorran",
@@ -3677,6 +3704,48 @@
         "saint"
       ],
       "count": 2
+    },
+    {
+      "folder": "Peter Canisius",
+      "era": null,
+      "tradition": "catholic",
+      "id": "peter-canisius",
+      "name": "St. Peter Canisius",
+      "year": 1597,
+      "roles": [
+        "doctor",
+        "saint"
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Peter_Canisius",
+      "count": 2
+    },
+    {
+      "folder": "Robert Bellarmine",
+      "era": null,
+      "tradition": "catholic",
+      "id": "robert-bellarmine",
+      "name": "St. Robert Bellarmine",
+      "year": 1621,
+      "roles": [
+        "doctor",
+        "saint"
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Robert_Bellarmine",
+      "count": 2
+    },
+    {
+      "folder": "Francis de Sales",
+      "era": null,
+      "tradition": "catholic",
+      "id": "francis-de-sales",
+      "name": "St. Francis de Sales",
+      "year": 1622,
+      "roles": [
+        "doctor",
+        "saint"
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Francis_de_Sales",
+      "count": 1
     },
     {
       "id": "john-wesley",

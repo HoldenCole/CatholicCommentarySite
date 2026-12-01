@@ -109,3 +109,12 @@ export function classifyAuthor(folder, meta) {
     caution: CAUTION.includes(folder) || undefined,
   };
 }
+
+/** Writers not in the commentaries database whose homilies come from the Roman Breviary. */
+export const EXTRA_AUTHORS = [
+  { id: 'robert-bellarmine', name: 'St. Robert Bellarmine', year: 1621, roles: ['doctor', 'saint'], wiki: 'https://en.wikipedia.org/wiki/Robert_Bellarmine' },
+  { id: 'francis-de-sales', name: 'St. Francis de Sales', year: 1622, roles: ['doctor', 'saint'], wiki: 'https://en.wikipedia.org/wiki/Francis_de_Sales' },
+  { id: 'peter-canisius', name: 'St. Peter Canisius', year: 1597, roles: ['doctor', 'saint'], wiki: 'https://en.wikipedia.org/wiki/Peter_Canisius' },
+  { id: 'albert-the-great', name: 'St. Albert the Great', year: 1280, roles: ['doctor', 'saint'], wiki: 'https://en.wikipedia.org/wiki/Albertus_Magnus' },
+  { id: 'germanus-of-constantinople', name: 'St. Germanus of Constantinople', year: 733, roles: ['saint'], wiki: 'https://en.wikipedia.org/wiki/Germanus_I_of_Constantinople' },
+].map((a) => ({ folder: a.name.replace(/^St\. /, ''), era: null, tradition: 'catholic', ...a }));

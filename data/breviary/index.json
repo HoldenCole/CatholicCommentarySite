@@ -1,0 +1,4080 @@
+{
+  "source": "Divinum Officium (MIT) – Roman Breviary, Matins",
+  "homilies": [
+    {
+      "id": "sancti-01-01",
+      "office": "Sancti/01-01.txt",
+      "gospel": "Luke 2:21",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            2,
+            21
+          ],
+          "end": [
+            2,
+            21
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Book ii on Luke ii"
+    },
+    {
+      "id": "tempora-nat2-0",
+      "office": "Tempora/Nat2-0.txt",
+      "gospel": "Luke 2:21",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            2,
+            21
+          ],
+          "end": [
+            2,
+            21
+          ]
+        }
+      ],
+      "preacher": "St. Bernard, Abbot (of Clairvaux)",
+      "author": "bernard-of-clairvaux",
+      "work": "1st on the Circumcision"
+    },
+    {
+      "id": "sancti-01-06",
+      "office": "Sancti/01-06.txt",
+      "gospel": "Matt 2:1-12",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            2,
+            1
+          ],
+          "end": [
+            2,
+            12
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "10th on the Gospels"
+    },
+    {
+      "id": "tempora-epi1-0",
+      "office": "Tempora/Epi1-0.txt",
+      "gospel": "Luke 2:42-52",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            2,
+            42
+          ],
+          "end": [
+            2,
+            52
+          ]
+        }
+      ],
+      "preacher": "St. Bernard Abbot",
+      "author": "bernard-of-clairvaux",
+      "work": "Homilia super Missus est, n. 7-8"
+    },
+    {
+      "id": "tempora-epi1-0a",
+      "office": "Tempora/Epi1-0a.txt",
+      "gospel": "Luke 2:42-51",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            2,
+            42
+          ],
+          "end": [
+            2,
+            51
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. ii on Luke ii"
+    },
+    {
+      "id": "sancti-01-13",
+      "office": "Sancti/01-13.txt",
+      "gospel": "John 1:29-34",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            1,
+            29
+          ],
+          "end": [
+            1,
+            34
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "6th Tract on John"
+    },
+    {
+      "id": "tempora-epi2-0",
+      "office": "Tempora/Epi2-0.txt",
+      "gospel": "John 2:1-11",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            2,
+            1
+          ],
+          "end": [
+            2,
+            11
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "Tract. 9 in John"
+    },
+    {
+      "id": "tempora-epi3-0",
+      "office": "Tempora/Epi3-0.txt",
+      "gospel": "Matt 8:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            8,
+            1
+          ],
+          "end": [
+            8,
+            13
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. i, Comm. on Matth. viii"
+    },
+    {
+      "id": "sancti-01-31",
+      "office": "Sancti/01-31.txt",
+      "gospel": "Matt 18:1-5",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            18,
+            1
+          ],
+          "end": [
+            18,
+            5
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom",
+      "author": "john-chrysostom",
+      "work": "In cap. 18 Matt., Hom. 60"
+    },
+    {
+      "id": "tempora-quadp1-0",
+      "office": "Tempora/Quadp1-0.txt",
+      "gospel": "Matt 20:1-16",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            20,
+            1
+          ],
+          "end": [
+            20,
+            16
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "19th on the Gospels"
+    },
+    {
+      "id": "sancti-02-02",
+      "office": "Sancti/02-02.txt",
+      "gospel": "Luke 2:22-32",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            2,
+            22
+          ],
+          "end": [
+            2,
+            32
+          ]
+        }
+      ],
+      "preacher": "Homily on this passage by St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. 2, Comm. on Luke II"
+    },
+    {
+      "id": "tempora-quadp2-0",
+      "office": "Tempora/Quadp2-0.txt",
+      "gospel": "Luke 8:4-15",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            8,
+            4
+          ],
+          "end": [
+            8,
+            15
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "15th on the Gospels"
+    },
+    {
+      "id": "tempora-quadp3-0",
+      "office": "Tempora/Quadp3-0.txt",
+      "gospel": "Luke 18:31-43",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            18,
+            31
+          ],
+          "end": [
+            18,
+            43
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "2nd on the Gospels"
+    },
+    {
+      "id": "tempora-quadp3-3",
+      "office": "Tempora/Quadp3-3.txt",
+      "gospel": "Matt 6:16-21",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            6,
+            16
+          ],
+          "end": [
+            6,
+            21
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "Bk. ii on the Lord's Sermon on the Mount, ch. xii, tom. 4"
+    },
+    {
+      "id": "tempora-quadp3-4",
+      "office": "Tempora/Quadp3-4.txt",
+      "gospel": "Matt 8:5-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            8,
+            5
+          ],
+          "end": [
+            8,
+            13
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "Book ii on the Agreement of the Evangelists, ch. xx, tom. 4"
+    },
+    {
+      "id": "tempora-quadp3-5",
+      "office": "Tempora/Quadp3-5.txt",
+      "gospel": "Matt 5:43-48; 6:1-4",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            43
+          ],
+          "end": [
+            5,
+            48
+          ]
+        },
+        {
+          "book": "MAT",
+          "start": [
+            6,
+            1
+          ],
+          "end": [
+            6,
+            4
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. i, Comm. on Matth. v and vi"
+    },
+    {
+      "id": "tempora-quadp3-6",
+      "office": "Tempora/Quadp3-6.txt",
+      "gospel": "Mark 6:47-56",
+      "ranges": [
+        {
+          "book": "MRK",
+          "start": [
+            6,
+            47
+          ],
+          "end": [
+            6,
+            56
+          ]
+        }
+      ],
+      "preacher": "Venerable Bede, Priest (at Jarrow) and Doctor of the Church",
+      "author": "bede",
+      "work": "Bk. ii, cap. 6, on Mark vi, 45"
+    },
+    {
+      "id": "tempora-quad1-0",
+      "office": "Tempora/Quad1-0.txt",
+      "gospel": "Matt 4:1-11",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            4,
+            1
+          ],
+          "end": [
+            4,
+            11
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "16th on the Gospels"
+    },
+    {
+      "id": "tempora-quad1-1",
+      "office": "Tempora/Quad1-1.txt",
+      "gospel": "Matt 25:31-46",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            31
+          ],
+          "end": [
+            25,
+            46
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "On Faith and Works, xv, 4"
+    },
+    {
+      "id": "sancti-02-24",
+      "office": "Sancti/02-24.txt",
+      "gospel": "Matt 11:25-30",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            11,
+            25
+          ],
+          "end": [
+            11,
+            30
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "10th Sermon on the Words of the Lord"
+    },
+    {
+      "id": "tempora-quad1-3",
+      "office": "Tempora/Quad1-3.txt",
+      "gospel": "Matt 12:38-50",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            12,
+            38
+          ],
+          "end": [
+            12,
+            50
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "7th Bk. on Luke, ch. xii"
+    },
+    {
+      "id": "tempora-quad1-4",
+      "office": "Tempora/Quad1-4.txt",
+      "gospel": "Matt 15:21-28",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            15,
+            21
+          ],
+          "end": [
+            15,
+            28
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. ii Comm. on Matth. xv"
+    },
+    {
+      "id": "tempora-quad1-5",
+      "office": "Tempora/Quad1-5.txt",
+      "gospel": "John 5:1-15",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            5,
+            1
+          ],
+          "end": [
+            5,
+            15
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "17th Tract on John"
+    },
+    {
+      "id": "tempora-quad1-6",
+      "office": "Tempora/Quad1-6.txt",
+      "gospel": "Matt 17:1-9",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            17,
+            1
+          ],
+          "end": [
+            17,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Leo (the Great.)",
+      "author": "leo-the-great",
+      "work": "On the Transfiguration of the Lord"
+    },
+    {
+      "id": "tempora-quad2-0",
+      "office": "Tempora/Quad2-0.txt",
+      "gospel": "Matt 17:1-9",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            17,
+            1
+          ],
+          "end": [
+            17,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Leo (the Great.)",
+      "author": "leo-the-great",
+      "work": "From a homily on the Transfiguration of the Lord"
+    },
+    {
+      "id": "tempora-quad2-1",
+      "office": "Tempora/Quad2-1.txt",
+      "gospel": "John 8:21-29",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            8,
+            21
+          ],
+          "end": [
+            8,
+            29
+          ]
+        }
+      ],
+      "preacher": "Homily on this passage by St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "Tract 38 on John"
+    },
+    {
+      "id": "tempora-quad2-2",
+      "office": "Tempora/Quad2-2.txt",
+      "gospel": "Matt 23:1-12",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            23,
+            1
+          ],
+          "end": [
+            23,
+            12
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. iv Comm. on Matth. xxiii"
+    },
+    {
+      "id": "tempora-quad2-3",
+      "office": "Tempora/Quad2-3.txt",
+      "gospel": "Matt 20:17-28",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            20,
+            17
+          ],
+          "end": [
+            20,
+            28
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. v to Gratian, on Faith, c. ii"
+    },
+    {
+      "id": "tempora-quad2-4",
+      "office": "Tempora/Quad2-4.txt",
+      "gospel": "Luke 16:19-31",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            16,
+            19
+          ],
+          "end": [
+            16,
+            31
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "40th on the Gospels"
+    },
+    {
+      "id": "tempora-quad2-5",
+      "office": "Tempora/Quad2-5.txt",
+      "gospel": "Matt 21:33-46",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            21,
+            33
+          ],
+          "end": [
+            21,
+            46
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. ix on Luke xx"
+    },
+    {
+      "id": "tempora-quad2-6",
+      "office": "Tempora/Quad2-6.txt",
+      "gospel": "Luke 15:11-32",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            15,
+            11
+          ],
+          "end": [
+            15,
+            32
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. vii Comment. on Luke xv"
+    },
+    {
+      "id": "tempora-quad3-0",
+      "office": "Tempora/Quad3-0.txt",
+      "gospel": "Luke 11:14-28",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            11,
+            14
+          ],
+          "end": [
+            11,
+            28
+          ]
+        }
+      ],
+      "preacher": "Venerable Bede, Priest (at Jarrow.)",
+      "author": "bede",
+      "work": "Bk. iv, 48 on Luke xi"
+    },
+    {
+      "id": "tempora-quad3-1",
+      "office": "Tempora/Quad3-1.txt",
+      "gospel": "Luke 4:23-30",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            4,
+            23
+          ],
+          "end": [
+            4,
+            30
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. iv on Luke iv"
+    },
+    {
+      "id": "tempora-quad3-2",
+      "office": "Tempora/Quad3-2.txt",
+      "gospel": "Matt 18:15-22",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            18,
+            15
+          ],
+          "end": [
+            18,
+            22
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "16th Sermon on the Words of the Lord, vol. x"
+    },
+    {
+      "id": "tempora-quad3-3",
+      "office": "Tempora/Quad3-3.txt",
+      "gospel": "Matt 15:1-20",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            15,
+            1
+          ],
+          "end": [
+            15,
+            20
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. ii Comm. on Matth. xv"
+    },
+    {
+      "id": "tempora-quad3-5",
+      "office": "Tempora/Quad3-5.txt",
+      "gospel": "John 4:5-42",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            4,
+            5
+          ],
+          "end": [
+            4,
+            42
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "15th Tract on John"
+    },
+    {
+      "id": "tempora-quad3-6",
+      "office": "Tempora/Quad3-6.txt",
+      "gospel": "John 8:1-11",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            8,
+            1
+          ],
+          "end": [
+            8,
+            11
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "33rd Tract on John."
+    },
+    {
+      "id": "tempora-quad4-0",
+      "office": "Tempora/Quad4-0.txt",
+      "gospel": "John 6:1-15",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            6,
+            1
+          ],
+          "end": [
+            6,
+            15
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "24th Tract on John"
+    },
+    {
+      "id": "tempora-quad4-1",
+      "office": "Tempora/Quad4-1.txt",
+      "gospel": "John 2:13-25",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            2,
+            13
+          ],
+          "end": [
+            2,
+            25
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "10th Tract on John."
+    },
+    {
+      "id": "tempora-quad4-2",
+      "office": "Tempora/Quad4-2.txt",
+      "gospel": "John 7:14-31",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            7,
+            14
+          ],
+          "end": [
+            7,
+            31
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "29th Tract on John"
+    },
+    {
+      "id": "tempora-quad4-3",
+      "office": "Tempora/Quad4-3.txt",
+      "gospel": "John 9:1-38",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            9,
+            1
+          ],
+          "end": [
+            9,
+            38
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "44th Tract on John"
+    },
+    {
+      "id": "tempora-quad4-5",
+      "office": "Tempora/Quad4-5.txt",
+      "gospel": "John 11:1-45",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            11,
+            1
+          ],
+          "end": [
+            11,
+            45
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "49th Tract on John"
+    },
+    {
+      "id": "tempora-quad4-6",
+      "office": "Tempora/Quad4-6.txt",
+      "gospel": "John 8:12-20",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            8,
+            12
+          ],
+          "end": [
+            8,
+            20
+          ]
+        }
+      ],
+      "preacher": "Homily on this passage by St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "34th Tract on John"
+    },
+    {
+      "id": "tempora-quad5-0",
+      "office": "Tempora/Quad5-0.txt",
+      "gospel": "John 8:46-59",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            8,
+            46
+          ],
+          "end": [
+            8,
+            59
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great)",
+      "author": "gregory-the-dialogist",
+      "work": "18th on the Gospels"
+    },
+    {
+      "id": "tempora-quad5-1",
+      "office": "Tempora/Quad5-1.txt",
+      "gospel": "John 7:32-39",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            7,
+            32
+          ],
+          "end": [
+            7,
+            39
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "31th Tract on John"
+    },
+    {
+      "id": "tempora-quad5-2",
+      "office": "Tempora/Quad5-2.txt",
+      "gospel": "John 7:1-13",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            7,
+            1
+          ],
+          "end": [
+            7,
+            13
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "28th Tract on John"
+    },
+    {
+      "id": "sancti-03-25",
+      "office": "Sancti/03-25.txt",
+      "gospel": "Luke 1:26-38",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            1,
+            26
+          ],
+          "end": [
+            1,
+            38
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. ii on Luke"
+    },
+    {
+      "id": "tempora-quad5-4",
+      "office": "Tempora/Quad5-4.txt",
+      "gospel": "Luke 7:36-50",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            7,
+            36
+          ],
+          "end": [
+            7,
+            50
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "33rd on the Gospels"
+    },
+    {
+      "id": "tempora-quad5-5feria",
+      "office": "Tempora/Quad5-5Feria.txt",
+      "gospel": "John 11:47-54",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            11,
+            47
+          ],
+          "end": [
+            11,
+            54
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "49th Tract on John"
+    },
+    {
+      "id": "tempora-quad5-6",
+      "office": "Tempora/Quad5-6.txt",
+      "gospel": "John 12:10-36",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            12,
+            10
+          ],
+          "end": [
+            12,
+            36
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo)",
+      "author": "augustine-of-hippo",
+      "work": "50th Tract on John"
+    },
+    {
+      "id": "tempora-quad6-1",
+      "office": "Tempora/Quad6-1.txt",
+      "gospel": "John 12:1-9",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            12,
+            1
+          ],
+          "end": [
+            12,
+            9
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "50th Tract on John"
+    },
+    {
+      "id": "tempora-pasc0-0",
+      "office": "Tempora/Pasc0-0.txt",
+      "gospel": "Mark 16:1-7",
+      "ranges": [
+        {
+          "book": "MRK",
+          "start": [
+            16,
+            1
+          ],
+          "end": [
+            16,
+            7
+          ]
+        }
+      ],
+      "preacher": "St. Gregory, Pope",
+      "author": "gregory-the-dialogist",
+      "work": "21st Homily on the Gospels"
+    },
+    {
+      "id": "tempora-pasc0-1",
+      "office": "Tempora/Pasc0-1.txt",
+      "gospel": "Luke 24:13-35",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            24,
+            13
+          ],
+          "end": [
+            24,
+            35
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great)",
+      "author": "gregory-the-dialogist",
+      "work": "23rd on the Gospels"
+    },
+    {
+      "id": "tempora-pasc0-2",
+      "office": "Tempora/Pasc0-2.txt",
+      "gospel": "Luke 24:36-47",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            24,
+            36
+          ],
+          "end": [
+            24,
+            47
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. x Comm. on Luke xxiv"
+    },
+    {
+      "id": "tempora-pasc0-3",
+      "office": "Tempora/Pasc0-3.txt",
+      "gospel": "John 21:1-14",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            21,
+            1
+          ],
+          "end": [
+            21,
+            14
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "24th on the Gospels"
+    },
+    {
+      "id": "tempora-pasc0-4",
+      "office": "Tempora/Pasc0-4.txt",
+      "gospel": "John 20:11-18",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            20,
+            11
+          ],
+          "end": [
+            20,
+            18
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "25th on the Gospels"
+    },
+    {
+      "id": "tempora-pasc0-5",
+      "office": "Tempora/Pasc0-5.txt",
+      "gospel": "Matt 28:16-20",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            28,
+            16
+          ],
+          "end": [
+            28,
+            20
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. iv Comm. on the end of Matth."
+    },
+    {
+      "id": "tempora-pasc0-6",
+      "office": "Tempora/Pasc0-6.txt",
+      "gospel": "John 20:1-9",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            20,
+            1
+          ],
+          "end": [
+            20,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "22nd on the Gospels"
+    },
+    {
+      "id": "tempora-pasc1-0",
+      "office": "Tempora/Pasc1-0.txt",
+      "gospel": "John 20:19-31",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            20,
+            19
+          ],
+          "end": [
+            20,
+            31
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "26th on the Gospels"
+    },
+    {
+      "id": "sancti-04-14",
+      "office": "Sancti/04-14.txt",
+      "gospel": "Luke 12:2-8",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            2
+          ],
+          "end": [
+            12,
+            8
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom, (Patriarch of Constantinople)",
+      "author": "john-chrysostom",
+      "work": "On Matthew x. 26.)"
+    },
+    {
+      "id": "tempora-pasc2-0",
+      "office": "Tempora/Pasc2-0.txt",
+      "gospel": "John 10:11-16",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            10,
+            11
+          ],
+          "end": [
+            10,
+            16
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "14th on the Gospels"
+    },
+    {
+      "id": "sancti-04-27",
+      "office": "Sancti/04-27.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Peter Canisius, Priest",
+      "author": "peter-canisius",
+      "work": "Note in the Gospel of the feast of St. Martin the Bishop, after the beginning"
+    },
+    {
+      "id": "sancti-05-01r",
+      "office": "Sancti/05-01r.txt",
+      "gospel": "Matt 13:54-58",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            13,
+            54
+          ],
+          "end": [
+            13,
+            58
+          ]
+        }
+      ],
+      "preacher": "St. Albert the Great, Bishop",
+      "author": "albert-the-great",
+      "work": "On the Gospel of Luke, Ch. 4"
+    },
+    {
+      "id": "sancti-05-02",
+      "office": "Sancti/05-02.txt",
+      "gospel": "Matt 10:23-28",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            10,
+            23
+          ],
+          "end": [
+            10,
+            28
+          ]
+        }
+      ],
+      "preacher": "St. Athanasius, Pope (of Alexandria.)",
+      "author": "athanasius-of-alexandria",
+      "work": "Defence of his own flight."
+    },
+    {
+      "id": "tempora-pasc4-0",
+      "office": "Tempora/Pasc4-0.txt",
+      "gospel": "John 16:5-14",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            16,
+            5
+          ],
+          "end": [
+            16,
+            14
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "94th Tract on John"
+    },
+    {
+      "id": "sancti-05-04",
+      "office": "Sancti/05-04.txt",
+      "gospel": "Luke 7:11-16",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            7,
+            11
+          ],
+          "end": [
+            7,
+            16
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, (Bishop of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "44th Discourse on the Words of the Lord."
+    },
+    {
+      "id": "tempora-pasc5-0",
+      "office": "Tempora/Pasc5-0.txt",
+      "gospel": "John 16:23-30",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            16,
+            23
+          ],
+          "end": [
+            16,
+            30
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "102nd Tract on John."
+    },
+    {
+      "id": "sancti-05-12",
+      "office": "Sancti/05-12.txt",
+      "gospel": "John 4:46-53",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            4,
+            46
+          ],
+          "end": [
+            4,
+            53
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "28th Sermon, viz. that preached on the Birth-day and in the Church of these Holy Martyrs."
+    },
+    {
+      "id": "tempora-pasc5-3",
+      "office": "Tempora/Pasc5-3.txt",
+      "gospel": "John 17:1-11",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            17,
+            1
+          ],
+          "end": [
+            17,
+            11
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "104th Tract on John"
+    },
+    {
+      "id": "tempora-pasc5-4",
+      "office": "Tempora/Pasc5-4.txt",
+      "gospel": "Mark 16:14-20",
+      "ranges": [
+        {
+          "book": "MRK",
+          "start": [
+            16,
+            14
+          ],
+          "end": [
+            16,
+            20
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "29th on the Gospels"
+    },
+    {
+      "id": "sancti-05-15",
+      "office": "Sancti/05-15.txt",
+      "gospel": "Matt 18:1-5",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            18,
+            1
+          ],
+          "end": [
+            18,
+            5
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom",
+      "author": "john-chrysostom",
+      "work": "In Cap. 18 Matth. Hom. 60"
+    },
+    {
+      "id": "tempora-pasc6-0",
+      "office": "Tempora/Pasc6-0.txt",
+      "gospel": "John 15:26-27; 16:1-4",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            15,
+            26
+          ],
+          "end": [
+            15,
+            27
+          ]
+        },
+        {
+          "book": "JHN",
+          "start": [
+            16,
+            1
+          ],
+          "end": [
+            16,
+            4
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "Tract 92 on John"
+    },
+    {
+      "id": "tempora-pasc6-6",
+      "office": "Tempora/Pasc6-6.txt",
+      "gospel": "John 14:15-21",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            14,
+            15
+          ],
+          "end": [
+            14,
+            21
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "74th and 75th Tracts on John"
+    },
+    {
+      "id": "tempora-pasc7-0",
+      "office": "Tempora/Pasc7-0.txt",
+      "gospel": "John 14:23-31",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            14,
+            23
+          ],
+          "end": [
+            14,
+            31
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "30th on the Gospels"
+    },
+    {
+      "id": "tempora-pasc7-1",
+      "office": "Tempora/Pasc7-1.txt",
+      "gospel": "John 3:16-21",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            3,
+            16
+          ],
+          "end": [
+            3,
+            21
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "12th Tract on John"
+    },
+    {
+      "id": "tempora-pasc7-2",
+      "office": "Tempora/Pasc7-2.txt",
+      "gospel": "John 10:1-10",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            10,
+            1
+          ],
+          "end": [
+            10,
+            10
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "45th Tract on John"
+    },
+    {
+      "id": "tempora-pasc7-3",
+      "office": "Tempora/Pasc7-3.txt",
+      "gospel": "John 6:44-52",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            6,
+            44
+          ],
+          "end": [
+            6,
+            51
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "26th Tract on John"
+    },
+    {
+      "id": "tempora-pasc7-4",
+      "office": "Tempora/Pasc7-4.txt",
+      "gospel": "Luke 9:1-6",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            9,
+            1
+          ],
+          "end": [
+            9,
+            6
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop of Milan",
+      "author": "ambrose-of-milan",
+      "work": "Bk. 6 on Luke ix"
+    },
+    {
+      "id": "tempora-pasc7-5",
+      "office": "Tempora/Pasc7-5.txt",
+      "gospel": "Luke 5:17-26",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            5,
+            17
+          ],
+          "end": [
+            5,
+            26
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop of Milan",
+      "author": "ambrose-of-milan",
+      "work": "Book 5 on Luke v"
+    },
+    {
+      "id": "tempora-pasc7-6",
+      "office": "Tempora/Pasc7-6.txt",
+      "gospel": "Luke 4:38-44",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            4,
+            38
+          ],
+          "end": [
+            4,
+            44
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop of Milan",
+      "author": "ambrose-of-milan",
+      "work": "Bk. 4 on Luke iv"
+    },
+    {
+      "id": "tempora-pent01-4",
+      "office": "Tempora/Pent01-4.txt",
+      "gospel": "John 6:56-59",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            6,
+            55
+          ],
+          "end": [
+            6,
+            58
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo)",
+      "author": "augustine-of-hippo",
+      "work": "26th Tract on John"
+    },
+    {
+      "id": "sancti-06-05",
+      "office": "Sancti/06-05.txt",
+      "gospel": "Matt 5:1-12",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            1
+          ],
+          "end": [
+            5,
+            12
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "Bk. i. on the Lord's Sermon."
+    },
+    {
+      "id": "sancti-06-11",
+      "office": "Sancti/06-11.txt",
+      "gospel": "Matt 10:16-22",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            10,
+            16
+          ],
+          "end": [
+            10,
+            22
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom, Patriarch of Constantinople",
+      "author": "john-chrysostom",
+      "work": "34/A on Matthew."
+    },
+    {
+      "id": "tempora-pent02-5",
+      "office": "Tempora/Pent02-5.txt",
+      "gospel": "John 19:31-37",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            19,
+            31
+          ],
+          "end": [
+            19,
+            37
+          ]
+        }
+      ],
+      "preacher": "St. Bonaventure the Bishop",
+      "author": "bonaventure",
+      "work": "Book of the Tree of Life, num. 30"
+    },
+    {
+      "id": "sancti-06-18",
+      "office": "Sancti/06-18.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Ephrem of Syria Deacon",
+      "author": "ephrem-the-syrian",
+      "work": "Sermo de vita et exercitatione monastica"
+    },
+    {
+      "id": "tempora-pent04-0",
+      "office": "Tempora/Pent04-0.txt",
+      "gospel": "Luke 5:1-11",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            5,
+            1
+          ],
+          "end": [
+            5,
+            11
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop of Milan",
+      "author": "ambrose-of-milan",
+      "work": "Bk. iv. on Luke v."
+    },
+    {
+      "id": "sancti-06-22",
+      "office": "Sancti/06-22.txt",
+      "gospel": "Luke 12:32-34",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            32
+          ],
+          "end": [
+            12,
+            34
+          ]
+        }
+      ],
+      "preacher": "St. Paulinus the Bishop",
+      "author": "paulinus-of-nola",
+      "work": "Sermo, alias Epistola 34 de Gazophylacio"
+    },
+    {
+      "id": "sancti-06-23",
+      "office": "Sancti/06-23.txt",
+      "gospel": "Luke 1:5-17",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            1,
+            5
+          ],
+          "end": [
+            1,
+            17
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop of Milan",
+      "author": "ambrose-of-milan",
+      "work": "Bk. i. on Luke"
+    },
+    {
+      "id": "sancti-06-24",
+      "office": "Sancti/06-24.txt",
+      "gospel": "Luke 1:57-69",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            1,
+            57
+          ],
+          "end": [
+            1,
+            69
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop of Milan",
+      "author": "ambrose-of-milan",
+      "work": "Bk. ii. Comm. on Luke i."
+    },
+    {
+      "id": "sancti-06-26",
+      "office": "Sancti/06-26.txt",
+      "gospel": "Luke 12:1-8",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            12,
+            1
+          ],
+          "end": [
+            12,
+            8
+          ]
+        }
+      ],
+      "preacher": "Venerable Bede, Priest at Jarrow and Doctor of the Church",
+      "author": "bede",
+      "work": "Bk. iv. on Luke, Cap. xii."
+    },
+    {
+      "id": "tempora-pent05-0",
+      "office": "Tempora/Pent05-0.txt",
+      "gospel": "Matt 5:20-24",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            20
+          ],
+          "end": [
+            5,
+            24
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "Bk. I on the Lord's Sermon on the Mount, ch. 9"
+    },
+    {
+      "id": "sancti-06-29",
+      "office": "Sancti/06-29.txt",
+      "gospel": "Matt 16:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            16,
+            13
+          ],
+          "end": [
+            16,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. iii Comment. on Matth. xvi"
+    },
+    {
+      "id": "sancti-06-30",
+      "office": "Sancti/06-30.txt",
+      "gospel": "Matt 10:16-22",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            10,
+            16
+          ],
+          "end": [
+            10,
+            22
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom, Patriarch of Constantinople",
+      "author": "john-chrysostom",
+      "work": "34 on Matthew"
+    },
+    {
+      "id": "sancti-07-01",
+      "office": "Sancti/07-01.txt",
+      "gospel": "John 19:30-35",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            19,
+            30
+          ],
+          "end": [
+            19,
+            35
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "120th Tract on John"
+    },
+    {
+      "id": "sancti-07-02",
+      "office": "Sancti/07-02.txt",
+      "gospel": "Luke 1:39-47",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            1,
+            39
+          ],
+          "end": [
+            1,
+            47
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop of Milan",
+      "author": "ambrose-of-milan",
+      "work": "Bk. ii Comm. on Luke i"
+    },
+    {
+      "id": "tempora-pent06-0",
+      "office": "Tempora/Pent06-0.txt",
+      "gospel": "Mark 8:1-9",
+      "ranges": [
+        {
+          "book": "MRK",
+          "start": [
+            8,
+            1
+          ],
+          "end": [
+            8,
+            9
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop of Milan",
+      "author": "ambrose-of-milan",
+      "work": "Bk. vi. on Luke ix."
+    },
+    {
+      "id": "sancti-07-10",
+      "office": "Sancti/07-10.txt",
+      "gospel": "Matt 12:46-50",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            12,
+            46
+          ],
+          "end": [
+            12,
+            50
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "3rd on the Gospels"
+    },
+    {
+      "id": "tempora-pent07-0",
+      "office": "Tempora/Pent07-0.txt",
+      "gospel": "Matt 7:15-21",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            7,
+            15
+          ],
+          "end": [
+            7,
+            21
+          ]
+        }
+      ],
+      "preacher": "St. Hilary, Bishop of Poitiers",
+      "author": "hilary-of-poitiers",
+      "work": "Comment. on Matth. ch. vi."
+    },
+    {
+      "id": "sancti-07-18",
+      "office": "Sancti/07-18.txt",
+      "gospel": "John 15:12-16",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            15,
+            12
+          ],
+          "end": [
+            15,
+            16
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "83rd Tract on John"
+    },
+    {
+      "id": "tempora-pent08-0",
+      "office": "Tempora/Pent08-0.txt",
+      "gospel": "Luke 16:1-9",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            16,
+            1
+          ],
+          "end": [
+            16,
+            9
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest at Bethlehem",
+      "author": "jerome",
+      "work": "Letter 151 to Algasia"
+    },
+    {
+      "id": "sancti-07-20",
+      "office": "Sancti/07-20.txt",
+      "gospel": "Matt 19:13-21",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            19,
+            13
+          ],
+          "end": [
+            19,
+            21
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom, Patriarch of Constantinople",
+      "author": "john-chrysostom",
+      "work": "Homily on Matthew"
+    },
+    {
+      "id": "sancti-07-22",
+      "office": "Sancti/07-22.txt",
+      "gospel": "Luke 7:36-50",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            7,
+            36
+          ],
+          "end": [
+            7,
+            50
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "Bk. 1. Hom. 23, tom. x."
+    },
+    {
+      "id": "sancti-07-23",
+      "office": "Sancti/07-23.txt",
+      "gospel": "Luke 22:24-30",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            22,
+            24
+          ],
+          "end": [
+            22,
+            30
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. x. on Luke xxii."
+    },
+    {
+      "id": "sancti-07-25",
+      "office": "Sancti/07-25.txt",
+      "gospel": "Matt 20:20-23",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            20,
+            20
+          ],
+          "end": [
+            20,
+            23
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom",
+      "author": "john-chrysostom",
+      "work": "66th on Matth."
+    },
+    {
+      "id": "tempora-pent09-0",
+      "office": "Tempora/Pent09-0.txt",
+      "gospel": "Luke 19:41-47",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            19,
+            41
+          ],
+          "end": [
+            19,
+            47
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "39 on the Gospels."
+    },
+    {
+      "id": "sancti-07-29",
+      "office": "Sancti/07-29.txt",
+      "gospel": "Luke 10:38-42",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            38
+          ],
+          "end": [
+            10,
+            42
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo)",
+      "author": "augustine-of-hippo",
+      "work": "26th upon the Words of the Lord"
+    },
+    {
+      "id": "tempora-pent10-0",
+      "office": "Tempora/Pent10-0.txt",
+      "gospel": "Luke 18:9-14",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            18,
+            9
+          ],
+          "end": [
+            18,
+            14
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "Serm 36 of the Word of the Lord"
+    },
+    {
+      "id": "sancti-08-06",
+      "office": "Sancti/08-06.txt",
+      "gospel": "Matt 17:1-9",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            17,
+            1
+          ],
+          "end": [
+            17,
+            9
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom (Patriarch of Constantinople)",
+      "author": "john-chrysostom",
+      "work": "57th on Matthew"
+    },
+    {
+      "id": "sancti-08-07",
+      "office": "Sancti/08-07.txt",
+      "gospel": "Matt 6:24-33",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            6,
+            24
+          ],
+          "end": [
+            6,
+            33
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "Bk. ii. on the Lord's Sermon on the Mount, ch. xiv"
+    },
+    {
+      "id": "sancti-08-08",
+      "office": "Sancti/08-08.txt",
+      "gospel": "Mark 16:15-18",
+      "ranges": [
+        {
+          "book": "MRK",
+          "start": [
+            16,
+            15
+          ],
+          "end": [
+            16,
+            18
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great)",
+      "author": "gregory-the-dialogist",
+      "work": "29th on the Gospels"
+    },
+    {
+      "id": "tempora-pent11-0",
+      "office": "Tempora/Pent11-0.txt",
+      "gospel": "Mark 7:31-37",
+      "ranges": [
+        {
+          "book": "MRK",
+          "start": [
+            7,
+            31
+          ],
+          "end": [
+            7,
+            37
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "Hom. x. Bk. i. on Ezekiel"
+    },
+    {
+      "id": "sancti-08-10",
+      "office": "Sancti/08-10.txt",
+      "gospel": "John 12:24-26",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            12,
+            24
+          ],
+          "end": [
+            12,
+            26
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "From Tract 51 on John"
+    },
+    {
+      "id": "sancti-08-15",
+      "office": "Sancti/08-15.txt",
+      "gospel": "Luke 1:41-50",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            1,
+            41
+          ],
+          "end": [
+            1,
+            50
+          ]
+        }
+      ],
+      "preacher": "St. Peter Canisius, the Priest",
+      "author": "peter-canisius",
+      "work": "De Maria Deipara Virgine, lib. 5, c. 6"
+    },
+    {
+      "id": "tempora-pent12-0",
+      "office": "Tempora/Pent12-0.txt",
+      "gospel": "Luke 10:23-37",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            23
+          ],
+          "end": [
+            10,
+            37
+          ]
+        }
+      ],
+      "preacher": "Venerable Bede, Priest (at Jarrow.)",
+      "author": "bede",
+      "work": "Bk. iii. ch. 43 on Luke x."
+    },
+    {
+      "id": "sancti-08-22",
+      "office": "Sancti/08-22.txt",
+      "gospel": "John 19:25-27",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            19,
+            25
+          ],
+          "end": [
+            19,
+            27
+          ]
+        }
+      ],
+      "preacher": "St. Robert Bellarmine, Bishop",
+      "author": "robert-bellarmine",
+      "work": "On the Seven Words of Christ on the Cross cap. 12"
+    },
+    {
+      "id": "tempora-pent13-0",
+      "office": "Tempora/Pent13-0.txt",
+      "gospel": "Luke 17:11-19",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            17,
+            11
+          ],
+          "end": [
+            17,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "Bk. ii, Gospel Questions, ch. 40"
+    },
+    {
+      "id": "sancti-08-24",
+      "office": "Sancti/08-24.txt",
+      "gospel": "Luke 6:12-19",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            6,
+            12
+          ],
+          "end": [
+            6,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. v. Comment. on Luke 6"
+    },
+    {
+      "id": "sancti-08-27",
+      "office": "Sancti/08-27.txt",
+      "gospel": "Matt 18:1-5",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            18,
+            1
+          ],
+          "end": [
+            18,
+            5
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom, Patriarch (of Constantinople.)",
+      "author": "john-chrysostom",
+      "work": "60th on Matth. xviii."
+    },
+    {
+      "id": "sancti-08-29",
+      "office": "Sancti/08-29.txt",
+      "gospel": "Mark 6:17-29",
+      "ranges": [
+        {
+          "book": "MRK",
+          "start": [
+            6,
+            17
+          ],
+          "end": [
+            6,
+            29
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "New Sermons."
+    },
+    {
+      "id": "tempora-pent14-0",
+      "office": "Tempora/Pent14-0.txt",
+      "gospel": "Matt 6:24-33",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            6,
+            24
+          ],
+          "end": [
+            6,
+            33
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "Bk. ii. on the Lord's Sermon on the Mount, ch. xiv."
+    },
+    {
+      "id": "sancti-09-03",
+      "office": "Sancti/09-03.txt",
+      "gospel": "John 21:15-17",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            21,
+            15
+          ],
+          "end": [
+            21,
+            17
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Tractatus 123 in Joannem. in medio"
+    },
+    {
+      "id": "tempora-pent15-0",
+      "office": "Tempora/Pent15-0.txt",
+      "gospel": "Luke 7:11-16",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            7,
+            11
+          ],
+          "end": [
+            7,
+            16
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "44th Discourse on the Words of the Lord"
+    },
+    {
+      "id": "sancti-09-08",
+      "office": "Sancti/09-08.txt",
+      "gospel": "Matt 1:1-17",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            1,
+            1
+          ],
+          "end": [
+            1,
+            17
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem)",
+      "author": "jerome",
+      "work": "Bk. i, Comm. on Matth."
+    },
+    {
+      "id": "sancti-09-12",
+      "office": "Sancti/09-12.txt",
+      "gospel": "Luke 1:26-38",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            1,
+            26
+          ],
+          "end": [
+            1,
+            38
+          ]
+        }
+      ],
+      "preacher": "St. Peter Chrysologus, Archbishop (of Ravenna)",
+      "author": "peter-chrysologus",
+      "work": "142nd on the Annunciation"
+    },
+    {
+      "id": "tempora-pent16-0",
+      "office": "Tempora/Pent16-0.txt",
+      "gospel": "Luke 14:1-11",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            14,
+            1
+          ],
+          "end": [
+            14,
+            11
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. 7 on Luke XIV"
+    },
+    {
+      "id": "sancti-09-14",
+      "office": "Sancti/09-14.txt",
+      "gospel": "John 12:31-36",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            12,
+            31
+          ],
+          "end": [
+            12,
+            36
+          ]
+        }
+      ],
+      "preacher": "Pope St. Leo the Great",
+      "author": "leo-the-great",
+      "work": "8th on the Lord's Passion."
+    },
+    {
+      "id": "sancti-09-15",
+      "office": "Sancti/09-15.txt",
+      "gospel": "John 19:25-27",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            19,
+            25
+          ],
+          "end": [
+            19,
+            27
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, (Bishop of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "On Virgins, 7"
+    },
+    {
+      "id": "sancti-09-18",
+      "office": "Sancti/09-18.txt",
+      "gospel": "Matt 22:1-14",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            22,
+            1
+          ],
+          "end": [
+            22,
+            14
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "Bk. ii. Horn. 38, 9"
+    },
+    {
+      "id": "sancti-09-19",
+      "office": "Sancti/09-19.txt",
+      "gospel": "Matt 24:3-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            24,
+            3
+          ],
+          "end": [
+            24,
+            13
+          ]
+        }
+      ],
+      "preacher": "St. Hilary, Bishop (of Poitiers.)",
+      "author": "hilary-of-poitiers",
+      "work": ""
+    },
+    {
+      "id": "tempora-pent17-0",
+      "office": "Tempora/Pent17-0.txt",
+      "gospel": "Matt 22:34-46",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            22,
+            34
+          ],
+          "end": [
+            22,
+            46
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom, Patriarch (of Constantinople.)",
+      "author": "john-chrysostom",
+      "work": "72nd on Matthew."
+    },
+    {
+      "id": "sancti-09-21",
+      "office": "Sancti/09-21.txt",
+      "gospel": "Matt 9:9-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            9,
+            9
+          ],
+          "end": [
+            9,
+            13
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. i. Comment, on Matth. ix."
+    },
+    {
+      "id": "tempora-093-3",
+      "office": "Tempora/093-3.txt",
+      "gospel": "Mark 9:16-28",
+      "ranges": [
+        {
+          "book": "MRK",
+          "start": [
+            9,
+            17
+          ],
+          "end": [
+            9,
+            29
+          ]
+        }
+      ],
+      "preacher": "Venerable Bede, Priest (at Jarrow.)",
+      "author": "bede",
+      "work": "Bk. III, ch. 38, on Mark IX"
+    },
+    {
+      "id": "tempora-093-5",
+      "office": "Tempora/093-5.txt",
+      "gospel": "Luke 7:36-50",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            7,
+            36
+          ],
+          "end": [
+            7,
+            50
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "33rd on the Gospels."
+    },
+    {
+      "id": "tempora-093-6",
+      "office": "Tempora/093-6.txt",
+      "gospel": "Luke 13:6-17",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            13,
+            6
+          ],
+          "end": [
+            13,
+            17
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "31st on the Gospels."
+    },
+    {
+      "id": "tempora-pent18-0",
+      "office": "Tempora/Pent18-0.txt",
+      "gospel": "Matt 9:1-8",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            9,
+            1
+          ],
+          "end": [
+            9,
+            8
+          ]
+        }
+      ],
+      "preacher": "St. Peter Chrysologus, Archbishop (of Ravenna.)",
+      "author": "peter-chrysologus",
+      "work": "Sermon 50"
+    },
+    {
+      "id": "sancti-09-28",
+      "office": "Sancti/09-28.txt",
+      "gospel": "Matt 10:34-42",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            10,
+            34
+          ],
+          "end": [
+            10,
+            42
+          ]
+        }
+      ],
+      "preacher": "St. Hilary the Bishop",
+      "author": "hilary-of-poitiers",
+      "work": "Comment. in Matth., can. 10"
+    },
+    {
+      "id": "sancti-09-29",
+      "office": "Sancti/09-29.txt",
+      "gospel": "Matt 18:1-10",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            18,
+            1
+          ],
+          "end": [
+            18,
+            10
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem)",
+      "author": "jerome",
+      "work": "Bk. iii Comm. on Matth. xviii"
+    },
+    {
+      "id": "sancti-09-30",
+      "office": "Sancti/09-30.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Book i. Comm. on Matth. v."
+    },
+    {
+      "id": "sancti-10-02",
+      "office": "Sancti/10-02.txt",
+      "gospel": "Matt 18:1-10",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            18,
+            1
+          ],
+          "end": [
+            18,
+            10
+          ]
+        }
+      ],
+      "preacher": "St. Hilary, Bishop (of Poitiers.)",
+      "author": "hilary-of-poitiers",
+      "work": "Comm. on Matth. xviii."
+    },
+    {
+      "id": "sancti-10-03",
+      "office": "Sancti/10-03.txt",
+      "gospel": "Matt 18:1-4",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            18,
+            1
+          ],
+          "end": [
+            18,
+            4
+          ]
+        }
+      ],
+      "preacher": "St. Leo, Pope",
+      "author": "leo-the-great",
+      "work": "Sermo 37, in Epiphaniae solemn 7, cap 3-4"
+    },
+    {
+      "id": "tempora-pent19-0",
+      "office": "Tempora/Pent19-0.txt",
+      "gospel": "Matt 22:1-14",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            22,
+            1
+          ],
+          "end": [
+            22,
+            14
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "38th on the Gospels"
+    },
+    {
+      "id": "sancti-10-07",
+      "office": "Sancti/10-07.txt",
+      "gospel": "Luke 1:26-38",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            1,
+            26
+          ],
+          "end": [
+            1,
+            38
+          ]
+        }
+      ],
+      "preacher": "St. Bernard, Abbot (of Clairvaux)",
+      "author": "bernard-of-clairvaux",
+      "work": "Homily on Holy Mary"
+    },
+    {
+      "id": "tempora-pent20-0",
+      "office": "Tempora/Pent20-0.txt",
+      "gospel": "John 4:46-53",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            4,
+            46
+          ],
+          "end": [
+            4,
+            53
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "28th Homily on the Gospels"
+    },
+    {
+      "id": "sancti-10-17",
+      "office": "Sancti/10-17.txt",
+      "gospel": "Matt 11:25-30",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            11,
+            25
+          ],
+          "end": [
+            11,
+            30
+          ]
+        }
+      ],
+      "preacher": "St. Francis de Sales, Bishop",
+      "author": "francis-de-sales",
+      "work": "Sermo 23 in die Pentecostes alter, circa medium"
+    },
+    {
+      "id": "tempora-pent21-0",
+      "office": "Tempora/Pent21-0.txt",
+      "gospel": "Matt 18:23-35",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            18,
+            23
+          ],
+          "end": [
+            18,
+            35
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. III Comment. on Matth. XVIII"
+    },
+    {
+      "id": "sancti-10-24",
+      "office": "Sancti/10-24.txt",
+      "gospel": "John 5:1-4",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            5,
+            1
+          ],
+          "end": [
+            5,
+            4
+          ]
+        }
+      ],
+      "preacher": "St. John Chrystostom",
+      "author": "john-chrysostom",
+      "work": "Hom. 35 or 36 on John"
+    },
+    {
+      "id": "sancti-10-du",
+      "office": "Sancti/10-DU.txt",
+      "gospel": "John 18:33-37",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            18,
+            33
+          ],
+          "end": [
+            18,
+            37
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Tract. 51 in Joann. 12-13; Tract 117 in Joann. 19-21"
+    },
+    {
+      "id": "tempora-pent22-0",
+      "office": "Tempora/Pent22-0.txt",
+      "gospel": "Matt 22:15-21",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            22,
+            15
+          ],
+          "end": [
+            22,
+            21
+          ]
+        }
+      ],
+      "preacher": "St. Hilary, Bishop (of Poitiers.)",
+      "author": "hilary-of-poitiers",
+      "work": "Comm. on Matth. Can. 23"
+    },
+    {
+      "id": "sancti-10-28",
+      "office": "Sancti/10-28.txt",
+      "gospel": "John 15:17-25",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            15,
+            17
+          ],
+          "end": [
+            15,
+            25
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "87th Tract on John"
+    },
+    {
+      "id": "sancti-11-01",
+      "office": "Sancti/11-01.txt",
+      "gospel": "Matt 5:1-12",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            1
+          ],
+          "end": [
+            5,
+            12
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "Bk. I on the Lord's Sermon"
+    },
+    {
+      "id": "tempora-pent23-0",
+      "office": "Tempora/Pent23-0.txt",
+      "gospel": "Matt 9:18-26",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            9,
+            18
+          ],
+          "end": [
+            9,
+            26
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. I Comment. on Matth. IX"
+    },
+    {
+      "id": "tempora-epi5-0",
+      "office": "Tempora/Epi5-0.txt",
+      "gospel": "Matt 13:24-30",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            13,
+            24
+          ],
+          "end": [
+            13,
+            30
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "Quest. Evang. Matth. xi, Bk. 4"
+    },
+    {
+      "id": "sancti-11-11",
+      "office": "Sancti/11-11.txt",
+      "gospel": "Luke 11:33-36",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            11,
+            33
+          ],
+          "end": [
+            11,
+            36
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. vii. Comment, on Luke xi."
+    },
+    {
+      "id": "sancti-11-12",
+      "office": "Sancti/11-12.txt",
+      "gospel": "Matt 16:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            16,
+            13
+          ],
+          "end": [
+            16,
+            19
+          ]
+        }
+      ],
+      "preacher": "Pope St. Leo (the Great)",
+      "author": "leo-the-great",
+      "work": "2nd on the anniversary of his own election."
+    },
+    {
+      "id": "sancti-11-14",
+      "office": "Sancti/11-14.txt",
+      "gospel": "John 10:11-16",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            10,
+            11
+          ],
+          "end": [
+            10,
+            16
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom, Patriarch (of Constantinople.)",
+      "author": "john-chrysostom",
+      "work": "59th on John."
+    },
+    {
+      "id": "tempora-epi6-0",
+      "office": "Tempora/Epi6-0.txt",
+      "gospel": "Matt 13:31-35",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            13,
+            31
+          ],
+          "end": [
+            13,
+            35
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Book II Comment. on Matth. xiii."
+    },
+    {
+      "id": "sancti-11-17",
+      "office": "Sancti/11-17.txt",
+      "gospel": "Mark 11:22-24",
+      "ranges": [
+        {
+          "book": "MRK",
+          "start": [
+            11,
+            22
+          ],
+          "end": [
+            11,
+            24
+          ]
+        }
+      ],
+      "preacher": "Venerable Bede, Priest (at Jarrow.)",
+      "author": "bede",
+      "work": "Bk. iii. Comment, on Mark, xi."
+    },
+    {
+      "id": "tempora-pent24-0",
+      "office": "Tempora/Pent24-0.txt",
+      "gospel": "Matt 24:15-35",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            24,
+            15
+          ],
+          "end": [
+            24,
+            35
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. IV Comm. on Matth. XXIV"
+    },
+    {
+      "id": "tempora-adv1-0",
+      "office": "Tempora/Adv1-0.txt",
+      "gospel": "Luke 21:25-33",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            21,
+            25
+          ],
+          "end": [
+            21,
+            33
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great,)",
+      "author": "gregory-the-dialogist",
+      "work": "1st on the Gospels"
+    },
+    {
+      "id": "sancti-11-30",
+      "office": "Sancti/11-30.txt",
+      "gospel": "Matt 4:18-22",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            4,
+            18
+          ],
+          "end": [
+            4,
+            22
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "15th on the Gospels"
+    },
+    {
+      "id": "sancti-12-03",
+      "office": "Sancti/12-03.txt",
+      "gospel": "Mark 16:15-18",
+      "ranges": [
+        {
+          "book": "MRK",
+          "start": [
+            16,
+            15
+          ],
+          "end": [
+            16,
+            18
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "29th on the Gospels."
+    },
+    {
+      "id": "tempora-adv2-0",
+      "office": "Tempora/Adv2-0.txt",
+      "gospel": "Matt 11:2-10",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            11,
+            2
+          ],
+          "end": [
+            11,
+            10
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "6th Homily on the Gospels"
+    },
+    {
+      "id": "sancti-12-08",
+      "office": "Sancti/12-08.txt",
+      "gospel": "Luke 1:26-28",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            1,
+            26
+          ],
+          "end": [
+            1,
+            28
+          ]
+        }
+      ],
+      "preacher": "St. Germain, Patriarch (of Constantinople.)",
+      "author": "germanus-of-constantinople",
+      "work": "On the Presentation of the Blessed Virgin"
+    },
+    {
+      "id": "tempora-adv3-0",
+      "office": "Tempora/Adv3-0.txt",
+      "gospel": "John 1:19-28",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            1,
+            19
+          ],
+          "end": [
+            1,
+            28
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great)",
+      "author": "gregory-the-dialogist",
+      "work": "7th on the Gospels"
+    },
+    {
+      "id": "tempora-adv3-3",
+      "office": "Tempora/Adv3-3.txt",
+      "gospel": "Luke 1:26-38",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            1,
+            26
+          ],
+          "end": [
+            1,
+            38
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. ii on Luke"
+    },
+    {
+      "id": "tempora-adv3-5",
+      "office": "Tempora/Adv3-5.txt",
+      "gospel": "Luke 1:39-47",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            1,
+            39
+          ],
+          "end": [
+            1,
+            47
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan)",
+      "author": "ambrose-of-milan",
+      "work": "Commentary on Luke, Bk. ii. c"
+    },
+    {
+      "id": "tempora-adv3-6",
+      "office": "Tempora/Adv3-6.txt",
+      "gospel": "Luke 3:1-6",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            3,
+            1
+          ],
+          "end": [
+            3,
+            6
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "10th on the Gospels."
+    },
+    {
+      "id": "tempora-adv4-0",
+      "office": "Tempora/Adv4-0.txt",
+      "gospel": "Luke 3:1-6",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            3,
+            1
+          ],
+          "end": [
+            3,
+            6
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great)",
+      "author": "gregory-the-dialogist",
+      "work": "20th on the Gospels"
+    },
+    {
+      "id": "sancti-12-21",
+      "office": "Sancti/12-21.txt",
+      "gospel": "John 20:24-29",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            20,
+            24
+          ],
+          "end": [
+            20,
+            29
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great.)",
+      "author": "gregory-the-dialogist",
+      "work": "26th on the Gospels"
+    },
+    {
+      "id": "sancti-12-24",
+      "office": "Sancti/12-24.txt",
+      "gospel": "Matt 1:18-21",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            1,
+            18
+          ],
+          "end": [
+            1,
+            21
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Book of Commentaries, on Matth. i."
+    },
+    {
+      "id": "sancti-12-25",
+      "office": "Sancti/12-25.txt",
+      "gospel": "Luke 2:1-14",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            2,
+            1
+          ],
+          "end": [
+            2,
+            14
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great)",
+      "author": "gregory-the-dialogist",
+      "work": "8th on the Gospels"
+    },
+    {
+      "id": "sancti-12-26",
+      "office": "Sancti/12-26.txt",
+      "gospel": "Matt 23:34-39",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            23,
+            34
+          ],
+          "end": [
+            23,
+            39
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Book IV, Commentary on Matth. XXIII"
+    },
+    {
+      "id": "tempora-nat1-0",
+      "office": "Tempora/Nat1-0.txt",
+      "gospel": "Luke 2:33-40",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            2,
+            33
+          ],
+          "end": [
+            2,
+            40
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. ii on Luke ii"
+    },
+    {
+      "id": "sancti-12-28",
+      "office": "Sancti/12-28.txt",
+      "gospel": "Matt 2:13-18",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            2,
+            13
+          ],
+          "end": [
+            2,
+            18
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem)",
+      "author": "jerome",
+      "work": "Book I Comment, on Matth. II"
+    },
+    {
+      "id": "sancti-02-01",
+      "office": "Sancti/02-01.txt",
+      "gospel": "John 12:24-26",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            12,
+            24
+          ],
+          "end": [
+            12,
+            26
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "Tract 51 on John."
+    },
+    {
+      "id": "tempora-quad1-2",
+      "office": "Tempora/Quad1-2.txt",
+      "gospel": "Matt 21:10-17",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            21,
+            10
+          ],
+          "end": [
+            21,
+            17
+          ]
+        }
+      ],
+      "preacher": "Venerable Bede, Priest (at Jarrow.)",
+      "author": "bede",
+      "work": "11th for Lent, Tom. vii"
+    },
+    {
+      "id": "sancti-02-22",
+      "office": "Sancti/02-22.txt",
+      "gospel": "Matt 16:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            16,
+            13
+          ],
+          "end": [
+            16,
+            19
+          ]
+        }
+      ],
+      "preacher": "Pope St. Leo (the Great.)",
+      "author": "leo-the-great",
+      "work": "3rd on the Anniversary of his own election"
+    },
+    {
+      "id": "tempora-quad4-4",
+      "office": "Tempora/Quad4-4.txt",
+      "gospel": "Luke 7:11-16",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            7,
+            11
+          ],
+          "end": [
+            7,
+            16
+          ]
+        }
+      ],
+      "preacher": "St. Ambrose, Bishop (of Milan.)",
+      "author": "ambrose-of-milan",
+      "work": "Bk. v Comm. on Luke vii"
+    },
+    {
+      "id": "tempora-quad5-3",
+      "office": "Tempora/Quad5-3.txt",
+      "gospel": "John 10:22-38",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            10,
+            22
+          ],
+          "end": [
+            10,
+            38
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo.)",
+      "author": "augustine-of-hippo",
+      "work": "42th Tract on John"
+    },
+    {
+      "id": "sancti-05-13",
+      "office": "Sancti/05-13.txt",
+      "gospel": "Matt 5:13-19",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            13
+          ],
+          "end": [
+            5,
+            19
+          ]
+        }
+      ],
+      "preacher": "St. Robert Bellarmine the Bishop",
+      "author": "robert-bellarmine",
+      "work": "Concio 9, de probitate Doctorum Ecclesiae; ab initio"
+    },
+    {
+      "id": "sancti-05-28",
+      "office": "Sancti/05-28.txt",
+      "gospel": "Luke 10:1-9",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            10,
+            1
+          ],
+          "end": [
+            10,
+            9
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great)",
+      "author": "gregory-the-dialogist",
+      "work": "17th Homily on the Gospels"
+    },
+    {
+      "id": "sancti-05-31",
+      "office": "Sancti/05-31.txt",
+      "gospel": "Luke 1:26-33",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            1,
+            26
+          ],
+          "end": [
+            1,
+            33
+          ]
+        }
+      ],
+      "preacher": "St. Bonaventure, Bishop",
+      "author": "bonaventure",
+      "work": "Sermon on the Royal Dignity of the Blessed Virgin Mary"
+    },
+    {
+      "id": "sancti-06-14",
+      "office": "Sancti/06-14.txt",
+      "gospel": "Luke 14:26-35",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            14,
+            26
+          ],
+          "end": [
+            14,
+            35
+          ]
+        }
+      ],
+      "preacher": "St. Basil, Archbishop of Caesarea",
+      "author": "basil-of-caesarea",
+      "work": "Paraphrase of his Rule."
+    },
+    {
+      "id": "sancti-06-21",
+      "office": "Sancti/06-21.txt",
+      "gospel": "Matt 22:29-40",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            22,
+            29
+          ],
+          "end": [
+            22,
+            40
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom, Patriarch of Constantinople",
+      "author": "john-chrysostom",
+      "work": "Bk on Virginity."
+    },
+    {
+      "id": "sancti-06-28r",
+      "office": "Sancti/06-28r.txt",
+      "gospel": "John 21:15-17",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            21,
+            15
+          ],
+          "end": [
+            21,
+            17
+          ]
+        }
+      ],
+      "preacher": "St. Augustine the Bishop",
+      "author": "augustine-of-hippo",
+      "work": "Tractatus 123 in Joannem. in medio"
+    },
+    {
+      "id": "sancti-07-05",
+      "office": "Sancti/07-05.txt",
+      "gospel": "Mark 10:15-21",
+      "ranges": [
+        {
+          "book": "MRK",
+          "start": [
+            10,
+            15
+          ],
+          "end": [
+            10,
+            21
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo)",
+      "author": "augustine-of-hippo",
+      "work": "Sermon 47: various"
+    },
+    {
+      "id": "sancti-07-12",
+      "office": "Sancti/07-12.txt",
+      "gospel": "Matt 5:43-48",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            5,
+            43
+          ],
+          "end": [
+            5,
+            48
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest at Bethlehem",
+      "author": "jerome",
+      "work": "Bk. i., Cowan. on Matth. v. and vi."
+    },
+    {
+      "id": "sancti-08-09t",
+      "office": "Sancti/08-09t.txt",
+      "gospel": "Matt 16:24-27",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            16,
+            24
+          ],
+          "end": [
+            16,
+            27
+          ]
+        }
+      ],
+      "preacher": "Pope St. Gregory (the Great)",
+      "author": "gregory-the-dialogist",
+      "work": "32nd on the Gospels"
+    },
+    {
+      "id": "sancti-08-16",
+      "office": "Sancti/08-16.txt",
+      "gospel": "Matt 1:1-16",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            1,
+            1
+          ],
+          "end": [
+            1,
+            16
+          ]
+        }
+      ],
+      "preacher": "St. John of Damascus",
+      "author": "john-damascene",
+      "work": "Bk. iv on the Orthodox Faith"
+    },
+    {
+      "id": "sancti-10-11",
+      "office": "Sancti/10-11.txt",
+      "gospel": "Luke 2:43-51",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            2,
+            43
+          ],
+          "end": [
+            2,
+            51
+          ]
+        }
+      ],
+      "preacher": "St. Bernard the Abbot",
+      "author": "bernard-of-clairvaux",
+      "work": "Homilia 1. de Laud. Virg. Matris"
+    },
+    {
+      "id": "tempora-epi4-0",
+      "office": "Tempora/Epi4-0.txt",
+      "gospel": "Matt 8:23-27",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            8,
+            23
+          ],
+          "end": [
+            8,
+            27
+          ]
+        }
+      ],
+      "preacher": "St. Jerome, Priest (at Bethlehem.)",
+      "author": "jerome",
+      "work": "Bk. i Comm. on Matth. viii"
+    },
+    {
+      "id": "sancti-11-22",
+      "office": "Sancti/11-22.txt",
+      "gospel": "Matt 25:1-13",
+      "ranges": [
+        {
+          "book": "MAT",
+          "start": [
+            25,
+            1
+          ],
+          "end": [
+            25,
+            13
+          ]
+        }
+      ],
+      "preacher": "St. John Chrysostom, Patriarch (of Constantinople.)",
+      "author": "john-chrysostom",
+      "work": "Hom 79 on Matth."
+    },
+    {
+      "id": "sancti-12-27",
+      "office": "Sancti/12-27.txt",
+      "gospel": "John 21:19-24",
+      "ranges": [
+        {
+          "book": "JHN",
+          "start": [
+            21,
+            19
+          ],
+          "end": [
+            21,
+            24
+          ]
+        }
+      ],
+      "preacher": "Homily on this passage by St. Augustine, Bishop (of Hippo)",
+      "author": "augustine-of-hippo",
+      "work": "124 on the Tract on John"
+    }
+  ]
+}

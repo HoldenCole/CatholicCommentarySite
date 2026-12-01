@@ -1,0 +1,186 @@
+// Import the Matins homilies of the Roman Breviary (1960 rubrics) from Divinum Officium (MIT):
+// for every 1962 Missal day we have, find the Office of the day and the Father's homily on its Gospel.
+//
+// Output:
+//   data/breviary/index.json        – [{ id, office, gospel, ranges, preacher, author, work }]
+//   data/breviary/<id>.json         – { …, header, incipit, text: [paragraphs] }
+//   data/liturgy/ef/<year>.json     – each Mass gains `homily: <id>` when one exists
+//
+//   node scripts/import-breviary.mjs [years…]
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseAlternatives } from '../src/lib/reference.js';
+import { CACHE, DATA, download, readJSON, writeJSON, sleep } from './lib/util.mjs';
+
+const RAW = 'https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/horas/English/';
+const years = process.argv.slice(2).filter((a) => /^\d{4}$/.test(a)).map(Number);
+if (!years.length) for (const f of fs.readdirSync(path.join(DATA, 'liturgy', 'ef'))) if (/^\d{4}\.json$/.test(f)) years.push(+f.slice(0, 4));
+
+// ---------------------------------------------------------------- Office files
+const files = new Map();
+async function office(file) {
+  if (files.has(file)) return files.get(file);
+  const dest = path.join(CACHE, 'divinum-officium', file);
+  let text = null;
+  try {
+    const existed = fs.existsSync(dest);
+    await download(RAW + file, dest);
+    if (!existed) await sleep(120);
+    text = fs.readFileSync(dest, 'utf8');
+  } catch { text = null; }
+  const sections = {};
+  if (text) {
+    let cur = '__head';
+    sections[cur] = [];
+    for (const line of text.split(/\r?\n/)) {
+      const m = line.match(/^\[([^\]]+)\]\s*(?:\(.*\))?\s*$/);
+      if (m) { cur = m[1].trim(); sections[cur] ||= []; continue; }
+      sections[cur].push(line);
+    }
+  }
+  const parsed = text ? { sections } : null;
+  files.set(file, parsed);
+  return parsed;
+}
+
+/** Section body with "@File:Section" references resolved. */
+async function section(file, name, depth = 0) {
+  const o = await office(file);
+  if (!o || depth > 5) return null;
+  let body = o.sections[name];
+  if (!body) {
+    // whole-file inheritance: a file whose head is "@Tempora/…"
+    const inherit = (o.sections.__head || []).find((l) => /^@\S/.test(l));
+    if (inherit) return section(`${inherit.slice(1).split(':')[0].trim()}.txt`, name, depth + 1);
+    return null;
+  }
+  const ref = body.find((l) => /^@\S/.test(l.trim()));
+  if (ref && body.filter((l) => l.trim()).length <= 2) {
+    const [f, s] = ref.trim().slice(1).split(':');
+    return section(f ? `${f.trim()}.txt` : file, (s || name).split(/\s/)[0].trim(), depth + 1);
+  }
+  return body;
+}
+
+const clean = (lines) => lines.join('\n').replace(/\r/g, '').trim();
+
+/** Find a homily (Gospel header + "Homily…") in lessons 7-9 or 1-3 of a file. */
+async function findHomily(file) {
+  for (const set of [[7, 8, 9], [1, 2, 3]]) {
+    const first = await section(file, `Lectio${set[0]}`);
+    if (!first) continue;
+    const lines = first.map((l) => l.trimEnd());
+    const sep = lines.indexOf('_');
+    const head = lines.slice(0, sep > 0 ? sep : 0);
+    const cite = head.find((l) => l.startsWith('!'));
+    if (sep < 0 || !cite || !/gospel/i.test(head[0] || '')) continue;
+    const after = lines.slice(sep + 1);
+    const preacher = (after[0] || '').trim();
+    if (!/homily|sermon|treatise|exposition|book|commentary|tract/i.test(preacher)) continue;
+    const work = after[1]?.startsWith('!') ? after[1].slice(1).trim() : '';
+    const body = after.slice(work ? 2 : 1);
+    const text = [clean(body)];
+    for (const n of set.slice(1)) {
+      const s = await section(file, `Lectio${n}`);
+      if (!s) break;
+      const t = clean(s.filter((l) => !l.startsWith('&') && !l.startsWith('$')));
+      if (!t || /^(From the|Continuation|Lesson from|The Lesson)/.test(t)) break;
+      text.push(t);
+    }
+    return {
+      header: head[0].trim(),
+      gospel: cite.slice(1).trim().replace(/\.$/, ''),
+      incipit: head.filter((l) => l && !l.startsWith('!')).slice(1).join(' ').trim(),
+      preacher,
+      work,
+      text: text.join('\n\n').replace(/^!.*$/gm, '').replace(/^&\w+.*$/gm, '').replace(/\n{3,}/g, '\n\n').trim(),
+    };
+  }
+  return null;
+}
+
+/** "vide C4a" style rules point to the Common of saints for the lessons. */
+async function commonOf(file) {
+  const rule = await section(file, 'Rule');
+  const m = (rule || []).join(' ').match(/vide\s+(C\d+[a-z]?)/i);
+  return m ? `Commune/${m[1]}.txt` : null;
+}
+
+/** Map a Missalemeum proper id to Divinum Officium office files to try, in order. */
+function officeFiles(id) {
+  const [kind, key] = id.split(':');
+  if (kind === 'tempora') return [`Tempora/${key}.txt`];
+  if (kind === 'sancti') {
+    const base = key.replace(/m\d$/, '').replace(/[a-z]$/, '');
+    return [`Sancti/${key}.txt`, `Sancti/${base}.txt`];
+  }
+  return [];
+}
+
+// ---------------------------------------------------------------- authors
+const PREACHERS = [
+  [/gregory.*(pope|great)|pope st\.? gregory|st\.? gregory,? pope/i, 'gregory-the-dialogist'],
+  [/gregory.*nyssa/i, 'gregory-of-nyssa'], [/gregory.*nazian/i, 'gregory-of-nazianzus'],
+  [/augustine/i, 'augustine-of-hippo'], [/bede/i, 'bede'], [/ambrose/i, 'ambrose-of-milan'], [/jerome/i, 'jerome'],
+  [/chrys?t?ostom/i, 'john-chrysostom'], [/chrysologus/i, 'peter-chrysologus'], [/leo/i, 'leo-the-great'],
+  [/hilary/i, 'hilary-of-poitiers'], [/origen/i, 'origen-of-alexandria'], [/bernard/i, 'bernard-of-clairvaux'],
+  [/maximus/i, 'maximus-of-turin'], [/cyril.*alexandria/i, 'cyril-of-alexandria'], [/cyril.*jerusalem/i, 'cyril-of-jerusalem'],
+  [/john damascene|damascus/i, 'john-damascene'], [/basil/i, 'basil-of-caesarea'], [/athanasius/i, 'athanasius-of-alexandria'],
+  [/fulgentius/i, 'fulgentius-of-ruspe'], [/bonaventure/i, 'bonaventure'], [/anselm/i, 'anselm-of-canterbury'],
+  [/cyprian/i, 'cyprian'], [/eusebius/i, 'eusebius-of-caesarea'], [/remigius/i, 'remigius-of-rheims'],
+  [/thomas aquinas/i, 'thomas-aquinas'], [/ephrem/i, 'ephrem-the-syrian'], [/isidore/i, 'isidore-of-seville'],
+  // later saints, added to the author list by config/authors.mjs (EXTRA_AUTHORS)
+  [/bellarmine/i, 'robert-bellarmine'], [/francis de sales/i, 'francis-de-sales'], [/canisius/i, 'peter-canisius'],
+  [/albert the great/i, 'albert-the-great'], [/germain|germanus/i, 'germanus-of-constantinople'], [/paulinus/i, 'paulinus-of-nola'],
+];
+const authorFor = (preacher) => {
+  for (const [re, id] of PREACHERS) if (re.test(preacher)) return id;
+  return null;
+};
+/** "A Homily by St. Robert Bellarmine, Bishop" -> "St. Robert Bellarmine, Bishop" */
+const preacherName = (p) => p.replace(/^(a\s+)?(homily|sermon|treatise|exposition|commentary|tract|book)\s+(by|of|from)\s+(the\s+)?/i, '').replace(/[.(]+$/, '').trim();
+
+// ---------------------------------------------------------------- run
+const out = new Map(); // office file -> homily record
+let days = 0, withHomily = 0;
+for (const y of years) {
+  const p = path.join(DATA, 'liturgy', 'ef', `${y}.json`);
+  const data = readJSON(p);
+  for (const masses of Object.values(data.days)) {
+    days++;
+    let found = false;
+    for (const m of masses) {
+      delete m.homily;
+      let rec = null;
+      for (const f of officeFiles(m.id)) {
+        if (out.has(f)) { rec = out.get(f); break; }
+        let h = await findHomily(f);
+        if (!h) {
+          const common = (await office(f)) && (await commonOf(f));
+          if (common) h = await findHomily(common);
+        }
+        if (h) {
+          const alts = parseAlternatives(h.gospel, { scheme: 'vulgate' });
+          rec = { id: f.replace(/\.txt$/, '').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase(), office: f, ...h, preacherName: preacherName(h.preacher), ranges: alts[0]?.ranges || [], author: authorFor(h.preacher) };
+          out.set(f, rec);
+          break;
+        }
+      }
+      if (rec) { m.homily = rec.id; found = true; }
+    }
+    if (found) withHomily++;
+  }
+  writeJSON(p, data);
+  process.stdout.write(`  ${y} done\n`);
+}
+
+const dir = path.join(DATA, 'breviary');
+fs.rmSync(dir, { recursive: true, force: true });
+const index = [];
+for (const r of out.values()) {
+  writeJSON(path.join(dir, `${r.id}.json`), r);
+  index.push({ id: r.id, office: r.office, gospel: r.gospel, ranges: r.ranges, preacher: r.preacherName, author: r.author, work: r.work });
+}
+writeJSON(path.join(dir, 'index.json'), { source: 'Divinum Officium (MIT) – Roman Breviary, Matins', homilies: index }, { pretty: true });
+const unmatched = index.filter((h) => !h.author).map((h) => h.preacher);
+console.log(`${days} days, ${withHomily} with a Matins homily; ${index.length} distinct homilies; ${index.filter((h) => !h.ranges.length).length} without parsed Gospel; preachers not linked: ${[...new Set(unmatched)].slice(0, 12).join(' | ')}`);

@@ -11,8 +11,8 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parse as parseToml } from 'smol-toml';
 import { BOOKS } from '../src/lib/books.js';
-import { classifyAuthor } from '../config/authors.mjs';
-import { ROOT, CACHE, DATA, SOURCES, writeJSON } from './lib/util.mjs';
+import { classifyAuthor, EXTRA_AUTHORS } from '../config/authors.mjs';
+import { ROOT, CACHE, DATA, SOURCES, readJSON, writeJSON } from './lib/util.mjs';
 
 const SRC = SOURCES.commentary.hcf;
 const REPO_DIR = path.join(CACHE, 'hcf');
@@ -97,6 +97,27 @@ for (const folder of fs.readdirSync(REPO_DIR).sort()) {
   if (author.count) authors[id] = author;
 }
 
+// 3b. Matins homilies from the Roman Breviary (scripts/import-breviary.mjs), filed under their Gospel
+const BREV = path.join(DATA, 'breviary');
+let brev = 0;
+if (fs.existsSync(path.join(BREV, 'index.json'))) {
+  for (const a of EXTRA_AUTHORS) authors[a.id] ||= { ...a, count: 0 };
+  for (const h of readJSON(path.join(BREV, 'index.json')).homilies) {
+    if (!h.author || !authors[h.author] || !h.ranges.length) continue;
+    const full = readJSON(path.join(BREV, `${h.id}.json`));
+    const r = h.ranges[0];
+    const e = { a: h.author, s: r.start, e: r.end, k: 'homily', q: full.text, t: `${h.work ? `${h.work} — ` : ''}read at Matins in the Roman Breviary`, b: 1 };
+    for (let ch = r.start[0]; ch <= Math.min(r.end[0], r.start[0] + 3); ch++) {
+      const key = `${r.book}/${ch}`;
+      if (!chapters.has(key)) chapters.set(key, []);
+      chapters.get(key).push(e);
+    }
+    authors[h.author].count++;
+    entries++;
+    brev++;
+  }
+}
+
 // 4. write output
 fs.rmSync(OUT, { recursive: true, force: true });
 let bytes = 0;
@@ -119,5 +140,5 @@ writeJSON(path.join(DATA, 'authors.json'), {
 
 const byTradition = {};
 for (const a of Object.values(authors)) byTradition[a.tradition] = (byTradition[a.tradition] || 0) + a.count;
-console.log(`files ${files}, entries ${entries}, skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
+console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
 console.log('entries by tradition', byTradition);

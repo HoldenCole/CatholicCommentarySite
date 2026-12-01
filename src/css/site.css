@@ -318,3 +318,9 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .empty-help { color: var(--ink-2); padding: 8px 0; }
 .empty-help ul { padding-left: 20px; }
 .empty-help li { margin: 6px 0; }
+.matins { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 10px; padding: 20px 22px; margin: 8px 0 12px; }
+.matins + .proper { border-top: 0; }
+.matins-meta { font-size: .85rem; color: var(--ink-3); margin-top: 2px; }
+.matins-text { white-space: normal; }
+.matins-text p { margin: 0 0 .8em; }
+.brev-tag { font-size: .7rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 4px; padding: 1px 6px; }

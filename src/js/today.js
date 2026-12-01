@@ -1,5 +1,6 @@
 // Today's Mass: Ordinary Form (current calendar, USA) or 1962 Missal.
-import { liturgyMonth, liturgyRange, passageVerses } from './data.js';
+import { liturgyMonth, liturgyRange, passageVerses, getJSON, authors } from './data.js';
+import { paragraphs } from './util.js';
 import { openPanel, commentaryCount } from './commentary.js';
 import { esc, store, isoDate, addDays, longDate } from './util.js';
 import { fmtRanges, refString } from './format.js';
@@ -203,6 +204,7 @@ async function renderEF(el, date, masses, sel = 0) {
       commentaryCount(ranges).then((n) => { card.querySelector('.count').textContent = n ? n : '—'; });
     }
     box.append(card);
+    if (s.id.startsWith('Evangelium') && m.homily) box.append(await matinsHomily(m.homily));
   }
   el.querySelectorAll('[data-lang]').forEach((b) => { b.onclick = () => {
     const on = b.dataset.lang === 'both';
@@ -217,4 +219,25 @@ function efText(s) {
   return esc(String(s || '').trim())
     .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
     .replace(/\n{3,}/g, '\n\n');
+}
+
+/** The Father's homily read at Matins in the Roman Breviary for this day. */
+async function matinsHomily(id) {
+  const card = document.createElement('section');
+  card.className = 'proper major matins';
+  try {
+    const [h, A] = await Promise.all([getJSON(`breviary/${id}.json`), authors()]);
+    const name = (h.author && A[h.author]?.name) || h.preacherName;
+    const paras = h.text.split(/\n\s*\n/);
+    card.innerHTML = `
+      <div class="reading-head"><div><div class="reading-label">Homily at Matins</div>
+        <div class="reading-cite">${esc(name)}</div>
+        <div class="matins-meta">${esc(h.work || '')}${h.work ? ' · ' : ''}on ${esc(h.gospel)} · Roman Breviary</div></div></div>
+      <div class="proper-text matins-text">${paragraphs(paras[0])}</div>
+      ${paras.length > 1 ? `<div class="proper-text matins-text" hidden>${paragraphs(paras.slice(1).join('\n\n'))}</div><button class="more" data-more-homily>Continue reading the homily</button>` : ''}`;
+    card.querySelector('[data-more-homily]')?.addEventListener('click', (e) => { e.target.previousElementSibling.hidden = false; e.target.remove(); });
+  } catch {
+    card.hidden = true;
+  }
+  return card;
 }

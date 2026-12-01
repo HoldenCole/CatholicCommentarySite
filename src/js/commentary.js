@@ -76,7 +76,7 @@ export function entryHtml(e, a, idx, ex, { where = null } = {}) {
   const via = viaNote(e);
   const kind = a.tradition === 'scripture' ? 'Quoted in Scripture' : e.k;
   return `<div class="entry">
-    <div class="entry-meta"><span class="kind">${esc(kind)}</span>
+    <div class="entry-meta">${e.b ? '<span class="brev-tag">Roman Breviary · Matins</span>' : ''}<span class="kind">${esc(kind)}</span>
       <span>on ${where || esc(verseLabel(e))}</span>
       ${e.t ? `<span>${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)} ↗</a>` : esc(e.t)}</span>` : ''}
       ${via ? `<span class="via">${esc(via)}</span>` : ''}</div>
@@ -130,8 +130,9 @@ export async function renderCommentary(el, ranges, opts = {}) {
     const writerOpts = [...writers].sort(([x], [y]) => (A[x].year ?? 9999) - (A[y].year ?? 9999) || A[x].name.localeCompare(A[y].name));
     if (state.writer !== 'all' && !writers.has(state.writer)) state.writer = 'all';
 
-    const rank = (a) => (a.tradition === 'scripture' ? 1 : 0);
-    const byDate = (x, y) => rank(A[x.a]) - rank(A[y.a]) || (A[x.a].year ?? 9999) - (A[y.a].year ?? 9999) || A[x.a].name.localeCompare(A[y.a].name) || x.s[0] - y.s[0] || x.s[1] - y.s[1];
+    // Homilies the Church appoints at Matins come first; Scripture cross-quotations last
+    const rank = (e) => (e.b ? -1 : A[e.a].tradition === 'scripture' ? 1 : 0);
+    const byDate = (x, y) => rank(x) - rank(y) || (A[x.a].year ?? 9999) - (A[y.a].year ?? 9999) || A[x.a].name.localeCompare(A[y.a].name) || x.s[0] - y.s[0] || x.s[1] - y.s[1];
     const width = (e) => (e.e[0] - e.s[0]) * 200 + (e.e[1] - e.s[1]);
     const ordered = [...shown].sort(state.sort === 'focus' ? (x, y) => width(x) - width(y) || x.q.length - y.q.length || byDate(x, y) : byDate);
     shownEntries = ordered.slice(0, state.limit);
