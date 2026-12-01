@@ -24,17 +24,17 @@ async function renderView(parts, params) {
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
   try {
     switch (parts[0]) {
-      case 'today': await renderToday(view, params); document.title = 'Today’s Mass · Catholic Commentary'; break;
-      case 'bible': await renderBible(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Bible'} · Catholic Commentary`; break;
-      case 'passage': await renderPassage(view, parts.slice(1).join('/'), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Passage'} · Catholic Commentary`; break;
-      case 'topics': renderTopics(view); document.title = 'Teachings · Catholic Commentary'; break;
-      case 'topic': await renderTopic(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Teaching'} · Catholic Commentary`; break;
-      case 'search': await renderSearch(view, params.get('q') || ''); document.title = 'Search · Catholic Commentary'; break;
-      case 'authors': await renderAuthors(view); document.title = 'Writers · Catholic Commentary'; break;
-      case 'author': await renderAuthor(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Writer'} · Catholic Commentary`; break;
-      case 'sunday': await renderSunday(view, params); document.title = 'Sunday preparation · Catholic Commentary'; break;
-      case 'study': renderStudy(view); document.title = 'My Study · Catholic Commentary'; break;
-      case 'about': renderAbout(view); document.title = 'About · Catholic Commentary'; break;
+      case 'today': await renderToday(view, params); document.title = 'Glossa · Today’s Mass'; break;
+      case 'bible': await renderBible(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Bible'} · Glossa`; break;
+      case 'passage': await renderPassage(view, parts.slice(1).join('/'), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Passage'} · Glossa`; break;
+      case 'topics': renderTopics(view); document.title = 'Teachings · Glossa'; break;
+      case 'topic': await renderTopic(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Teaching'} · Glossa`; break;
+      case 'search': await renderSearch(view, params.get('q') || ''); document.title = 'Search · Glossa'; break;
+      case 'authors': await renderAuthors(view); document.title = 'Writers · Glossa'; break;
+      case 'author': await renderAuthor(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Writer'} · Glossa`; break;
+      case 'sunday': await renderSunday(view, params); document.title = 'Sunday preparation · Glossa'; break;
+      case 'study': renderStudy(view); document.title = 'My Study · Glossa'; break;
+      case 'about': renderAbout(view); document.title = 'About · Glossa'; break;
       default: view.innerHTML = '<div class="error">Page not found. <a href="#/today">Go to today’s Mass</a>.</div>';
     }
   } catch (err) {

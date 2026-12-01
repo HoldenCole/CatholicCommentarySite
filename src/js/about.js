@@ -1,7 +1,7 @@
 export function renderAbout(view) {
   view.innerHTML = `<div class="prose">
-    <h1 class="page-title">About this preview</h1>
-    <p>One place to read Scripture with what the Church Fathers, Doctors, Popes and saints said about it.</p>
+    <h1 class="page-title">About Glossa</h1>
+    <p><strong>Glossa</strong> — Scripture with the Church. One place to read Scripture as the Church has read it: with the Fathers, Doctors, Popes and saints, the liturgy and the great Catholic commentators. The name comes from the <em>glossa</em>, the commentary the medieval Church wrote around the sacred text.</p>
     <h2>What you can do</h2>
     <ul>
       <li><strong>Today’s Mass</strong>: the readings for the current calendar or the 1962 Missal, each with commentary and homilies; the Father’s homily read at Matins that day (1962); and the saints of the day with their own words and the Roman Martyrology.</li>

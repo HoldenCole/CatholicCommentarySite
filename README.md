@@ -1,6 +1,6 @@
-# Catholic Commentary Site
+# Glossa — Scripture with the Church
 
-One place to read Scripture alongside what the Church Fathers, Doctors, Popes and saints said about it.
+One place to read Scripture as the Church has read it: with the Church Fathers, Doctors, Popes and saints, the liturgy, and the great Catholic commentators. The name comes from the *glossa*, the commentary the medieval Church wrote around the sacred text.
 
 ### 👉 [Open the live preview](https://holdencole.github.io/CatholicCommentarySite/)
 
