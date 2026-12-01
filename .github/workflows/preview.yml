@@ -36,6 +36,9 @@ jobs:
       - name: Build search index
         run: node scripts/build-search.mjs
 
+      - name: Build cross-references
+        run: node scripts/build-xrefs.mjs
+
       - name: Build site
         run: node scripts/build-site.mjs
 

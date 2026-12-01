@@ -113,3 +113,28 @@ export async function countFor(ranges) {
   }
   return ids.size;
 }
+
+/** Cross-references for canonical ranges, merged and ranked: [{ range, weight, src }] */
+export async function crossRefs(ranges, limit = 12) {
+  const merged = new Map();
+  for (const r of ranges) {
+    const last = Math.min(r.end[0], r.start[0] + 5);
+    for (let c = r.start[0]; c <= last; c++) {
+      let data;
+      try { data = await getJSON(`xref/${r.book}/${c}.json`); } catch { continue; }
+      for (const [v, list] of Object.entries(data)) {
+        const k = c * 10000 + +v;
+        if (k < r.start[0] * 10000 + r.start[1] || k > r.end[0] * 10000 + r.end[1]) continue;
+        for (const [book, c1, v1, c2, v2, w, src] of list) {
+          // skip references back into the passage itself
+          if (book === r.book && c1 * 10000 + v1 >= r.start[0] * 10000 + r.start[1] && c1 * 10000 + v1 <= r.end[0] * 10000 + r.end[1]) continue;
+          const key = `${book}${c1}:${v1}-${c2}:${v2}`;
+          const prev = merged.get(key);
+          if (prev) prev.weight += w;
+          else merged.set(key, { range: { book, start: [c1, v1], end: [c2, v2] }, weight: w, src });
+        }
+      }
+    }
+  }
+  return [...merged.values()].sort((a, b) => b.weight - a.weight).slice(0, limit);
+}

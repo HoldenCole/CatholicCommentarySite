@@ -1,8 +1,8 @@
 // Commentary list: filters (kind, who, writer, other traditions), sorting, focused excerpts.
 // The slide-over panel is driven by the URL (?c=<reference>) so Back closes it and links can be shared.
-import { authors, commentaryFor, countFor, passageVerses } from './data.js';
+import { authors, commentaryFor, countFor, passageVerses, crossRefs } from './data.js';
 import { esc, store, plural } from './util.js';
-import { fmtRanges, refString } from './format.js';
+import { fmtRanges, fmtRange, refString } from './format.js';
 import { excerpt, keywordMatcher, viaNote } from './excerpt.js';
 import { parseReference } from '../lib/reference.js';
 
@@ -98,7 +98,7 @@ export function authorHead(a) {
  */
 export async function renderCommentary(el, ranges, opts = {}) {
   el.innerHTML = '<div class="loading">Gathering commentary…</div>';
-  const [A, entries, verses] = await Promise.all([authors(), commentaryFor(ranges), Promise.all(ranges.map(passageVerses))]);
+  const [A, entries, verses, xrefs] = await Promise.all([authors(), commentaryFor(ranges), Promise.all(ranges.map(passageVerses)), crossRefs(ranges)]);
   const verseTexts = verses.flat().map((v) => v.text);
   const match = keywordMatcher(verseTexts);
   const refs = ranges.flatMap((r) => (r.start[0] === r.end[0] && r.end[1] - r.start[1] < 12 ? Array.from({ length: r.end[1] - r.start[1] + 1 }, (_, i) => `${r.start[0]}:${r.start[1] + i}`) : [`${r.start[0]}:${r.start[1]}`]));
@@ -156,6 +156,8 @@ export async function renderCommentary(el, ranges, opts = {}) {
           ${opts.onClose ? '<button class="btn icon ghost" data-close aria-label="Close commentary">✕</button>' : ''}
         </div>
         ${opts.showText && verseTexts.length ? `<div class="panel-text clamped" data-text>${esc(verseTexts.join(' '))}</div>` : ''}
+        ${xrefs.length ? `<details class="xrefs" ${state.xrefsOpen ? 'open' : ''}><summary>Related passages <span class="n">${xrefs.length}</span></summary>
+          <ul>${xrefs.map((x, i) => `<li><button class="xref" data-xref="${i}" title="${x.src === 'o' ? 'Cross-reference (OpenBible.info)' : 'Cited in Haydock / Challoner'}">${esc(fmtRange(x.range))}</button><div class="xref-text" hidden></div></li>`).join('')}</ul></details>` : ''}
         ${filterRows(state, kindCount, whoCount, hiddenOthers)}
         <div class="sort-row">
           <label>Writer <select data-writer><option value="all">All writers (${writers.size})</option>${writerOpts.map(([id, n]) => `<option value="${esc(id)}" ${state.writer === id ? 'selected' : ''}>${esc(A[id].name)} (${n})</option>`).join('')}</select></label>
@@ -168,9 +170,24 @@ export async function renderCommentary(el, ranges, opts = {}) {
       </div>`;
   }
 
-  el.onclick = (ev) => {
+  el.ontoggle = null;
+  el.addEventListener('toggle', (ev) => { if (ev.target.matches?.('.xrefs')) state.xrefsOpen = ev.target.open; }, true);
+  el.onclick = async (ev) => {
     const t = ev.target.closest('button, input, [data-text]');
     if (!t) return;
+    if (t.dataset.xref != null) {
+      const box = t.nextElementSibling;
+      if (!box.hidden) { box.hidden = true; return; }
+      const x = xrefs[+t.dataset.xref];
+      if (!box.dataset.loaded) {
+        const vs = await passageVerses(x.range);
+        const text = vs.map((v) => v.text).join(' ');
+        box.innerHTML = `${esc(text.length > 420 ? `${text.slice(0, 420).replace(/\s+\S*$/, '')}…` : text)} <a href="#/passage/${encodeURIComponent(refString([x.range]))}?ps=modern">Open</a>`;
+        box.dataset.loaded = '1';
+      }
+      box.hidden = false;
+      return;
+    }
     if (t.dataset.kind) { state.kind = t.dataset.kind; state.limit = 25; draw(); }
     else if (t.dataset.who) { state.who = t.dataset.who; state.limit = 25; draw(); }
     else if (t.hasAttribute('data-others')) { state.others = t.checked; store('cc.others', t.checked ? '1' : '0'); draw(); }

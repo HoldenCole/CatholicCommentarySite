@@ -334,3 +334,17 @@ mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 3
 .parallel-passage .vrow { font-size: 1.05rem; gap: 18px; }
 @media (max-width: 720px) { .vrow { grid-template-columns: 1fr; gap: 4px; } .la-verse { padding-left: 12px; border-left: 2px solid var(--line); } }
 .la-verse .vn, .parallel-passage .vn { font-family: var(--sans); font-style: normal; font-size: .6em; color: var(--ink-3); vertical-align: .55em; margin: 0 4px 0 0; font-weight: 600; }
+
+/* cross-references */
+.xrefs { margin-top: 12px; font-size: .88rem; }
+.xrefs > summary { cursor: pointer; color: var(--ink-2); font-weight: 600; list-style: none; }
+.xrefs > summary::-webkit-details-marker { display: none; }
+.xrefs > summary::before { content: "▸ "; color: var(--ink-3); }
+.xrefs[open] > summary::before { content: "▾ "; }
+.xrefs > summary .n { color: var(--ink-3); font-weight: 400; margin-left: 4px; }
+.xrefs ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.xrefs li { display: contents; }
+.xref { border: 1px solid var(--line); background: var(--surface); color: var(--accent); padding: 3px 9px; border-radius: 6px; cursor: pointer; font-size: .84rem; }
+.xref:hover { border-color: var(--accent); }
+.xref-text { flex-basis: 100%; font-family: var(--serif); font-size: .98rem; line-height: 1.55; color: var(--ink-2); background: var(--surface); border-left: 2px solid var(--accent); padding: 8px 12px; border-radius: 0 6px 6px 0; }
+.xref-text a { font-family: var(--sans); font-size: .8rem; font-weight: 600; }
