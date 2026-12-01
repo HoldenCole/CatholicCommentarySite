@@ -90,6 +90,8 @@ The site is a Progressive Web App (`src/manifest.webmanifest`, `src/sw.js`, `src
 - **"Save for offline"** under **Aa** stores the whole Bible (Douay-Rheims and Vulgate), the next three months of readings for both forms, and the saints and martyrology (about 14 MB).
 - **Commentary** is stored as it is opened. If it hasn't been saved and you're offline, the panel says so.
 
+**Icon** (`scripts/make-icons.py`, `src/icons/`): an open book laid out like a page of the *Glossa Ordinaria*, with Scripture in the central column and the gloss in the margins, under the Dominican cross fleury, in the black and white of the Dominican habit. The **Dominican** reading theme (under **Aa**) uses the same black, white and gold.
+
 ## Roadmap
 Planned, in rough order:
 1. **Reading plans**: the Bible in a year (73 books), the Gospels in Lent, the Psalms in a month. Progress is kept in the browser, and each day links to its commentary.
