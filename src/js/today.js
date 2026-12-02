@@ -178,11 +178,18 @@ async function readingCard(label, citation) {
         <button class="comm-btn" data-comm>Commentary <span class="count">…</span></button>
       </div>
       ${citation.alternatives.length > 1 ? `<div class="alt-cite">or ${citation.alternatives.map((x, i) => i === alt ? '' : `<button class="more" data-alt="${i}">${esc(x.text)}</button>`).filter(Boolean).join(', ')}</div>` : ''}
-      <div class="scripture">${verseHtml(verses, a.ranges[0]?.book)}</div>`;
+      <div class="scripture">${verseHtml(verses, a.ranges[0]?.book)}</div>
+      ${/gospel/i.test(label) ? '' : '<button class="linklike r-unfold" data-unfold>Read the whole reading</button>'}`;
+    // on a phone the readings before the Gospel open on their first lines; the Gospel is read whole
+    if (!/gospel/i.test(label) && !opened) card.classList.add('r-folded');
     card.querySelector('[data-comm]').onclick = () => openPanel(a.ranges, { title: cite, subtitle: label });
     commentaryCount(a.ranges).then((n) => { const c = card.querySelector('.count'); if (c) c.textContent = n ? n : '—'; });
   }
-  card.onclick = (e) => { const b = e.target.closest('[data-alt]'); if (b) { alt = +b.dataset.alt; draw(); } };
+  let opened = false;
+  card.onclick = (e) => {
+    if (e.target.closest('[data-unfold]')) { opened = true; card.classList.remove('r-folded'); return; }
+    const b = e.target.closest('[data-alt]'); if (b) { alt = +b.dataset.alt; draw(); }
+  };
   await draw();
   return card;
 }

@@ -48,7 +48,7 @@ export async function renderDeeper(el, readings, date) {
       <div class="dp-head"><span class="dp-title">${esc(g.title)}</span><span class="dp-count">${list.length}</span></div>
       ${g.sub ? `<div class="muted small">${esc(g.sub)}</div>` : ''}
       <blockquote class="dp-quote">${esc(taste(pick.q, grams))}<cite>${esc(A[pick.a].name)}${pick.t ? `, ${esc(pick.t.replace(/\s*\(.*$/, '').replace(/\s+[—–-]\s+read at Matins.*$/i, '').slice(0, 70))}` : ''}</cite></blockquote>
-      <button class="btn" data-open="${g.id}">Read ${list.length === 1 ? 'it' : `all ${list.length}`}</button>
+      <button class="btn" data-open="${g.id}">Read ${list.length === 1 ? 'it' : `<span class="n-word">more</span><span class="n-all">all ${list.length}</span>`}</button>
     </article>`);
   }
   // the Imitation's chapter for the day, when it says nothing on this Gospel
@@ -57,16 +57,19 @@ export async function renderDeeper(el, readings, date) {
   const topics = TOPICS.filter((t) => t.scripture.some((ref) => parseReference(ref).some((r) => gospel.ranges.some((g) => rangesOverlap(r, g)))));
   const others = await Promise.all(readings.slice(0, -1).map(async (r) => [r, (await commentaryFor(r.ranges)).filter((e) => A[e.a] && DEFAULT_TRADITIONS.has(A[e.a].tradition)).length]));
 
-  el.innerHTML = `<section class="deeper">
+  const nCards = cards.length + (today ? 1 : 0);
+  el.innerHTML = `<section class="deeper${nCards > 1 ? ' dp-folded' : ''}">
     <h2 class="subhead">Go deeper into today’s Gospel <span class="muted small">${esc(fmtRanges(gospel.ranges))}</span></h2>
     <p class="hint">What the Church’s writers say on it. Each opens the commentary on this Gospel, filtered.</p>
     <div class="dp-grid">${cards.join('')}
       ${today ? `<a class="dp-card dp-link" href="#/imitation/${today.book}/${today.chapter}"><div class="dp-head"><span class="dp-title">The Imitation of Christ</span></div><div class="muted small">${today.echo ? 'Echoing today’s Gospel' : 'Today’s chapter'}</div><p class="dp-quote">Book ${today.book}, Chapter ${today.chapter}: ${esc(today.title)}</p><span class="btn">Read the chapter</span></a>` : ''}
     </div>
+    ${nCards > 1 ? `<button class="btn dp-unfold" data-unfold>More voices on this Gospel</button>` : ''}
     ${topics.length ? `<p class="dp-more"><span class="muted">Teachings in this Gospel:</span> ${topics.map((t) => `<a href="#/topic/${t.id}">${esc(t.title)}</a>`).join(' · ')}</p>` : ''}
-    ${others.some(([, n]) => n) ? `<p class="dp-more"><span class="muted">On the other readings:</span> ${others.filter(([, n]) => n).map(([r, n], i) => `<button class="linklike" data-other="${i}">${esc(r.label)} (${n})</button>`).join(' · ')}</p>` : ''}
+    ${others.some(([, n]) => n) ? `<p class="dp-more"><span class="muted">On the other readings:</span> ${others.filter(([, n]) => n).map(([r, n], i) => `<button class="linklike" data-other="${i}">${esc(r.label)}<span class="n-all"> (${n})</span></button>`).join(' · ')}</p>` : ''}
   </section>`;
   el.querySelector('.deeper').addEventListener('click', (e) => {
+    if (e.target.closest('[data-unfold]')) { e.target.closest('.deeper').classList.remove('dp-folded'); e.target.closest('[data-unfold]').remove(); return; }
     const b = e.target.closest('[data-open]');
     if (b) { const g = GROUPS.find((x) => x.id === b.dataset.open); openPanel(gospel.ranges, { title: fmtRanges(gospel.ranges), subtitle: `${g.title} on today’s Gospel`, ...g.open }); return; }
     const o = e.target.closest('[data-other]');

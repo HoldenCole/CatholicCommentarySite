@@ -30,17 +30,24 @@ export const MODES = [
     kinds: [['parish', 'Parish (current calendar)'], ['traditional', 'Traditional Latin Mass (1962)'], ['both', 'Both forms']],
     set: { first: 'prepare', lead: 'homily', tabs: ['today', 'workbench', 'bible', 'topics', 'authors', 'library'] },
     kind: { parish: { form: 'of' }, traditional: { form: 'ef', latin: '1', luminous: '0' }, both: { form: 'of' } } },
-  { id: 'seminarian', name: 'Seminarian', sub: 'Study, sources and citations', text: 'The Bible as home, the Latin beside the Douay, commentary most focused first, “Cite” on every excerpt, the Summa and the Catechism close at hand.',
-    set: { home: 'bible', first: 'fathers', sort: 'focus', comm: 'all', latin: '1', xrefs: 'open', tools: ['save', 'copy', 'cite'], tabs: ['today', 'bible', 'topics', 'authors', 'study', 'library'] } },
   { id: 'contemplative', name: 'Contemplative', sub: 'Prayer and the spiritual life', text: 'My daily reading as home, “Pray with it” first, the mystics at the top of the commentary, the Imitation, plain reading without verse numbers, and the study tools put away.',
     set: { home: 'daily', first: 'pray', lead: 'mystics', today: ['deeper', 'story', 'saints', 'gueranger', 'matins'], numbers: '0', storybar: '0', tools: ['save'], tabs: ['today', 'daily', 'bible', 'study', 'library'] } },
-  { id: 'study', name: 'Bible study', sub: 'Groups, catechists, the whole story', text: 'The Bible as home with each passage’s place in the Story of Salvation, related passages open, the teachings, highlights and tags.',
-    set: { home: 'bible', comm: 'all', xrefs: 'open', tools: ['save', 'copy', 'cite'], tabs: ['today', 'bible', 'topics', 'authors', 'study', 'library'] } },
+  { id: 'study', name: 'Study', sub: 'Seminarians, Bible study groups, catechists', text: 'The Bible as home with each passage’s place in the Story of Salvation, all the commentary with filters and the most focused first, related passages open, the teachings and the writers as tabs, and “Cite” on every excerpt. The seminary form adds the Latin beside the Douay.',
+    kinds: [['group', 'Bible study and catechesis'], ['academic', 'Seminary and academic']],
+    set: { home: 'bible', first: 'fathers', sort: 'focus', comm: 'all', xrefs: 'open', tools: ['save', 'copy', 'cite'], tabs: ['today', 'bible', 'topics', 'authors', 'study', 'library'] },
+    kind: { group: {}, academic: { latin: '1' } } },
 ];
 
 const read = (k, d) => { try { return JSON.parse(store(k) || 'null') ?? d; } catch { return d; } };
+// Seminarian and Bible study were one mode in all but the Latin: they are now Study, in two forms
+if (store('cc.mode') === 'seminarian') { store('cc.mode', 'study'); store('cc.modeKind', 'academic'); }
 export const mode = () => store('cc.mode') || 'reader';
-export const modeKind = () => store('cc.modeKind') || 'parish';
+/** The form of the current mode (which Mass for a priest, which kind of study), valid for that mode */
+export const modeKind = () => {
+  const m = MODES.find((x) => x.id === mode());
+  const k = store('cc.modeKind');
+  return m?.kinds?.some(([id]) => id === k) ? k : m?.kinds?.[0][0] || k || 'parish';
+};
 const overrides = () => read('cc.prefs', {});
 
 /** The mode's value for a setting (before the person's own changes) */
@@ -54,7 +61,9 @@ export const isCustom = () => Object.keys(overrides()).length > 0;
 
 export function setMode(id, kind) {
   store('cc.mode', id);
-  if (kind) store('cc.modeKind', kind);
+  const m = MODES.find((x) => x.id === id);
+  if (kind && m?.kinds?.some(([k]) => k === kind)) store('cc.modeKind', kind);
+  else if (m?.kinds) store('cc.modeKind', m.kinds[0][0]);
   store('cc.prefs', '{}');
   sync();
 }
@@ -83,6 +92,9 @@ export function apply() {
   if (pref('numbers') === '0') hide.push('vn');
   if (pref('storybar') === '0') hide.push('storybar');
   if (pref('words') === '0') hide.push('kw');
+  // with a few chosen voices, the totals ("Commentary 54", "Read all 29") are not shown: a newcomer
+  // should not feel there is a pile to get through
+  if (pref('comm') === 'chosen') hide.push('counts');
   root.dataset.hide = hide.join(' ');
   root.dataset.siteMode = mode();
   root.dataset.siteKind = mode() === 'priest' ? modeKind() : '';

@@ -1422,3 +1422,16 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 .chosen-note { color: var(--ink-3); font-style: italic; margin: 4px 0 14px; }
 .see-all { margin: 22px 0 10px; }
 .lib-more > summary { cursor: pointer; font-size: 1.05rem; margin: 26px 0 6px; color: var(--ink-2); }
+
+/* ---- Quieter Today: totals hidden with chosen voices; on a phone, the readings before the Gospel and
+   the "Go deeper" voices open on tap */
+[data-hide~="counts"] .comm-btn .count, [data-hide~="counts"] .dp-count, [data-hide~="counts"] .n-all { display: none; }
+.n-word { display: none; }
+[data-hide~="counts"] .n-word { display: inline; }
+.r-unfold, .dp-unfold { display: none; }
+@media (max-width: 700px) {
+  .reading.r-folded .scripture { max-height: 8.6em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .reading.r-folded .r-unfold { display: inline-block; margin-top: 4px; font-size: .95rem; }
+  .deeper.dp-folded .dp-grid > :nth-child(n+2), .deeper.dp-folded .hint { display: none; }
+  .deeper.dp-folded .dp-unfold { display: inline-block; margin: 12px 0 4px; }
+}
