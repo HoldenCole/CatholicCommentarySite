@@ -58,7 +58,7 @@ async function renderBooks(view) {
     const n = chaptersOf[id]?.length || 0;
     const r = (read[id] || []).length;
     return `<a class="book-row${along ? ' along' : ''}" href="#/bible/${id}">
-      <span class="br-name">${esc(label || b.name)}${b.drName && !label ? `<span class="dr">${esc(b.drName)}</span>` : ''}</span>
+      <span class="br-top"><span class="br-name">${esc(label || b.name)}${b.drName && !label ? `<span class="dr">${esc(b.drName)}</span>` : ''}</span><span class="br-lead" aria-hidden="true"></span><span class="br-n" aria-hidden="true">${n}</span><span class="br-chev" aria-hidden="true">›</span></span>
       <span class="br-intro">${esc(BOOK_INTRO[id] || '')}</span>
       <span class="br-meta">${n} chapter${n === 1 ? '' : 's'}${r ? ` · ${r} read` : ''}${along ? ' · read alongside' : ''}</span>
       ${r ? `<span class="br-prog" title="${r} of ${n} chapters read"><i style="width:${Math.round((100 * r) / n)}%"></i></span>` : ''}
@@ -152,9 +152,9 @@ async function renderChapters(view, book) {
       </div>
     </div>
     <div class="bk-grid-wrap">
-      <div class="bk-legend"><span>Chapters</span><span class="muted small">Shading shows how much the Fathers and saints wrote on each chapter${read.size ? ' · ✓ read' : ''}</span></div>
+      <div class="bk-legend"><span>Chapters</span><span class="muted small">How much the Fathers and saints wrote on each chapter${read.size ? ' · ✓ read' : ''}</span></div>
       ${book === 'PSA' ? '<p class="hint">Numbered as in the Douay-Rheims and the Vulgate; the modern number is shown small.</p>' : ''}
-      <div class="chapter-grid heat">${chapters.map((c) => `<a href="#/bible/${book}/${c}" style="--d:${pct(c).toFixed(2)}" class="${pct(c) > 0.55 ? 'dark' : ''}${read.has(c) ? ' read' : ''}${c === cont ? ' cont' : ''}" title="${st.ch[c] || 0} passages of commentary">${c}${book === 'PSA' && vulgPsalmLabel(c) !== String(c) ? `<small>${vulgPsalmLabel(c)}</small>` : ''}</a>`).join('')}</div>
+      <div class="chapter-grid heat" style="--n:${chapters.length}">${chapters.map((c) => `<a href="#/bible/${book}/${c}" style="--d:${pct(c).toFixed(2)}" class="${pct(c) > 0.55 ? 'dark' : ''}${read.has(c) ? ' read' : ''}${c === cont ? ' cont' : ''}" title="Chapter ${c}: ${st.ch[c] || 0} passages of commentary"><span class="cbar" aria-hidden="true"></span><b class="cn">${c}</b>${book === 'PSA' && vulgPsalmLabel(c) !== String(c) ? `<small>${vulgPsalmLabel(c)}</small>` : ''}</a>`).join('')}</div>
     </div>
     <div class="bk-cols">
       ${moments.length || steps.length ? `<section><h2 class="subhead">In this book</h2>

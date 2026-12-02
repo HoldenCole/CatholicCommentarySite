@@ -52,3 +52,35 @@ addEventListener('scroll', () => {
   if (hide || y < lastY - 4 || y < 120) document.documentElement.classList.toggle('chrome-away', hide);
   lastY = y;
 }, { passive: true });
+
+// Page experiments: four looks for one page, compared on the real site. The switcher shows on that page until
+// one is chosen for good. Pure styling: html[data-bible="b"] etc.
+export const EXPERIMENTS = {
+  bible: {
+    label: 'Bible page', route: /^#\/bible(\/[0-9A-Z]{3})?\/?(\?.*)?$/,
+    options: [['a', 'A', 'Cards'], ['b', 'B', 'Printed contents'], ['c', 'C', 'Story line'], ['d', 'D', 'Quiet index']],
+  },
+};
+function initExperiments() {
+  const root = document.documentElement;
+  let pill = null;
+  const show = () => {
+    const ex = Object.entries(EXPERIMENTS).find(([, x]) => x.route.test(location.hash));
+    if (!ex) { pill?.remove(); pill = null; return; }
+    const [key, x] = ex;
+    const cur = root.dataset[key] || 'a';
+    if (!pill) { pill = document.createElement('div'); pill.className = 'ds-switch ex-switch no-print'; document.body.appendChild(pill); }
+    pill.innerHTML = `<span class="ds-label">${esc(x.label)}</span>${x.options.map(([k, l, name]) => `<button data-ex="${key}" data-v="${k}" aria-pressed="${cur === k}" title="${esc(name)}">${l}</button>`).join('')}<span class="ex-name">${esc(x.options.find(([k]) => k === cur)[2])}</span>`;
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ex]');
+    if (!b) return;
+    const { ex, v } = b.dataset;
+    root.dataset[ex] = v;
+    store(`cc.x.${ex}`, v);
+    show();
+  });
+  addEventListener('hashchange', show);
+  show();
+}
+initExperiments();
