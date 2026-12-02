@@ -29,6 +29,7 @@ import { renderWorkbench } from './workbench.js';
 import { initDesigns, onDesign } from './designs.js';
 import { maybeTour } from './tour.js';
 import { renderPath } from './paths.js';
+import { renderJourney } from './journeys.js';
 import { apply as applyPrefs, pref } from './prefs.js';
 import { renderModes } from './modes.js';
 import { renderRosary } from './rosary.js';
@@ -44,7 +45,7 @@ async function renderView(parts, params) {
   view.replaceWith(fresh);
   view = fresh;
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', didache: 'library', story: 'library', trent: 'library', rosary: 'library', words: 'library', word: 'library', study: 'study', path: 'study', workbench: 'workbench', mode: 'library', about: 'library' }[parts[0]] || parts[0];
+  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', didache: 'library', story: 'library', trent: 'library', rosary: 'library', words: 'library', word: 'library', study: 'study', path: 'study', journey: 'study', workbench: 'workbench', mode: 'library', about: 'library' }[parts[0]] || parts[0];
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
   try {
     await wordsReady();
@@ -73,6 +74,7 @@ async function renderView(parts, params) {
       case 'goffine': await renderGoffine(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Devout Instructions'} · Glossa`; break;
       case 'brief': await renderBrief(view, params); document.title = 'Print a brief · Glossa'; break;
       case 'study': renderStudy(view); document.title = 'My Study · Glossa'; break;
+      case 'journey': await renderJourney(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Journey'} · Glossa`; break;
       case 'path': await renderPath(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Study path'} · Glossa`; break;
       case 'about': renderAbout(view); document.title = 'About · Glossa'; break;
       default: view.innerHTML = '<div class="error">Page not found. <a href="#/today">Go to today’s Mass</a>.</div>';

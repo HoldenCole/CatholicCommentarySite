@@ -10,6 +10,7 @@ import { verseHtml } from './today.js';
 import { openPanel } from './commentary.js';
 import { fmtRanges } from './format.js';
 import { esc, store } from './util.js';
+import { struggleHtml, journeyPreview, journeyCard, matchJourneys, journeyLine } from './journeys.js';
 
 const KEY = 'cc.paths';
 const progress = () => { try { return JSON.parse(store(KEY) || '{}'); } catch { return {}; } };
@@ -33,12 +34,15 @@ function inProgress() {
 export function studyStartHtml() {
   const going = inProgress();
   return `<section class="st-start">
+    ${journeyLine()}
     ${going.length ? `<div class="st-continue">${going.slice(0, 2).map((p) => { const n = doneOf(p.id).length; return `<a href="#/path/${p.id}">Continue <b>${esc(p.title)}</b> <span class="muted">· ${n} of ${p.steps.length} read</span> ›</a>`; }).join('')}</div>` : ''}
     <h2 class="st-q">What would you like to study?</h2>
     <p class="muted">Choose something below and you’ll get a short path through Scripture with the Church’s voices, or name a book, a passage or a question of your own.</p>
     <div class="st-chips" role="group" aria-label="Study paths">${PATHS.map((p) => `<button class="chip" data-st-path="${p.id}">${esc(p.short)}</button>`).join('')}</div>
     <form class="st-ask" data-st-ask><input type="search" placeholder="e.g. the Psalms, forgiveness, Romans 8, the Eucharist" aria-label="What would you like to study?" data-st-q><button class="btn primary">Suggest</button></form>
     <div class="st-recs" data-st-recs aria-live="polite"></div>
+    ${struggleHtml()}
+    <div class="st-recs" data-st-jrecs aria-live="polite"></div>
   </section>`;
 }
 
@@ -65,10 +69,14 @@ function recommend(q) {
     out.push(`<div class="st-rec"><h3>${esc(name)}</h3><p><a class="btn primary" href="#/bible/${book}/1">Begin ${esc(name)}</a> <a class="btn" href="#/story">Its place in the story</a></p><p class="muted small">Tap any verse as you read for what the Church’s writers say on it.</p></div>`);
   }
   const ws = words(t);
-  const hit = (text) => ws.reduce((n, w) => n + (text.toLowerCase().includes(w) ? 1 : 0), 0);
+  // whole words, or their beginnings ("worry" finds "worrying", "lot" does not find "sloth")
+  const res = ws.map((w) => new RegExp(`\\b${w.replace(/[^a-z0-9]/g, '')}`, 'i'));
+  const hit = (t) => res.reduce((n, r) => n + (r.test(t) ? 1 : 0), 0);
   const paths = PATHS.map((p) => [p, hit(`${p.title} ${p.keys} ${p.blurb}`) * 2 + hit(p.steps.map((s) => `${s.title} ${s.note}`).join(' '))]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).filter(([, n], i, a) => n >= a[0][1] / 2 + (i ? 1 : 0)).slice(0, 2);
   const topics = TOPICS.map((x) => [x, hit(`${x.title} ${x.aliases.join(' ')}`) * 2 + hit(x.summary || '')]).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 4);
   const wds = WORDS.map((w) => [w, hit(`${w.tr} ${w.sense}`) * 2 + hit(w.note || '')]).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const jns = matchJourneys(ws);
+  if (jns.length) out.push(`<div class="st-rec"><h3>Help with a struggle</h3><div class="st-paths">${jns.map(journeyCard).join('')}</div></div>`);
   if (paths.length) out.push(`<div class="st-rec"><h3>A path to follow</h3><div class="st-paths">${paths.map(([p]) => pathCard(p)).join('')}</div></div>`);
   if (topics.length) out.push(`<div class="st-rec"><h3>What the Church teaches</h3><ul class="st-list">${topics.map(([x]) => `<li><a href="#/topic/${x.id}">${esc(x.title)}</a>${x.summary ? ` <span class="muted small">${esc(x.summary.slice(0, 110))}${x.summary.length > 110 ? '…' : ''}</span>` : ''}</li>`).join('')}</ul></div>`);
   if (wds.length) out.push(`<div class="st-rec"><h3>Words to know</h3><ul class="st-list">${wds.map(([w]) => `<li><a href="#/word/${w.id}"><span lang="${w.lang === 'Greek' ? 'grc' : w.lang === 'Hebrew' ? 'he' : 'la'}">${esc(w.word)}</span> ${esc(w.tr)}</a> <span class="muted small">${esc(w.sense)}</span></li>`).join('')}</ul></div>`);
@@ -80,6 +88,12 @@ function recommend(q) {
 export function wireStudyStart(root) {
   const recs = root.querySelector('[data-st-recs]');
   if (!recs) return;
+  root.querySelector('.st-struggle')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-st-journey]');
+    if (!b) return;
+    root.querySelectorAll('[data-st-journey]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    root.querySelector('[data-st-jrecs]').innerHTML = journeyPreview(b.dataset.stJourney);
+  });
   root.querySelector('.st-chips')?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-st-path]');
     if (!b) return;

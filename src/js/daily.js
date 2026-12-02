@@ -8,6 +8,7 @@ import { best } from './sunday.js';
 import { openPanel } from './commentary.js';
 import { excerpt, keywordMatcher } from './excerpt.js';
 import { chapterForReadings, seasonOf, seasonLabel } from './imitation.js';
+import { journeyLine } from './journeys.js';
 import { cccSection } from './ccc-sunday.js';
 import { guerangerFor, preview as guPreview } from './gueranger.js';
 import { goffineFor, goffineHtml } from './goffine.js';
@@ -235,7 +236,7 @@ export async function renderDaily(view, params) {
   async function draw() {
     const pr = prefs();
     const ids = pr.order.filter((id) => pr.on.includes(id));
-    body.innerHTML = `<div class="d-day muted">${esc(day.title)}</div>${ids.map((id) => `<div data-slot="${id}"></div>`).join('')}${ids.length ? '' : '<p class="empty">Nothing chosen. Use Customize.</p>'}`;
+    body.innerHTML = `<div class="d-day muted">${esc(day.title)}</div>${journeyLine()}${ids.map((id) => `<div data-slot="${id}"></div>`).join('')}${ids.length ? '' : '<p class="empty">Nothing chosen. Use Customize.</p>'}`;
     await Promise.all(ids.map(async (id) => {
       const html = await RENDER[id]?.().catch(() => '');
       const slot = body.querySelector(`[data-slot="${id}"]`);

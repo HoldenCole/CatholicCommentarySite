@@ -1483,3 +1483,22 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
   .path-step summary { flex-wrap: wrap; row-gap: 0; }
   .ps-ref { flex-basis: 100%; padding-left: calc(1.2em + 12px); }
 }
+
+/* ---- Journeys for a struggle */
+.st-struggle { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
+.st-q2 { font-size: 1.25rem; margin-bottom: 2px; }
+.jn-line { display: block; margin: 10px 0 4px; padding: 6px 0 6px 12px; border-left: 3px solid var(--gold); color: var(--ink-2); text-decoration: none; font-size: .95rem; }
+.jn-line span { color: var(--accent); font-weight: 600; }
+.jn-h { font-family: var(--sans); font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 20px 0 6px 2.2em; }
+.jn-h .muted { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.jn-quote, .jn-im, .jn-im-title, .jn-body .d-cite, .jn-body > a.small, .jn-try, .jn-body .more-btn { margin-left: 2.2em; }
+.jn-quote { font-family: var(--serif); }
+.jn-im-title { font-family: var(--serif); font-weight: 600; margin-bottom: 4px; }
+.jn-im { font-family: var(--serif); color: var(--ink-2); }
+.jn-try { margin-top: 20px; padding: 10px 0 10px 14px; border-left: 3px solid var(--gold); font-family: var(--serif); font-size: 1.08rem; }
+.jn-try-h { display: block; font-family: var(--sans); font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+.jn-body .ps-go, .jn-body > p:last-child { margin-left: 2.2em; }
+.jn-end { margin: 16px 0; font-family: var(--serif); font-size: 1.05rem; }
+@media (max-width: 600px) {
+  .jn-h, .jn-quote, .jn-im, .jn-im-title, .jn-body .d-cite, .jn-body > a.small, .jn-try, .jn-body .more-btn, .jn-body .ps-go, .jn-body > p:last-child { margin-left: 0; }
+}
