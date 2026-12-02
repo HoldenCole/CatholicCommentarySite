@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BOOKS } from '../src/lib/books.js';
 import { CACHE, DATA, SOURCES, download, unzip, writeJSON, fetchRetry, sleep } from './lib/util.mjs';
+import { fixVulgate } from './fix-vulgate-verses.mjs';
 
 const only = process.argv.slice(2);
 
@@ -102,5 +103,6 @@ for (const [id, src] of Object.entries(SOURCES.bibles)) {
     writeJSON(path.join(DATA, 'bibles', id, `${b.id}.json`), { translation: id, book: b.id, versification: src.versification, chapters });
   }
   writeJSON(path.join(DATA, 'bibles', id, 'index.json'), index, { pretty: true });
+  if (id === 'vul') console.log(`  vul: fixed the verse division of ${fixVulgate()} chapters to the Douay's`);
   console.log(`  ${index.books.length} books, ${verses} verses`);
 }
