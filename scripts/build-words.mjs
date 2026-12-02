@@ -26,6 +26,10 @@ const index = {};
 const problems = [];
 const norm = (s) => s.toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
 
+/** how plainly a passage talks about the word itself (its language, meaning or translation) */
+const TALK = /\b(Greek|Hebrew|Hebrews call|Latin|Syriac|Syrian|Chaldee|Aramaic|Punic|word|words|term|signif\w*|mean\w*|interpret\w*|translat\w*|render\w*|etymolog\w*|literally|properly|Septuagint|Seventy|Aquila|Symmachus|Theodotion|called|name|expression|read)\b/gi;
+const talk = (x) => Math.min(4, (x.match(TALK) || []).length);
+
 /** a sentence-bounded window of the passage around the match */
 function excerpt(q, m) {
   const t = q.replace(/\s+/g, ' ');
@@ -67,16 +71,22 @@ for (const w of WORDS) {
           if (e.e[0] < r.start[0] || e.s[0] > r.end[0] || (e.s[0] === r.end[0] && e.s[1] > r.end[1]) || (e.e[0] === r.start[0] && e.e[1] < r.start[1])) continue;
           const m = re.exec(e.q.replace(/\s+/g, ' '));
           const a = authors[e.a];
-          if (!m || !a || seen.has(e.i)) continue;
+          if (!m || !a || a.kind === 'scripture' || seen.has(e.i)) continue;
           seen.add(e.i);
-          voices.push({ a: e.a, t: e.t || '', u: e.u || '', ref: formatRange(r), x: excerpt(e.q, m), y: a.year ?? 9999 });
+          const x = excerpt(e.q, m);
+          voices.push({ a: e.a, t: e.t || '', u: e.u || '', ref: formatRange(r), x, y: a.year ?? 9999, z: talk(x) });
         }
       }
     }
   }
-  // two at most from one writer, oldest first
+  // those who talk about the word itself first, two at most from one writer, a dozen in all; then oldest first.
+  // A passage that only quotes the verse is dropped when enough writers discuss the word.
   const per = {};
-  const kept = voices.sort((x, y) => x.y - y.y).filter((v) => (per[v.a] = (per[v.a] || 0) + 1) <= 2).slice(0, 16).map(({ y, ...v }) => v);
+  const talking = voices.filter((v) => v.z > 0).length;
+  const kept = voices.filter((v) => v.z > 0 || talking < 3)
+    .sort((x, y) => y.z - x.z || x.y - y.y)
+    .filter((v) => (per[v.a] = (per[v.a] || 0) + 1) <= 2).slice(0, 12)
+    .sort((x, y) => x.y - y.y).map(({ y, z, ...v }) => v);
   if (!kept.length) problems.push(`${w.id}: no writer found discussing it`);
   fs.writeFileSync(path.join(OUT, `${w.id}.json`), JSON.stringify({ voices: kept }));
   console.log(`${w.id.padEnd(16)} ${kept.length} voices: ${[...new Set(kept.map((v) => v.a))].join(', ')}`);
