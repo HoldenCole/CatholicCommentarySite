@@ -58,6 +58,11 @@ for (const [day, list] of byDay) {
   list.sort((a, b) => (b.gr - a.gr) || a.sort - b.sort);
   writeJSON(path.join(OUT, 'of', `${day}.json`), list.map((x) => [x.id, x.gr ? 1 : 0]));
 }
+// every day has a file, even one with no saint of its own (Christmas, Our Lady of the Rosary…)
+for (let m = 1; m <= 12; m++) for (let d = 1; d <= new Date(2028, m, 0).getDate(); d++) {
+  const f = path.join(OUT, 'of', `${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}.json`);
+  if (!fs.existsSync(f)) writeJSON(f, []);
+}
 for (const [day, entries] of Object.entries(mart.days)) writeJSON(path.join(OUT, 'mart', `${day}.json`), entries);
 
 // 1962: match each Mass title / commemoration to a saint ("St. Francis Xavier", "Sts. Peter and Paul" …)
