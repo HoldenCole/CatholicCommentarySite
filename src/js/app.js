@@ -22,6 +22,7 @@ import { renderDaily } from './daily.js';
 import { renderLibrary } from './library.js';
 import { renderGoffine } from './goffine.js';
 import { initSuggest } from './suggest.js';
+import { initDesigns } from './designs.js';
 import { registerServiceWorker } from './offline.js';
 
 const view = document.getElementById('view');
@@ -99,4 +100,5 @@ narrow.addEventListener('change', setPlaceholder);
 setPlaceholder();
 
 initSuggest(searchInput, document.getElementById('search-form'));
+initDesigns();
 registerServiceWorker();

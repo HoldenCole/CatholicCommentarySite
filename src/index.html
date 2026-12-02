@@ -15,6 +15,10 @@
       var t = localStorage.getItem('cc.theme'); if (t && t !== 'auto') document.documentElement.dataset.theme = t;
       var z = localStorage.getItem('cc.scale'); if (z) document.documentElement.style.setProperty('--scale', z);
       if (localStorage.getItem('cc.counts') === '0') document.documentElement.classList.add('hide-counts');
+      // design preview (A/B/C/D): ?ui=b in the address turns the switcher on and picks a design
+      var u = (location.hash.match(/[?&]ui=([a-d])/) || location.search.match(/[?&]ui=([a-d])/) || [])[1];
+      if (u) { localStorage.setItem('cc.ui', u); localStorage.setItem('cc.uiPreview', '1'); }
+      var ui = localStorage.getItem('cc.ui'); if (ui && ui !== 'a') document.documentElement.dataset.ui = ui;
     } catch (e) {}
   </script>
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
