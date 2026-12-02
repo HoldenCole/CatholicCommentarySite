@@ -8,6 +8,7 @@ import { passageTools, isSaved } from './study.js';
 import { BOOK_BY_ID } from '../lib/books.js';
 import { parseReference } from '../lib/reference.js';
 import { fromCanonical } from '../lib/versification.js';
+import { design } from './designs.js';
 
 export const KINDS = [
   ['all', 'All'],
@@ -131,6 +132,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
     sort: store('cc.sort') === 'focus' ? 'focus' : 'date',
     others: store('cc.others') === '1',
     limit: 25,
+    filtOpen: design() === 'c' && matchMedia('(min-width: 900px)').matches,
   };
   const title = opts.title || fmtRanges(ranges);
   // how many verses an entry or the selection covers ("8:1–8:999" is the whole chapter)
@@ -188,11 +190,13 @@ export async function renderCommentary(el, ranges, opts = {}) {
         ${opts.showText && verseTexts.length ? `<div class="panel-text clamped" data-text>${esc(verseTexts.join(' '))}</div>` : ''}
         ${xrefs.length ? `<details class="xrefs" ${state.xrefsOpen ? 'open' : ''}><summary>Related passages <span class="n">${xrefs.length}</span></summary>
           <ul>${xrefs.map((x, i) => `<li><button class="xref" data-xref="${i}" title="${x.src === 'o' ? 'Cross-reference (OpenBible.info)' : 'Cited in Haydock / Challoner'}">${esc(fmtRange(x.range))}</button><div class="xref-text" hidden></div></li>`).join('')}</ul></details>` : ''}
+        ${design() === 'a' ? '' : `<details class="filt-wrap" ${state.filtOpen ? 'open' : ''}><summary>Filter and sort <span class="muted small">${esc(([state.kind !== 'all' ? state.kind : '', state.who !== 'all' ? state.who : '', state.writer !== 'all' ? A[state.writer]?.name : ''].filter(Boolean).join(' · ') || 'everything') + (state.sort === 'focus' ? ', most focused first' : ', oldest first'))}</span></summary>`}
         ${filterRows(state, kindCount, whoCount, hiddenOthers)}
         <div class="sort-row">
           <label>Writer <select data-writer><option value="all">All writers (${writers.size})</option>${writerOpts.map(([id, n]) => `<option value="${esc(id)}" ${state.writer === id ? 'selected' : ''}>${esc(A[id].name)} (${n})</option>`).join('')}</select></label>
           <label>Order <select data-sort><option value="date" ${state.sort === 'date' ? 'selected' : ''}>Oldest first</option><option value="focus" ${state.sort === 'focus' ? 'selected' : ''}>Most focused</option></select></label>
         </div>
+        ${design() === 'a' ? '' : '</details>'}
       </div>
       <div class="comm-body">
         ${blocks.length ? blocks.map((b, i) => `${i === firstWide ? '<h3 class="wider-head">On the wider passage <span class="muted small">These speak of a whole section or book, not of these verses especially.</span></h3>' : ''}<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs, long: isLong(e) }), { book: ranges[0].book })).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : (navigator.onLine ? 'No commentary has been collected for this passage yet.' : 'You’re offline, and the commentary on this passage hasn’t been saved on this device yet. It will be kept once you open it while online.')}</p>`}
@@ -201,7 +205,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
   }
 
   el.ontoggle = null;
-  el.addEventListener('toggle', (ev) => { if (ev.target.matches?.('.xrefs')) state.xrefsOpen = ev.target.open; }, true);
+  el.addEventListener('toggle', (ev) => { if (ev.target.matches?.('.xrefs')) state.xrefsOpen = ev.target.open; if (ev.target.matches?.('.filt-wrap')) state.filtOpen = ev.target.open; }, true);
   el.onclick = async (ev) => {
     const t = ev.target.closest('button, input, [data-text]');
     if (!t) return;
@@ -283,6 +287,7 @@ export function syncPanel(ref) {
     openRef = null;
     pushedByUs = false;
     p.classList.remove('open');
+    document.body.classList.remove('panel-open');
     p.setAttribute('aria-hidden', 'true');
     scrim().hidden = true;
     document.body.style.overflow = '';
@@ -294,6 +299,7 @@ export function syncPanel(ref) {
   if (!ranges.length) return;
   openRef = ref;
   p.classList.add('open');
+  document.body.classList.add('panel-open');
   p.setAttribute('aria-hidden', 'false');
   scrim().hidden = false;
   document.body.style.overflow = 'hidden';

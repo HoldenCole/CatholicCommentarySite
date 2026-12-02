@@ -22,7 +22,7 @@ import { renderDaily } from './daily.js';
 import { renderLibrary } from './library.js';
 import { renderGoffine } from './goffine.js';
 import { initSuggest } from './suggest.js';
-import { initDesigns } from './designs.js';
+import { initDesigns, onDesign } from './designs.js';
 import { registerServiceWorker } from './offline.js';
 
 const view = document.getElementById('view');
@@ -30,7 +30,7 @@ let lastViewKey = null;
 
 async function renderView(parts, params) {
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', study: 'library', about: 'library' }[parts[0]] || parts[0];
+  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', study: document.documentElement.dataset.ui === 'b' ? 'study' : 'library', about: 'library' }[parts[0]] || parts[0];
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
   try {
     switch (parts[0]) {
@@ -101,4 +101,6 @@ setPlaceholder();
 
 initSuggest(searchInput, document.getElementById('search-form'));
 initDesigns();
+// a new design lays the page out afresh
+onDesign(() => { lastViewKey = null; route(); });
 registerServiceWorker();

@@ -743,3 +743,117 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 .ds-switch button { border: 0; background: transparent; color: inherit; font: inherit; width: 28px; height: 28px; border-radius: 999px; cursor: pointer; }
 .ds-switch button[aria-pressed="true"] { background: var(--bg); color: var(--ink); }
 @media (max-width: 720px) { .ds-switch { bottom: calc(72px + env(safe-area-inset-bottom)); } }
+
+/* ============ Preview designs (html[data-ui]) – A is the plain stylesheet above ============ */
+.main-nav a.nav-me, .fold-btn, .datestrip, .lbl-short { display: none; }
+.filt-wrap > summary { cursor: pointer; font-weight: 600; font-size: .92rem; padding: 8px 0; list-style: none; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.filt-wrap > summary::before { content: '⚙'; color: var(--ink-3); }
+.filt-wrap[open] > summary { margin-bottom: 4px; }
+
+/* lit-colour accents */
+#day { --lc: var(--lc-green); }
+#day[data-lc="purple"] { --lc: var(--lc-purple); } #day[data-lc="white"] { --lc: var(--lc-gold); } #day[data-lc="red"] { --lc: var(--lc-red); }
+#day[data-lc="rose"] { --lc: var(--lc-rose); } #day[data-lc="black"] { --lc: var(--lc-black); } #day[data-lc="gold"] { --lc: var(--lc-gold); }
+
+/* folded readings (B, D): the first lines, then "Read it all" */
+[data-ui="b"] #day .reading:not(.unfolded) .scripture, [data-ui="b"] #day .proper.major:not(.unfolded):not(.matins) .proper-cols,
+[data-ui="d"] #day .reading:not(.unfolded) .scripture, [data-ui="d"] #day .proper.major:not(.unfolded):not(.matins) .proper-cols {
+  max-height: 7.2em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+[data-ui="b"] .fold-btn, [data-ui="d"] .fold-btn { display: inline-block; margin-top: 6px; background: none; border: 0; padding: 4px 0; color: var(--accent); font: 600 .92rem var(--sans); cursor: pointer; }
+.unfolded .fold-btn { display: none !important; }
+
+/* ---- B: Daily habit ---- */
+[data-ui="b"] .main-nav a[data-nav="topics"], [data-ui="b"] .main-nav a[data-nav="authors"] { display: none; }
+[data-ui="b"] .main-nav a.nav-me { display: flex; }
+@media (min-width: 721px) { [data-ui="b"] .main-nav a.nav-me { display: inline-block; } }
+@media (max-width: 720px) { [data-ui="b"] .main-nav { grid-template-columns: repeat(5, 1fr); } }
+[data-ui="b"] #day .day-head { display: none; }
+[data-ui="b"] #day > .note { font-size: .8rem; }
+.hero { border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); margin-bottom: 14px; }
+.hero-band { height: 8px; background: var(--lc); }
+.hero-body { padding: 18px 20px 20px; }
+.hero-date { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); font-weight: 600; }
+.hero-title { font-family: var(--serif); font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.15; margin: 4px 0 14px; }
+.hero-label { font-size: .85rem; font-weight: 600; color: var(--lc); filter: saturate(1.2) brightness(.85); }
+.hero-text { font-family: var(--serif); font-size: 1.15rem; line-height: 1.6; color: var(--ink-2); margin: 6px 0 16px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.continue-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 10px; overflow-x: auto; margin-bottom: 18px; scrollbar-width: none; }
+.continue-card { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--accent-soft); text-decoration: none; color: var(--ink); }
+[data-ui="b"] #day { display: flex; flex-direction: column; }
+[data-ui="b"] #day > .hero { order: -3; } [data-ui="b"] #day > .continue-row { order: -2; } [data-ui="b"] #day > #deeper { order: -1; }
+[data-ui="b"] .dp-grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(270px, 82%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+@media (min-width: 900px) { [data-ui="b"] .dp-grid { grid-auto-columns: minmax(280px, 34%); } }
+[data-ui="b"] .dp-card { scroll-snap-align: start; }
+[data-ui="b"] .reading { border-top: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+@media (max-width: 720px) {
+  /* commentary as a bottom sheet */
+  [data-ui="b"] .panel { top: auto; bottom: 0; height: 88vh; width: 100%; border-left: 0; border-radius: 18px 18px 0 0; transform: translateY(102%); }
+  [data-ui="b"] .panel.open { transform: translateY(0); }
+  [data-ui="b"] .panel::before { content: ''; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--line-2); margin: 8px auto 0; flex: none; }
+}
+
+/* ---- C: Study desk ---- */
+[data-ui="c"] .datestrip { display: flex; gap: 4px; overflow-x: auto; margin: -14px 0 18px; padding-bottom: 4px; scrollbar-width: thin; }
+.datestrip a { flex: none; display: flex; flex-direction: column; align-items: center; width: 46px; padding: 6px 0; border-radius: 10px; text-decoration: none; color: var(--ink-2); font-size: .72rem; border: 1px solid transparent; }
+.datestrip a b { font-size: 1.05rem; color: var(--ink); }
+.datestrip a.is-today { border-color: var(--line-2); }
+.datestrip a.on { background: var(--accent); color: var(--accent-ink); } .datestrip a.on b { color: var(--accent-ink); }
+[data-ui="c"] #day .day-head { border-left: 6px solid var(--lc); padding: 4px 0 4px 16px; }
+[data-ui="c"] .reading-label, [data-ui="c"] .proper .reading-label { color: var(--lc-red); }
+[data-ui="c"] .day-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+@media (min-width: 1000px) {
+  [data-ui="c"] .day-cols { grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); align-items: start; }
+  [data-ui="c"] .day-side { position: sticky; top: 76px; max-height: calc(100vh - 90px); overflow-y: auto; padding: 4px 6px 20px 22px; border-left: 1px solid var(--line); }
+  [data-ui="c"] .day-side .dp-grid { grid-template-columns: 1fr; }
+  /* commentary docked beside the text, not over it */
+  [data-ui="c"] body.panel-open { overflow: auto !important; }
+  [data-ui="c"] body.panel-open .scrim { display: none; }
+  [data-ui="c"] body.panel-open > main, [data-ui="c"] body.panel-open .site-footer { margin-right: min(560px, 44vw); width: auto; max-width: none; }
+  [data-ui="c"] .panel { width: min(560px, 44vw); top: 61px; height: calc(100% - 61px); box-shadow: none; }
+  /* a rail of sections on the left */
+  [data-ui="c"] .main-nav { position: fixed; left: 0; top: 61px; bottom: 0; width: 150px; flex-direction: column; padding: 16px 8px; gap: 2px; border-right: 1px solid var(--line); background: var(--bg); }
+  [data-ui="c"] .main-nav .nav-ico { display: inline-block; width: 18px; height: 18px; vertical-align: -4px; margin-right: 8px; }
+  [data-ui="c"] .main-nav a { padding: 8px 10px; }
+  [data-ui="c"] body > main, [data-ui="c"] .site-footer { margin-left: 150px; }
+}
+.side-title { font: 600 .78rem var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin: 0 0 6px; }
+@media (max-width: 999px) { [data-ui="c"] .side-title { display: none; } }
+
+/* ---- D: Calm reader ---- */
+[data-ui="d"] #day .day-head { text-align: center; margin-bottom: 18px; }
+[data-ui="d"] #day .day-meta, [data-ui="d"] #day .day-links, [data-ui="d"] #day > .note { justify-content: center; }
+[data-ui="d"] #day .day-title { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+[data-ui="d"] #day > .note { font-size: .78rem; text-align: center; }
+[data-ui="d"] #day .is-gospel .scripture, [data-ui="d"] #day .is-gospel .proper-text { font-size: 1.32rem; line-height: 1.85; }
+[data-ui="d"] #day .is-gospel { border-top: 0; }
+[data-ui="d"] #day .reading:not(.is-gospel), [data-ui="d"] #day .proper:not(.is-gospel):not(.matins) { opacity: .9; }
+[data-ui="d"] .toolbar { justify-content: center; margin-bottom: 16px; }
+[data-ui="d"] .scripture .vn, [data-ui="d"] .verse .vn { font-size: 0; margin: 0; }
+[data-ui="d"] .verse .vn::after { content: ' '; font-size: 1.28rem; }
+[data-ui="d"] .verses { font-size: 1.28rem; line-height: 1.95; max-width: 62ch; margin-inline: auto; }
+[data-ui="d"] .site-header, [data-ui="d"] .main-nav { transition: transform .25s ease; }
+[data-ui="d"].chrome-away .site-header { transform: translateY(-100%); }
+@media (max-width: 720px) { [data-ui="d"].chrome-away .main-nav { transform: translateY(110%); } }
+@media (min-width: 1000px) { [data-ui="c"] .site-header { backdrop-filter: none; background: var(--surface); } }
+
+/* B, C, D on phones: the date controls in one slim row */
+@media (max-width: 720px) {
+  :is([data-ui="b"], [data-ui="c"], [data-ui="d"]) .view > .toolbar { flex-wrap: nowrap; gap: 6px; margin-bottom: 14px; justify-content: space-between; }
+  :is([data-ui="b"], [data-ui="c"], [data-ui="d"]) .view > .toolbar .segmented button { padding: 6px 10px; font-size: .82rem; }
+  :is([data-ui="b"], [data-ui="c"], [data-ui="d"]) .view > .toolbar .lbl-long { display: none; }
+  :is([data-ui="b"], [data-ui="c"], [data-ui="d"]) .view > .toolbar .lbl-short { display: inline; }
+  :is([data-ui="b"], [data-ui="c"], [data-ui="d"]) .view > .toolbar .datenav { gap: 4px; flex-wrap: nowrap; }
+  :is([data-ui="b"], [data-ui="c"], [data-ui="d"]) .view > .toolbar input[type=date] { flex: none; width: 40px; padding: 5px 4px; color: transparent; }
+  :is([data-ui="b"], [data-ui="c"], [data-ui="d"]) .view > .toolbar [data-today] { padding: 6px 8px; font-size: .8rem; }
+  :is([data-ui="b"], [data-ui="c"], [data-ui="d"]) .view > .toolbar .btn.icon { width: 32px; height: 32px; }
+  [data-ui="c"] .datestrip { margin-top: -4px; }
+  .ds-switch { left: auto; right: 8px; padding: 3px; font-size: .72rem; }
+  .ds-switch .ds-label { display: none; }
+  .ds-switch button { width: 24px; height: 24px; }
+}
+/* D: a quiet heading */
+[data-ui="d"] #day .day-meta .meta-pill:not(:first-child) { display: none; }
+[data-ui="d"] #day .day-meta .meta-pill { border: 0; background: none; padding: 0; font-size: .85rem; color: var(--ink-3); }
+[data-ui="d"] #day .day-links { font-size: .85rem; gap: 14px; }
+[data-ui="d"] #day > .note { display: none; }

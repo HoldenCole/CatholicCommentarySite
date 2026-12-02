@@ -10,6 +10,8 @@ import { esc, store, isoDate, addDays, longDate } from './util.js';
 import { fmtRanges, refString } from './format.js';
 import { vulgPsalmLabel } from '../lib/versification.js';
 import { renderSaints } from './saints.js';
+import { decorateDay, dateStrip } from './today-designs.js';
+import { design } from './designs.js';
 
 const ORDINAL = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth'];
 const NUM = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 };
@@ -48,8 +50,8 @@ export async function renderToday(view, params) {
   view.innerHTML = `
     <div class="toolbar">
       <div class="segmented" role="group" aria-label="Form of the Mass">
-        <button data-form="of" aria-pressed="${form === 'of'}">Current calendar</button>
-        <button data-form="ef" aria-pressed="${form === 'ef'}">1962 Missal</button>
+        <button data-form="of" aria-pressed="${form === 'of'}"><span class="lbl-long">Current calendar</span><span class="lbl-short">Current</span></button>
+        <button data-form="ef" aria-pressed="${form === 'ef'}"><span class="lbl-long">1962 Missal</span><span class="lbl-short">1962</span></button>
       </div>
       <div class="datenav">
         <button class="btn icon" data-day="-1" aria-label="Previous day">‹</button>
@@ -58,7 +60,9 @@ export async function renderToday(view, params) {
         ${date !== isoDate(new Date()) ? '<button class="btn" data-today>Today</button>' : ''}
       </div>
     </div>
+    ${design() === 'c' ? dateStrip(date, form, isoDate(new Date())) : ''}
     <div id="day"><div class="loading">Loading the readings…</div></div>`;
+  if (design() === 'c') { view.classList.add('wide'); requestAnimationFrame(() => { const st = view.querySelector('.datestrip'); const on = st?.querySelector('.on'); if (on) st.scrollLeft = on.offsetLeft - st.clientWidth / 2 + on.offsetWidth / 2; }); }
 
   view.querySelector('.segmented').onclick = (e) => { const b = e.target.closest('button'); if (b) { store('cc.form', b.dataset.form); go({ form: b.dataset.form }); } };
   view.querySelector('.datenav').onclick = (e) => {
@@ -122,6 +126,10 @@ async function renderOF(el, date, d) {
     const rs = orderedKeys(d.readings).filter((k) => !/acclamation|palm/.test(k)).map((k) => ({ label: readingInfo(k)[0], ranges: d.readings[k].alternatives[0].ranges }));
     const g = rs.findIndex((r) => /Gospel/.test(r.label));
     if (g >= 0) renderDeeper(el.querySelector('#deeper'), [...rs.filter((_, i) => i !== g), rs[g]], date).catch(() => {});
+  }
+  {
+    const gk = d.readings && orderedKeys(d.readings).find((k) => /gospel/.test(k) && !/palm/.test(k));
+    decorateDay(el, { form: 'of', date, title: main.name, color: (main.color || [])[0], gospel: gk ? { ranges: d.readings[gk].alternatives[0].ranges } : null });
   }
   if (proper.length) {
     const wrap = el.querySelector('#proper');
@@ -241,6 +249,10 @@ async function renderEF(el, date, masses, sel = 0) {
     if (s.id.startsWith('Evangelium') && !box.querySelector('#goffine')) { const g = document.createElement('div'); g.id = 'goffine'; box.append(g); }
   }
   goffineP.then((html) => { const g = el.querySelector('#goffine'); if (g) g.innerHTML = html; });
+  {
+    const gs = (m.sections || []).find((x) => /^Evangelium/.test(x.id) && x.citation);
+    decorateDay(el, { form: 'ef', date, title: m.title, color: EF_COLORS[(m.colors || [])[0]] || (m.colors || [])[0], gospel: gs ? { ranges: gs.citation.alternatives[0].ranges } : null });
+  }
   el.querySelectorAll('[data-lang]').forEach((b) => { b.onclick = () => {
     const on = b.dataset.lang === 'both';
     store('cc.latin', on ? '1' : '0');

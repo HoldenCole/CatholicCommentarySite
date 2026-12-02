@@ -4,9 +4,9 @@ import { esc, store } from './util.js';
 
 export const DESIGNS = [
   ['a', 'A', 'Current'],
-  ['b', 'B', ''],
-  ['c', 'C', ''],
-  ['d', 'D', ''],
+  ['b', 'B', 'Daily habit'],
+  ['c', 'C', 'Study desk'],
+  ['d', 'D', 'Calm reader'],
 ];
 
 export const design = () => document.documentElement.dataset.ui || 'a';
@@ -43,3 +43,12 @@ export function initDesigns() {
     setDesign(b.dataset.ds);
   });
 }
+
+// Design D: the header and tab bar step aside while reading down the page, and come back on the way up
+let lastY = 0;
+addEventListener('scroll', () => {
+  const y = scrollY;
+  const hide = design() === 'd' && y > 120 && y > lastY + 4;
+  if (hide || y < lastY - 4 || y < 120) document.documentElement.classList.toggle('chrome-away', hide);
+  lastY = y;
+}, { passive: true });
