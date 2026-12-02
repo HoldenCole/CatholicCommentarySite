@@ -10,9 +10,45 @@ import { fmtRanges, refString } from './format.js';
 import { esc, isoDate } from './util.js';
 
 const P = (ref) => parseReference(ref);
-const taste = (q, n = 300) => { const t = q.replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const c = t.slice(0, n); const e = Math.max(c.lastIndexOf('. '), c.lastIndexOf('? ')); return e > n / 2 ? c.slice(0, e + 1) : `${c.replace(/\s+\S*$/, '')}…`; };
+const taste = (q, n = 300) => { const t = q.replace(/\s+/g, ' ').replace(/^[…\s.]+/, '').trim(); if (t.length <= n) return t; const c = t.slice(0, n); const e = Math.max(c.lastIndexOf('. '), c.lastIndexOf('? ')); return e > n / 2 ? c.slice(0, e + 1) : `${c.replace(/\s+\S*$/, '')}…`; };
 const cccLinks = (ccc) => ccc.map(([a, b]) => `<a href="#/search?q=${encodeURIComponent(`CCC ${a}`)}">CCC ${a}${b !== a ? `–${b}` : ''}</a>`).join(', ');
 const passageLink = (ref) => `#/passage/${encodeURIComponent(ref)}?ps=modern`;
+// "SERMON 5.4" → "Sermon 5.4"; the Summa's long article titles shortened
+const workTitle = (t) => {
+  let s = t.replace(/\s*[—(].*$/, '').replace(/^(St\.|Saint) [A-Z][a-z]+,\s*/, '');
+  if (s === s.toUpperCase()) s = s.toLowerCase().replace(/(^|[\s.,:;-])([a-z])/g, (x, a, b) => a + b.toUpperCase()).replace(/\b(On|Of|The|And|In|To)\b/g, (w, _x, i) => (i ? w.toLowerCase() : w));
+  return s.length > 70 ? `${s.slice(0, 70).replace(/\s+\S*$/, '')}…` : s;
+};
+const STOP = new Set('the and of to a in that he his him for is was with as be it which they not by but this from on at all are thou thee thy unto shall them have hath had i my me we our you your ye she her their there were what who will so or an when then said saith also'.split(' '));
+const trigrams = (t) => { const w = t.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((x) => x.length > 2 && !STOP.has(x)); return w.slice(2).map((x, i) => `${w[i]} ${w[i + 1]} ${x}`); };
+const span = (s, e) => (e[0] - s[0]) * 30 + Math.min(e[1], 40) - Math.min(s[1], 40) + 1;
+
+/** The excerpts on a mystery's passages, best first: those that speak of the mystery itself (its words), on a
+ * focused stretch of the text, from the first passage; not the Summa's objections, which are not St. Thomas's view. */
+function scoreVoices(m, per, A, texts) {
+  const out = [];
+  const grams = new Set(texts.flatMap(trigrams));
+  const seen = new Set();
+  per.forEach((list, k) => {
+    const width = P(m.scripture[k]).reduce((n, r) => n + span(r.start, r.end), 0);
+    for (const e of list) {
+      const a = A[e.a];
+      if (!a || seen.has(e) || !DEFAULT_TRADITIONS.has(a.tradition) || a.tradition === 'scripture') continue;
+      seen.add(e);
+      const q = e.q.replace(/\s+/g, ' ');
+      if (q.length < 200 || /^(\W*)(Obj(ection)?\.?\s*\d|Reply\s+Obj|On the contrary|I answer that)/i.test(q.trimStart().replace(/^[…\s.]+/, ''))) continue;
+      if (/^(Obj|Objection)/.test(q.trimStart()) || /Objection \d|Obj\. \d/.test(q.slice(0, 40))) continue;
+      if (span(e.s, e.e) > Math.max(20, width * 4 + 5)) continue; // a whole book or many chapters
+      const head = q.slice(0, 1500).toLowerCase();
+      const quotes = trigrams(q.slice(0, 1500)).some((g) => grams.has(g)); // it quotes the passage
+      const hits = m.keys.filter((w) => head.includes(w)).length;
+      if (hits < 2) continue; // a word in passing is not enough
+      const score = Math.min(hits, 4) * 3 + (quotes ? 5 : 0) + (/^(St\.|Pope St\.|Bl\.|Ven\.)/.test(a.name) ? 1 : 0) + (k === 0 ? 2 : 0) + (e.k === 'homily' ? 1 : 0) - (/catena/i.test(e.t || '') ? 2 : 0) - Math.abs(q.length - 800) / 800;
+      out.push({ e, score });
+    }
+  });
+  return out.sort((x, y) => y.score - x.score);
+}
 
 export async function renderRosary(view, args) {
   view.classList.add('wide');
@@ -32,7 +68,7 @@ export async function renderRosary(view, args) {
       <section><h3>The Scripture in its prayers</h3>
         <dl>${PRAYERS.map(([name, text, refs]) => `<dt>${esc(name)}</dt><dd>${esc(text)}${refs.length ? ` ${refs.map((r) => `<a href="${passageLink(r)}">${esc(r)}</a>`).join(' · ')}` : ''}</dd>`).join('')}</dl></section>
       <section><h3>A short history</h3>
-        <p>Tradition links the Rosary with St. Dominic and the Order of Preachers, and Dominicans spread it from the fifteenth century. St. Pius V, a Dominican, gave it its classic form in 1569 (<em>Consueverunt Romani Pontifices</em>). After the victory at Lepanto in 1571, credited to the Rosary prayed across Christendom, the feast now kept on October 7 as Our Lady of the Rosary was instituted. Leo XIII wrote a series of encyclicals on it, beginning with <em>Supremi Apostolatus Officio</em> (1883). In 2002 St. John Paul II added the Luminous Mysteries, from Christ’s public life (<em>Rosarium Virginis Mariae</em>).</p></section>
+        <p>Tradition links the Rosary with St. Dominic and the Order of Preachers, and Dominicans spread it from the fifteenth century. St. Pius V, a Dominican, gave it its classic form in 1569 (<em>Consueverunt Romani Pontifices</em>). After the victory at Lepanto on October 7, 1571, which he credited to the Rosary prayed across Christendom, he kept a feast of Our Lady of Victory; Gregory XIII made it the feast of the Holy Rosary in 1573, and it is still kept on October 7. Leo XIII wrote a series of encyclicals on it, beginning with <em>Supremi Apostolatus Officio</em> (1883). In 2002 St. John Paul II added the Luminous Mysteries, from Christ’s public life (<em>Rosarium Virginis Mariae</em>).</p></section>
       <section><h3>The mysteries through the week</h3>
         <p>${SETS.map((s) => `<strong>${esc(s.name.replace('The ', ''))}</strong>: ${esc(s.days)}`).join('; ')}. Before 2002 the Joyful Mysteries were also kept on Thursday and the Glorious on Saturday.</p>
         <p class="muted small">The Glorious Mysteries of the Assumption and the Coronation are not narrated in Scripture; each page shows the passages in which the Church reads them.</p></section>
@@ -73,19 +109,29 @@ async function renderMystery(view, m) {
     <div class="chapter-nav">${nav(MYSTERIES[i - 1], `‹ ${esc(MYSTERIES[i - 1]?.title || '')}`)}${nav(MYSTERIES[i + 1], `${esc(MYSTERIES[i + 1]?.title || '')} ›`)}</div>
   </div>`;
   // the text of each passage
-  m.scripture.forEach(async (r, k) => {
+  const texts = await Promise.all(m.scripture.map(async (r, k) => {
     const vs = (await Promise.all(P(r).map(passageVerses))).flat().map((v) => v.text).join(' ');
     const el = view.querySelector(`[data-text="${k}"]`);
     if (el) el.textContent = vs.length > 900 ? `${vs.slice(0, 900).replace(/\s+\S*$/, '')}…` : vs;
-  });
-  // the voices: two Fathers, two mystics or saints, a Pope
-  const [A, all] = await Promise.all([authors(), commentaryFor(ranges)]);
-  const pool = all.filter((e) => A[e.a] && DEFAULT_TRADITIONS.has(A[e.a].tradition) && A[e.a].tradition !== 'scripture' && e.q.length > 200);
-  const pick = (test, n) => { const out = [], seen = new Set(); for (const e of [...pool].sort((x, y) => (y.k === 'homily') - (x.k === 'homily') || Math.abs(x.q.length - 800) - Math.abs(y.q.length - 800))) { if (!test(A[e.a], e) || seen.has(e.a) || used.has(e.a)) continue; seen.add(e.a); used.add(e.a); out.push(e); if (out.length >= n) break; } return out; };
+    return vs;
+  }));
+  // the voices: two Fathers, two mystics or saints, a Pope, chosen for speaking of this mystery
+  const A = await authors();
+  const per = await Promise.all(m.scripture.map((r) => commentaryFor(P(r))));
+  const pool = scoreVoices(m, per, A, texts);
   const used = new Set();
+  const pick = (test, n) => {
+    const out = [];
+    for (const { e } of pool) {
+      if (out.length >= n) break;
+      if (!test(A[e.a]) || used.has(e.a) || used.has(e.q)) continue;
+      used.add(e.a); used.add(e.q); out.push(e);
+    }
+    return out;
+  };
   const groups = [['The Fathers', pick((a) => whoMatch.fathers(a), 2), 'fathers'], ['The mystics and saints', pick((a) => whoMatch.mystics(a) || (whoMatch.saints(a) && !whoMatch.fathers(a)), 2), 'mystics'], ['The Popes', pick((a) => whoMatch.popes(a), 1), 'popes']].filter(([, l]) => l.length);
   const box = view.querySelector('[data-voices]');
-  box.innerHTML = groups.length ? groups.map(([label, list, who]) => `<h3 class="bk-h3">${esc(label)} <button class="linklike small" data-who="${who}">All</button></h3>${list.map((e) => `<figure class="tl-quote"><blockquote>${esc(taste(e.q))}</blockquote><figcaption>${esc(A[e.a].name)}${e.t ? `, <span class="muted">${esc(e.t.replace(/\s*[—(].*$/, '').slice(0, 70))}</span>` : ''}</figcaption></figure>`).join('')}`).join('') : '<p class="muted">No commentary gathered on these passages yet.</p>';
+  box.innerHTML = groups.length ? groups.map(([label, list, who]) => `<h3 class="bk-h3">${esc(label)} <button class="linklike small" data-who="${who}">All</button></h3>${list.map((e) => `<figure class="tl-quote"><blockquote>${esc(taste(e.q))}</blockquote><figcaption>${esc(A[e.a].name)}${e.t ? `, <span class="muted">${esc(workTitle(e.t))}</span>` : ''}</figcaption></figure>`).join('')}`).join('') : '<p class="muted">No commentary gathered on these passages yet.</p>';
   view.addEventListener('click', (e) => {
     const c = e.target.closest('[data-comm]');
     if (c) { const r = P(m.scripture[+c.dataset.comm]); openPanel(r, { title: fmtRanges(r), subtitle: m.title }); return; }

@@ -345,9 +345,15 @@ const index = {};
 // gathered twice upstream): keep one, the fullest
 let dups = 0;
 const norm = (q) => q.toLowerCase().replace(/[^a-z]+/g, '').slice(0, 300);
+// known misattributions upstream: a sermon of St. Maximus of Turin on the Nativity filed under Maximus the
+// Confessor, its heading "MAXIMUS;" cut to "US;" (the Catena Aurea cites the same words as Turin's, Serm. Nativ. 4)
+const fixAuthor = (e) => {
+  if (e.a === 'maximus-the-confessor' && /^US;\s*/.test(e.q)) { e.a = 'maximus-of-turin'; e.q = e.q.replace(/^US;\s*/, ''); e.t ||= 'Sermon on the Nativity'; }
+};
 for (const [key, list] of chapters) {
   const best = new Map();
   for (const e of list) {
+    fixAuthor(e);
     // the same writer's same words on the same verses, whatever the source calls the work (the Summa's articles
     // can share a sentence, so there the article counts)
     const k = `${e.a}|${e.s}|${e.e}|${e.k === 'summa' ? e.t : ''}|${norm(e.q)}`;

@@ -35,10 +35,18 @@
   --select: #f1dea6; --mark: #efd98f;
 }
 :root[data-theme="dominican"] {
-  --bg: #f6f2ea; --surface: #fffdf8; --surface-2: #efe9dc; --ink: #17171a; --ink-2: #3b3a3d; --ink-3: #66625a;
-  --line: #e2dacb; --line-2: #d2c7b3; --accent: #17171a; --accent-2: #8a6a2a; --accent-ink: #f6f2ea; --accent-soft: #ece4d2;
+  /* the habit: a white tunic under a black cappa, with gold. The page is white; the header and the tabs are black. */
+  --bg: #fbf9f4; --surface: #ffffff; --surface-2: #f1ede4; --ink: #141416; --ink-2: #38373a; --ink-3: #64615b;
+  --line: #e4ded2; --line-2: #d3cbbb; --accent: #7a5a1c; --accent-2: #5c4313; --accent-ink: #ffffff; --accent-soft: #f1e7d0;
   --gold: #9a7428; --select: #f3e3b5; --mark: #efd98f; --focus: #b08a3e;
 }
+:root[data-theme="dominican"] .site-header, :root[data-theme="dominican"] .main-nav {
+  --bg: #141416; --surface: #141416; --surface-2: #26262a; --ink: #f4efe4; --ink-2: #d8d1c2; --ink-3: #a49e91;
+  --line: #2c2c31; --line-2: #3b3b41; --accent: #d9b766; --accent-2: #ecd08e; --accent-ink: #141416; --accent-soft: #2b261c;
+  color-scheme: dark; color: var(--ink);
+}
+:root[data-theme="dominican"] .site-header { background: #141416; border-bottom: 2px solid var(--gold); }
+:root[data-theme="dominican"] .main-nav { background: #141416; }
 :root[data-theme="dark"] {
   --bg: #16181b; --surface: #1d2024; --surface-2: #24282d; --ink: #e8e5df; --ink-2: #bfbab1; --ink-3: #959088;
   --line: #2d3136; --line-2: #3a3f45; --accent: #9dbbe3; --accent-2: #b5cdee; --accent-ink: #16181b; --accent-soft: #23303f;
@@ -1257,7 +1265,7 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 /* Highlights */
 :root { --hl-gold: #f6e3a1; --hl-green: #cfe8c9; --hl-blue: #cfe0f4; --hl-rose: #f4d4dc; }
 :root[data-theme="dark"], :root[data-theme="night"] { --hl-gold: #5c4c1c; --hl-green: #29452a; --hl-blue: #22384f; --hl-rose: #4c2a33; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="sepia"]) { --hl-gold: #5c4c1c; --hl-green: #29452a; --hl-blue: #22384f; --hl-rose: #4c2a33; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="sepia"]):not([data-theme="dominican"]) { --hl-gold: #5c4c1c; --hl-green: #29452a; --hl-blue: #22384f; --hl-rose: #4c2a33; } }
 .verse.hl-gold { background: var(--hl-gold); } .verse.hl-green { background: var(--hl-green); } .verse.hl-blue { background: var(--hl-blue); } .verse.hl-rose { background: var(--hl-rose); }
 .verse.sel { background: var(--select); }
 .hl-pick { display: inline-flex; align-items: center; gap: 5px; margin-left: 4px; }
