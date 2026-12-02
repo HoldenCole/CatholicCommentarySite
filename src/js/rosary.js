@@ -1,7 +1,8 @@
 // The Mysteries of the Rosary, for study and contemplation (#/rosary, #/rosary/<mystery>): the Scripture behind each
 // mystery and what foreshadows it, what the Fathers, mystics and Popes wrote on it, its place in the story of
 // salvation, the Catechism, and a quiet place to ponder it. Not a guide to praying the Rosary.
-import { SETS, MYSTERIES, MYSTERY_BY_ID, PRAYERS, setForDay } from '../lib/rosary.js';
+import { SETS, MYSTERIES, MYSTERY_BY_ID, PRAYERS, setForDay, setsInOrder, daysOf } from '../lib/rosary.js';
+import { pref, setPref } from './prefs.js';
 import { THREAD_BY_ID } from '../lib/story.js';
 import { parseReference } from '../lib/reference.js';
 import { authors, commentaryFor, passageVerses } from './data.js';
@@ -53,13 +54,17 @@ function scoreVoices(m, per, A, texts) {
 export async function renderRosary(view, args) {
   view.classList.add('wide');
   if (args[0]) return renderMystery(view, MYSTERY_BY_ID[args[0]]);
-  const today = setForDay(new Date().getDay());
+  const lum = pref('luminous') !== '0';
+  const today = setForDay(new Date().getDay(), lum);
   view.innerHTML = `<div class="rosary">
     <div class="crumbs"><a href="#/library">Library</a> ›</div>
     <h1 class="page-title">The Mysteries of the Rosary</h1>
-    <p class="lede">The Rosary is a meditation on the life of Christ, seen with Mary, in twenty mysteries. Nearly every one is a scene of the Gospel, which is why the Popes have called it a compendium of the Gospel. Here each mystery is opened for study and contemplation: the Scripture that tells it and the Scripture that foreshadows it, and what the Fathers, the mystics and the saints saw in it.</p>
-    ${SETS.map((s) => `<section class="ros-set${s.id === today ? ' today' : ''}" id="set-${s.id}">
-      <div class="ros-set-head"><h2>${esc(s.name)}</h2><span class="muted small">${esc(s.days)}${s.id === today ? ' · today' : ''}</span></div>
+    <p class="lede">The Rosary is a meditation on the life of Christ, seen with Mary, in fifteen mysteries, or twenty with the Luminous Mysteries added in 2002. Nearly every one is a scene of the Gospel, which is why the Popes have called it a compendium of the Gospel. Here each mystery is opened for study and contemplation: the Scripture that tells it and the Scripture that foreshadows it, and what the Fathers, the mystics and the saints saw in it.</p>
+    <div class="ros-switch"><span>The Luminous Mysteries</span>
+      <div class="segmented" role="group" aria-label="The Luminous Mysteries"><button data-lum="1" aria-pressed="${lum}">Included</button><button data-lum="0" aria-pressed="${!lum}">Not included</button></div>
+      <span class="muted small">${lum ? 'The week as St. John Paul II arranged it in 2002, with the Luminous on Thursday.' : 'The fifteen mysteries of the older custom: the Joyful also on Thursday, the Glorious also on Saturday.'}</span></div>
+    ${setsInOrder(lum).map((s) => `<section class="ros-set${s.id === today ? ' today' : ''}${!lum && s.id === 'luminous' ? ' ros-optional' : ''}" id="set-${s.id}">
+      <div class="ros-set-head"><h2>${esc(s.name)}</h2><span class="muted small">${!lum && s.id === 'luminous' ? 'Not in your week; here to study' : esc(daysOf(s, lum))}${s.id === today ? ' · today' : ''}</span></div>
       <p class="muted">${esc(s.summary)}</p>
       <ol class="ros-list">${MYSTERIES.filter((m) => m.set === s.id).map((m) => `<li><a href="#/rosary/${m.id}"><span class="ros-n">${m.n}</span><span class="ros-title">${esc(m.title)}</span></a><span class="ros-refs">${m.scripture.map(esc).join(' · ')}</span></li>`).join('')}</ol>
     </section>`).join('')}
@@ -70,21 +75,31 @@ export async function renderRosary(view, args) {
       <section><h3>A short history</h3>
         <p>Tradition links the Rosary with St. Dominic and the Order of Preachers, and Dominicans spread it from the fifteenth century. St. Pius V, a Dominican, gave it its classic form in 1569 (<em>Consueverunt Romani Pontifices</em>). After the victory at Lepanto on October 7, 1571, which he credited to the Rosary prayed across Christendom, he kept a feast of Our Lady of Victory; Gregory XIII made it the feast of the Holy Rosary in 1573, and it is still kept on October 7. Leo XIII wrote a series of encyclicals on it, beginning with <em>Supremi Apostolatus Officio</em> (1883). In 2002 St. John Paul II added the Luminous Mysteries, from Christ’s public life (<em>Rosarium Virginis Mariae</em>).</p></section>
       <section><h3>The mysteries through the week</h3>
-        <p>${SETS.map((s) => `<strong>${esc(s.name.replace('The ', ''))}</strong>: ${esc(s.days)}`).join('; ')}. Before 2002 the Joyful Mysteries were also kept on Thursday and the Glorious on Saturday.</p>
+        <p>${setsInOrder(lum).filter((s) => daysOf(s, lum)).map((s) => `<strong>${esc(s.name.replace('The ', ''))}</strong>: ${esc(daysOf(s, lum))}`).join('; ')}.</p>
+        <p class="muted small">${lum ? 'Before 2002 the Joyful Mysteries were also kept on Thursday and the Glorious on Saturday. St. John Paul II proposed the Luminous Mysteries without making them obligatory, so many keep the fifteen; choose above.' : 'With the Luminous Mysteries (since 2002) the Luminous are kept on Thursday and the Joyful on Saturday instead; choose above.'} Many also keep the Joyful on the Sundays of Advent and Christmas, and the Sorrowful on the Sundays of Lent.</p>
         <p class="muted small">The Glorious Mysteries of the Assumption and the Coronation are not narrated in Scripture; each page shows the passages in which the Church reads them.</p></section>
     </div>
   </div>`;
+  view.onclick = (e) => {
+    const b = e.target.closest('[data-lum]');
+    if (!b) return;
+    setPref('luminous', b.dataset.lum);
+    renderRosary(view, args);
+  };
 }
 
 async function renderMystery(view, m) {
   if (!m) { view.innerHTML = '<div class="error">Mystery not found. <a href="#/rosary">See all the mysteries</a>.</div>'; return; }
   const set = SETS.find((s) => s.id === m.set);
-  const i = MYSTERIES.indexOf(m);
+  const lum = pref('luminous') !== '0';
+  const seq = setsInOrder(lum).flatMap((s) => MYSTERIES.filter((x) => x.set === s.id));
+  const i = seq.indexOf(m);
   const ranges = m.scripture.flatMap(P);
   const nav = (x, label) => (x ? `<a class="btn" href="#/rosary/${x.id}">${label}</a>` : '<span></span>');
   view.innerHTML = `<div class="rosary ros-page">
     <div class="crumbs"><a href="#/library">Library</a> › <a href="#/rosary">The Mysteries of the Rosary</a> › ${esc(set.name.replace('The ', ''))}</div>
     <h1 class="page-title"><span class="st-num">${esc(set.name.replace('The ', '').replace(' Mysteries', ''))} · ${m.n}</span>${esc(m.title)}</h1>
+    ${!lum && m.set === 'luminous' ? '<p class="hint">One of the Luminous Mysteries, added by St. John Paul II in 2002. You have them set as not included in your Rosary week; they are here to study. <a href="#/rosary">Change this</a>.</p>' : ''}
     <p class="muted">Traditionally asked for: <strong>${esc(m.fruit)}</strong> · The Catechism: ${cccLinks(m.ccc)}</p>
     <div class="ros-cols">
       <div>
@@ -106,7 +121,7 @@ async function renderMystery(view, m) {
       <textarea class="d-journal" data-ros-note rows="3" placeholder="A thought to keep…"></textarea>
       <p class="muted small" data-saved>Your note is added to today’s journal on My daily reading.</p>
     </section>
-    <div class="chapter-nav">${nav(MYSTERIES[i - 1], `‹ ${esc(MYSTERIES[i - 1]?.title || '')}`)}${nav(MYSTERIES[i + 1], `${esc(MYSTERIES[i + 1]?.title || '')} ›`)}</div>
+    <div class="chapter-nav">${nav(seq[i - 1], `‹ ${esc(seq[i - 1]?.title || '')}`)}${nav(seq[i + 1], `${esc(seq[i + 1]?.title || '')} ›`)}</div>
   </div>`;
   // the text of each passage
   const texts = await Promise.all(m.scripture.map(async (r, k) => {
@@ -152,7 +167,7 @@ async function renderMystery(view, m) {
 /** For the daily page: one mystery of the day's set, in turn through the week */
 export function mysteryForDay(iso) {
   const d = new Date(`${iso}T12:00:00`);
-  const set = setForDay(d.getDay());
+  const set = setForDay(d.getDay(), pref('luminous') !== '0');
   const list = MYSTERIES.filter((m) => m.set === set);
   const week = Math.floor((d - new Date(d.getFullYear(), 0, 1)) / (7 * 864e5));
   return list[week % list.length];

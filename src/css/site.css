@@ -1333,6 +1333,10 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 
 /* The Mysteries of the Rosary */
 .ros-set { border-top: 1px solid var(--line); padding: 14px 0 6px; }
+.ros-switch { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin: 4px 0 18px; }
+.ros-switch > span:first-child { font: 600 .95rem var(--serif); }
+.ros-switch .muted { flex-basis: 100%; }
+.ros-optional { opacity: .72; }
 .ros-set.today { border-top: 3px solid var(--gold); }
 .ros-set-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .ros-set-head h2 { font: 600 1.3rem var(--serif); margin: 0; }

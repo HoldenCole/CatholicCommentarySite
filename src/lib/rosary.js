@@ -3,10 +3,10 @@
 // of salvation it belongs to, and a question to ponder. References in modern numbering.
 
 export const SETS = [
-  { id: 'joyful', name: 'The Joyful Mysteries', days: 'Monday and Saturday', summary: 'The Incarnation and the hidden life: the Word made flesh, received and made known.' },
-  { id: 'luminous', name: 'The Luminous Mysteries', days: 'Thursday', summary: 'The public ministry: Christ revealed as the light of the world. Added by St. John Paul II in 2002.' },
-  { id: 'sorrowful', name: 'The Sorrowful Mysteries', days: 'Tuesday and Friday', summary: 'The Passion: the love of Christ to the end.' },
-  { id: 'glorious', name: 'The Glorious Mysteries', days: 'Wednesday and Sunday', summary: 'The Resurrection and its fruits in the Church and in Mary.' },
+  { id: 'joyful', name: 'The Joyful Mysteries', days: 'Monday and Saturday', days15: 'Monday and Thursday', summary: 'The Incarnation and the hidden life: the Word made flesh, received and made known.' },
+  { id: 'luminous', name: 'The Luminous Mysteries', days: 'Thursday', days15: '', summary: 'The public ministry: Christ revealed as the light of the world. Added by St. John Paul II in 2002.' },
+  { id: 'sorrowful', name: 'The Sorrowful Mysteries', days: 'Tuesday and Friday', days15: 'Tuesday and Friday', summary: 'The Passion: the love of Christ to the end.' },
+  { id: 'glorious', name: 'The Glorious Mysteries', days: 'Wednesday and Sunday', days15: 'Wednesday, Saturday and Sunday', summary: 'The Resurrection and its fruits in the Church and in Mary.' },
 ];
 
 /** id, set, n, title, scripture (the mystery itself), foreshadowed (types and prophecies), keys (words that show a
@@ -45,5 +45,11 @@ export const PRAYERS = [
   ['The Apostles’ Creed', 'The baptismal faith of the Church of Rome, with which the Rosary is often begun.', []],
 ];
 
-/** The set for a day of the week (0 = Sunday), as arranged in 2002 */
-export const setForDay = (dow) => ['glorious', 'joyful', 'sorrowful', 'glorious', 'luminous', 'sorrowful', 'joyful'][dow];
+/** The set for a day of the week (0 = Sunday): with the Luminous Mysteries as St. John Paul II arranged the week in
+ * 2002, or without them in the older arrangement of the fifteen (Joyful Monday and Thursday, Glorious Saturday) */
+export const setForDay = (dow, luminous = true) => (luminous
+  ? ['glorious', 'joyful', 'sorrowful', 'glorious', 'luminous', 'sorrowful', 'joyful']
+  : ['glorious', 'joyful', 'sorrowful', 'glorious', 'joyful', 'sorrowful', 'glorious'])[dow];
+/** The sets in order: without the Luminous, they come last, to study */
+export const setsInOrder = (luminous = true) => (luminous ? SETS : [...SETS.filter((s) => s.id !== 'luminous'), SETS.find((s) => s.id === 'luminous')]);
+export const daysOf = (s, luminous = true) => (luminous ? s.days : s.days15);
