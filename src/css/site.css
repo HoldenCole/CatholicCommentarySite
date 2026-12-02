@@ -1149,3 +1149,45 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 [data-bible="b"] .bk-writers a { font-family: var(--serif); font-size: 1.02rem; text-decoration: none; color: var(--accent); }
 [data-bible="b"] .bk-writers a:hover { text-decoration: underline; text-underline-offset: 3px; }
 [data-bible="b"] .bk-cols .subhead { font-size: 1.2rem; }
+
+/* ============ The printed look, across the site (as chosen for the Bible pages): text, not boxes ============
+   Serif names, italic descriptions, hairline rules and gold accents; on a computer, things in time order run
+   along a gold line. Today's page keeps its own look. */
+.lib-grid, .thread-grid, .topic-grid, .writer-grid { gap: 0 40px; }
+.lib-card, .thread-grid .thread-card, .topic-card, .writer-grid a {
+  background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 12px 0 14px;
+}
+.lib-card:hover, .thread-grid .thread-card:hover, .topic-card:hover, .writer-grid a:hover { border-color: var(--line); background: none; }
+.lib-name, .thread-grid .tc-title, .topic-title, .writer-grid .w-name { font: 600 1.12rem var(--serif); color: var(--accent); }
+.lib-card:hover .lib-name, .thread-grid .thread-card:hover .tc-title, .topic-card:hover .topic-title, .writer-grid a:hover .w-name { text-decoration: underline; text-underline-offset: 3px; color: var(--accent); }
+.lib-sub { font-family: var(--serif); font-style: italic; font-size: .9rem; }
+.lib-text { font-size: .9rem; }
+.thread-grid .tc-sum, .topic-sum { font-family: var(--serif); font-style: italic; font-size: .96rem; color: var(--ink-2); }
+.thread-grid .tc-path { font: 600 .72rem var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--gold); }
+.tc-meta, .topic-meta { font-size: .76rem; }
+/* "How it connects": three short notes under a gold rule */
+.lib-how > div { background: none; border-radius: 0; border-top: 2px solid var(--gold); padding: 10px 0 0; }
+.lib-how strong { font-family: var(--serif); font-size: 1.02rem; }
+/* writers: name, dates and region, then the count */
+.writer-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.writer-grid a { padding: 9px 0 10px; }
+.writer-grid .w-name { font-size: 1.04rem; }
+.writer-grid .w-bar { display: none; }
+.writer-grid .w-count { margin-top: 2px; }
+/* the boxes that held a passage of Scripture, a profile or today's chapter become text set off by a rule */
+.scripture-card, .writer-profile, .im-today, .era-card { background: none; border: 0; border-left: 3px solid var(--gold); border-radius: 0; box-shadow: none; padding: 4px 0 4px 18px; }
+.scripture-card { margin-bottom: 16px; }
+.scripture-card, .writer-profile p { font-family: var(--serif); }
+.era-card { grid-template-columns: 1fr; }
+.era-card .era-num { display: none; }
+/* the Summa's contents: a printed table of contents */
+.st-treatise { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 0; }
+.st-treatise summary { padding: 11px 0; font: 600 1.06rem var(--serif); }
+.st-treatise summary:hover { color: var(--accent); }
+/* on a computer, the ages of the Church run along a gold line */
+@media (min-width: 861px) {
+  .w-line { position: relative; padding-left: 34px; }
+  .w-line::before { content: ''; position: absolute; left: 10px; top: 12px; bottom: 0; width: 2px; background: linear-gradient(var(--gold), var(--line-2) 80%, transparent); }
+  .w-era { position: relative; }
+  .w-era > h2::before { content: ''; position: absolute; left: -31px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--gold); }
+}

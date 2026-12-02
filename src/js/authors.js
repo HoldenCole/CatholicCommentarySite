@@ -137,10 +137,11 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
       if (!groups.has(p)) groups.set(p, []);
       groups.get(p).push(a);
     }
-    return count + [...groups].map(([p, items]) => {
+    // the ages of the Church in order, along a line
+    return `${count}<div class="w-line">${[...groups].map(([p, items]) => {
       const def = PERIODS.find(([k]) => k === p);
-      return `<section class="book-section"><h2>${esc(def ? def[1] : 'Date uncertain')} ${def ? `<span class="muted small">· ${esc(def[2])}</span>` : ''} <span class="muted">(${items.length})</span></h2>${grid(items)}</section>`;
-    }).join('');
+      return `<section class="book-section w-era"><h2>${esc(def ? def[1] : 'Date uncertain')} ${def ? `<span class="muted small">· ${esc(def[2])}</span>` : ''} <span class="muted">(${items.length})</span></h2>${grid(items)}</section>`;
+    }).join('')}</div>`;
   }
 
   view.addEventListener('click', (e) => {
