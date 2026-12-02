@@ -9,6 +9,7 @@ export const PREFS = [
   ['form', 'Form of the Mass', 'choice', [['of', 'Current calendar'], ['ef', '1962 Missal']], 'of'],
   ['first', 'First button on Today', 'choice', [['read', 'Read the Gospel'], ['pray', 'Pray with it'], ['fathers', 'What the Fathers say'], ['prepare', 'Prepare the homily']], 'read'],
   ['today', 'Shown on Today', 'multi', [['ccc', 'Catechism on the readings'], ['trent', 'Catechism of Trent'], ['deeper', 'Go deeper (the Fathers…)'], ['story', 'Story of Salvation threads'], ['saints', 'Saint of the day'], ['gueranger', 'Guéranger (1962)'], ['goffine', 'Goffine (1962)'], ['matins', 'Homily at Matins (1962)']], ['ccc', 'trent', 'deeper', 'story', 'saints', 'gueranger', 'goffine', 'matins']],
+  ['comm', 'Commentary on a passage', 'choice', [['chosen', 'A few chosen voices first'], ['all', 'Everything, with filters']], 'chosen'],
   ['who', 'Commentary opens on', 'choice', [['all', 'Everyone'], ['fathers', 'The Fathers'], ['doctors', 'Doctors of the Church'], ['popes', 'The Popes'], ['mystics', 'The mystics'], ['saints', 'The saints']], 'all'],
   ['lead', 'Brought to the top of the commentary', 'choice', [['none', 'No one'], ['homily', 'Homilies'], ['mystics', 'The mystics'], ['fathers', 'The Fathers']], 'none'],
   ['sort', 'Commentary order', 'choice', [['date', 'Oldest first'], ['focus', 'Most focused first']], 'date'],
@@ -19,22 +20,22 @@ export const PREFS = [
   ['latin', 'Latin beside the Douay', 'choice', [['0', 'Off'], ['1', 'On']], '0'],
   ['numbers', 'Verse numbers', 'choice', [['1', 'Shown'], ['0', 'Hidden (plain reading)']], '1'],
   ['storybar', 'Place in the Story of Salvation', 'choice', [['1', 'Shown'], ['0', 'Hidden']], '1'],
-  ['tabs', 'Tabs', 'multi', [['today', 'Today'], ['daily', 'Daily'], ['bible', 'Bible'], ['workbench', 'Homily'], ['topics', 'Teachings'], ['authors', 'Writers'], ['study', 'My study'], ['library', 'Library']], ['today', 'daily', 'bible', 'topics', 'authors', 'library']],
+  ['tabs', 'Tabs', 'multi', [['today', 'Today'], ['daily', 'Daily'], ['bible', 'Bible'], ['workbench', 'Homily'], ['topics', 'Teachings'], ['authors', 'Writers'], ['study', 'My study'], ['library', 'Library']], ['today', 'daily', 'bible', 'study', 'library']],
 ];
 const DEFAULTS = Object.fromEntries(PREFS.map(([k, , , , d]) => [k, d]));
 
 export const MODES = [
-  { id: 'reader', name: 'Reader', sub: 'Everything, balanced', text: 'Today’s Mass with the Fathers, the Bible with its commentary, and the rest a tap away.', set: {} },
+  { id: 'reader', name: 'Reader', sub: 'Read, pray and learn', text: 'Today’s Mass and your daily reading, the Bible with a few chosen voices on every passage, and your own notes. Everything else is a tap away in the Library.', set: {} },
   { id: 'priest', name: 'Priest', sub: 'Preaching and the Mass', text: 'Sunday preparation and the homily workbench up front, homilies at the top of the commentary, the Catechism and the Catechism of Trent with the readings, Goffine and Guéranger for the 1962 Mass, “+ Homily” on every excerpt.',
     kinds: [['parish', 'Parish (current calendar)'], ['traditional', 'Traditional Latin Mass (1962)'], ['both', 'Both forms']],
     set: { first: 'prepare', lead: 'homily', tabs: ['today', 'workbench', 'bible', 'topics', 'authors', 'library'] },
     kind: { parish: { form: 'of' }, traditional: { form: 'ef', latin: '1', luminous: '0' }, both: { form: 'of' } } },
   { id: 'seminarian', name: 'Seminarian', sub: 'Study, sources and citations', text: 'The Bible as home, the Latin beside the Douay, commentary most focused first, “Cite” on every excerpt, the Summa and the Catechism close at hand.',
-    set: { home: 'bible', first: 'fathers', sort: 'focus', latin: '1', xrefs: 'open', tools: ['save', 'copy', 'cite'], tabs: ['today', 'bible', 'topics', 'authors', 'study', 'library'] } },
+    set: { home: 'bible', first: 'fathers', sort: 'focus', comm: 'all', latin: '1', xrefs: 'open', tools: ['save', 'copy', 'cite'], tabs: ['today', 'bible', 'topics', 'authors', 'study', 'library'] } },
   { id: 'contemplative', name: 'Contemplative', sub: 'Prayer and the spiritual life', text: 'My daily reading as home, “Pray with it” first, the mystics at the top of the commentary, the Imitation, plain reading without verse numbers, and the study tools put away.',
     set: { home: 'daily', first: 'pray', lead: 'mystics', today: ['deeper', 'story', 'saints', 'gueranger', 'matins'], numbers: '0', storybar: '0', tools: ['save'], tabs: ['today', 'daily', 'bible', 'study', 'library'] } },
   { id: 'study', name: 'Bible study', sub: 'Groups, catechists, the whole story', text: 'The Bible as home with each passage’s place in the Story of Salvation, related passages open, the teachings, highlights and tags.',
-    set: { home: 'bible', xrefs: 'open', tools: ['save', 'copy', 'cite'], tabs: ['today', 'bible', 'topics', 'authors', 'study', 'library'] } },
+    set: { home: 'bible', comm: 'all', xrefs: 'open', tools: ['save', 'copy', 'cite'], tabs: ['today', 'bible', 'topics', 'authors', 'study', 'library'] } },
 ];
 
 const read = (k, d) => { try { return JSON.parse(store(k) || 'null') ?? d; } catch { return d; } };

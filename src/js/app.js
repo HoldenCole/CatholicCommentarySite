@@ -31,6 +31,7 @@ import { maybeTour } from './tour.js';
 import { apply as applyPrefs, pref } from './prefs.js';
 import { renderModes } from './modes.js';
 import { renderRosary } from './rosary.js';
+import { renderDidache } from './didache.js';
 import { registerServiceWorker } from './offline.js';
 
 let view = document.getElementById('view');
@@ -42,7 +43,7 @@ async function renderView(parts, params) {
   view.replaceWith(fresh);
   view = fresh;
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', story: 'library', trent: 'library', rosary: 'library', words: 'library', word: 'library', study: 'study', workbench: 'workbench', mode: 'library', about: 'library' }[parts[0]] || parts[0];
+  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', didache: 'library', story: 'library', trent: 'library', rosary: 'library', words: 'library', word: 'library', study: 'study', workbench: 'workbench', mode: 'library', about: 'library' }[parts[0]] || parts[0];
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
   try {
     await wordsReady();
@@ -58,6 +59,7 @@ async function renderView(parts, params) {
       case 'sunday': await renderSunday(view, params); document.title = 'Sunday preparation · Glossa'; break;
       case 'summa': await renderSumma(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Summa Theologica'} · Glossa`; break;
       case 'gueranger': await renderGueranger(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'The Liturgical Year'} · Glossa`; break;
+      case 'didache': await renderDidache(view); document.title = 'The Didache · Glossa'; break;
       case 'imitation': await renderImitation(view, parts.slice(1)); document.title = `${document.querySelector('.page-title')?.textContent || 'The Imitation of Christ'} · Glossa`; break;
       case 'daily': await renderDaily(view, params); document.title = 'My daily reading · Glossa'; break;
       case 'story': await renderStory(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'The Story of Salvation'} · Glossa`; break;

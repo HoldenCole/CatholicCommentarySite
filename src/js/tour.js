@@ -6,9 +6,9 @@ import { MODES, setMode, pref } from './prefs.js';
 const STEPS = [
   { at: '', title: 'How will you use Glossa?', modes: true, text: 'Choose a mode and the site arranges itself for it. You can change it, or any of its settings, later under Library → How you use Glossa.' },
   { at: '.day-actions, .day-head', title: 'Today’s Mass', text: 'The day’s readings in the current calendar or the 1962 Missal. Read the Gospel, pray with it, or see what the Fathers say, from the buttons here.' },
-  { at: '.main-nav a[data-nav="bible"]', title: 'Tap any verse', text: 'In the Bible, or in a reading, tap a verse to see what the Fathers, Doctors, Popes and saints wrote on it. Highlight it, tag it, cite it, or add it to a homily from there.' },
+  { at: '.main-nav a[data-nav="bible"]', title: 'Tap any verse', text: 'In the Bible, or in a reading, tap a verse: a few voices from the Fathers, Doctors and saints are chosen for it, to help you ponder it. Everything else they wrote on it is one tap further, if you want it.' },
   { at: '.main-nav a[data-nav="daily"]', title: 'Your daily reading', text: 'Choose what you read each day: the Gospel, a Father, the Imitation of Christ, a psalm, the saint. Keep a journal, and pray with the Gospel in four steps.' },
-  { at: '.main-nav a[data-nav="library"]', title: 'The Library', text: 'Everything in one place: the Story of Salvation, the Summa, the Imitation, the Catechism of Trent, Guéranger, Goffine, the homily workbench and more.' },
+  { at: '.main-nav a[data-nav="library"]', title: 'The Library', text: 'Ways to pray and study: the Rosary, the Words of Scripture, the Story of Salvation, the Imitation. The books themselves (the Summa, the Didache, Guéranger…) are kept at the bottom, for when you want to read one through.' },
   { at: '#search-input', title: 'Search anything', text: 'A verse (“John 3:16”), a writer (“Augustine”), a teaching (“purgatory”) or a Catechism number (“CCC 1324”). Press / to jump here.' },
 ];
 

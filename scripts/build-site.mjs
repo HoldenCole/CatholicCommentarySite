@@ -30,6 +30,7 @@ fs.copyFileSync(path.join(DATA, 'catechism.json'), path.join(DIST, 'data', 'cate
 if (fs.existsSync(path.join(DATA, 'trent'))) fs.cpSync(path.join(DATA, 'trent'), path.join(DIST, 'data', 'trent'), { recursive: true });
 if (fs.existsSync(path.join(DATA, 'saints'))) fs.cpSync(path.join(DATA, 'saints'), path.join(DIST, 'data', 'saints'), { recursive: true });
 if (fs.existsSync(path.join(DATA, 'summa'))) fs.cpSync(path.join(DATA, 'summa'), path.join(DIST, 'data', 'summa'), { recursive: true, filter: (f) => !f.endsWith('citations.json') });
+if (fs.existsSync(path.join(DATA, 'didache'))) fs.cpSync(path.join(DATA, 'didache'), path.join(DIST, 'data', 'didache'), { recursive: true });
 if (fs.existsSync(path.join(DATA, 'breviary'))) fs.cpSync(path.join(DATA, 'breviary'), path.join(DIST, 'data', 'breviary'), { recursive: true });
 
 const range = {};

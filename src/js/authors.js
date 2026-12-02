@@ -205,7 +205,7 @@ export async function renderAuthor(view, id, params = new URLSearchParams()) {
         <p>${esc(saint.bio)}</p>
         <p class="muted small">${[saint.feast ? `Feast: ${feastLabel(saint.feast)}` : '', saint.region, saint.patron?.length ? `Patron of ${saint.patron.slice(0, 4).join(', ')}` : ''].filter(Boolean).map(esc).join(' · ')}</p>
       </div>` : ''}
-      <p class="small">${a.wiki ? `<a href="${esc(a.wiki)}" target="_blank" rel="noopener">About ${esc(a.folder || a.name)} ↗</a>` : ''}${a.id === 'thomas-aquinas' ? `${a.wiki ? ' · ' : ''}<a href="#/summa">Read the <em>Summa Theologica</em></a>` : ''}${a.order ? ` · <a href="#/authors?order=${encodeURIComponent(MAIN_ORDERS.includes(a.order) ? a.order : 'other')}">Other ${esc(MAIN_ORDERS.includes(a.order) ? a.order : 'religious-order')} writers</a>` : ''}</p>
+      <p class="small">${a.wiki ? `<a href="${esc(a.wiki)}" target="_blank" rel="noopener">About ${esc(a.folder || a.name)} ↗</a>` : ''}${a.id === 'thomas-aquinas' ? `${a.wiki ? ' · ' : ''}<a href="#/summa">Read the <em>Summa Theologica</em></a>` : ''}${a.id === 'didache' ? `${a.wiki ? ' · ' : ''}<a href="#/didache">Read the whole Didache</a>` : ''}${a.order ? ` · <a href="#/authors?order=${encodeURIComponent(MAIN_ORDERS.includes(a.order) ? a.order : 'other')}">Other ${esc(MAIN_ORDERS.includes(a.order) ? a.order : 'religious-order')} writers</a>` : ''}</p>
       ${a.note ? `<p class="note">${esc(a.note)}</p>` : ''}
       ${!DEFAULT_TRADITIONS.has(a.tradition) ? '<p class="note">This writer is outside the Catholic tradition and is shown for reference.</p>' : ''}
     </div>

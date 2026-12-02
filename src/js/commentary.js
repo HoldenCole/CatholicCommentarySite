@@ -134,6 +134,8 @@ export async function renderCommentary(el, ranges, opts = {}) {
     sort: store('cc.sort') === 'focus' ? 'focus' : 'date',
     others: store('cc.others') === '1',
     limit: 25,
+    // a few chosen voices first, unless the reader asked for everything or came for a particular writer or kind
+    view: opts.view || (opts.writer || opts.who || opts.kind ? 'all' : pref('comm')),
     filtOpen: design() === 'c' && matchMedia('(min-width: 900px)').matches,
   };
   const title = opts.title || fmtRanges(ranges);
@@ -147,11 +149,76 @@ export async function renderCommentary(el, ranges, opts = {}) {
   const leads = (e) => (lead === 'homily' ? e.k === 'homily' : lead === 'mystics' ? whoMatch.mystics(A[e.a]) : lead === 'fathers' ? whoMatch.fathers(A[e.a]) : false);
   let shownEntries = [];
 
+  // ---- a few chosen voices: on these verses, plainly about them, from different writers and ages ----
+  const tri = (t) => { const w = t.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((x) => x.length > 2); const g = []; for (let i = 0; i + 2 < w.length; i++) g.push(w.slice(i, i + 3).join(' ')); return g; };
+  const grams = new Set(verseTexts.flatMap(tri));
+  const OBJ = /^(\W*)(Obj(ection)?\.?\s*\d|Reply\s+Obj|On the contrary|I answer that)/i;
+  function chosen(n = 5) {
+    const scored = [];
+    for (const e of visible()) {
+      const a = A[e.a];
+      if (a.tradition === 'scripture' || broad(e)) continue;
+      const q = e.q.replace(/\s+/g, ' ');
+      if (q.length < 180 || OBJ.test(q.trimStart().replace(/^[…\s.]+/, '')) || /\((objection|On the contrary)/i.test(e.t || '')) continue;
+      const head = q.slice(0, 1500);
+      const hits = new Set((head.match(/[A-Za-z']{4,}/g) || []).filter((w) => match(w)).map((w) => w.toLowerCase())).size;
+      const quotes = tri(head).some((g) => grams.has(g));
+      if (!quotes && hits < 2) continue; // a word in passing is not enough
+      const score = (e.b ? 3 : 0) + (leads(e) ? 3 : 0) + (quotes ? 3 : 0) + Math.min(hits, 8) * 0.5
+        + (a.roles.includes('doctor') ? 1.5 : a.roles.includes('saint') || a.roles.includes('blessed') ? 1 : 0) + (whoMatch.fathers(a) ? 1 : 0)
+        + (width(e) <= selWidth + 3 ? 2 : 0) + (e.k === 'homily' ? 0.5 : 0) - (/catena/i.test(e.t || '') ? 1.5 : 0) - (e.k === 'summa' ? 1 : 0)
+        - Math.abs(q.length - 900) / 1500;
+      scored.push({ e, score });
+    }
+    scored.sort((x, y) => y.score - x.score);
+    const used = new Set(), out = [];
+    const ages = {};
+    const age = (a) => (a.year == null ? 'x' : a.year <= FATHERS_UNTIL ? 'f' : a.year <= 1600 ? 'm' : 'n');
+    for (const { e } of scored) {
+      if (out.length >= n) break;
+      const a = A[e.a];
+      const who = whoMatch.douay(a) ? 'douay' : e.a; // Haydock repeats Challoner: one of the two
+      if (used.has(who)) continue;
+      if ((ages[age(a)] || 0) >= 3) continue; // not all from one age
+      if (e.b && out.filter((x) => x.b).length >= 2) continue; // two Matins homilies at most
+      used.add(who); ages[age(a)] = (ages[age(a)] || 0) + 1; out.push(e);
+    }
+    return out.sort((x, y) => (x.b ? -1 : 0) - (y.b ? -1 : 0) || (A[x.a].year ?? 9999) - (A[y.a].year ?? 9999));
+  }
+
+  function drawChosen() {
+    const base = visible();
+    const picks = chosen(selWidth > 12 ? 6 : 5);
+    shownEntries = picks;
+    const nWriters = new Set(base.map((e) => e.a)).size;
+    el.innerHTML = `
+      <div class="comm-top">
+        <div>
+          <h2 class="comm-title">${esc(title)}</h2>
+          <div class="comm-sub">${esc(opts.subtitle || '')}${opts.subtitle ? ' · ' : ''}${picks.length ? `${plural(picks.length, 'voice')} chosen from ${plural(nWriters, 'writer')}` : ''}</div>
+        </div>
+        ${opts.onClose ? '<button class="btn icon ghost" data-close aria-label="Close commentary">✕</button>' : ''}
+      </div>
+      <div class="comm-head">
+        ${passageTools(refString(ranges))}
+        ${opts.showText && verseTexts.length ? `<div class="panel-text clamped" data-text>${esc(verseTexts.join(' '))}</div>` : ''}
+      </div>
+      <div class="comm-body chosen">
+        ${picks.length ? `<p class="chosen-note">A few voices on these verses, from different ages of the Church. Read slowly; stay with what speaks to you.</p>
+          ${picks.map((e, i) => `<section class="author">${authorHead(A[e.a])}${entryHtml(e, A[e.a], i, excerpt(e.q, { match, refs, long: isLong(e) }), { book: ranges[0].book })}</section>`).join('')}`
+          : `<p class="empty">${entries.length ? 'Nothing here speaks of these verses closely. See everything below.' : (navigator.onLine ? 'No commentary has been collected for this passage yet.' : 'You’re offline, and the commentary on this passage hasn’t been saved on this device yet.')}</p>`}
+        ${base.length > picks.length ? `<p class="see-all"><button class="btn" data-view="all">See everything: ${plural(base.length, 'excerpt')} from ${plural(nWriters, 'writer')}, with filters</button></p>` : ''}
+        ${xrefs.length ? `<details class="xrefs" ${state.xrefsOpen ? 'open' : ''}><summary>Related passages <span class="n">${xrefs.length}</span></summary>
+          <ul>${xrefs.map((x, i) => `<li><button class="xref" data-xref="${i}">${esc(fmtRange(x.range))}</button><div class="xref-text" hidden></div></li>`).join('')}</ul></details>` : ''}
+      </div>`;
+  }
+
   function visible() {
     return entries.filter((e) => A[e.a] && (state.others || DEFAULT_TRADITIONS.has(A[e.a].tradition)));
   }
 
   function draw() {
+    if (state.view === 'chosen') return drawChosen();
     const base = visible();
     const byWho = base.filter((e) => whoMatch[state.who](A[e.a]));
     const byKind = byWho.filter((e) => state.kind === 'all' || e.k === state.kind);
@@ -206,6 +273,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
         ${design() === 'a' ? '' : '</details>'}
       </div>
       <div class="comm-body">
+        ${pref('comm') === 'chosen' ? '<p class="lead-note"><button class="linklike" data-view="chosen">← Back to a few chosen voices</button></p>' : ''}
         ${nLead ? `<p class="lead-note">${esc(LEAD_NAME[lead])} first (${nLead}), then everyone in order. <a href="#/mode">Change</a></p>` : ''}
         ${blocks.length ? blocks.map((b, i) => `${i === firstWide ? '<h3 class="wider-head">On the wider passage <span class="muted small">These speak of a whole section or book, not of these verses especially.</span></h3>' : ''}<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs, long: isLong(e) }), { book: ranges[0].book })).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : (navigator.onLine ? 'No commentary has been collected for this passage yet.' : 'You’re offline, and the commentary on this passage hasn’t been saved on this device yet. It will be kept once you open it while online.')}</p>`}
         ${ordered.length > shownEntries.length ? `<p><button class="btn" data-more-entries>Show ${Math.min(50, ordered.length - shownEntries.length)} more (${ordered.length - shownEntries.length} remaining)</button></p>` : ''}
@@ -230,6 +298,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
       box.hidden = false;
       return;
     }
+    if (t.dataset.view) { state.view = t.dataset.view; state.limit = 25; draw(); el.scrollTop = 0; el.closest('#panel-inner')?.scrollTo?.(0, 0); return; }
     if (t.dataset.kind) { state.kind = t.dataset.kind; state.limit = 25; draw(); }
     else if (t.dataset.who) { state.who = t.dataset.who; state.limit = 25; draw(); }
     else if (t.hasAttribute('data-others')) { state.others = t.checked; store('cc.others', t.checked ? '1' : '0'); draw(); }
