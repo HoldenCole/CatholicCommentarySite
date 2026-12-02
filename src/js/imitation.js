@@ -23,6 +23,70 @@ export async function chapterForGospel(ranges) {
   return { book: b, chapter: c, title: ix.books[b - 1].chapters.find((x) => x[0] === c)?.[1] || '', echo: true };
 }
 
+// Chapters that suit each season, in the order they are offered through it
+const SEASON_CHAPTERS = {
+  // longing, watching, preparing a place for Him
+  advent: ['3-49', '4-12', '1-25', '3-3', '2-1', '4-14', '3-21', '1-11', '3-48', '4-17', '1-21', '3-33', '4-13', '4-16'],
+  // His love and lowliness, and the gifts of God
+  christmas: ['2-7', '3-5', '4-2', '2-8', '3-34', '2-2', '3-22', '3-13', '2-10', '3-21', '3-8', '3-4'],
+  // sorrow for sin, self-knowledge, temptation, amendment, the cross
+  lent: ['1-21', '1-22', '1-25', '1-13', '2-12', '3-56', '3-32', '3-12', '4-7', '1-23', '1-24', '3-20', '1-12', '2-11', '3-37', '3-27', '3-55', '3-54'],
+  // the Passion
+  passion: ['2-12', '2-11', '3-56', '4-8', '3-18', '3-19', '3-47', '4-9'],
+  // friendship with the risen Lord, love, joy, the life to come
+  easter: ['2-8', '3-5', '2-6', '4-2', '3-49', '2-7', '3-34', '4-11', '3-6', '3-59', '3-23', '3-48', '3-25', '3-21', '3-10'],
+  // Corpus Christi, Holy Thursday: the fourth book
+  eucharist: ['4-1', '4-2', '4-4', '4-11', '4-13', '4-14', '4-17', '4-3', '4-18'],
+};
+
+/**
+ * The season of a day, from what the calendars give: the current calendar's season, the 1962
+ * Missal's temporal id ("tempora:Quad2-3"), or the title.
+ */
+export function seasonOf({ ofSeason = '', efId = '', title = '' } = {}) {
+  if (/body and blood|corpus christi|lord'?s supper|holy thursday|feria v in cena|sacred heart/i.test(title)) return 'eucharist';
+  if (/holy week|palm sunday|good friday|passion|holy saturday/i.test(title) || /^tempora:Quad[56]/.test(efId) || ofSeason === 'EASTER_TRIDUUM') return 'passion';
+  const m = efId.match(/^tempora:([A-Za-z]+)/);
+  if (m) return { Adv: 'advent', Nat: 'christmas', Quadp: 'lent', Quad: 'lent', Pasc: 'easter' }[m[1]] || 'ordinary';
+  return { ADVENT: 'advent', CHRISTMAS: 'christmas', LENT: 'lent', EASTER: 'easter' }[ofSeason]
+    || (/advent/i.test(title) ? 'advent' : /lent|ash wednesday/i.test(title) ? 'lent' : /easter|pasch/i.test(title) ? 'easter' : /christmas|nativity of the lord|epiphany/i.test(title) ? 'christmas' : 'ordinary');
+}
+
+const doy = (iso) => { const d = new Date(`${iso}T12:00:00`); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); };
+
+/**
+ * The chapter for a day, chosen for it: one that echoes the Gospel (strongly weighted), that
+ * suits the season or the feast, and, among the closest, a different one from day to day.
+ * Falls back to the chapters in order. Returns { book, chapter, title, why: 'echo'|'season'|'order', season }.
+ */
+export async function chapterForReadings({ date, gospel = null, season = 'ordinary' }) {
+  const ix = await index();
+  const titleOf = (b, c) => ix.books[b - 1].chapters.find((x) => x[0] === c)?.[1] || '';
+  const score = new Map(), echo = new Map();
+  if (gospel) {
+    const G = await getJSON('imitation/gospels.json').catch(() => ({}));
+    for (const r of gospel) for (const [s, e, id, sc] of G[r.book] || []) {
+      const a = s[0] * 1000 + s[1], z = e[0] * 1000 + e[1], ra = r.start[0] * 1000 + r.start[1], rz = r.end[0] * 1000 + Math.min(r.end[1], 999);
+      if (z >= ra && a <= rz) echo.set(id, Math.max(echo.get(id) || 0, sc));
+    }
+    // a faint echo (a word or two in common) counts for little; a close one for a great deal
+    for (const [id, sc] of echo) score.set(id, Math.min((sc - 0.075) / 0.06, 2.5) * 2);
+  }
+  const fit = SEASON_CHAPTERS[season] || [];
+  fit.forEach((id) => score.set(id, (score.get(id) || 0) + 2));
+  if (!score.size) { const t = await chapterForDay(date); return { ...t, why: 'order', season }; }
+  const ranked = [...score].sort((x, y) => y[1] - x[1]);
+  // the strongest, and those nearly as strong, taken in turn from day to day
+  const top = ranked.filter(([, v]) => v >= ranked[0][1] - 0.6).slice(0, 14);
+  const [id] = top[doy(date) % top.length];
+  const [b, c] = id.split('-').map(Number);
+  const why = (echo.get(id) || 0) >= 0.09 ? 'echo' : fit.includes(id) ? 'season' : 'echo';
+  return { book: b, chapter: c, title: titleOf(b, c), why, season, echo: why === 'echo' };
+}
+
+/** "for Advent", "for Lent"… */
+export const seasonLabel = (s) => ({ advent: 'for Advent', christmas: 'for Christmastide', lent: 'for Lent', passion: 'for the Passion', easter: 'for Eastertide', eucharist: 'for the feast' }[s] || '');
+
 /** The chapter for a date: the 114 chapters read in order through the year */
 export async function chapterForDay(iso) {
   const ix = await index();

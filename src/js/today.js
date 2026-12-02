@@ -4,6 +4,7 @@ import { markWords } from './words.js';
 import { goffineSection } from './goffine.js';
 import { guerangerSection } from './gueranger.js';
 import { renderDeeper } from './deeper.js';
+import { seasonOf } from './imitation.js';
 import { liturgyMonth, liturgyRange, versesFor, getJSON, authors } from './data.js';
 import { paragraphs } from './util.js';
 import { openPanel, commentaryCount } from './commentary.js';
@@ -133,7 +134,7 @@ async function renderOF(el, date, d) {
   if (d.readings) {
     const rs = orderedKeys(d.readings).filter((k) => !/acclamation|palm/.test(k)).map((k) => ({ label: readingInfo(k)[0], ranges: d.readings[k].alternatives[0].ranges }));
     const g = rs.findIndex((r) => /Gospel/.test(r.label));
-    if (g >= 0) renderDeeper(el.querySelector('#deeper'), [...rs.filter((_, i) => i !== g), rs[g]], date).catch(() => {});
+    if (g >= 0) renderDeeper(el.querySelector('#deeper'), [...rs.filter((_, i) => i !== g), rs[g]], date, seasonOf({ ofSeason: main.season, title: main.name })).catch(() => {});
     el.querySelector('#story-day').innerHTML = storyForReadings(rs.filter((r) => !/Psalm/.test(r.label)));
   }
   {
@@ -248,7 +249,7 @@ async function renderEF(el, date, masses, sel = 0) {
     <section id="saints" class="saints" hidden></section>`;
   {
     const rs = (m.sections || []).filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation).map((x) => ({ label: x.label, ranges: x.citation.alternatives[0].ranges }));
-    if (rs.some((r) => /Gospel|Evangel/i.test(r.label))) renderDeeper(el.querySelector('#deeper'), rs, date).catch(() => {});
+    if (rs.some((r) => /Gospel|Evangel/i.test(r.label))) renderDeeper(el.querySelector('#deeper'), rs, date, seasonOf({ efId: m.id, title: m.title })).catch(() => {});
     el.querySelector('#story-day').innerHTML = storyForReadings(rs);
   }
   guerangerSection(date, m.title).then((html) => { const g = el.querySelector('#gueranger'); if (g) g.innerHTML = html; });

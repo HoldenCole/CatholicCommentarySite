@@ -22,7 +22,8 @@ export function nextSunday(from = isoDate(new Date())) {
 }
 
 /** Pick the best few excerpts for a reading: homilies and Doctors first, focused passages over long ones. */
-export async function best(ranges, n = 3) {
+/** prefer: writers to bring forward (the saint of the day, when they wrote on this passage) */
+export async function best(ranges, n = 3, { prefer = [] } = {}) {
   const [A, entries, verses] = await Promise.all([authors(), commentaryFor(ranges), Promise.all(ranges.map(passageVerses))]);
   const span = (e) => (e.e[0] - e.s[0]) * 200 + (e.e[1] - e.s[1]);
   const grams = passageGrams(verses.flat().map((v) => v.text));
@@ -30,6 +31,7 @@ export async function best(ranges, n = 3) {
     const a = A[e.a];
     let s = 0;
     if (e.b) s += 100; // read at Matins
+    if (prefer.includes(e.a) && e.q.length >= 300) s += 50; // the saint of the day on the day's Gospel
     if (e.k === 'homily') s += 4;
     if (e.k === 'papal') s += 2;
     if (a.roles.includes('doctor')) s += 3;

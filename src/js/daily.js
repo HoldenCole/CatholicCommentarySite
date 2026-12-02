@@ -7,7 +7,7 @@ import { verseHtml, orderedKeys, readingInfo } from './today.js';
 import { best } from './sunday.js';
 import { openPanel } from './commentary.js';
 import { excerpt, keywordMatcher } from './excerpt.js';
-import { chapterForDay, chapterForGospel } from './imitation.js';
+import { chapterForReadings, seasonOf, seasonLabel } from './imitation.js';
 import { cccSection } from './ccc-sunday.js';
 import { guerangerFor, preview as guPreview } from './gueranger.js';
 import { goffineFor, goffineHtml } from './goffine.js';
@@ -52,6 +52,7 @@ async function dayData(form, date) {
   if (form === 'of') {
     out.title = d.celebrations[0].name;
     out.celebrations = d.celebrations;
+    out.season = seasonOf({ ofSeason: d.celebrations[0].season, title: out.title });
     for (const k of orderedKeys(d.readings || {})) {
       if (/acclamation|palm/.test(k)) continue;
       const a = d.readings[k].alternatives[0];
@@ -63,6 +64,12 @@ async function dayData(form, date) {
   } else {
     const m = d[0];
     out.title = out.efTitle = m.title;
+    out.season = seasonOf({ efId: m.id, title: m.title });
+    // a saint's day in the 1962 calendar carries no season of its own: take it from the same date
+    if (out.season === 'ordinary' && !/^tempora:Pent/.test(m.id || '')) {
+      const of = (await liturgyMonth('of', date.slice(0, 7)).catch(() => null))?.days?.[date]?.celebrations?.[0];
+      if (of) out.season = seasonOf({ ofSeason: of.season, title: m.title });
+    }
     for (const s of m.sections.filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation)) {
       const a = s.citation.alternatives[0];
       out.readings.push({ label: s.label, cite: s.citation.text, ranges: a.ranges, gospel: s.id.startsWith('Evangelium') });
@@ -128,7 +135,9 @@ export async function renderDaily(view, params) {
 
   // --- the sections
   const A = await authors();
-  const fatherPicks = gospel ? await best(gospel.ranges, 6).catch(() => ({ picked: [] })) : { picked: [] };
+  // the saints of the day who wrote: if one wrote on this Gospel, they are read first, on their feast
+  const feastWriters = (await Promise.all(day.saintIds.map((id) => getJSON(saintFile(id)).catch(() => null)))).map((x) => x?.author).filter(Boolean);
+  const fatherPicks = gospel ? await best(gospel.ranges, 6, { prefer: feastWriters }).catch(() => ({ picked: [] })) : { picked: [] };
   const block = (id, title, inner, foot = '') => `<section class="d-sec" data-sec="${id}"><h2 class="d-title">${title}</h2>${inner}${foot ? `<div class="d-foot">${foot}</div>` : ''}</section>`;
   const textOf = async (r) => verseHtml((await versesFor(r.ranges)), r.ranges[0]?.book);
   const quote = (e, match) => {
@@ -146,7 +155,7 @@ export async function renderDaily(view, params) {
     },
     father: async () => {
       const e = fatherPicks.picked[0];
-      return e && block('father', `${esc(A[e.a]?.name || 'A Father')} on the Gospel`, quote(e, fatherPicks.match));
+      return e && block('father', `${esc(A[e.a]?.name || 'A Father')} on the Gospel${feastWriters.includes(e.a) ? ' <span class="muted small">on their feast day</span>' : ''}`, quote(e, fatherPicks.match));
     },
     more: async () => {
       const es = fatherPicks.picked.slice(1, 3);
@@ -158,13 +167,13 @@ export async function renderDaily(view, params) {
       return h && block('matins', `The homily at Matins <span class="muted small">${esc(h.preacherName || '')}</span>`, `<div class="d-text">${paragraphs(h.text)}</div>`, esc(h.work || ''));
     },
     imitation: async () => {
-      // the chapter that echoes today's Gospel, else the chapter for the day in order
+      // a chapter chosen for the day: echoing its Gospel, suiting the season or feast
       const g = day.readings.find((r) => r.gospel);
-      const echo = g ? await chapterForGospel(g.ranges).catch(() => null) : null;
-      const t = echo || await chapterForDay(date).catch(() => null);
+      const t = await chapterForReadings({ date, gospel: g?.ranges, season: day.season }).catch(() => null);
       if (!t) return '';
+      const echo = t.why === 'echo';
       const ch = await getJSON(`imitation/${t.book}-${t.chapter}.json`).catch(() => null);
-      return ch && block('imitation', `The Imitation of Christ <span class="muted small">Book ${t.book}, Chapter ${t.chapter}${echo ? ' · echoing today’s Gospel' : ''}</span>`, `<h3 class="d-sub">${esc(ch.title)}</h3><div class="d-text">${ch.paras.map((x) => `<p>${esc(x)}</p>`).join('')}</div>`,
+      return ch && block('imitation', `The Imitation of Christ <span class="muted small">Book ${t.book}, Chapter ${t.chapter}${echo ? ' · echoing today’s Gospel' : t.why === 'season' ? ` · ${seasonLabel(t.season)}` : ''}</span>`, `<h3 class="d-sub">${esc(ch.title)}</h3><div class="d-text">${ch.paras.map((x) => `<p>${esc(x)}</p>`).join('')}</div>`,
         `${ch.refs.length ? `Scripture in this chapter: ${ch.refs.map(([b, s, e]) => { const r = [{ book: b, start: s, end: e }]; return `<a href="#/passage/${encodeURIComponent(refString(r))}">${esc(fmtRanges(r))}</a>`; }).join(' · ')} · ` : ''}<a href="#/imitation/${t.book}/${t.chapter}">Open the chapter</a>`);
     },
     saint: async () => {

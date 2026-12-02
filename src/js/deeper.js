@@ -3,7 +3,7 @@
 import { authors, commentaryFor, versesFor } from './data.js';
 import { passageGrams, entryQuality, taste } from './quality.js';
 import { openPanel, whoMatch, DEFAULT_TRADITIONS } from './commentary.js';
-import { chapterForDay, chapterForGospel } from './imitation.js';
+import { chapterForReadings, seasonLabel } from './imitation.js';
 import { TOPICS } from '../lib/topics.js';
 import { parseReference, rangesOverlap } from '../lib/reference.js';
 import { fmtRanges } from './format.js';
@@ -23,7 +23,7 @@ const GROUPS = [
 /**
  * readings: [{ label, ranges }] (the Gospel last). Renders into el.
  */
-export async function renderDeeper(el, readings, date) {
+export async function renderDeeper(el, readings, date, season = 'ordinary') {
   if (!readings.length) return;
   const A = await authors();
   const gospel = readings[readings.length - 1];
@@ -53,7 +53,7 @@ export async function renderDeeper(el, readings, date) {
   }
   // the Imitation's chapter for the day, when it says nothing on this Gospel
   let today = null;
-  if (!all.some((e) => e.a === 'thomas-a-kempis')) today = (await chapterForGospel(gospel.ranges).catch(() => null)) || await chapterForDay(date).catch(() => null);
+  if (!all.some((e) => e.a === 'thomas-a-kempis')) today = await chapterForReadings({ date, gospel: gospel.ranges, season }).catch(() => null);
   const topics = TOPICS.filter((t) => t.scripture.some((ref) => parseReference(ref).some((r) => gospel.ranges.some((g) => rangesOverlap(r, g)))));
   const others = await Promise.all(readings.slice(0, -1).map(async (r) => [r, (await commentaryFor(r.ranges)).filter((e) => A[e.a] && DEFAULT_TRADITIONS.has(A[e.a].tradition)).length]));
 
@@ -62,7 +62,7 @@ export async function renderDeeper(el, readings, date) {
     <h2 class="subhead">Go deeper into today’s Gospel <span class="muted small">${esc(fmtRanges(gospel.ranges))}</span></h2>
     <p class="hint">What the Church’s writers say on it. Each opens the commentary on this Gospel, filtered.</p>
     <div class="dp-grid">${cards.join('')}
-      ${today ? `<a class="dp-card dp-link" href="#/imitation/${today.book}/${today.chapter}"><div class="dp-head"><span class="dp-title">The Imitation of Christ</span></div><div class="muted small">${today.echo ? 'Echoing today’s Gospel' : 'Today’s chapter'}</div><p class="dp-quote">Book ${today.book}, Chapter ${today.chapter}: ${esc(today.title)}</p><span class="btn">Read the chapter</span></a>` : ''}
+      ${today ? `<a class="dp-card dp-link" href="#/imitation/${today.book}/${today.chapter}"><div class="dp-head"><span class="dp-title">The Imitation of Christ</span></div><div class="muted small">${today.why === 'echo' ? 'Echoing today’s Gospel' : today.why === 'season' ? `Chosen ${seasonLabel(today.season)}` : 'Today’s chapter'}</div><p class="dp-quote">Book ${today.book}, Chapter ${today.chapter}: ${esc(today.title)}</p><span class="btn">Read the chapter</span></a>` : ''}
     </div>
     ${nCards > 1 ? `<button class="btn dp-unfold" data-unfold>More voices on this Gospel</button>` : ''}
     ${topics.length ? `<p class="dp-more"><span class="muted">Teachings in this Gospel:</span> ${topics.map((t) => `<a href="#/topic/${t.id}">${esc(t.title)}</a>`).join(' · ')}</p>` : ''}
