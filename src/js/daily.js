@@ -7,7 +7,7 @@ import { verseHtml, orderedKeys, readingInfo } from './today.js';
 import { best } from './sunday.js';
 import { openPanel } from './commentary.js';
 import { excerpt, keywordMatcher } from './excerpt.js';
-import { chapterForDay } from './imitation.js';
+import { chapterForDay, chapterForGospel } from './imitation.js';
 import { cccSection } from './ccc-sunday.js';
 import { guerangerFor, preview as guPreview } from './gueranger.js';
 import { goffineFor, goffineHtml } from './goffine.js';
@@ -155,10 +155,13 @@ export async function renderDaily(view, params) {
       return h && block('matins', `The homily at Matins <span class="muted small">${esc(h.preacherName || '')}</span>`, `<div class="d-text">${paragraphs(h.text)}</div>`, esc(h.work || ''));
     },
     imitation: async () => {
-      const t = await chapterForDay(date).catch(() => null);
+      // the chapter that echoes today's Gospel, else the chapter for the day in order
+      const g = day.readings.find((r) => r.gospel);
+      const echo = g ? await chapterForGospel(g.ranges).catch(() => null) : null;
+      const t = echo || await chapterForDay(date).catch(() => null);
       if (!t) return '';
       const ch = await getJSON(`imitation/${t.book}-${t.chapter}.json`).catch(() => null);
-      return ch && block('imitation', `The Imitation of Christ <span class="muted small">Book ${t.book}, Chapter ${t.chapter}</span>`, `<h3 class="d-sub">${esc(ch.title)}</h3><div class="d-text">${ch.paras.map((x) => `<p>${esc(x)}</p>`).join('')}</div>`,
+      return ch && block('imitation', `The Imitation of Christ <span class="muted small">Book ${t.book}, Chapter ${t.chapter}${echo ? ' · echoing today’s Gospel' : ''}</span>`, `<h3 class="d-sub">${esc(ch.title)}</h3><div class="d-text">${ch.paras.map((x) => `<p>${esc(x)}</p>`).join('')}</div>`,
         `${ch.refs.length ? `Scripture in this chapter: ${ch.refs.map(([b, s, e]) => { const r = [{ book: b, start: s, end: e }]; return `<a href="#/passage/${encodeURIComponent(refString(r))}">${esc(fmtRanges(r))}</a>`; }).join(' · ')} · ` : ''}<a href="#/imitation/${t.book}/${t.chapter}">Open the chapter</a>`);
     },
     saint: async () => {

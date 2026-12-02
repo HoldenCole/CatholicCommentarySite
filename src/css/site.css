@@ -1243,3 +1243,13 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
   .wb-print blockquote { margin: 6pt 0 6pt 0; padding-left: 10pt; border-left: 2pt solid #999; }
   .wb-print footer { font-size: 9.5pt; } .wb-print small { font-size: 8pt; color: #555; }
 }
+
+/* Imitation with the Gospel */
+.im-gospel { display: flex; flex-direction: column; gap: 2px; margin-bottom: 18px; }
+.im-g { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 7px 0; cursor: pointer; color: var(--accent); font: 600 1rem var(--serif); }
+.im-g:hover .im-g-ref { text-decoration: underline; text-underline-offset: 3px; }
+.im-med { border-left: 3px solid var(--gold); padding: 4px 0 8px 18px; margin: 0 0 24px; }
+.im-med-head { display: flex; justify-content: space-between; align-items: baseline; }
+.im-med-gospel { margin: 8px 0; font-family: var(--serif); font-size: 1.12rem; line-height: 1.65; }
+.im-med-gospel footer { font: .85rem var(--sans); color: var(--ink-3); }
+.im-med-steps { padding-left: 20px; color: var(--ink-2); font-size: .94rem; }

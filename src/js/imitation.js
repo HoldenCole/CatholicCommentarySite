@@ -7,6 +7,22 @@ import { esc } from './util.js';
 
 const index = () => getJSON('imitation/index.json');
 
+/** The chapter that echoes a Gospel passage best: { book, chapter, title } or null */
+export async function chapterForGospel(ranges) {
+  let G;
+  try { G = await getJSON('imitation/gospels.json'); } catch { return null; }
+  const score = new Map();
+  for (const r of ranges) for (const [s, e, id, sc] of G[r.book] || []) {
+    const a = s[0] * 1000 + s[1], z = e[0] * 1000 + e[1], ra = r.start[0] * 1000 + r.start[1], rz = r.end[0] * 1000 + Math.min(r.end[1], 999);
+    if (z >= ra && a <= rz) score.set(id, (score.get(id) || 0) + sc);
+  }
+  if (!score.size) return null;
+  const [id] = [...score].sort((x, y) => y[1] - x[1])[0];
+  const [b, c] = id.split('-').map(Number);
+  const ix = await index();
+  return { book: b, chapter: c, title: ix.books[b - 1].chapters.find((x) => x[0] === c)?.[1] || '', echo: true };
+}
+
 /** The chapter for a date: the 114 chapters read in order through the year */
 export async function chapterForDay(iso) {
   const ix = await index();
@@ -37,6 +53,9 @@ export async function renderImitation(view, args) {
         <div class="chapter-nav">${nav(all[i - 1], '‹ Previous chapter')}${nav(all[i + 1], 'Next chapter ›')}</div>
       </div>
       <aside class="im-side">
+        ${ch.gospel?.length ? `<h2 class="subhead">Meditate with the Gospel</h2>
+        <p class="muted small">The Gospel passages this chapter quotes, and those it echoes most closely in its words. Choose one to read the two side by side.</p>
+        <div class="im-gospel">${ch.gospel.map(([book, s, e, , how], k) => `<button class="im-g" data-gk="${k}"><span class="im-g-ref">${esc(fmtRanges([{ book, start: s, end: e }]))}</span><span class="muted small">${how === 'q' ? 'quoted' : 'echoed'}</span></button>`).join('')}</div>` : ''}
         <h2 class="subhead">Scripture in this chapter</h2>
         <div id="im-refs">${ch.refs.length ? '' : '<p class="muted small">No direct quotation found in this chapter. Its teaching echoes the Gospel throughout. Try searching for one of its words.</p>'}</div>
         ${ch.refs.length ? '<p class="muted small">Found by matching the Latin text with the Vulgate. Each verse opens with what the Fathers, Doctors and saints say on it.</p>' : ''}
@@ -44,6 +63,35 @@ export async function renderImitation(view, args) {
     </div>
     <p class="note">Translated by Aloysius Croft and Harold Bolton (Milwaukee: Bruce, 1940), public domain, from the Christian Classics Ethereal Library; Latin from The Latin Library.</p>
   </div>`;
+  // meditation: the Gospel beside the chapter, and three questions; the answers go into today's journal
+  view.querySelector('.im-gospel')?.addEventListener('click', async (ev) => {
+    const btn = ev.target.closest('[data-gk]');
+    if (!btn) return;
+    const [book, s, e] = ch.gospel[+btn.dataset.gk];
+    const ranges = [{ book, start: s, end: e }];
+    const text = (await passageVerses(ranges[0])).map((v) => v.text).join(' ');
+    const today = new Date().toISOString().slice(0, 10);
+    let box = view.querySelector('.im-med');
+    if (!box) { box = document.createElement('section'); box.className = 'im-med'; view.querySelector('.im-text').prepend(box); }
+    box.innerHTML = `<div class="im-med-head"><span class="bh-kicker">Meditate with the Gospel</span><button class="linklike small" data-close-med>Close</button></div>
+      <blockquote class="im-med-gospel"><p>${esc(text)}</p><footer><a href="#/passage/${encodeURIComponent(refString(ranges))}">${esc(fmtRanges(ranges))}</a> · <button class="linklike" data-med-comm>What the Fathers say</button></footer></blockquote>
+      <ol class="im-med-steps"><li>Read the Gospel slowly. Which word stays with you?</li><li>Read the chapter below. What does à Kempis draw from the Gospel for your life?</li><li>Speak to Christ about it, and take one thing with you today.</li></ol>
+      <textarea class="d-journal" data-med-note rows="3" placeholder="A word, a thought, a resolution…"></textarea>
+      <p class="muted small" data-med-saved>Your note is added to today’s journal on My daily reading.</p>`;
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    box.querySelector('[data-close-med]').onclick = () => box.remove();
+    box.querySelector('[data-med-comm]').onclick = () => openPanel(ranges, { title: fmtRanges(ranges), subtitle: `With the Imitation ${b}.${c}` });
+    const key = `cc.daily.note.${today}`;
+    const head = `Imitation ${b}.${c} with ${fmtRanges(ranges)}: `;
+    box.querySelector('[data-med-note]').addEventListener('change', (e2) => {
+      const v = e2.target.value.trim();
+      if (!v) return;
+      let note = '';
+      try { note = localStorage.getItem(key) || ''; } catch {}
+      try { localStorage.setItem(key, `${note}${note ? '\n\n' : ''}${head}${v}`); } catch {}
+      box.querySelector('[data-med-saved]').textContent = 'Added to today’s journal.';
+    });
+  });
   const box = view.querySelector('#im-refs');
   for (const [book, s, e, phrase] of ch.refs) {
     const ranges = [{ book, start: s, end: e }];

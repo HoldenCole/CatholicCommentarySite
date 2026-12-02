@@ -2,7 +2,7 @@
 // commentators say on today's readings, at a glance, each opening the commentary already filtered.
 import { authors, commentaryFor } from './data.js';
 import { openPanel, whoMatch, DEFAULT_TRADITIONS } from './commentary.js';
-import { chapterForDay } from './imitation.js';
+import { chapterForDay, chapterForGospel } from './imitation.js';
 import { TOPICS } from '../lib/topics.js';
 import { parseReference, rangesOverlap } from '../lib/reference.js';
 import { fmtRanges } from './format.js';
@@ -57,7 +57,7 @@ export async function renderDeeper(el, readings, date) {
   }
   // the Imitation's chapter for the day, when it says nothing on this Gospel
   let today = null;
-  if (!all.some((e) => e.a === 'thomas-a-kempis')) today = await chapterForDay(date).catch(() => null);
+  if (!all.some((e) => e.a === 'thomas-a-kempis')) today = (await chapterForGospel(gospel.ranges).catch(() => null)) || await chapterForDay(date).catch(() => null);
   const topics = TOPICS.filter((t) => t.scripture.some((ref) => parseReference(ref).some((r) => gospel.ranges.some((g) => rangesOverlap(r, g)))));
   const others = await Promise.all(readings.slice(0, -1).map(async (r) => [r, (await commentaryFor(r.ranges)).filter((e) => A[e.a] && DEFAULT_TRADITIONS.has(A[e.a].tradition)).length]));
 
@@ -65,7 +65,7 @@ export async function renderDeeper(el, readings, date) {
     <h2 class="subhead">Go deeper into today’s Gospel <span class="muted small">${esc(fmtRanges(gospel.ranges))}</span></h2>
     <p class="hint">What the Church’s writers say on it. Each opens the commentary on this Gospel, filtered.</p>
     <div class="dp-grid">${cards.join('')}
-      ${today ? `<a class="dp-card dp-link" href="#/imitation/${today.book}/${today.chapter}"><div class="dp-head"><span class="dp-title">The Imitation of Christ</span></div><div class="muted small">Today’s chapter</div><p class="dp-quote">Book ${today.book}, Chapter ${today.chapter}: ${esc(today.title)}</p><span class="btn">Read the chapter</span></a>` : ''}
+      ${today ? `<a class="dp-card dp-link" href="#/imitation/${today.book}/${today.chapter}"><div class="dp-head"><span class="dp-title">The Imitation of Christ</span></div><div class="muted small">${today.echo ? 'Echoing today’s Gospel' : 'Today’s chapter'}</div><p class="dp-quote">Book ${today.book}, Chapter ${today.chapter}: ${esc(today.title)}</p><span class="btn">Read the chapter</span></a>` : ''}
     </div>
     ${topics.length ? `<p class="dp-more"><span class="muted">Teachings in this Gospel:</span> ${topics.map((t) => `<a href="#/topic/${t.id}">${esc(t.title)}</a>`).join(' · ')}</p>` : ''}
     ${others.some(([, n]) => n) ? `<p class="dp-more"><span class="muted">On the other readings:</span> ${others.filter(([, n]) => n).map(([r, n], i) => `<button class="linklike" data-other="${i}">${esc(r.label)} (${n})</button>`).join(' · ')}</p>` : ''}

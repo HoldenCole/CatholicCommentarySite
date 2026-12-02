@@ -64,7 +64,11 @@ if (fs.existsSync(path.join(DATA, 'gueranger', 'chapters.json'))) {
 if (fs.existsSync(path.join(DATA, 'imitation', 'imitation.json'))) {
   const { source, books } = readJSON(path.join(DATA, 'imitation', 'imitation.json'));
   writeJSON(path.join(DIST, 'data', 'imitation', 'index.json'), { source, books: books.map((b) => ({ n: b.n, title: b.title, chapters: b.chapters.map((c) => [c.n, c.title, c.refs.length]) })) });
-  for (const b of books) for (const c of b.chapters) writeJSON(path.join(DIST, 'data', 'imitation', `${b.n}-${c.n}.json`), { book: b.n, bookTitle: b.title, ...c });
+  // the Gospel passages each chapter echoes (scripts/build-imitation-gospel.mjs), and the reverse
+  const gf = path.join(DATA, 'imitation', 'gospel.json');
+  const G = fs.existsSync(gf) ? readJSON(gf) : { chapters: {}, gospels: {} };
+  for (const b of books) for (const c of b.chapters) writeJSON(path.join(DIST, 'data', 'imitation', `${b.n}-${c.n}.json`), { book: b.n, bookTitle: b.title, ...c, gospel: G.chapters[`${b.n}-${c.n}`] || [] });
+  writeJSON(path.join(DIST, 'data', 'imitation', 'gospels.json'), G.gospels);
 }
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
