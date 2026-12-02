@@ -272,18 +272,6 @@
       "saint": "clement_i_pope"
     },
     {
-      "id": "book-of-biblical-antiquities",
-      "name": "Book of Biblical Antiquities",
-      "folder": "Book of Biblical Antiquities",
-      "year": 100,
-      "era": "Apocrypha, Pseudepigrapha & Early Documents",
-      "wiki": "https://en.wikipedia.org/wiki/Pseudo-Philo",
-      "tradition": "apocryphal",
-      "roles": [],
-      "kind": "document",
-      "count": 1
-    },
-    {
       "id": "didache",
       "name": "Didache",
       "folder": "Didache",
@@ -309,6 +297,18 @@
       "count": 13
     },
     {
+      "id": "pseudo-philo",
+      "name": "Pseudo-Philo",
+      "folder": "Pseudo-Philo",
+      "year": 100,
+      "era": "Pseudonymous Works",
+      "tradition": "apocryphal",
+      "roles": [],
+      "kind": "document",
+      "count": 1,
+      "note": "Writings once attributed to Book of Biblical Antiquities, now known to be by another author."
+    },
+    {
       "id": "ignatius-of-antioch",
       "name": "St. Ignatius of Antioch",
       "folder": "Ignatius of Antioch",
@@ -320,7 +320,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 248,
+      "count": 172,
       "region": "greek",
       "saint": "ignatius_of_antioch_bishop"
     },
@@ -732,7 +732,7 @@
       "caution": true,
       "kind": "person",
       "note": "Joined the Montanist sect late in life.",
-      "count": 3425,
+      "count": 3400,
       "region": "west"
     },
     {
@@ -808,7 +808,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 725,
+      "count": 695,
       "region": "west",
       "saint": "hippolytus_of_rome_priest"
     },
@@ -953,7 +953,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 892,
+      "count": 870,
       "region": "west",
       "saint": "cyprian_of_carthage_bishop"
     },
@@ -1078,7 +1078,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 3,
+      "count": 25,
       "region": "west"
     },
     {
@@ -1999,7 +1999,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 3,
+      "count": 79,
       "region": "greek"
     },
     {
@@ -3253,7 +3253,20 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 1828,
+      "count": 1430,
+      "region": "greek"
+    },
+    {
+      "id": "pseudo-oecumenius",
+      "name": "Pseudo-Oecumenius",
+      "folder": "Pseudo-Oecumenius",
+      "year": 550,
+      "era": "Pseudonymous Works",
+      "tradition": "catholic",
+      "roles": [],
+      "kind": "person",
+      "count": 398,
+      "note": "Writings once attributed to Oecumenius, now known to be by another author.",
       "region": "greek"
     },
     {
@@ -5534,7 +5547,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 1,
+      "count": 31,
       "region": "greek"
     },
     {
@@ -5588,7 +5601,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 3,
+      "count": 28,
       "region": "west"
     }
   ]

@@ -3,9 +3,9 @@
 import { esc, store } from './util.js';
 
 export const DESIGNS = [
-  ['a', 'A', 'Current'],
+  ['a', 'A', 'Original'],
   ['b', 'B', 'Daily habit'],
-  ['c', 'C', 'Study desk'],
+  ['c', 'C', 'Study desk (the site’s design)'],
   ['d', 'D', 'Calm reader'],
 ];
 

@@ -43,7 +43,7 @@ export function decorateDay(el, info) {
     }
   }
   if (ui === 'b') heroB(day, info);
-  if (ui === 'c') colsC(day);
+  if (ui === 'c') { actionsC(day, info); colsC(day); }
   if (ui === 'd') calmD(day, info);
 }
 
@@ -67,7 +67,7 @@ function heroB(day, info) {
       <p class="hero-text">${esc(first)}</p>
       <div class="hero-actions">
         <button class="btn primary" data-h="read">Read the Gospel</button>
-        <a class="btn" href="#/daily?form=${info.form}&date=${info.date}">Pray with it</a>
+        <a class="btn" href="#/daily?form=${info.form}&date=${info.date}&pray=1">Pray with it</a>
         <button class="btn" data-h="fathers">What the Fathers say</button>
       </div>` : ''}
     </div>`;
@@ -113,4 +113,26 @@ function calmD(day) {
   }
   g?.classList.add('unfolded');
   g?.querySelector('.fold-btn')?.remove();
+}
+
+/** C keeps B's best idea: one row of clear next steps under the day's heading */
+function actionsC(day, info) {
+  const head = day.querySelector('.day-head');
+  if (!head || head.querySelector('.day-actions') || !info.gospel) return;
+  const g = day.querySelector('.is-gospel');
+  const last = (store('cc.last') || '').split('/');
+  const lastBook = BOOK_BY_ID[last[0]];
+  const row = document.createElement('div');
+  row.className = 'day-actions';
+  row.innerHTML = `<button class="btn primary" data-h="read">Read the Gospel <span class="muted-inv">${esc(fmtRanges(info.gospel.ranges))}</span></button>
+    <a class="btn" href="#/daily?form=${info.form}&date=${info.date}&pray=1">✠ Pray with it</a>
+    <button class="btn" data-h="fathers">What the Fathers say</button>
+    ${lastBook ? `<a class="btn ghost" href="#/bible/${last[0]}/${last[1]}">Continue ${esc(lastBook.name)} ${esc(last[1])} →</a>` : ''}`;
+  row.onclick = (e) => {
+    const b = e.target.closest('[data-h]');
+    if (!b) return;
+    if (b.dataset.h === 'read') g?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (b.dataset.h === 'fathers') openPanel(info.gospel.ranges, { title: fmtRanges(info.gospel.ranges), subtitle: 'Today’s Gospel', who: 'fathers' });
+  };
+  head.querySelector('.day-links')?.before(row);
 }

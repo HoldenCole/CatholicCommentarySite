@@ -857,3 +857,19 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 [data-ui="d"] #day .day-meta .meta-pill { border: 0; background: none; padding: 0; font-size: .85rem; color: var(--ink-3); }
 [data-ui="d"] #day .day-links { font-size: .85rem; gap: 14px; }
 [data-ui="d"] #day > .note { display: none; }
+
+/* C: the day's next steps (from B) */
+.day-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.day-actions .muted-inv { opacity: .75; font-weight: 400; margin-left: 4px; }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--accent); }
+[data-ui="c"] #day .day-links { font-size: .88rem; }
+@media (max-width: 720px) { .day-actions .btn { flex: 1 1 auto; justify-content: center; } .day-actions .btn.ghost { flex-basis: 100%; } }
+@media (max-width: 720px) {
+  [data-ui="c"] #day .day-title { font-size: 1.7rem; margin: 2px 0 8px; }
+  [data-ui="c"] #day .day-meta { gap: 4px; }
+  [data-ui="c"] #day .day-meta .meta-pill { font-size: .75rem; padding: 2px 8px; }
+  [data-ui="c"] #day .day-head { padding-left: 12px; margin-bottom: 16px; }
+  [data-ui="c"] #day .day-links { font-size: .8rem; gap: 4px 14px; }
+  [data-ui="c"] .datestrip { margin-bottom: 12px; }
+  [data-ui="c"] .datestrip a { width: 42px; padding: 4px 0; }
+}

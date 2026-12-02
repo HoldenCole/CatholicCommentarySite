@@ -35,6 +35,13 @@ export function renderAbout(view) {
       <li>Every commentary view has its own link — copy the address to share it; Back closes it.</li>
       <li>Readings cover <span id="about-range">several years ahead</span>; new years are added automatically each month, so at least three years ahead are always available. Where no published reading list exists yet, the current-calendar readings are worked out from the Lectionary itself (checked against published years: about 97% identical, the rest being optional alternatives).</li>
     </ul>
+    <h2>Accuracy: the right verse, the right author</h2>
+    <ul>
+      <li><strong>Verse numbering.</strong> The Douay-Rheims follows the Vulgate, whose numbers differ from modern Bibles in the Psalms and several other books (Psalm 50:3 in the Douay is Psalm 51:1 today, because the Latin counts the title as verse 1). Every passage is stored once in modern numbering and converted verse by verse for display, using a full table of the differences, so a comment never slides onto the wrong verse when you switch.</li>
+      <li><strong>Checked, not assumed.</strong> Each build compares the words every single-verse passage quotes with the verse it is filed under (123,000 passages). Where the Douay and modern numbers differ, every writer’s quotations match our numbering. St. Thomas’s “Ps. 22” is filed as Psalm 23, as it should be. About 0.3% quote the next or previous verse, usually because a commentator runs on, and none follow the wrong numbering system. The check is <code>scripts/audit-alignment.mjs</code>.</li>
+      <li><strong>Authorship.</strong> Works long circulated under a Father’s name but written by someone else are kept under “Pseudo-” names and marked <em>Pseudonymous</em>: the spurious letters of Ignatius, Pseudo-Cyprian, Pseudo-Tertullian, the doubtful fragments of Hippolytus, the Pseudo-Oecumenian catena. Excerpts known only through another writer say so (“via the Catena Aurea”).</li>
+      <li><strong>Only what cites the verse.</strong> A passage citing only a whole chapter is not filed under its verses, and writing on a whole section is listed apart, under “On the wider passage”. The sentence that cites your verse is highlighted, so you can see why each passage is there.</li>
+    </ul>
     <h2>Sources</h2>
     <ul>
       <li>Douay-Rheims Bible (1899 American ed.) and Clementine Vulgate (1598): <a href="https://ebible.org/">ebible.org</a>, public domain</li>

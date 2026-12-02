@@ -268,4 +268,6 @@ export async function renderDaily(view, params) {
     pray.hidden = false;
     pray.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+  // "Pray with it" on Today opens straight into the prayer
+  if (params.get('pray') === '1') view.querySelector('[data-pray]').click();
 }

@@ -303,6 +303,38 @@ let summa = 0;
   }
 }
 
+// 3z. Writings the source itself marks as not the writer's own ("Epistle of Pseudo-Ignatius to the Tarsians",
+// "Pseudo-Cyprian On the Glory of Martyrdom", "Dubious Hippolytus Fragments", "The Pseudo-Oecumenian Catena")
+// go to the Pseudo- writer, so nothing spurious is shown under a saint's name.
+let reattributed = 0;
+{
+  const moved = new Set();
+  const touched = new Set();
+  for (const list of chapters.values()) {
+    for (const e of list) {
+      if (moved.has(e) || e.a.startsWith('pseudo-') || !e.t || e.k === 'summa') continue;
+      const base = authors[e.a];
+      if (!base) continue;
+      const m = e.t.match(/\bPseudo-([A-Z][a-z]+)/) || (/\b(Dubious|Spurious|Doubtful)\b/.test(e.t) ? [null, base.name.replace(/^(St\.|Pope|Bl\.)\s+/, '').split(/\s+/)[0]] : null);
+      if (!m) continue;
+      const who = m[1].replace(/^Oecumenian$/, 'Oecumenius');
+      const pid = `pseudo-${slug(who)}`;
+      if (!authors[pid]) {
+        const name = `Pseudo-${who}`;
+        authors[pid] = { ...base, id: pid, name, folder: name, roles: [], count: 0, year: base.year, era: 'Pseudonymous Works', note: `Writings once attributed to ${base.name}, now known to be by another author.` };
+        delete authors[pid].saint; delete authors[pid].wiki;
+      }
+      base.count--; authors[pid].count++;
+      touched.add(e.a);
+      e.a = pid;
+      moved.add(e);
+      reattributed++;
+    }
+  }
+  for (const id of touched) if (authors[id].count <= 0) delete authors[id];
+}
+console.log(`reattributed ${reattributed} passages the source marks as spurious or doubtful`);
+
 // 4. write output
 fs.rmSync(OUT, { recursive: true, force: true });
 let bytes = 0;
