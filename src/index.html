@@ -20,7 +20,7 @@
       if (u) { localStorage.setItem('cc.ui', u); localStorage.setItem('cc.uiPreview', '1'); }
       // C ("Study desk") is the site's design; A, B and D stay in the preview for comparison
       var ui = localStorage.getItem('cc.ui') || 'c'; if (ui !== 'a') document.documentElement.dataset.ui = ui;
-      var xb = localStorage.getItem('cc.x.bible'); if (xb) document.documentElement.dataset.bible = xb;
+      document.documentElement.dataset.bible = matchMedia('(max-width: 860px)').matches || /^#\/bible\/[0-9A-Z]{3}\/?(\?.*)?$/.test(location.hash) ? 'b' : 'c';
     } catch (e) {}
   </script>
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">

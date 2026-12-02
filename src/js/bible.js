@@ -159,7 +159,7 @@ async function renderChapters(view, book) {
     <div class="bk-cols">
       ${moments.length || steps.length ? `<section><h2 class="subhead">In this book</h2>
         ${moments.length ? `<ul class="bk-moments">${moments.map(([t, ref]) => `<li><a href="#/passage/${encodeURIComponent(ref)}?ps=modern">${esc(t)}</a> <span class="muted small">${esc(ref)}</span></li>`).join('')}</ul>` : ''}
-        ${steps.length ? `<h3 class="bk-h3">Threads of the story</h3><ul class="bk-threads">${[...new Set(steps.map((x) => x.t))].map((t) => `<li><a class="bk-thread" href="#/story/${t.id}">↝ ${esc(t.title)}</a>${steps.filter((x) => x.t === t).map((x) => `<a class="bk-step" href="#/story/${t.id}?step=${x.i}">${esc(x.title)} <span>${esc(fmtRanges([x.r]).replace(/^[^\d]+/, ''))}</span></a>`).join('')}</li>`).join('')}</ul>` : ''}
+        ${steps.length ? `<h3 class="bk-h3">Threads of the story</h3><p class="bk-th-note">Where ${esc(b.name)} takes up a thread that runs through the whole Bible.</p><dl class="bk-threads">${[...new Set(steps.map((x) => x.t))].map((t) => `<dt><a href="#/story/${t.id}">${esc(t.title)}</a></dt><dd>${steps.filter((x) => x.t === t).map((x) => `<a href="#/story/${t.id}?step=${x.i}">${esc(x.title)}</a> <span class="bk-ref">${esc(fmtRanges([x.r]).replace(/^[^\d]+/, ''))}</span>`).join('<span class="bk-sep"> · </span>')}</dd>`).join('')}</dl>` : ''}
       </section>` : ''}
       ${st.top.length ? `<section><h2 class="subhead">Who wrote most on ${esc(b.name)}</h2>
         <ul class="bk-writers">${st.top.filter(([a]) => A[a]).map(([a, n]) => `<li><a href="#/author/${a}?book=${book}">${esc(A[a].name)}</a><span class="muted small">${n.toLocaleString()}</span></li>`).join('')}</ul></section>` : ''}
