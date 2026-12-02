@@ -17,6 +17,7 @@ const SECTIONS = [
       { href: '#/summa', name: 'Summa Theologica', sub: 'St. Thomas Aquinas', text: 'All 512 questions, every verse it cites linked, and its articles shown beside the verses they quote.' },
       { href: '#/imitation', name: 'The Imitation of Christ', sub: 'Thomas à Kempis', text: 'Latin and English, a chapter for each day, and the Scripture behind each chapter.' },
       { href: '#/gueranger', name: 'The Liturgical Year', sub: 'Dom Prosper Guéranger', text: 'The traditional year explained day by day, in fifteen volumes.' },
+      { href: '#/trent', name: 'The Catechism of Trent', sub: 'The Roman Catechism, by Sunday', text: 'The Catechism for parish priests (1566), arranged for every Sunday and holyday with a text and an outline for the instruction.' },
       { href: '#/goffine', name: 'Devout Instructions', sub: 'Fr. Leonard Goffine', text: 'Instructions on the Epistle and Gospel of every Sunday and feast of the 1962 Missal.' },
       { href: '#/authors?who=mystics', name: 'The mystics', sub: 'St. John of the Cross, St. Teresa, St. Francis de Sales…', text: 'Their own words wherever they quote Scripture, including the Introduction to the Devout Life.' },
     ],
@@ -62,5 +63,6 @@ export const PLACES = SECTIONS.flatMap((s) => s.items).map((i) => ({ href: i.hre
     { href: '#/imitation', name: 'Thomas à Kempis', sub: 'The Imitation of Christ' },
     { href: '#/gueranger', name: 'Guéranger', sub: 'The Liturgical Year' },
     { href: '#/library', name: 'Library', sub: 'Everything on the site' },
+    { href: '#/trent', name: 'Roman Catechism', sub: 'The Catechism of the Council of Trent' },
     { href: '#/story', name: 'Typology and salvation history', sub: 'The Story of Salvation' },
   ]);

@@ -10,6 +10,7 @@ import { fmtRanges } from './format.js';
 import { TOPICS } from '../lib/topics.js';
 import { parseReference, rangesOverlap } from '../lib/reference.js';
 import { esc, store, isoDate, addDays, longDate, paragraphs } from './util.js';
+import { trentSection } from './trent.js';
 
 const OF_KEYS = [['first_reading', 'First Reading'], ['responsorial_psalm', 'Responsorial Psalm'], ['second_reading', 'Second Reading'], ['gospel', 'Gospel']];
 
@@ -129,6 +130,7 @@ export async function renderSunday(view, params) {
     <div id="prep-matins"></div>
     <div id="prep-readings"></div>
     <div id="prep-ccc"></div>
+    <div id="prep-trent"></div>
     <div id="prep-gueranger"></div>
     ${topics.length ? `<h2 class="subhead">Teachings in this Gospel</h2><div class="topic-grid">${topics.map((t) => `<a class="topic-card" href="#/topic/${t.id}"><span class="topic-title">${esc(t.title)}</span><span class="topic-sum">${esc(t.summary)}</span></a>`).join('')}</div>` : ''}`;
   if (form === 'ef' && d[0].homily) {
@@ -139,6 +141,10 @@ export async function renderSunday(view, params) {
   if (form === 'of') cccSection(d.celebrations).then((html) => { const el = view.querySelector('#prep-ccc'); if (el) el.innerHTML = html; });
   if (form === 'ef') guerangerSection(date, d[0].title).then((html) => { const el = view.querySelector('#prep-gueranger'); if (el) el.innerHTML = html; });
   if (form === 'ef') { const m = d[0]; goffineSection((m.sections || []).filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation).map((x) => ({ kind: x.id.startsWith('Evangelium') ? 'Gospel' : 'Epistle', ranges: x.citation.alternatives[0].ranges }))).then((html) => { const el = view.querySelector('#prep-ccc'); if (el) el.innerHTML = html; }); }
+  {
+    const readings = form === 'of' ? OF_KEYS.filter(([k]) => d.readings?.[k]).map(([k]) => ({ ranges: d.readings[k].alternatives[0].ranges })) : [];
+    trentSection({ form, date, title, readings, open: true }).then((html) => { const el = view.querySelector('#prep-trent'); if (el) el.innerHTML = html; });
+  }
   const list = view.querySelector('#prep-readings');
   for (const s of await Promise.all(sections)) list.append(s);
 }

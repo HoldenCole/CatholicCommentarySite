@@ -6,6 +6,7 @@ import { verseHtml, orderedKeys, readingInfo } from './today.js';
 import { best } from './sunday.js';
 import { cccForDay } from './ccc-sunday.js';
 import { goffineFor, goffineHtml } from './goffine.js';
+import { trentFor } from './trent.js';
 import { guerangerFor, preview as guPreview } from './gueranger.js';
 import { excerpt } from './excerpt.js';
 import { load as loadStudy } from './study.js';
@@ -45,6 +46,7 @@ async function dayData(form, date) {
     out.gueranger = await Promise.all((await guerangerFor(date, m.title).catch(() => [])).map(async (c) => ({ ...c, text: guPreview((await getJSON(`gueranger/${c.id}.json`)).paras) })));
     out.goffine = await goffineFor(out.readings.map((r) => ({ kind: r.id.startsWith('Evangelium') ? 'Gospel' : 'Epistle', ranges: r.ranges }))).catch(() => []);
   }
+  out.trent = await Promise.all((await trentFor({ form, date, title: out.title, readings: out.readings }).catch(() => [])).map((r) => getJSON(`trent/${r[0]}.json`).catch(() => null))).then((l) => l.filter(Boolean));
   out.saints = (await Promise.all(out.saintIds.map((id) => getJSON(saintFile(id)).catch(() => null)))).filter(Boolean);
   return out;
 }
@@ -129,6 +131,7 @@ export async function renderBrief(view, params) {
       <div class="b-seg" role="group" aria-label="Excerpt length"><button data-length="short" aria-pressed="${state.length === 'short'}">Key passage</button><button data-length="full" aria-pressed="${state.length === 'full'}">Whole excerpt</button></div></div>
     ${day.gueranger?.length ? `<div class="b-group"><h3>Guéranger, The Liturgical Year</h3>${day.gueranger.map((c) => box(`gu:${c.id}`, esc(c.title), 'opening paragraph')).join('')}</div>` : ''}
     ${day.goffine?.length ? `<div class="b-group"><h3>Goffine’s Devout Instructions</h3>${day.goffine.map((x) => box(`g:${x.id}`, `On the ${esc(x.kind.toLowerCase())}`, esc(x.ref))).join('')}</div>` : ''}
+    ${day.trent?.length ? `<div class="b-group"><h3>The Catechism of Trent</h3>${day.trent.map((x) => box(`t:${x.id}`, esc(x.subject), 'the text and the outline')).join('')}</div>` : ''}
     ${day.matins ? `<div class="b-group"><h3>Homily at Matins</h3>${box('matins', esc(day.matins.preacherName || 'Homily'), esc(day.matins.work || ''))}</div>` : ''}
     ${day.saints.length ? `<div class="b-group"><h3>Saints of the day</h3>${day.saints.map((s) => box(`s:${s.id}`, esc(s.name), s.quotes.length ? 'life and their own words' : 'life')).join('')}</div>` : ''}
     ${saved.length ? `<div class="b-group"><h3>My saved excerpts</h3>${saved.map((x) => box(`x:${x.key}`, esc(x.author), firstWords(x.text, 7))).join('')}</div>` : ''}`;
@@ -170,6 +173,9 @@ export async function renderBrief(view, params) {
     }
     for (const c of (day.gueranger || []).filter((g) => state.on.has(`gu:${g.id}`))) {
       parts.push(`<section class="bs-sec"><h2>Guéranger <span>${esc(c.title)}</span></h2><p>${esc(c.text)}</p></section>`);
+    }
+    for (const x of (day.trent || []).filter((t) => state.on.has(`t:${t.id}`))) {
+      parts.push(`<section class="bs-sec bs-trent"><h2>The Catechism of Trent: ${esc(x.subject)} <span>${esc(x.part || '')}</span></h2>${x.text ? `<p><em>${esc(x.text)}</em></p>` : ''}${x.analysis.filter((p) => !p.startsWith('## ')).map((p) => `<p>${esc(p)}</p>`).join('')}</section>`);
     }
     for (const x of (day.goffine || []).filter((g) => state.on.has(`g:${g.id}`))) {
       parts.push(`<section class="bs-sec bs-goffine"><h2>Goffine on the ${esc(x.kind.toLowerCase())} <span>${esc(x.ref)}</span></h2>${goffineHtml(x.instruction)}</section>`);

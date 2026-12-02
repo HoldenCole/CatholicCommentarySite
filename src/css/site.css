@@ -1191,3 +1191,13 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
   .w-era { position: relative; }
   .w-era > h2::before { content: ''; position: absolute; left: -31px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--gold); }
 }
+
+/* The Catechism of Trent */
+.trent { margin: 22px 0; }
+.trent-part > summary { font-family: var(--serif); font-size: 1.05rem; }
+.trent-textline { font-family: var(--serif); font-style: italic; color: var(--ink-2); border-left: 3px solid var(--gold); padding: 2px 0 2px 14px; margin: 10px 0; }
+.trent-outline { margin: 8px 0 12px; } .trent-outline > summary { cursor: pointer; font-weight: 600; font-size: .9rem; color: var(--accent); }
+.trent-outline p { font-size: .93rem; }
+.trent-cat p { font-family: var(--serif); font-size: 1.04rem; line-height: 1.7; }
+.trent-cat h4 { font: 600 .78rem var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); margin: 18px 0 4px; }
+.trent-toc li { padding: 3px 0; } .trent-toc a { font-family: var(--serif); font-size: 1.02rem; }
