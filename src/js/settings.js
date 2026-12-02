@@ -1,5 +1,6 @@
 // Reader settings: theme, text size, commentary markers. Stored per browser.
 import { store, esc } from './util.js';
+import { MODES, mode, isCustom } from './prefs.js';
 import { isInstalled, canPrompt, isIOS, promptInstall, saveForOffline, savedOn, storedMB, onAppStateChange } from './offline.js';
 
 const THEMES = [['auto', 'Auto'], ['light', 'Light'], ['sepia', 'Sepia'], ['dominican', 'Dominican'], ['dark', 'Dark']];
@@ -22,7 +23,9 @@ function draw() {
   const scale = store('cc.scale') || '1';
   const counts = store('cc.counts') !== '0';
   const psalms = store('cc.psalms') === 'douay' ? 'douay' : 'modern';
+  const m = MODES.find((x) => x.id === mode()) || MODES[0];
   pop.innerHTML = `
+    <div class="row"><h3>Mode</h3><p class="settings-hint" style="margin:0"><strong>${esc(m.name)}</strong>${isCustom() ? ', with your changes' : ''} · <a href="#/mode">Change the mode or its settings</a></p></div>
     <div class="row"><h3>Theme</h3><div class="opt-group themes">${THEMES.map(([k, l]) => `<button data-theme="${k}" aria-pressed="${theme === k}"><span class="theme-swatch" style="background:${SWATCH[k]}"></span>${l}</button>`).join('')}</div></div>
     <div class="row"><h3>Text size</h3><div class="opt-group">${SIZES.map(([k, l, fs]) => `<button data-scale="${k}" aria-pressed="${scale === k}" style="font-size:${fs}" aria-label="Text size ${k}">${l}</button>`).join('')}</div></div>
     <div class="row"><h3>Psalm numbers</h3><div class="opt-group">${[['modern', 'Modern (Ps 23)'], ['douay', 'Douay (Ps 22)']].map(([k, l]) => `<button data-psalms="${k}" aria-pressed="${psalms === k}">${l}</button>`).join('')}</div>

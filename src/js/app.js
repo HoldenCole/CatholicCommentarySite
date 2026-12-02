@@ -27,6 +27,8 @@ import { renderTrent } from './trent.js';
 import { renderWorkbench } from './workbench.js';
 import { initDesigns, onDesign } from './designs.js';
 import { maybeTour } from './tour.js';
+import { apply as applyPrefs, pref } from './prefs.js';
+import { renderModes } from './modes.js';
 import { registerServiceWorker } from './offline.js';
 
 const view = document.getElementById('view');
@@ -34,7 +36,7 @@ let lastViewKey = null;
 
 async function renderView(parts, params) {
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', story: 'library', trent: 'library', workbench: 'library', study: document.documentElement.dataset.ui === 'b' ? 'study' : 'library', about: 'library' }[parts[0]] || parts[0];
+  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', story: 'library', trent: 'library', study: 'study', workbench: 'workbench', mode: 'library', about: 'library' }[parts[0]] || parts[0];
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
   try {
     switch (parts[0]) {
@@ -54,6 +56,7 @@ async function renderView(parts, params) {
       case 'story': await renderStory(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'The Story of Salvation'} · Glossa`; break;
       case 'trent': await renderTrent(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'The Catechism of the Council of Trent'} · Glossa`; break;
       case 'workbench': await renderWorkbench(view, params); document.title = 'Homily workbench · Glossa'; break;
+      case 'mode': renderModes(view); document.title = 'How you use Glossa · Glossa'; break;
       case 'library': renderLibrary(view); document.title = 'Library · Glossa'; break;
       case 'goffine': await renderGoffine(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Devout Instructions'} · Glossa`; break;
       case 'brief': await renderBrief(view, params); document.title = 'Print a brief · Glossa'; break;
@@ -68,7 +71,7 @@ async function renderView(parts, params) {
 }
 
 async function route() {
-  const hash = location.hash.replace(/^#\/?/, '') || 'today';
+  const hash = location.hash.replace(/^#\/?/, '') || pref('home');
   const [path, query = ''] = hash.split('?');
   const params = new URLSearchParams(query);
   const panelRef = params.get('c');
@@ -107,6 +110,7 @@ narrow.addEventListener('change', setPlaceholder);
 setPlaceholder();
 
 initSuggest(searchInput, document.getElementById('search-form'));
+applyPrefs();
 initDesigns();
 maybeTour();
 // a new design lays the page out afresh

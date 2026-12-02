@@ -9,6 +9,7 @@ import { BOOK_BY_ID } from '../lib/books.js';
 import { parseReference } from '../lib/reference.js';
 import { fromCanonical } from '../lib/versification.js';
 import { design } from './designs.js';
+import { pref } from './prefs.js';
 
 export const KINDS = [
   ['all', 'All'],
@@ -127,7 +128,8 @@ export async function renderCommentary(el, ranges, opts = {}) {
     .flatMap(([c, v]) => [`${c}:${v}`, fromCanonical('vulgate', r.book, c, v).join(':')])))];
   const state = {
     kind: opts.kind || 'all',
-    who: opts.who || 'all',
+    who: opts.who || pref('who'),
+    xrefsOpen: pref('xrefs') === 'open',
     writer: opts.writer || 'all',
     sort: store('cc.sort') === 'focus' ? 'focus' : 'date',
     others: store('cc.others') === '1',

@@ -5,6 +5,7 @@
 //                     columns (after Universalis, Catena and Olive Tree)
 //  D "Calm reader"  – the Gospel first in large type, the other readings folded away (after Dwell and the ESV app)
 import { design } from './designs.js';
+import { pref } from './prefs.js';
 import { openPanel } from './commentary.js';
 import { BOOK_BY_ID } from '../lib/books.js';
 import { fmtRanges } from './format.js';
@@ -124,9 +125,17 @@ function actionsC(day, info) {
   const lastBook = BOOK_BY_ID[last[0]];
   const row = document.createElement('div');
   row.className = 'day-actions';
-  row.innerHTML = `<button class="btn primary" data-h="read">Read the Gospel <span class="muted-inv">${esc(fmtRanges(info.gospel.ranges))}</span></button>
-    <a class="btn" href="#/daily?form=${info.form}&date=${info.date}&pray=1">✠ Pray with it</a>
-    <button class="btn" data-h="fathers">What the Fathers say</button>
+  // the buttons, the mode's first choice first and filled (prefs: "First button on Today")
+  const nextSun = (() => { const d = new Date(`${info.date}T12:00:00`); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return d.toISOString().slice(0, 10); })();
+  const btns = {
+    read: (p) => `<button class="btn${p}" data-h="read">Read the Gospel <span class="muted-inv">${esc(fmtRanges(info.gospel.ranges))}</span></button>`,
+    pray: (p) => `<a class="btn${p}" href="#/daily?form=${info.form}&date=${info.date}&pray=1">✠ Pray with it</a>`,
+    fathers: (p) => `<button class="btn${p}" data-h="fathers">What the Fathers say</button>`,
+    prepare: (p) => `<a class="btn${p}" href="#/workbench?form=${info.form}&date=${nextSun}">✎ Prepare the homily</a>`,
+  };
+  const first = pref('first');
+  const order = [first, ...['read', 'pray', 'fathers'].filter((k) => k !== first)];
+  row.innerHTML = `${order.map((k, i) => btns[k](i === 0 ? ' primary' : '')).join('')}
     ${lastBook ? `<a class="btn ghost" href="#/bible/${last[0]}/${last[1]}">Continue ${esc(lastBook.name)} ${esc(last[1])} →</a>` : ''}`;
   row.onclick = (e) => {
     const b = e.target.closest('[data-h]');

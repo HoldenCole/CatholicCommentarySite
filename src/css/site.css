@@ -745,7 +745,7 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 @media (max-width: 720px) { .ds-switch { bottom: calc(72px + env(safe-area-inset-bottom)); } }
 
 /* ============ Preview designs (html[data-ui]) – A is the plain stylesheet above ============ */
-.main-nav a.nav-me, .fold-btn, .datestrip, .lbl-short { display: none; }
+.fold-btn, .datestrip, .lbl-short { display: none; }
 .filt-wrap > summary { cursor: pointer; font-weight: 600; font-size: .92rem; padding: 8px 0; list-style: none; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .filt-wrap > summary::before { content: '⚙'; color: var(--ink-3); }
 .filt-wrap[open] > summary { margin-bottom: 4px; }
@@ -1283,3 +1283,38 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 .tour-btns { display: flex; justify-content: space-between; align-items: center; }
 .tour-ring { position: fixed; z-index: 94; border: 2px solid var(--gold); border-radius: 12px; pointer-events: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 25%, transparent); transition: all .25s ease; }
 @media (max-width: 720px) { .tour { left: 16px; right: 16px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); } }
+
+/* Modes: what each mode puts away (html[data-hide]) */
+.main-nav a.nav-me { display: revert; }
+.main-nav a[hidden] { display: none !important; }
+@media (max-width: 720px) { .main-nav { grid-template-columns: repeat(var(--tabs, 6), 1fr); } .main-nav a.nav-me:not([hidden]) { display: flex; } }
+[data-hide~="ccc"] #day #ccc-day, [data-hide~="trent"] #day #trent-day, [data-hide~="deeper"] #day #deeper, [data-hide~="story"] #day #story-day,
+[data-hide~="saints"] #day #saints, [data-hide~="gueranger"] #day #gueranger, [data-hide~="goffine"] #day #goffine, [data-hide~="matins"] #day .matins { display: none !important; }
+[data-hide~="t-save"] .entry-actions [data-star], [data-hide~="t-copy"] .entry-actions [data-copy], [data-hide~="t-cite"] .entry-actions [data-cite], [data-hide~="t-homily"] .entry-actions [data-homily] { display: none; }
+[data-hide~="storybar"] .story-bar { display: none; }
+[data-hide~="vn"] .verse .vn { font-size: 0; margin: 0; }
+[data-hide~="vn"] .verse .vn::after { content: ' '; font-size: 1rem; }
+/* the mode page */
+.mode-list { list-style: none; padding: 0; margin: 14px 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 36px; }
+.mode-list li { border-top: 1px solid var(--line); padding: 12px 0 14px; }
+.mode-list li.on { border-top: 3px solid var(--gold); }
+.mode-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.mode-name { font: 600 1.25rem var(--serif); color: var(--accent); }
+.mode-list li.on .mode-name::after { content: ' ✓'; color: var(--gold); }
+.mode-sub { font-family: var(--serif); font-style: italic; color: var(--ink-3); }
+.mode-text { margin: 6px 0 8px; font-size: .92rem; color: var(--ink-2); }
+.mode-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.mode-kinds button { border: 1px solid var(--line-2); background: var(--surface); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: .85rem; cursor: pointer; color: var(--ink-2); }
+.mode-kinds button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.pref-list { display: grid; grid-template-columns: minmax(160px, 240px) minmax(0, 1fr); gap: 10px 24px; align-items: start; margin: 10px 0 16px; }
+.pref-list dt { font-weight: 600; padding-top: 6px; }
+.pref-list dd { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.pref-seg { flex-wrap: wrap; }
+.pref-multi { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-top: 6px; }
+.pref-multi label { display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; }
+@media (max-width: 720px) { .pref-list { grid-template-columns: minmax(0, 1fr); gap: 4px; } .pref-list dt { padding-top: 10px; } }
+.tour-modes { display: flex; flex-direction: column; gap: 4px; margin: 0 0 10px; }
+.tour-modes button { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 7px 2px; cursor: pointer; font: inherit; color: var(--ink); }
+.tour-modes button b { font: 600 1rem var(--serif); color: var(--accent); }
+.tour-modes button span { font-size: .8rem; color: var(--ink-3); }
+.tour-modes button:hover b { text-decoration: underline; }

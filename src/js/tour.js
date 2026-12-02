@@ -1,8 +1,10 @@
 // A short first-visit tour: five steps, each pointing at the part of the screen it describes. Shown once
 // (remembered in this browser); "Take the tour" in the Library starts it again.
-import { store } from './util.js';
+import { store, esc } from './util.js';
+import { MODES, setMode, pref } from './prefs.js';
 
 const STEPS = [
+  { at: '', title: 'How will you use Glossa?', modes: true, text: 'Choose a mode and the site arranges itself for it. You can change it, or any of its settings, later under Library → How you use Glossa.' },
   { at: '.day-actions, .day-head', title: 'Today’s Mass', text: 'The day’s readings in the current calendar or the 1962 Missal. Read the Gospel, pray with it, or see what the Fathers say, from the buttons here.' },
   { at: '.main-nav a[data-nav="bible"]', title: 'Tap any verse', text: 'In the Bible, or in a reading, tap a verse to see what the Fathers, Doctors, Popes and saints wrote on it. Highlight it, tag it, cite it, or add it to a homily from there.' },
   { at: '.main-nav a[data-nav="daily"]', title: 'Your daily reading', text: 'Choose what you read each day: the Gospel, a Father, the Imitation of Christ, a psalm, the saint. Keep a journal, and pray with the Gospel in four steps.' },
@@ -19,7 +21,7 @@ function close() {
 }
 
 function target() {
-  for (const sel of STEPS[step].at.split(',')) {
+  for (const sel of STEPS[step].at.split(',').filter((x) => x.trim())) {
     const el = document.querySelector(sel.trim());
     if (el && el.offsetParent !== null) return el;
   }
@@ -38,6 +40,7 @@ function draw() {
   const s = STEPS[step];
   box.innerHTML = `<div class="tour-step">${step + 1} of ${STEPS.length}</div>
     <h3>${s.title}</h3><p>${s.text}</p>
+    ${s.modes ? `<div class="tour-modes">${MODES.map((m) => `<button data-tour-mode="${m.id}"><b>${esc(m.name)}</b><span>${esc(m.sub)}</span></button>`).join('')}</div>` : ''}
     <div class="tour-btns"><button class="linklike" data-tour-skip>${step === STEPS.length - 1 ? 'Close' : 'Skip the tour'}</button>
     ${step < STEPS.length - 1 ? '<button class="btn primary" data-tour-next>Next</button>' : '<button class="btn primary" data-tour-skip>Begin</button>'}</div>`;
   target()?.scrollIntoView({ block: 'nearest' });
@@ -56,6 +59,13 @@ export function startTour() {
   box.setAttribute('aria-label', 'A short tour');
   document.body.append(ring, box);
   box.addEventListener('click', (e) => {
+    const mb = e.target.closest('[data-tour-mode]');
+    if (mb) {
+      setMode(mb.dataset.tourMode, mb.dataset.tourMode === 'priest' ? 'parish' : null);
+      location.hash = `#/${pref('home')}`;
+      step++; draw();
+      return;
+    }
     if (e.target.closest('[data-tour-skip]')) close();
     else if (e.target.closest('[data-tour-next]')) { step++; draw(); }
   });
