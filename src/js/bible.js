@@ -1,12 +1,14 @@
 // Bible reader (Douay-Rheims) with clickable verses.
-import { BOOKS, BOOK_BY_ID } from '../lib/books.js';
+import { BOOKS, BOOK_BY_ID, findBook } from '../lib/books.js';
+import { BOOK_INTRO, SECTION_INTRO } from '../lib/book-intros.js';
+import { parseReference } from '../lib/reference.js';
 import { toCanonical, vulgPsalmLabel } from '../lib/versification.js';
-import { bibleIndex, bibleBook, latinBook, spans, BIBLE_SCHEME } from './data.js';
+import { bibleIndex, bibleBook, latinBook, spans, BIBLE_SCHEME, getJSON, authors } from './data.js';
 import { openPanel, panelIsOpen } from './commentary.js';
 import { fmtRanges } from './format.js';
 import { esc, store } from './util.js';
-import { storyBar } from './story.js';
-import { ERAS } from '../lib/story.js';
+import { storyBar, eraOf } from './story.js';
+import { ERAS, THREADS } from '../lib/story.js';
 
 const GROUPS = [
   ['The Pentateuch', ['GEN', 'EXO', 'LEV', 'NUM', 'DEU']],
@@ -26,40 +28,143 @@ export async function renderBible(view, [book, chapter], params) {
   return renderChapter(view, book, +chapter, params);
 }
 
-function renderBooks(view) {
+// ------------------------------------------------------------------ the Bible's contents
+const readMap = () => { try { return JSON.parse(store('cc.read') || '{}'); } catch { return {}; } };
+function markRead(book, chapter) {
+  const m = readMap();
+  const list = new Set(m[book] || []);
+  if (list.has(chapter)) return;
+  list.add(chapter);
+  m[book] = [...list].sort((x, y) => x - y);
+  store('cc.read', JSON.stringify(m));
+}
+const bookStats = () => getJSON('story/books.json').catch(() => ({}));
+const QUICK = [['In the beginning', 'GEN', 1], ['The Lord is my shepherd', 'PSA', 22], ['The suffering Servant', 'ISA', 53], ['The Sermon on the Mount', 'MAT', 5], ['The Word made flesh', 'JHN', 1], ['Life in the Spirit', 'ROM', 8], ['The greatest is charity', '1CO', 13], ['The new Jerusalem', 'REV', 21]];
+
+async function renderBooks(view) {
   keyNav = null;
-  const last = (store('cc.last') || '').split('/');
-  const cont = BOOK_BY_ID[last[0]] && last[1] ? `<a class="continue" href="#/bible/${last[0]}/${last[1]}"><span class="muted small">Continue reading</span><span class="continue-ref">${esc(chapterName(last[0], +last[1]))} →</span></a>` : '';
+  view.classList.add('wide');
+  const [idx, stats] = await Promise.all([bibleIndex(), bookStats()]);
+  const chaptersOf = Object.fromEntries(idx.books.map((x) => [x.id, x.chapters]));
+  const read = readMap();
+  const total = idx.books.reduce((n, x) => n + x.chapters.length, 0);
+  const done = Object.values(read).reduce((n, l) => n + l.length, 0);
   const story = store('cc.books') === 'story';
-  const tile = (id, extra = '') => { const b = BOOK_BY_ID[id]; return `<a href="#/bible/${id}"${extra}>${esc(b.name)}${b.drName ? `<span class="dr">${esc(b.drName)}</span>` : ''}</a>`; };
-  // a book named with chapters ("1 Kings 12-22") opens at its first chapter
-  const storyTile = (ref, along) => { const m = ref.match(/^(.*?)(?:\s+(\d+)(?:-\d+)?)?$/); const b = BOOKS.find((x) => x.name === m[1]); if (!b) return ''; return `<a href="#/bible/${b.id}${m[2] ? `/${m[2]}` : ''}" class="${along ? 'along' : ''}">${esc(ref)}${b.drName && !m[2] ? `<span class="dr">${esc(b.drName)}</span>` : ''}</a>`; };
-  view.innerHTML = `
+  const last = (store('cc.last') || '').split('/');
+  const lastBook = BOOK_BY_ID[last[0]] && last[1] ? last[0] : null;
+
+  const row = (id, label, along) => {
+    const b = BOOK_BY_ID[id];
+    const n = chaptersOf[id]?.length || 0;
+    const r = (read[id] || []).length;
+    return `<a class="book-row${along ? ' along' : ''}" href="#/bible/${id}">
+      <span class="br-name">${esc(label || b.name)}${b.drName && !label ? `<span class="dr">${esc(b.drName)}</span>` : ''}</span>
+      <span class="br-intro">${esc(BOOK_INTRO[id] || '')}</span>
+      <span class="br-meta">${n} chapter${n === 1 ? '' : 's'}${r ? ` · ${r} read` : ''}${along ? ' · read alongside' : ''}</span>
+      ${r ? `<span class="br-prog" title="${r} of ${n} chapters read"><i style="width:${Math.round((100 * r) / n)}%"></i></span>` : ''}
+    </a>`;
+  };
+  const storyRow = (ref, along) => { const m = ref.match(/^(.*?)(?:\s+(\d+(?:-\d+)?))?$/); const b = BOOKS.find((x) => x.name === m[1]); return b ? row(b.id, m[2] ? ref : null, along) : ''; };
+  const sections = story
+    ? ERAS.map((e, i) => ({ id: `era-${e.id}`, title: `${i + 1}. ${e.title}`, sub: e.when, intro: e.summary, rows: [...e.tell.map((r) => storyRow(r)), ...e.alongside.map((r) => storyRow(r, true))] }))
+    : GROUPS.map(([title, ids]) => ({ id: `s-${ids[0]}`, title, sub: `${ids.length} books`, intro: SECTION_INTRO[title], rows: ids.map((id) => row(id)) }));
+
+  let lastText = '';
+  if (lastBook) { try { const bk = await bibleBook(lastBook); const vs = bk.chapters[+last[1]]; const t = vs && vs[Object.keys(vs).map(Number).sort((x, y) => x - y)[0]]; lastText = t ? (t.length > 170 ? `${t.slice(0, 170).replace(/\s+\S*$/, '')}…` : t) : ''; } catch {} }
+  const lastN = lastBook ? chaptersOf[lastBook]?.length || 0 : 0;
+  const lastRead = lastBook ? (read[lastBook] || []).length : 0;
+
+  view.innerHTML = `<div class="bh">
     <h1 class="page-title">The Holy Bible</h1>
-    <p class="hint">Douay-Rheims, Challoner revision. Choose a book, or search a passage above. Douay names are shown under the modern names.</p>
-    ${cont}
-    <div class="segmented" role="group" aria-label="Arrange the books" style="margin:6px 0 4px"><button data-books="canon" aria-pressed="${!story}">By section</button><button data-books="story" aria-pressed="${story}">In the order of the story</button></div>
-    ${story
-    ? `<p class="hint">The books that tell each period of salvation history, with the books to read alongside (lighter). <a href="#/story">The Story of Salvation ›</a></p>
-      ${ERAS.map((e, i) => `<section class="book-section"><h2><a class="era-h" href="#/story?era=${e.id}"><b>${i + 1}</b> ${esc(e.title)}</a> <span class="muted small">${esc(e.when)}</span></h2>
-        <div class="book-grid">${e.tell.map((r) => storyTile(r)).join('')}${e.alongside.map((r) => storyTile(r, true)).join('')}</div></section>`).join('')}`
-    : GROUPS.map(([title, ids]) => `
-      <section class="book-section"><h2>${title}</h2>
-        <div class="book-grid">${ids.map((id) => tile(id)).join('')}</div>
-      </section>`).join('')}`;
+    <p class="lede">The Douay-Rheims in Bishop Challoner’s revision, with the Latin Vulgate beside it, and the Fathers, Doctors and saints on every verse.</p>
+    <div class="bh-hero">
+      ${lastBook ? `<a class="bh-continue" href="#/bible/${lastBook}/${last[1]}">
+        <span class="bh-kicker">Continue reading</span>
+        <span class="bh-ref">${esc(chapterName(lastBook, +last[1]))}</span>
+        ${lastText ? `<span class="bh-snip">${esc(lastText)}</span>` : ''}
+        <span class="bh-prog"><span class="br-prog"><i style="width:${Math.round((100 * lastRead) / Math.max(1, lastN))}%"></i></span><span class="muted small">${lastRead} of ${lastN} chapters of ${esc(BOOK_BY_ID[lastBook].name)} read</span></span>
+      </a>` : `<a class="bh-continue" href="#/bible/GEN/1"><span class="bh-kicker">Begin</span><span class="bh-ref">Genesis 1</span><span class="bh-snip">In the beginning God created heaven, and earth.</span></a>`}
+      <div class="bh-go">
+        <form class="bh-form" data-go><label class="bh-kicker" for="bh-ref">Go to a passage</label>
+          <div class="bh-input"><input id="bh-ref" type="search" placeholder="John 3:16, Psalm 22, Isaias 53…" autocomplete="off"><button class="btn primary">Open</button></div></form>
+        <div class="bh-quick">${QUICK.map(([l, b, c]) => `<a href="#/bible/${b}/${c}"><b>${esc(chapterName(b, c))}</b><span>${esc(l)}</span></a>`).join('')}</div>
+      </div>
+    </div>
+    <div class="bh-body">
+      <nav class="bh-index" aria-label="Sections">
+        <div class="segmented" role="group" aria-label="Arrange the books"><button data-books="canon" aria-pressed="${!story}">Sections</button><button data-books="story" aria-pressed="${story}">Story order</button></div>
+        <ol>${sections.map((x) => `<li><a href="#${x.id}" data-jump="${x.id}">${esc(x.title)}</a></li>`).join('')}</ol>
+        <div class="bh-total"><span class="br-prog"><i style="width:${((100 * done) / total).toFixed(1)}%"></i></span><span class="muted small">${done ? `${done} of ${total.toLocaleString()} chapters read` : `${total.toLocaleString()} chapters, ${idx.books.length} books`}</span></div>
+        ${story ? '<a class="small" href="#/story">The Story of Salvation ›</a>' : ''}
+      </nav>
+      <div class="bh-list">${sections.map((x) => `<section class="bh-sec" id="${x.id}">
+        <div class="bh-sec-head"><h2>${esc(x.title)} <span class="muted small">${esc(x.sub || '')}</span></h2>${x.intro ? `<p class="muted">${esc(x.intro)}</p>` : ''}</div>
+        <div class="book-rows">${x.rows.join('')}</div></section>`).join('')}</div>
+    </div></div>`;
+
   view.querySelectorAll('[data-books]').forEach((b) => { b.onclick = () => { store('cc.books', b.dataset.books); renderBooks(view); }; });
+  view.querySelector('.bh-index').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-jump]');
+    if (!a) return;
+    e.preventDefault();
+    view.querySelector(`#${CSS.escape(a.dataset.jump)}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  view.querySelector('[data-go]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = view.querySelector('#bh-ref').value.trim();
+    if (!q) return;
+    if (/\d/.test(q)) { location.hash = `#/passage/${encodeURIComponent(q)}`; return; }
+    const id = findBook(q, { douay: true }) || findBook(q);
+    location.hash = id ? `#/bible/${id}` : `#/search?q=${encodeURIComponent(q)}`;
+  });
 }
 
+// ------------------------------------------------------------------ a book
 async function renderChapters(view, book) {
   keyNav = null;
+  view.classList.add('wide');
   const b = BOOK_BY_ID[book];
-  const idx = await bibleIndex();
+  const [idx, stats] = await Promise.all([bibleIndex(), bookStats()]);
+  const A = await authors();
   const chapters = idx.books.find((x) => x.id === book)?.chapters || [];
-  view.innerHTML = `
-    <div class="crumbs"><a href="#/bible">Bible</a> › ${esc(b.name)}</div>
-    <h1 class="page-title">${esc(b.name)}${b.drName ? ` <span class="muted" style="font-size:.6em">(${esc(b.drName)})</span>` : ''}</h1>
-    ${book === 'PSA' ? '<p class="hint">The Douay-Rheims numbers the Psalms after the Latin Vulgate. The modern (Hebrew) number is shown underneath.</p>' : ''}
-    <div class="chapter-grid">${chapters.map((c) => `<a href="#/bible/${book}/${c}">${c}${book === 'PSA' && vulgPsalmLabel(c) !== String(c) ? `<small>${vulgPsalmLabel(c)}</small>` : ''}</a>`).join('')}</div>`;
+  const st = stats[book] || { ch: {}, top: [] };
+  const max = Math.max(1, ...Object.values(st.ch));
+  const read = new Set(readMap()[book] || []);
+  const last = (store('cc.last') || '').split('/');
+  const cont = last[0] === book && last[1] ? +last[1] : null;
+  const section = GROUPS.find(([, ids]) => ids.includes(book))?.[0];
+  const whole = [{ book, start: [1, 1], end: [999, 999] }];
+  const found = eraOf(whole);
+  const moments = ERAS.flatMap((e) => e.events.filter(([, ref]) => parseReference(ref)[0]?.book === book).map(([t, ref]) => [t, ref]));
+  const steps = THREADS.flatMap((t) => t.steps.map(([ref, title], i) => ({ t, i, title, r: parseReference(ref).find((x) => x.book === book) })).filter((x) => x.r));
+  const pct = (c) => Math.min(1, (st.ch[c] || 0) / max);
+
+  view.innerHTML = `<div class="bk">
+    <div class="crumbs"><a href="#/bible">Bible</a> › ${esc(section || '')}</div>
+    <div class="bk-head">
+      <div>
+        <h1 class="page-title">${esc(b.name)}${b.drName ? ` <span class="bk-dr">${esc(b.drName)}</span>` : ''}</h1>
+        <p class="lede">${esc(BOOK_INTRO[book] || '')}</p>
+        <div class="bk-tags">${section ? `<span class="meta-pill">${esc(section)}</span>` : ''}${found ? `<a class="meta-pill" href="#/story?era=${found.era.id}">${ERAS.indexOf(found.era) + 1} · ${esc(found.era.title)}${found.told ? '' : ' (read alongside)'}</a>` : ''}<span class="meta-pill">${chapters.length} chapter${chapters.length === 1 ? '' : 's'}</span></div>
+      </div>
+      <div class="bk-actions">
+        ${cont ? `<a class="btn primary" href="#/bible/${book}/${cont}">Continue: chapter ${cont}</a><a class="btn" href="#/bible/${book}/${chapters[0]}">From the beginning</a>` : `<a class="btn primary" href="#/bible/${book}/${chapters[0]}">Start reading</a>`}
+      </div>
+    </div>
+    <div class="bk-grid-wrap">
+      <div class="bk-legend"><span>Chapters</span><span class="muted small">Shading shows how much the Fathers and saints wrote on each chapter${read.size ? ' · ✓ read' : ''}</span></div>
+      ${book === 'PSA' ? '<p class="hint">Numbered as in the Douay-Rheims and the Vulgate; the modern number is shown small.</p>' : ''}
+      <div class="chapter-grid heat">${chapters.map((c) => `<a href="#/bible/${book}/${c}" style="--d:${pct(c).toFixed(2)}" class="${pct(c) > 0.55 ? 'dark' : ''}${read.has(c) ? ' read' : ''}${c === cont ? ' cont' : ''}" title="${st.ch[c] || 0} passages of commentary">${c}${book === 'PSA' && vulgPsalmLabel(c) !== String(c) ? `<small>${vulgPsalmLabel(c)}</small>` : ''}</a>`).join('')}</div>
+    </div>
+    <div class="bk-cols">
+      ${moments.length || steps.length ? `<section><h2 class="subhead">In this book</h2>
+        ${moments.length ? `<ul class="bk-moments">${moments.map(([t, ref]) => `<li><a href="#/passage/${encodeURIComponent(ref)}?ps=modern">${esc(t)}</a> <span class="muted small">${esc(ref)}</span></li>`).join('')}</ul>` : ''}
+        ${steps.length ? `<h3 class="bk-h3">Threads of the story</h3><ul class="bk-threads">${[...new Set(steps.map((x) => x.t))].map((t) => `<li><a class="bk-thread" href="#/story/${t.id}">↝ ${esc(t.title)}</a>${steps.filter((x) => x.t === t).map((x) => `<a class="bk-step" href="#/story/${t.id}?step=${x.i}">${esc(x.title)} <span>${esc(fmtRanges([x.r]).replace(/^[^\d]+/, ''))}</span></a>`).join('')}</li>`).join('')}</ul>` : ''}
+      </section>` : ''}
+      ${st.top.length ? `<section><h2 class="subhead">Who wrote most on ${esc(b.name)}</h2>
+        <ul class="bk-writers">${st.top.filter(([a]) => A[a]).map(([a, n]) => `<li><a href="#/author/${a}?book=${book}">${esc(A[a].name)}</a><span class="muted small">${n.toLocaleString()}</span></li>`).join('')}</ul></section>` : ''}
+    </div>
+  </div>`;
 }
 
 let keyNav = null; // current chapter's ←/→ handler
@@ -77,6 +182,7 @@ async function renderChapter(view, book, chapter, params) {
   const verses = data.chapters[chapter];
   if (!verses) { view.innerHTML = '<div class="error">Chapter not found.</div>'; return; }
   store('cc.last', `${book}/${chapter}`);
+  markRead(book, chapter);
   const chapters = idx.books.find((x) => x.id === book).chapters;
   const order = idx.books.map((x) => x.id);
   const ci = chapters.indexOf(chapter);

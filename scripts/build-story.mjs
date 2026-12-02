@@ -124,3 +124,26 @@ fs.mkdirSync(path.join(DIST, 'story'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'story', 'links.json'), JSON.stringify(out));
 const summary = THREADS.map((t) => `${t.id} ${out.threads[t.id].length}`).join(', ');
 console.log(`story: ${total} passages where a writer connects two steps (${summary})`);
+
+// Per book: how much Catholic commentary each chapter has (in the Douay's chapter numbering, as the reader shows it),
+// and the writers who wrote most on the book. Output: dist/data/story/books.json  { <BOOK>: { ch: {c: n}, top: [[a, n]] } }
+{
+  const books = {};
+  const idx = JSON.parse(fs.readFileSync(path.join(DIST, 'commentary', 'index.json'))).chapters;
+  for (const [b, chs] of Object.entries(idx)) {
+    const ch = {}, by = {};
+    for (const c of chs) {
+      for (const e of chapter(b, c)) {
+        if (e.s[0] !== c) continue; // count each passage once, in the chapter it starts
+        const a = authors[e.a];
+        if (!a || a.tradition !== 'catholic') continue;
+        const dc = fromCanonical('vulgate', b, c, Math.max(1, e.s[1]))[0];
+        ch[dc] = (ch[dc] || 0) + 1;
+        by[e.a] = (by[e.a] || 0) + 1;
+      }
+    }
+    books[b] = { ch, top: Object.entries(by).sort((x, y) => y[1] - x[1]).slice(0, 8) };
+  }
+  fs.writeFileSync(path.join(DIST, 'story', 'books.json'), JSON.stringify(books));
+  console.log(`book stats for ${Object.keys(books).length} books`);
+}
