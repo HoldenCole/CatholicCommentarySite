@@ -9,6 +9,10 @@ import path from 'node:path';
 import { parseReference } from '../src/lib/reference.js';
 import { BOOK_BY_ID, BOOKS } from '../src/lib/books.js';
 import { CACHE, DATA, fetchRetry, writeJSON } from './lib/util.mjs';
+import { findQuotes } from './lib/quote-match.mjs';
+import { wayOfPerfection } from './lib/way-of-perfection.mjs';
+
+const ROOT = path.join(DATA, '..');
 
 // [CCEL path, writer id, work title, translation (for the credit)]
 const WORKS = [
@@ -59,11 +63,17 @@ for (const [p, a, work, tr] of WORKS) {
   // section titles: the nearest div with a title before each paragraph
   const divs = [...xml.matchAll(/<div(\d)\b[^>]*\btitle="([^"]*)"[^>]*\bid="([^"]*)"/g)].map((m) => ({ at: m.index, level: +m[1], title: strip(m[2]), id: m[3] }));
   let n = 0;
+  // a translation that marks none of its Scripture: find the quotations by their words (strictly)
+  const unmarked = !xml.includes('<scripRef');
   for (const m of xml.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)) {
     const body = m[1];
-    if (!body.includes('<scripRef')) continue;
+    if (!unmarked && !body.includes('<scripRef')) continue;
     const found = [];
-    for (const r of body.matchAll(/<scripRef\b[^>]*\bparsed="([^"]+)"/g)) found.push(...refs(r[1]));
+    if (unmarked) {
+      const before = divs.filter((d) => d.at < m.index);
+      if (!before.length || before.some((d) => /introduction|preface|translator|biograph/i.test(d.title) && d.level === before[before.length - 1].level)) continue;
+      found.push(...findQuotes(strip(body), ROOT));
+    } else for (const r of body.matchAll(/<scripRef\b[^>]*\bparsed="([^"]+)"/g)) found.push(...refs(r[1]));
     if (!found.length) continue;
     const text = strip(body);
     if (text.length < 120) continue;
@@ -79,6 +89,12 @@ for (const [p, a, work, tr] of WORKS) {
     n++;
   }
   console.log(`${work}: ${n} passages citing Scripture`);
+}
+// St. Teresa's Way of Perfection, from the scan of the 1911 Stanbrook translation (its footnotes give the references)
+{
+  const way = wayOfPerfection(path.join(CACHE, 'src'), ROOT);
+  citations.push(...way);
+  console.log(`The Way of Perfection: ${way.length} passages citing Scripture`);
 }
 writeJSON(path.join(DATA, 'mystics', 'citations.json'), { source: 'Christian Classics Ethereal Library (public-domain translations)', citations }, { pretty: false });
 console.log(`${citations.length} passages, ${citations.reduce((s, c) => s + c.refs.length, 0)} verse references`);

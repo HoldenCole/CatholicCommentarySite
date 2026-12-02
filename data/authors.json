@@ -4517,7 +4517,7 @@
       ],
       "wiki": "https://en.wikipedia.org/wiki/Catherine_of_Siena",
       "kind": "person",
-      "count": 0,
+      "count": 4,
       "region": "west",
       "order": "Dominican",
       "mystic": true
@@ -4534,7 +4534,7 @@
       ],
       "wiki": "https://en.wikipedia.org/wiki/John_of_Ruusbroec",
       "kind": "person",
-      "count": 0,
+      "count": 7,
       "region": "west",
       "order": "Augustinian",
       "mystic": true
@@ -4785,7 +4785,7 @@
       ],
       "wiki": "https://en.wikipedia.org/wiki/Teresa_of_%C3%81vila",
       "kind": "person",
-      "count": 131,
+      "count": 157,
       "region": "west",
       "order": "Carmelite",
       "founder": true,

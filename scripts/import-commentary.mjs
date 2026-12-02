@@ -26,7 +26,9 @@ if (!process.argv.includes('--no-fetch')) {
     execFileSync('git', ['clone', '--depth', '1', '--branch', SRC.ref, SRC.repo, REPO_DIR], { stdio: 'inherit' });
   } else {
     console.log('Updating commentaries database…');
-    execFileSync('git', ['-C', REPO_DIR, 'pull', '--ff-only', '--depth', '1'], { stdio: 'inherit' });
+    // a shallow copy cannot always fast-forward (the upstream history may be rewritten): take the latest snapshot
+    execFileSync('git', ['-C', REPO_DIR, 'fetch', '--depth', '1', 'origin', SRC.ref], { stdio: 'inherit' });
+    execFileSync('git', ['-C', REPO_DIR, 'reset', '--hard', 'FETCH_HEAD'], { stdio: 'inherit' });
   }
 }
 const upstreamSha = execFileSync('git', ['-C', REPO_DIR, 'rev-parse', 'HEAD']).toString().trim();
