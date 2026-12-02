@@ -1,6 +1,7 @@
 // "Go deeper": what the Fathers, Doctors, St. Thomas, the Popes, the mystics, the Imitation of Christ and the
 // commentators say on today's readings, at a glance, each opening the commentary already filtered.
-import { authors, commentaryFor } from './data.js';
+import { authors, commentaryFor, versesFor } from './data.js';
+import { passageGrams, entryQuality, taste } from './quality.js';
 import { openPanel, whoMatch, DEFAULT_TRADITIONS } from './commentary.js';
 import { chapterForDay, chapterForGospel } from './imitation.js';
 import { TOPICS } from '../lib/topics.js';
@@ -19,15 +20,6 @@ const GROUPS = [
   { id: 'douay', title: 'Haydock & Challoner', sub: 'notes to the Douay-Rheims', test: (e, a) => whoMatch.douay(a), open: { who: 'douay' } },
 ];
 
-/** A short, clean taste of an entry: its first sentences up to ~230 characters */
-function taste(q) {
-  const t = q.replace(/\s+/g, ' ').trim();
-  if (t.length <= 240) return t;
-  const cut = t.slice(0, 240);
-  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
-  return end > 120 ? cut.slice(0, end + 1) : `${cut.replace(/\s+\S*$/, '')}…`;
-}
-
 /**
  * readings: [{ label, ranges }] (the Gospel last). Renders into el.
  */
@@ -38,20 +30,24 @@ export async function renderDeeper(el, readings, date) {
   const span = (s, e) => (e[0] - s[0]) * 30 + Math.min(e[1], 40) - Math.min(s[1], 40) + 1;
   const sel = gospel.ranges.reduce((n, r) => n + span(r.start, r.end), 0);
   const broad = (e) => span(e.s, e.e) > Math.max(20, sel * 4 + 5);
+  const grams = passageGrams((await versesFor(gospel.ranges)).map((v) => v.text));
   const all = (await commentaryFor(gospel.ranges)).filter((e) => A[e.a] && DEFAULT_TRADITIONS.has(A[e.a].tradition) && A[e.a].tradition !== 'scripture');
   const cards = [];
   const usedWriters = new Set();
   for (const g of GROUPS) {
     const list = all.filter((e) => g.test(e, A[e.a]));
     if (!list.length) continue;
-    // feature something substantial but not too long, a homily first, and a writer no other card has shown
-    const ranked = [...list].sort((x, y) => broad(x) - broad(y) || (y.b ? 3 : 0) + (y.k === 'homily' ? 1 : 0) + (g.id === 'popes' && y.k === 'papal' ? 2 : 0) - ((x.b ? 3 : 0) + (x.k === 'homily' ? 1 : 0) + (g.id === 'popes' && x.k === 'papal' ? 2 : 0)) || Math.abs(x.q.length - 700) - Math.abs(y.q.length - 700));
+    // feature something substantial but not too long, a homily first, that does more than restate the
+    // Gospel or argue with heretics, and a writer no other card has shown
+    const worth = (e) => (e.b ? 3 : 0) + (e.k === 'homily' ? 1 : 0) + (g.id === 'popes' && e.k === 'papal' ? 2 : 0)
+      + entryQuality(e.q, grams) - Math.abs(e.q.length - 700) / 1500;
+    const ranked = [...list].sort((x, y) => broad(x) - broad(y) || worth(y) - worth(x));
     const pick = ranked.find((e) => !usedWriters.has(e.a)) || ranked[0];
     usedWriters.add(pick.a);
     cards.push(`<article class="dp-card">
       <div class="dp-head"><span class="dp-title">${esc(g.title)}</span><span class="dp-count">${list.length}</span></div>
       ${g.sub ? `<div class="muted small">${esc(g.sub)}</div>` : ''}
-      <blockquote class="dp-quote">${esc(taste(pick.q))}<cite>${esc(A[pick.a].name)}${pick.t ? `, ${esc(pick.t.replace(/\s*\(.*$/, '').replace(/\s+[—–-]\s+read at Matins.*$/i, '').slice(0, 70))}` : ''}</cite></blockquote>
+      <blockquote class="dp-quote">${esc(taste(pick.q, grams))}<cite>${esc(A[pick.a].name)}${pick.t ? `, ${esc(pick.t.replace(/\s*\(.*$/, '').replace(/\s+[—–-]\s+read at Matins.*$/i, '').slice(0, 70))}` : ''}</cite></blockquote>
       <button class="btn" data-open="${g.id}">Read ${list.length === 1 ? 'it' : `all ${list.length}`}</button>
     </article>`);
   }

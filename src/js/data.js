@@ -60,6 +60,18 @@ export async function commentaryFor(ranges) {
 }
 
 /** Douay-Rheims verses for a canonical range: [{c, v, text}] in Douay numbering. */
+/** The verses of several ranges, in order, each verse once: a split verse
+ *  (Ps 23:1-3a, 3b-4) falls in both ranges but is read once. */
+export async function versesFor(ranges) {
+  const seen = new Set();
+  return (await Promise.all(ranges.map(passageVerses))).flat().filter((v) => {
+    const k = `${v.c}:${v.v}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
 export async function passageVerses(r) {
   const book = await bibleBook(r.book);
   const [sc, sv] = fromCanonical(BIBLE_SCHEME, r.book, r.start[0], r.start[1]);

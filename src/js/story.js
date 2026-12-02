@@ -4,7 +4,7 @@
 import { ERAS, THREADS, THREAD_BY_ID, ERA_BY_ID } from '../lib/story.js';
 import { parseReference, rangesOverlap } from '../lib/reference.js';
 import { BOOK_BY_ID } from '../lib/books.js';
-import { authors, getJSON, passageVerses } from './data.js';
+import { authors, getJSON, versesFor } from './data.js';
 import { openPanel, commentaryCount } from './commentary.js';
 import { fmtRanges, refString } from './format.js';
 import { esc } from './util.js';
@@ -122,7 +122,7 @@ async function renderThread(view, t, focus) {
   </div>`;
   // the Douay text of each step, and how much commentary it has
   steps.forEach(async (s, i) => {
-    const vs = (await Promise.all(s.ranges.map(passageVerses))).flat();
+    const vs = (await versesFor(s.ranges));
     const text = vs.map((v) => v.text).join(' ');
     const box = view.querySelector(`[data-text="${i}"]`);
     if (box) box.textContent = text.length > 420 ? `${text.slice(0, 420).replace(/\s+\S*$/, '')}…` : text;

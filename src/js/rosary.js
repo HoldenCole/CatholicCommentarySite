@@ -5,7 +5,7 @@ import { SETS, MYSTERIES, MYSTERY_BY_ID, PRAYERS, setForDay, setsInOrder, daysOf
 import { pref, setPref } from './prefs.js';
 import { THREAD_BY_ID } from '../lib/story.js';
 import { parseReference } from '../lib/reference.js';
-import { authors, commentaryFor, passageVerses } from './data.js';
+import { authors, commentaryFor, versesFor } from './data.js';
 import { openPanel, whoMatch, DEFAULT_TRADITIONS } from './commentary.js';
 import { fmtRanges, refString } from './format.js';
 import { esc, isoDate } from './util.js';
@@ -125,7 +125,7 @@ async function renderMystery(view, m) {
   </div>`;
   // the text of each passage
   const texts = await Promise.all(m.scripture.map(async (r, k) => {
-    const vs = (await Promise.all(P(r).map(passageVerses))).flat().map((v) => v.text).join(' ');
+    const vs = (await versesFor(P(r))).map((v) => v.text).join(' ');
     const el = view.querySelector(`[data-text="${k}"]`);
     if (el) el.textContent = vs.length > 900 ? `${vs.slice(0, 900).replace(/\s+\S*$/, '')}…` : vs;
     return vs;

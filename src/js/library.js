@@ -24,7 +24,7 @@ const SECTIONS = [
   {
     title: 'Your own',
     items: [
-      { href: '#/study', name: 'My study', sub: 'Saved passages and notes', text: 'Highlights, notes and saved excerpts, kept on this device, with a backup to carry them to another.' },
+      { href: '#/study', name: 'My Study', sub: 'Saved passages and notes', text: 'Highlights, notes and saved excerpts, kept on this device, with a backup to carry them to another.' },
       { href: '#/workbench', name: 'Homily workbench', sub: 'Build a homily outline', text: 'The Sunday’s readings and the best commentary beside your outline.' },
       { href: '#/brief', name: 'Print a brief', sub: 'One page for any day', text: 'The readings, saints and homilies for a day on a single page.' },
     ],

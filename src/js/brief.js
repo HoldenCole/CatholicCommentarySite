@@ -1,7 +1,7 @@
 // A one-page brief to print: choose a day on the calendar (either form), then pick which readings, Catechism
 // paragraphs, commentary, saints, the Matins homily and your saved excerpts to include; add a title and notes.
 // #/brief?form=of&date=YYYY-MM-DD. Choices and notes are kept per day in this browser.
-import { liturgyMonth, liturgyRange, passageVerses, getJSON } from './data.js';
+import { liturgyMonth, liturgyRange, versesFor, getJSON } from './data.js';
 import { verseHtml, orderedKeys, readingInfo } from './today.js';
 import { best } from './sunday.js';
 import { cccForDay } from './ccc-sunday.js';
@@ -152,7 +152,7 @@ export async function renderBrief(view, params) {
       if (cited.length) parts.push(`<section class="bs-sec"><h2>Readings</h2><ul class="bs-cites">${cited.map((r) => `<li><b>${esc(r.label)}:</b> ${esc(r.cite)}</li>`).join('')}</ul></section>`);
       {
         for (const r of readings.filter(inFull)) {
-          const verses = (await Promise.all(r.ranges.map(passageVerses))).flat();
+          const verses = (await versesFor(r.ranges));
           parts.push(`<section class="bs-sec bs-reading"><h2>${esc(r.label)} <span>${esc(r.cite)}</span></h2><div class="bs-text">${verseHtml(verses, r.ranges[0]?.book)}</div></section>`);
         }
       }

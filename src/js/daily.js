@@ -2,7 +2,7 @@
 // a homily, the Imitation of Christ, the saint and the Martyrology, a psalm, Proverbs, a teaching, the Catechism,
 // Guéranger and Goffine (1962), and a journal; with a guided way to pray with the Gospel (lectio divina).
 // Choices are kept in this browser (cc.daily); the journal per day (cc.daily.note.<date>).
-import { liturgyMonth, liturgyRange, passageVerses, getJSON, commentaryFor, authors } from './data.js';
+import { liturgyMonth, liturgyRange, versesFor, passageVerses, getJSON, commentaryFor, authors } from './data.js';
 import { verseHtml, orderedKeys, readingInfo } from './today.js';
 import { best } from './sunday.js';
 import { openPanel } from './commentary.js';
@@ -130,9 +130,9 @@ export async function renderDaily(view, params) {
   const A = await authors();
   const fatherPicks = gospel ? await best(gospel.ranges, 6).catch(() => ({ picked: [] })) : { picked: [] };
   const block = (id, title, inner, foot = '') => `<section class="d-sec" data-sec="${id}"><h2 class="d-title">${title}</h2>${inner}${foot ? `<div class="d-foot">${foot}</div>` : ''}</section>`;
-  const textOf = async (r) => verseHtml((await Promise.all(r.ranges.map(passageVerses))).flat(), r.ranges[0]?.book);
+  const textOf = async (r) => verseHtml((await versesFor(r.ranges)), r.ranges[0]?.book);
   const quote = (e, match) => {
-    const ex = excerpt(e.q, { match, long: e.k === 'homily' || !!e.b });
+    const ex = excerpt(e.q, { match, long: e.k === 'homily' || !!e.b, skipQuoted: true }); // the Gospel is just above
     return `<div class="quote${ex.focused ? ' focused' : ''}">${ex.html}</div>${ex.focused ? `<button class="more more-btn" data-whole="${esc(e.a)}">Continue reading ↓</button>` : ''}
       <div class="d-cite">${esc(A[e.a]?.name || '')}${e.t ? `, ${esc(e.t.replace(/\s+[—–-]\s+read at Matins.*$/i, ''))}` : ''}</div>`;
   };
@@ -240,7 +240,7 @@ export async function renderDaily(view, params) {
     const w = e.target.closest('[data-whole]');
     if (w) {
       const e2 = fatherPicks.picked.find((x) => x.a === w.dataset.whole);
-      if (e2) { const q = w.previousElementSibling; q.innerHTML = excerpt(e2.q, { match: fatherPicks.match, long: true }).full?.() || q.innerHTML; q.classList.remove('focused'); w.remove(); }
+      if (e2) { const q = w.previousElementSibling; q.innerHTML = excerpt(e2.q, { match: fatherPicks.match, long: true, skipQuoted: true }).full?.() || q.innerHTML; q.classList.remove('focused'); w.remove(); }
     }
   });
   body.addEventListener('input', (e) => {

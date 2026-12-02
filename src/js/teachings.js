@@ -3,7 +3,7 @@
 import { TOPICS, TOPIC_BY_ID, TOPIC_CATEGORIES, TOPIC_PARTS } from '../lib/topics.js';
 import { parseReference, rangesOverlap } from '../lib/reference.js';
 import { fmtRanges } from './format.js';
-import { getJSON, passageVerses, commentaryFor } from './data.js';
+import { getJSON, versesFor, commentaryFor } from './data.js';
 import { openPanel, commentaryCount } from './commentary.js';
 import { searchGroups } from './search-engine.js';
 import { renderResults } from './results.js';
@@ -152,7 +152,7 @@ export async function renderTopic(view, id) {
     const box = view.querySelector('#t-scripture');
     for (const ref of t.scripture) {
       const ranges = parseReference(ref);
-      const verses = (await Promise.all(ranges.map(passageVerses))).flat();
+      const verses = (await versesFor(ranges));
       let snippet = verses.map((v) => v.text).join(' ');
       if (snippet.length > 220) snippet = `${snippet.slice(0, 220).replace(/\s+\S*$/, '')}…`;
       const card = document.createElement('div');

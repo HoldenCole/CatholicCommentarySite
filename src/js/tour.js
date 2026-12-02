@@ -73,10 +73,14 @@ export function startTour() {
   draw();
 }
 
-/** On a first visit, once the first page has drawn */
+// The tour starts only on the front page: someone who follows a link to John 1 came to read John 1,
+// not to be asked how they will use the site. They get it the first time they open Today.
+const onFront = () => /^#?\/?(today)?\/?$/.test(location.hash.split('?')[0]);
+
+/** On a first visit to the front page, once it has drawn */
 export function maybeTour() {
-  if (store('cc.toured') || /[?&]notour\b/.test(location.hash)) return;
-  setTimeout(() => { if (!store('cc.toured')) startTour(); }, 1800);
+  if (store('cc.toured') || /[?&]notour\b/.test(location.hash) || !onFront()) return;
+  setTimeout(() => { if (!store('cc.toured') && onFront()) startTour(); }, 1800);
 }
 
 document.addEventListener('click', (e) => { if (e.target.closest('[data-start-tour]')) { e.preventDefault(); startTour(); } });

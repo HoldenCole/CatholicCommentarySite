@@ -4,7 +4,7 @@ import { markWords } from './words.js';
 import { goffineSection } from './goffine.js';
 import { guerangerSection } from './gueranger.js';
 import { renderDeeper } from './deeper.js';
-import { liturgyMonth, liturgyRange, passageVerses, getJSON, authors } from './data.js';
+import { liturgyMonth, liturgyRange, versesFor, getJSON, authors } from './data.js';
 import { paragraphs } from './util.js';
 import { openPanel, commentaryCount } from './commentary.js';
 import { esc, store, isoDate, addDays, longDate } from './util.js';
@@ -169,7 +169,7 @@ async function readingCard(label, citation) {
   let alt = 0;
   async function draw() {
     const a = citation.alternatives[alt];
-    const verses = (await Promise.all(a.ranges.map(passageVerses))).flat();
+    const verses = (await versesFor(a.ranges));
     const cite = fmtRanges(a.ranges);
     card.innerHTML = `
       <div class="reading-head">

@@ -53,7 +53,9 @@ export async function renderPassage(view, refText, params = new URLSearchParams(
     store('cc.psalms', e.target.dataset.psalms);
     location.hash = `#/passage/${encodeURIComponent(refText)}`;
   });
-  const parts = await Promise.all(ranges.map(passageVerses));
+  // a verse split across two ranges (3a, 3b) is shown once, in the first
+  const seen = new Set();
+  const parts = (await Promise.all(ranges.map(passageVerses))).map((vs) => vs.filter((v) => { const k = `${v.c}:${v.v}`; if (seen.has(k)) return false; seen.add(k); return true; }));
   const drawText = async () => {
     const latin = store('cc.vulgate') === '1';
     if (!latin) { view.querySelector('#ptext').innerHTML = parts.map((vs, i) => verseHtml(vs, ranges[i].book)).join(''); return; }

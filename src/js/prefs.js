@@ -20,7 +20,7 @@ export const PREFS = [
   ['latin', 'Latin beside the Douay', 'choice', [['0', 'Off'], ['1', 'On']], '0'],
   ['numbers', 'Verse numbers', 'choice', [['1', 'Shown'], ['0', 'Hidden (plain reading)']], '1'],
   ['storybar', 'Place in the Story of Salvation', 'choice', [['1', 'Shown'], ['0', 'Hidden']], '1'],
-  ['tabs', 'Tabs', 'multi', [['today', 'Today'], ['daily', 'Daily'], ['bible', 'Bible'], ['workbench', 'Homily'], ['topics', 'Teachings'], ['authors', 'Writers'], ['study', 'My study'], ['library', 'Library']], ['today', 'daily', 'bible', 'study', 'library']],
+  ['tabs', 'Tabs', 'multi', [['today', 'Today'], ['daily', 'Daily'], ['bible', 'Bible'], ['workbench', 'Homily'], ['topics', 'Teachings'], ['authors', 'Writers'], ['study', 'My Study'], ['library', 'Library']], ['today', 'daily', 'bible', 'study', 'library']],
 ];
 const DEFAULTS = Object.fromEntries(PREFS.map(([k, , , , d]) => [k, d]));
 

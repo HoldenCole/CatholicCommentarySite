@@ -2,7 +2,8 @@
 import { cccSection } from './ccc-sunday.js';
 import { goffineSection } from './goffine.js';
 import { guerangerSection } from './gueranger.js';
-import { liturgyMonth, liturgyRange, passageVerses, commentaryFor, authors, getJSON } from './data.js';
+import { passageGrams, entryQuality } from './quality.js';
+import { liturgyMonth, liturgyRange, versesFor, passageVerses, commentaryFor, authors, getJSON } from './data.js';
 import { openPanel, authorHead, entryHtml, DEFAULT_TRADITIONS } from './commentary.js';
 import { excerpt, keywordMatcher , isLong } from './excerpt.js';
 import { verseHtml } from './today.js';
@@ -24,6 +25,7 @@ export function nextSunday(from = isoDate(new Date())) {
 export async function best(ranges, n = 3) {
   const [A, entries, verses] = await Promise.all([authors(), commentaryFor(ranges), Promise.all(ranges.map(passageVerses))]);
   const span = (e) => (e.e[0] - e.s[0]) * 200 + (e.e[1] - e.s[1]);
+  const grams = passageGrams(verses.flat().map((v) => v.text));
   const score = (e) => {
     const a = A[e.a];
     let s = 0;
@@ -36,7 +38,7 @@ export async function best(ranges, n = 3) {
     if (span(e) <= 6) s += 2;
     if (e.q.length < 300) s -= 3;
     if (e.q.length > 6000) s -= 2;
-    return s;
+    return s + entryQuality(e.q, grams); // more than a restatement, less than a dispute
   };
   const pool = entries.filter((e) => A[e.a] && DEFAULT_TRADITIONS.has(A[e.a].tradition) && A[e.a].tradition !== 'scripture');
   pool.sort((x, y) => score(y) - score(x));
@@ -54,7 +56,7 @@ export async function best(ranges, n = 3) {
 async function readingSection(label, cite, ranges, opts = {}) {
   const el = document.createElement('section');
   el.className = 'prep-reading';
-  const verses = (await Promise.all(ranges.map(passageVerses))).flat();
+  const verses = (await versesFor(ranges));
   el.innerHTML = `<div class="reading-head"><div><div class="reading-label">${esc(label)}</div><div class="reading-cite">${esc(cite)}</div></div>
       <button class="comm-btn" data-all>All commentary</button></div>
     <details class="prep-text"><summary>Read the passage (Douay-Rheims)</summary><div class="scripture">${verseHtml(verses, ranges[0]?.book)}</div></details>

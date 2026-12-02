@@ -2,7 +2,7 @@
 // each on one side, the preacher's outline on the other: headings, quotations (with their citations) and notes,
 // in any order. "+ Homily" on any excerpt anywhere on the site adds it to the homily being prepared.
 // Kept in this browser, one outline per Sunday.
-import { liturgyMonth, passageVerses, getJSON } from './data.js';
+import { liturgyMonth, versesFor, getJSON } from './data.js';
 import { openPanel } from './commentary.js';
 import { nextSunday, best } from './sunday.js';
 import { trentFor } from './trent.js';
@@ -114,7 +114,7 @@ export async function renderWorkbench(view, params) {
 
   // the readings' text and the best commentary on each
   (day?.readings || []).forEach(async (r, i) => {
-    const vs = (await Promise.all(r.ranges.map(passageVerses))).flat().map((v) => v.text).join(' ');
+    const vs = (await versesFor(r.ranges)).map((v) => v.text).join(' ');
     r.text = vs;
     const el = view.querySelector(`[data-rtext="${i}"]`);
     if (el) el.textContent = taste(vs, 260);

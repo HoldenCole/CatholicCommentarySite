@@ -110,7 +110,7 @@ document.getElementById('search-form').addEventListener('submit', (e) => {
   input.blur();
 });
 
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => { route(); maybeTour(); });
 route();
 
 // A shorter search prompt where the box is narrow

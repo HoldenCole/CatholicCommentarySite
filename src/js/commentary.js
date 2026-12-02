@@ -1,5 +1,6 @@
 // Commentary list: filters (kind, who, writer, other traditions), sorting, focused excerpts.
 // The slide-over panel is driven by the URL (?c=<reference>) so Back closes it and links can be shared.
+import { entryQuality } from './quality.js';
 import { authors, commentaryFor, countFor, passageVerses, crossRefs } from './data.js';
 import { esc, store, plural } from './util.js';
 import { fmtRanges, fmtRange, refString } from './format.js';
@@ -167,7 +168,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
       const score = (e.b ? 3 : 0) + (leads(e) ? 3 : 0) + (quotes ? 3 : 0) + Math.min(hits, 8) * 0.5
         + (a.roles.includes('doctor') ? 1.5 : a.roles.includes('saint') || a.roles.includes('blessed') ? 1 : 0) + (whoMatch.fathers(a) ? 1 : 0)
         + (width(e) <= selWidth + 3 ? 2 : 0) + (e.k === 'homily' ? 0.5 : 0) - (/catena/i.test(e.t || '') ? 1.5 : 0) - (e.k === 'summa' ? 1 : 0)
-        - Math.abs(q.length - 900) / 1500;
+        - Math.abs(q.length - 900) / 1500 + entryQuality(q, grams);
       scored.push({ e, score });
     }
     scored.sort((x, y) => y.score - x.score);
