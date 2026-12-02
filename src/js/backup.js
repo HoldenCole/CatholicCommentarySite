@@ -6,7 +6,7 @@ import { load as loadStudy, mergeStudy } from './study.js';
 import { store } from './util.js';
 import { apply } from './prefs.js';
 
-const SETTINGS = ['cc.mode', 'cc.modeKind', 'cc.prefs', 'cc.form', 'cc.sort', 'cc.vulgate', 'cc.latin', 'cc.theme', 'cc.scale', 'cc.psalms', 'cc.counts', 'cc.others', 'cc.books', 'cc.daily', 'cc.brief.prefs'];
+const SETTINGS = ['cc.mode', 'cc.modeKind', 'cc.prefs', 'cc.form', 'cc.sort', 'cc.vulgate', 'cc.latin', 'cc.theme', 'cc.scale', 'cc.psalms', 'cc.counts', 'cc.others', 'cc.books', 'cc.daily', 'cc.brief.prefs', 'cc.paths'];
 const keys = (prefix) => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(prefix)) out.push(k); } } catch { /* storage unavailable */ } return out; };
 const json = (s, d) => { try { return JSON.parse(s) ?? d; } catch { return d; } };
 

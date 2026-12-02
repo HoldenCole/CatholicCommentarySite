@@ -1435,3 +1435,51 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
   .deeper.dp-folded .dp-grid > :nth-child(n+2), .deeper.dp-folded .hint { display: none; }
   .deeper.dp-folded .dp-unfold { display: inline-block; margin: 12px 0 4px; }
 }
+
+/* ---- My Study: "What would you like to study?" and the study paths (printed look: rules, not boxes) */
+.st-start { margin: 6px 0 28px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.st-continue { display: flex; flex-direction: column; gap: 4px; margin-bottom: 18px; }
+.st-continue a { font-family: var(--serif); font-size: 1.05rem; text-decoration: none; color: var(--accent); border-left: 3px solid var(--gold); padding: 4px 0 4px 12px; }
+.st-q { font-size: 1.6rem; margin-bottom: 4px; }
+.st-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.st-ask { display: flex; gap: 8px; max-width: 560px; }
+.st-ask input { flex: 1; min-width: 0; font: inherit; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.st-recs:empty { display: none; }
+.st-recs { margin-top: 18px; }
+.st-rec { margin: 0 0 18px; }
+.st-rec h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.st-path { display: block; text-decoration: none; color: inherit; padding: 8px 0 10px; border-top: 1px solid var(--line); }
+.st-paths .st-path:last-child { border-bottom: 1px solid var(--line); }
+.st-path-title { display: block; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--accent); }
+.st-path-blurb { display: block; color: var(--ink-2); }
+.st-path-meta { display: block; font-size: .85rem; color: var(--ink-3); margin-top: 2px; }
+.st-steps-preview { margin: 8px 0 12px; padding-left: 1.4em; font-family: var(--serif); }
+.st-steps-preview li { margin: 2px 0; }
+.st-list { list-style: none; padding: 0; margin: 0; }
+.st-list li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.st-empty { margin: -8px 0 24px; }
+.st-mine.is-empty { display: none; }
+
+.path-page { max-width: 760px; }
+.path-blurb { font-family: var(--serif); font-size: 1.15rem; color: var(--ink-2); margin: 6px 0; }
+.path-bar { height: 3px; background: var(--line); border-radius: 2px; margin: 14px 0 6px; overflow: hidden; }
+.path-bar span { display: block; height: 100%; background: var(--gold); }
+.path-steps { list-style: none; padding: 0; margin: 0; }
+.path-step { border-bottom: 1px solid var(--line); }
+.path-step summary { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; cursor: pointer; list-style: none; }
+.path-step summary::-webkit-details-marker { display: none; }
+.ps-n { font-family: var(--serif); color: var(--gold); font-weight: 600; min-width: 1.2em; }
+.ps-t { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; flex: 1; }
+.ps-ref { font-size: .9rem; color: var(--ink-3); white-space: nowrap; }
+.ps-done { color: var(--gold); font-weight: 700; }
+.path-step.is-done .ps-t { color: var(--ink-2); }
+.ps-note { margin: 0 0 12px 2.2em; color: var(--ink-2); font-style: italic; }
+.ps-text { margin-left: 2.2em; }
+.ps-go { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px 2.2em; }
+.path-step details > p:last-child { margin-left: 2.2em; }
+.path-others { margin-top: 24px; line-height: 1.9; }
+@media (max-width: 600px) {
+  .ps-note, .ps-text, .ps-go, .path-step details > p:last-child { margin-left: 0; }
+  .path-step summary { flex-wrap: wrap; row-gap: 0; }
+  .ps-ref { flex-basis: 100%; padding-left: calc(1.2em + 12px); }
+}

@@ -6,6 +6,7 @@ import { authors, passageVerses } from './data.js';
 import { esc, store, paragraphs } from './util.js';
 import { parseReference } from '../lib/reference.js';
 import { fmtRanges } from './format.js';
+import { studyStartHtml, wireStudyStart } from './paths.js';
 
 const KEY = 'cc.study';
 const empty = () => ({ excerpts: [], passages: [], notes: {}, highlights: {} });
@@ -212,9 +213,9 @@ export function renderStudy(view) {
   view.innerHTML = `
     <div class="chapter-head"><h1 class="page-title">My Study</h1>
       <div class="jump"><button class="btn desk-only" data-print>Print</button></div></div>
-    <h2 class="subhead">Backup <span class="muted small">your notes, highlights, journal, homily outlines and settings</span></h2>
-    ${backupHtml()}
-
+    ${studyStartHtml()}
+    ${hls.length || d.passages.length || notes.length || d.excerpts.length ? '' : '<p class="muted st-empty">As you read, what you highlight, bookmark, note and save gathers here: tap a verse in the Bible, or ☆ Save under any excerpt.</p>'}
+<div class="st-mine${hls.length || d.passages.length || notes.length || d.excerpts.length ? '' : ' is-empty'}">
     <h2 class="subhead">Highlights <span class="muted">(${hls.length})</span></h2>
     ${tags.length ? `<div class="chips hl-filter">${['', ...tags].map((t) => `<button class="chip" data-tagf="${esc(t)}" aria-pressed="${t === ''}">${t ? esc(t) : 'All'}${t ? `<span class="n">${hls.filter(([, h]) => (h.tags || []).includes(t)).length}</span>` : ''}</button>`).join('')}</div>` : ''}
     ${hls.length ? `<ul class="hl-list">${hls.map(([ref, h]) => `<li data-tagset="${esc((h.tags || []).join('|'))}"><span class="hl-bar hl-${h.color}"></span><a href="${panelLink(ref)}">${esc(label(ref))}</a>${(h.tags || []).length ? ` <span class="muted small">${h.tags.map(esc).join(' · ')}</span>` : ''}<p class="hl-text" data-hltext="${esc(ref)}"></p></li>`).join('')}</ul>` : '<p class="muted">Tap a verse, then choose a colour under it. Add tags to gather passages by theme.</p>'}
@@ -231,7 +232,11 @@ export function renderStudy(view) {
       <div class="entry" data-url="${esc(x.url)}" data-ref="${esc(x.ref)}"><div class="entry-meta">${x.source ? `<span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)} ↗</a>` : esc(x.source)}</span>` : ''}</div>
         <div class="quote">${paragraphs(x.text)}</div>
         <div class="entry-actions"><button class="act" data-star="${esc(x.key)}" aria-pressed="true">★ Saved</button><button class="act" data-copy>Copy</button></div></div>
-    </section>`).join('') : '<p class="muted">Use ☆ Save on any excerpt.</p>'}`;
+    </section>`).join('') : '<p class="muted">Use ☆ Save on any excerpt.</p>'}
+</div>
+    <h2 class="subhead">Backup <span class="muted small">your notes, highlights, journal, study paths, homily outlines and settings</span></h2>
+    ${backupHtml()}`;
+  wireStudyStart(view);
 
   // the verses of each highlight, and the tag filter
   for (const el of view.querySelectorAll('[data-hltext]')) {
