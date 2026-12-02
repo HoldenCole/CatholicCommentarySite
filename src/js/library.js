@@ -34,6 +34,7 @@ const SECTIONS = [
     title: 'Your own',
     items: [
       { href: '#/daily', name: 'My daily reading', sub: 'Choose what you read each day', text: 'Pick and order the readings, a Father, the Imitation, a psalm; keep a journal; pray with the Gospel.' },
+      { href: '#/workbench', name: 'Homily workbench', sub: 'Build a homily outline', text: 'The Sunday’s readings and the best commentary beside your outline: headings, quotations with their citations, and your notes.' },
       { href: '#/brief', name: 'Print a brief', sub: 'One page for any day', text: 'Choose the readings, saints and homilies for a day and print them on a single page.' },
       { href: '#/study', name: 'My study', sub: 'Saved passages and notes', text: 'Bookmarks, notes and saved excerpts, kept on this device.' },
       { href: '#/about', name: 'Sources & notes', sub: 'Where everything comes from', text: 'Translations, editions and how the commentary is gathered.' },
@@ -64,5 +65,6 @@ export const PLACES = SECTIONS.flatMap((s) => s.items).map((i) => ({ href: i.hre
     { href: '#/gueranger', name: 'Guéranger', sub: 'The Liturgical Year' },
     { href: '#/library', name: 'Library', sub: 'Everything on the site' },
     { href: '#/trent', name: 'Roman Catechism', sub: 'The Catechism of the Council of Trent' },
+    { href: '#/workbench', name: 'Homily workbench', sub: 'Outline a homily' },
     { href: '#/story', name: 'Typology and salvation history', sub: 'The Story of Salvation' },
   ]);

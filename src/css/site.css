@@ -1201,3 +1201,45 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 .trent-cat p { font-family: var(--serif); font-size: 1.04rem; line-height: 1.7; }
 .trent-cat h4 { font: 600 .78rem var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); margin: 18px 0 4px; }
 .trent-toc li { padding: 3px 0; } .trent-toc a { font-family: var(--serif); font-size: 1.02rem; }
+
+/* Homily workbench */
+.wb-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.wb-nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.wb-cols { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px; align-items: start; }
+@media (max-width: 900px) { .wb-cols { grid-template-columns: minmax(0, 1fr); } }
+.wb-src { position: sticky; top: 76px; max-height: calc(100vh - 90px); overflow-y: auto; padding-right: 6px; }
+@media (max-width: 900px) { .wb-src { position: static; max-height: none; } }
+.wb-reading { border-top: 1px solid var(--line); padding: 12px 0 14px; }
+.wb-cite { font: 600 1.05rem var(--serif); margin: 2px 0 4px; }
+.wb-text { font-family: var(--serif); color: var(--ink-2); margin: 4px 0; }
+.wb-acts { font-size: .86rem; margin-bottom: 6px; }
+.wb-pick { border-left: 3px solid var(--line-2); padding: 2px 0 2px 12px; margin: 8px 0; }
+.wb-pick p { margin: 0 0 3px; font-family: var(--serif); font-size: .95rem; }
+.wb-title { width: 100%; font: 600 1.5rem var(--serif); border: 0; border-bottom: 1px solid var(--line-2); background: transparent; color: var(--ink); padding: 6px 2px; margin-bottom: 10px; }
+.wb-blocks { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; }
+.wb-b { position: relative; padding: 4px 70px 4px 0; }
+.wb-b textarea, .wb-b input { width: 100%; font: inherit; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 4px 6px; resize: vertical; }
+.wb-b textarea:focus, .wb-b input:focus { border-color: var(--line-2); background: var(--surface); outline: none; }
+.wb-h { font: 600 .82rem var(--sans) !important; text-transform: uppercase; letter-spacing: .1em; color: var(--accent) !important; margin-top: 12px; }
+.wb-note { font-family: var(--sans); }
+.wb-t-quote blockquote, .wb-scripture { margin: 0; border-left: 3px solid var(--gold); padding-left: 10px; }
+.wb-q { font-family: var(--serif) !important; font-size: 1.02rem !important; line-height: 1.55; }
+.wb-b footer { font-size: .85rem; color: var(--ink-2); padding-left: 6px; }
+.wb-cite-note { display: block; font-size: .74rem; color: var(--ink-3); padding-left: 6px; }
+.wb-ctl { position: absolute; right: 0; top: 4px; display: flex; gap: 2px; opacity: .45; }
+.wb-b:hover .wb-ctl, .wb-b:focus-within .wb-ctl { opacity: 1; }
+.icon-mini { border: 0; background: var(--surface-2); border-radius: 6px; width: 22px; height: 22px; cursor: pointer; font-size: .75rem; color: var(--ink-2); }
+.wb-empty { color: var(--ink-3); padding: 14px 0; }
+.wb-add { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.wb-spacer { flex: 1; }
+.wb-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 24px; z-index: 90; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: .9rem; box-shadow: var(--shadow-lg); }
+.wb-toast a { color: #ffe9b0; }
+@media (max-width: 720px) { .wb-toast { bottom: calc(76px + env(safe-area-inset-bottom)); width: calc(100% - 32px); } }
+.wb-print { display: none; }
+@media print {
+  .wb-cols { display: block; } .wb-src, .wb-add, .wb-nav, .wb-blocks, .wb-title, .wb-head .muted { display: none !important; }
+  .wb-print { display: block; font-family: var(--serif); font-size: 11.5pt; line-height: 1.5; }
+  .wb-print h3 { font: 600 9pt var(--sans); text-transform: uppercase; letter-spacing: .1em; margin: 14pt 0 4pt; }
+  .wb-print blockquote { margin: 6pt 0 6pt 0; padding-left: 10pt; border-left: 2pt solid #999; }
+  .wb-print footer { font-size: 9.5pt; } .wb-print small { font-size: 8pt; color: #555; }
+}

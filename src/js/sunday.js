@@ -126,7 +126,7 @@ export async function renderSunday(view, params) {
   box.innerHTML = `
     <div class="day-head"><div class="day-date">Preparing for Sunday</div><h1 class="day-title">${esc(title)}</h1>
       <p class="hint">The readings with the best homilies and commentaries on each — homilies, Doctors and Popes first. Use “All commentary” for everything.</p>
-      <a class="prep-link" href="#/brief?form=${esc(form)}&date=${esc(date)}">⎙ Print a one-page brief for this Sunday</a></div>
+      <a class="prep-link" href="#/workbench?form=${esc(form)}&date=${esc(date)}">✎ Open the homily workbench</a> <a class="prep-link" href="#/brief?form=${esc(form)}&date=${esc(date)}">⎙ Print a one-page brief for this Sunday</a></div>
     <div id="prep-matins"></div>
     <div id="prep-readings"></div>
     <div id="prep-ccc"></div>

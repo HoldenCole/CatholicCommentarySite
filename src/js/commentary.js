@@ -104,7 +104,7 @@ export function entryHtml(e, a, idx, ex, { where = null, book = null } = {}) {
       ${via ? `<span class="via">${esc(via)}</span>` : ''}</div>
     <div class="quote${ex.focused ? ' focused' : ''}">${ex.html}</div>
     ${ex.focused ? `<button class="more more-btn" data-full="${idx}">Continue reading: the whole ${isLong(e) ? 'homily' : 'passage'} (${Math.round(e.q.split(/\s+/).length / 10) * 10} words) ↓</button>` : ''}
-    <div class="entry-actions"><button class="act" data-star="${esc(key)}" aria-pressed="${saved}">${saved ? '★ Saved' : '☆ Save'}</button><button class="act" data-copy title="Copy the passage with its source">Copy</button><button class="act" data-cite title="Footnote and bibliography for papers">Cite</button></div>
+    <div class="entry-actions"><button class="act" data-star="${esc(key)}" aria-pressed="${saved}">${saved ? '★ Saved' : '☆ Save'}</button><button class="act" data-copy title="Copy the passage with its source">Copy</button><button class="act" data-cite title="Footnote and bibliography for papers">Cite</button><button class="act" data-homily title="Add to the homily you are preparing (homily workbench)">+ Homily</button></div>
   </div>`;
 }
 

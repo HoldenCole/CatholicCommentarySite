@@ -76,7 +76,7 @@ async function copy(text, btn) {
 
 // one delegated handler for every page
 document.addEventListener('click', async (ev) => {
-  const btn = ev.target.closest('[data-star], [data-copy], [data-cite], [data-cite-copy], [data-bookmark], [data-note-toggle], [data-print]');
+  const btn = ev.target.closest('[data-star], [data-copy], [data-cite], [data-homily], [data-cite-copy], [data-bookmark], [data-note-toggle], [data-print]');
   if (!btn) return;
   if (btn.hasAttribute('data-print')) { window.print(); return; }
   if (btn.hasAttribute('data-bookmark') || btn.hasAttribute('data-note-toggle')) {
@@ -98,6 +98,14 @@ document.addEventListener('click', async (ev) => {
   const x = excerptFromDom(entry);
   if (btn.hasAttribute('data-copy')) { copy(citationText(x), btn); return; }
   if (btn.hasAttribute('data-cite-copy')) { copy(citePlain(btn.closest('.cite-row').querySelector('.cite-text').dataset.plain), btn); return; }
+  if (btn.hasAttribute('data-homily')) {
+    const A = await authors();
+    const c = citation({ a: A[entry.dataset.a], t: entry.dataset.t, k: entry.dataset.k, u: entry.dataset.url, b: !!entry.dataset.b, on: x.on });
+    const { addToHomily } = await import('./workbench.js');
+    addToHomily({ text: x.text.replace(/^…\s*/, '').replace(/\s*Continue reading.*$/s, ''), who: x.author, cite: c.note, ref: x.on });
+    btn.textContent = '✓ In homily';
+    return;
+  }
   if (btn.hasAttribute('data-cite')) {
     const open = entry.querySelector('.cite-box');
     if (open) { open.remove(); return; }
