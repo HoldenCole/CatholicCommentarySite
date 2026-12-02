@@ -48,7 +48,7 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
     period: PERIODS.some(([k]) => k === params.get('period')) ? params.get('period') : 'all',
     church: CHURCHES.some(([k]) => k === params.get('church')) ? params.get('church') : 'all',
     sort: SORTS.some(([k]) => k === params.get('sort')) ? params.get('sort') : 'date',
-    order: ORDER_CHIPS.some(([k]) => k === params.get('order')) ? params.get('order') : 'all',
+    order: ORDER_CHIPS.find(([k]) => k.toLowerCase() === (params.get('order') || '').toLowerCase())?.[0] || 'all',
     others: store('cc.others') === '1',
   };
   const outside = everyone.filter((a) => !DEFAULT_TRADITIONS.has(a.tradition) || a.tradition === 'scripture').length;
