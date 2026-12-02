@@ -1,6 +1,7 @@
 // #/mode: choose a mode, then change any of its settings.
 import { MODES, PREFS, mode, modeKind, pref, setMode, setPref, resetPrefs, isCustom } from './prefs.js';
 import { esc } from './util.js';
+import { backupHtml, wireBackup } from './backup.js';
 
 export function renderModes(view) {
   view.classList.add('wide');
@@ -25,7 +26,10 @@ export function renderModes(view) {
         return `<dt>${esc(label)}</dt><dd>${ctl}</dd>`;
       }).join('')}</dl>
       <p class="muted small">Kept in this browser. Text size, theme and Psalm numbering are under <strong>Aa</strong>.</p>
+      <h2 class="subhead">Backup <span class="muted small">to keep a copy, or to use Glossa on another device</span></h2>
+      ${backupHtml()}
     </div>`;
+    wireBackup(view, (msg) => { draw(); const n = view.querySelector('.backup p'); if (n) n.textContent = msg; });
   };
   draw();
   view.onclick = (e) => {

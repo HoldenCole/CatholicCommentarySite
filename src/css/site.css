@@ -1362,3 +1362,10 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 .ros-fore a { text-decoration: none; }
 .ros-contemplate { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 8px; max-width: 760px; }
 .ros-ponder { font-family: var(--serif); font-style: italic; font-size: 1.12rem; color: var(--ink-2); }
+
+/* backup and restore */
+.backup { margin: 4px 0 24px; }
+.backup > p { margin: 0 0 10px; }
+.backup-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+[data-restore-ask] { border-left: 3px solid var(--gold); padding: 6px 0 6px 14px; margin-top: 12px; }
+[data-restore-ask] p { margin: 0 0 6px; }

@@ -1,6 +1,7 @@
 // Personal study tools, kept in this browser (localStorage): saved excerpts, bookmarked passages,
 // notes on passages; copy-with-citation; footnote / bibliography citations (cite.js); the "My Study" page with export / import.
 import { citation, citeHtml, citePlain } from './cite.js';
+import { backupHtml, wireBackup } from './backup.js';
 import { authors, passageVerses } from './data.js';
 import { esc, store, paragraphs } from './util.js';
 import { parseReference } from '../lib/reference.js';
@@ -14,6 +15,16 @@ export function load() {
   try { return { ...empty(), ...JSON.parse(store(KEY) || '{}') }; } catch { return empty(); }
 }
 function save(data) { store(KEY, JSON.stringify(data)); updateBadge(); }
+/** Add another device's study to this one: nothing is deleted; the newer note or highlight wins */
+export function mergeStudy(incoming) {
+  const d2 = load();
+  for (const x of incoming.excerpts || []) if (!d2.excerpts.some((y) => y.key === x.key)) d2.excerpts.push(x);
+  for (const p of incoming.passages || []) if (!d2.passages.some((y) => y.ref === p.ref)) d2.passages.push(p);
+  for (const [ref, n] of Object.entries(incoming.notes || {})) if (!d2.notes[ref] || (d2.notes[ref].updated || 0) < (n.updated || 0)) d2.notes[ref] = n;
+  d2.highlights ||= {};
+  for (const [ref, h] of Object.entries(incoming.highlights || {})) if (!d2.highlights[ref] || (d2.highlights[ref].at || 0) < (h.at || 0)) d2.highlights[ref] = h;
+  save(d2);
+}
 
 const label = (ref) => { const r = parseReference(ref); return r.length ? fmtRanges(r) : ref; };
 const panelLink = (ref) => `#/passage/${encodeURIComponent(ref)}?ps=modern`;
@@ -200,8 +211,9 @@ export function renderStudy(view) {
   const tags = [...new Set(hls.flatMap(([, h]) => h.tags || []))].sort();
   view.innerHTML = `
     <div class="chapter-head"><h1 class="page-title">My Study</h1>
-      <div class="jump"><button class="btn" data-export>Export</button><label class="btn">Import<input type="file" accept="application/json" data-import hidden></label><button class="btn desk-only" data-print>Print</button></div></div>
-    <p class="hint">Saved in this browser only. Use Export to keep a copy or move it to another device.</p>
+      <div class="jump"><button class="btn desk-only" data-print>Print</button></div></div>
+    <h2 class="subhead">Backup <span class="muted small">your notes, highlights, journal, homily outlines and settings</span></h2>
+    ${backupHtml()}
 
     <h2 class="subhead">Highlights <span class="muted">(${hls.length})</span></h2>
     ${tags.length ? `<div class="chips hl-filter">${['', ...tags].map((t) => `<button class="chip" data-tagf="${esc(t)}" aria-pressed="${t === ''}">${t ? esc(t) : 'All'}${t ? `<span class="n">${hls.filter(([, h]) => (h.tags || []).includes(t)).length}</span>` : ''}</button>`).join('')}</div>` : ''}
@@ -231,30 +243,7 @@ export function renderStudy(view) {
     view.querySelectorAll('[data-tagf]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     view.querySelectorAll('[data-tagset]').forEach((li) => { li.hidden = b.dataset.tagf && !li.dataset.tagset.split('|').includes(b.dataset.tagf); });
   });
-  view.querySelector('[data-export]').onclick = () => {
-    const blob = new Blob([JSON.stringify(load(), null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `glossa-study-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  };
-  view.querySelector('[data-import]').onchange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try {
-      const incoming = JSON.parse(await file.text());
-      const d2 = load();
-      for (const x of incoming.excerpts || []) if (!d2.excerpts.some((y) => y.key === x.key)) d2.excerpts.push(x);
-      for (const p of incoming.passages || []) if (!d2.passages.some((y) => y.ref === p.ref)) d2.passages.push(p);
-      for (const [ref, n] of Object.entries(incoming.notes || {})) if (!d2.notes[ref] || d2.notes[ref].updated < n.updated) d2.notes[ref] = n;
-      for (const [ref, h] of Object.entries(incoming.highlights || {})) if (!d2.highlights[ref] || d2.highlights[ref].at < h.at) d2.highlights[ref] = h;
-      save(d2);
-      renderStudy(view);
-    } catch {
-      alert('That file could not be read as a study export.');
-    }
-  };
+  wireBackup(view, (msg) => { renderStudy(view); const n = view.querySelector('.backup p'); if (n) n.textContent = msg; });
 }
 
 updateBadge();

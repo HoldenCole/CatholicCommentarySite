@@ -12,7 +12,7 @@ import { esc, store, addDays, longDate } from './util.js';
 
 const KEY = (form, date) => `cc.wb.${form}.${date}`;
 const load = (form, date) => { try { return JSON.parse(store(KEY(form, date)) || 'null') || { title: '', blocks: [] }; } catch { return { title: '', blocks: [] }; } };
-const save = (form, date, d) => store(KEY(form, date), JSON.stringify(d));
+const save = (form, date, d) => store(KEY(form, date), JSON.stringify({ ...d, updated: Date.now() }));
 const current = () => { const [form, date] = (store('cc.wb.current') || '').split('|'); return form && date ? { form, date } : { form: store('cc.form') || 'of', date: nextSunday() }; };
 const TEMPLATE = ['Opening', 'The Word of God', 'What the Fathers saw in it', 'What the Church teaches', 'For our lives', 'Closing'];
 const taste = (q, n = 220) => { const t = q.replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n).replace(/\s+\S*$/, '')}…` : t; };
