@@ -1322,3 +1322,31 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 .other-form { font-size: .88rem; margin: 2px 0 6px; color: var(--ink-3); }
 .lead-note { font-size: .82rem; color: var(--ink-3); margin: 6px 0 2px; }
 .lead-note a { color: var(--ink-3); }
+
+/* The Mysteries of the Rosary */
+.ros-set { border-top: 1px solid var(--line); padding: 14px 0 6px; }
+.ros-set.today { border-top: 3px solid var(--gold); }
+.ros-set-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ros-set-head h2 { font: 600 1.3rem var(--serif); margin: 0; }
+.ros-set p { margin: 2px 0 8px; }
+.ros-list { list-style: none; padding: 0; margin: 0 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 2px 36px; }
+.ros-list li { padding: 6px 0; border-bottom: 1px dotted var(--line-2); display: flex; flex-direction: column; gap: 1px; }
+.ros-list a { text-decoration: none; display: flex; gap: 10px; align-items: baseline; }
+.ros-n { font: 600 .85rem var(--serif); color: var(--gold); min-width: 1em; }
+.ros-title { font: 600 1.06rem var(--serif); color: var(--accent); }
+.ros-list a:hover .ros-title { text-decoration: underline; text-underline-offset: 3px; }
+.ros-refs { font-size: .78rem; color: var(--ink-3); padding-left: calc(1em + 10px); }
+.ros-learn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px 36px; }
+.ros-learn section { border-top: 2px solid var(--gold); padding-top: 8px; }
+.ros-learn h3 { font: 600 1.05rem var(--serif); margin: 0 0 6px; }
+.ros-learn dt { font-weight: 600; margin-top: 6px; } .ros-learn dd { margin: 0 0 4px; font-size: .92rem; color: var(--ink-2); }
+.ros-learn p { font-size: .94rem; }
+.ros-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 36px; align-items: start; }
+@media (max-width: 900px) { .ros-cols { grid-template-columns: minmax(0, 1fr); } }
+.ros-text { margin: 10px 0 16px; border-left: 3px solid var(--gold); padding: 2px 0 2px 16px; }
+.ros-text p { font-family: var(--serif); font-size: 1.08rem; line-height: 1.7; margin: 0 0 4px; }
+.ros-text footer { font-size: .85rem; color: var(--ink-3); }
+.ros-fore { list-style: none; padding: 0; margin: 4px 0 12px; } .ros-fore li { padding: 3px 0; font-family: var(--serif); }
+.ros-fore a { text-decoration: none; }
+.ros-contemplate { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 8px; max-width: 760px; }
+.ros-ponder { font-family: var(--serif); font-style: italic; font-size: 1.12rem; color: var(--ink-2); }

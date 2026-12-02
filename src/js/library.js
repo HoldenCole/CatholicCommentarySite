@@ -8,6 +8,7 @@ const SECTIONS = [
       { href: '#/bible', name: 'The Bible', sub: 'Douay-Rheims with the Latin Vulgate', text: 'Tap any verse for what the Fathers, Doctors, Popes and saints wrote on it.' },
       { href: '#/today', name: 'Today’s Mass', sub: 'Both forms of the Roman Rite', text: 'The readings of the day in the current calendar (USA) or the 1962 Missal, with commentary on each.' },
       { href: '#/story', name: 'The Story of Salvation', sub: 'How the books connect', text: 'The periods of the history the Bible tells, and threads like the Lamb, the Ark and the Bread from Heaven traced from book to book, with the Fathers making the links.' },
+      { href: '#/rosary', name: 'The Mysteries of the Rosary', sub: 'The Gospel behind the twenty mysteries', text: 'Each mystery with the Scripture that tells and foreshadows it, what the Fathers, mystics and Popes saw in it, and a place to ponder it.' },
       { href: '#/sunday', name: 'Sunday preparation', sub: 'For homilists and study groups', text: 'Next Sunday’s readings with the best commentary, the Catechism paragraphs and the Matins homily.' },
     ],
   },
@@ -66,5 +67,6 @@ export const PLACES = SECTIONS.flatMap((s) => s.items).map((i) => ({ href: i.hre
     { href: '#/library', name: 'Library', sub: 'Everything on the site' },
     { href: '#/trent', name: 'Roman Catechism', sub: 'The Catechism of the Council of Trent' },
     { href: '#/workbench', name: 'Homily workbench', sub: 'Outline a homily' },
+    { href: '#/rosary', name: 'Rosary', sub: 'The Mysteries of the Rosary' },
     { href: '#/story', name: 'Typology and salvation history', sub: 'The Story of Salvation' },
   ]);

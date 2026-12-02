@@ -29,14 +29,19 @@ import { initDesigns, onDesign } from './designs.js';
 import { maybeTour } from './tour.js';
 import { apply as applyPrefs, pref } from './prefs.js';
 import { renderModes } from './modes.js';
+import { renderRosary } from './rosary.js';
 import { registerServiceWorker } from './offline.js';
 
-const view = document.getElementById('view');
+let view = document.getElementById('view');
 let lastViewKey = null;
 
 async function renderView(parts, params) {
+  // each page draws into a fresh element, so no page's listeners outlive it (they would act on the next page)
+  const fresh = view.cloneNode(false);
+  view.replaceWith(fresh);
+  view = fresh;
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', story: 'library', trent: 'library', study: 'study', workbench: 'workbench', mode: 'library', about: 'library' }[parts[0]] || parts[0];
+  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', story: 'library', trent: 'library', rosary: 'library', study: 'study', workbench: 'workbench', mode: 'library', about: 'library' }[parts[0]] || parts[0];
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
   try {
     switch (parts[0]) {
@@ -56,6 +61,7 @@ async function renderView(parts, params) {
       case 'story': await renderStory(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'The Story of Salvation'} · Glossa`; break;
       case 'trent': await renderTrent(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'The Catechism of the Council of Trent'} · Glossa`; break;
       case 'workbench': await renderWorkbench(view, params); document.title = 'Homily workbench · Glossa'; break;
+      case 'rosary': await renderRosary(view, parts.slice(1)); document.title = `${document.querySelector('.page-title')?.textContent || 'The Mysteries of the Rosary'} · Glossa`; break;
       case 'mode': renderModes(view); document.title = 'How you use Glossa · Glossa'; break;
       case 'library': renderLibrary(view); document.title = 'Library · Glossa'; break;
       case 'goffine': await renderGoffine(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Devout Instructions'} · Glossa`; break;

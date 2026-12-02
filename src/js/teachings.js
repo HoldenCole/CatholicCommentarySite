@@ -35,7 +35,7 @@ export function renderTopics(view, params = new URLSearchParams()) {
   const q0 = params.get('q') || '';
   view.innerHTML = `
     <h1 class="page-title">Teachings</h1>
-    <p class="hint">${TOPICS.length} teachings of the Church, arranged as the Catechism is. Each gathers the key passages of Scripture, the Catechism, St. Thomas’s <em>Summa</em>, and what the Fathers, Doctors, Popes and saints wrote.</p>
+    <p class="hint">${TOPICS.length} teachings of the Church, arranged as the Catechism is. Each gathers the key passages of Scripture, the Catechism, St. Thomas’s <em>Summa</em>, and what the Fathers, Doctors, Popes and saints wrote. See also <a href="#/rosary">the Mysteries of the Rosary</a> and <a href="#/story">the Story of Salvation</a>.</p>
     <div class="writer-tools">
       <label class="writer-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" id="t-q" placeholder="Find a teaching, e.g. purgatory" value="${esc(q0)}" autocomplete="off" aria-label="Find a teaching"></label>

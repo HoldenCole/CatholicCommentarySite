@@ -169,12 +169,12 @@ document.addEventListener('click', async (ev) => {
 
 let noteTimer;
 document.addEventListener('change', (ev) => {
-  const t = ev.target.closest('[data-tags]');
+  const t = ev.target.closest('.study-tools [data-tags]');
   if (!t) return;
   setTags(t.closest('.study-tools').dataset.ref, t.value.split(',').map((x) => x.trim()).filter(Boolean));
 });
 document.addEventListener('input', (ev) => {
-  const ta = ev.target.closest('[data-note]');
+  const ta = ev.target.closest('.study-tools [data-note]');
   if (!ta) return;
   clearTimeout(noteTimer);
   noteTimer = setTimeout(() => {

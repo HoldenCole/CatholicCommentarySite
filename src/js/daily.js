@@ -12,6 +12,8 @@ import { cccSection } from './ccc-sunday.js';
 import { guerangerFor, preview as guPreview } from './gueranger.js';
 import { goffineFor, goffineHtml } from './goffine.js';
 import { trentFor } from './trent.js';
+import { mysteryForDay } from './rosary.js';
+import { parseReference as pr } from '../lib/reference.js';
 import { TOPICS } from '../lib/topics.js';
 import { parseReference } from '../lib/reference.js';
 import { fmtRanges, refString } from './format.js';
@@ -32,10 +34,11 @@ const SECTIONS = [
   ['catechism', 'The Catechism on the readings', 'Sundays and holy days (current calendar)'],
   ['gueranger', 'Dom Guéranger', '1962 calendar: The Liturgical Year for today'],
   ['goffine', 'Goffine on the Gospel', '1962 calendar: Devout Instructions'],
+  ['rosary', 'A mystery of the Rosary', 'One of the day’s mysteries, with its Scripture, to ponder'],
   ['trent', 'The Catechism of Trent', 'Sundays and holydays: the Roman Catechism’s instruction'],
   ['journal', 'My journal', 'Your notes for today, kept in this browser'],
 ];
-const DEFAULT = { form: 'of', order: ['gospel', 'father', 'imitation', 'saint', 'psalm', 'journal', 'readings', 'more', 'matins', 'martyrology', 'proverbs', 'teaching', 'catechism', 'gueranger', 'goffine', 'trent'], on: ['gospel', 'father', 'imitation', 'saint', 'journal'] };
+const DEFAULT = { form: 'of', order: ['gospel', 'father', 'imitation', 'saint', 'psalm', 'journal', 'readings', 'more', 'matins', 'martyrology', 'proverbs', 'teaching', 'catechism', 'gueranger', 'goffine', 'trent', 'rosary'], on: ['gospel', 'father', 'imitation', 'saint', 'journal'] };
 const prefs = () => { try { return { ...DEFAULT, ...JSON.parse(store('cc.daily') || '{}') }; } catch { return { ...DEFAULT }; } };
 const savePrefs = (p) => store('cc.daily', JSON.stringify(p));
 const dayOfYear = (iso) => { const d = new Date(`${iso}T12:00:00`); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); };
@@ -202,6 +205,12 @@ export async function renderDaily(view, params) {
       if (form !== 'ef') return '';
       const g = (await goffineFor(day.readings.map((r) => ({ kind: r.gospel ? 'Gospel' : 'Epistle', ranges: r.ranges }))).catch(() => [])).find((x) => x.kind === 'Gospel');
       return g ? block('goffine', `Goffine on the Gospel <span class="muted small">${esc(g.ref)}</span>`, `<div class="goffine-text">${goffineHtml(g.instruction)}</div>`) : '';
+    },
+    rosary: async () => {
+      const m = mysteryForDay(date);
+      const r = pr(m.scripture[0]);
+      const vs = (await Promise.all(r.map((x) => passageVerses(x)))).flat().map((v) => v.text).join(' ');
+      return block('rosary', `A mystery of the Rosary <span class="muted small">${esc(m.title)}</span>`, `<div class="d-text"><p>${esc(vs.length > 700 ? `${vs.slice(0, 700).replace(/\s+\S*$/, '')}…` : vs)}</p></div><p class="ros-ponder">${esc(m.ponder)}</p>`, `<a href="#/rosary/${m.id}">The Scripture behind it and what the saints saw in it</a>`);
     },
     trent: async () => {
       const rows = await trentFor({ form, date, title: form === 'ef' ? day.efTitle : day.title, readings: day.readings }).catch(() => []);
