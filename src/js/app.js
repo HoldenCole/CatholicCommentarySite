@@ -26,6 +26,7 @@ import { renderStory } from './story.js';
 import { renderTrent } from './trent.js';
 import { renderWorkbench } from './workbench.js';
 import { initDesigns, onDesign } from './designs.js';
+import { maybeTour } from './tour.js';
 import { registerServiceWorker } from './offline.js';
 
 const view = document.getElementById('view');
@@ -107,6 +108,7 @@ setPlaceholder();
 
 initSuggest(searchInput, document.getElementById('search-form'));
 initDesigns();
+maybeTour();
 // a new design lays the page out afresh
 onDesign(() => { lastViewKey = null; route(); });
 registerServiceWorker();

@@ -1,0 +1,72 @@
+// A short first-visit tour: five steps, each pointing at the part of the screen it describes. Shown once
+// (remembered in this browser); "Take the tour" in the Library starts it again.
+import { store } from './util.js';
+
+const STEPS = [
+  { at: '.day-actions, .day-head', title: 'Today’s Mass', text: 'The day’s readings in the current calendar or the 1962 Missal. Read the Gospel, pray with it, or see what the Fathers say, from the buttons here.' },
+  { at: '.main-nav a[data-nav="bible"]', title: 'Tap any verse', text: 'In the Bible, or in a reading, tap a verse to see what the Fathers, Doctors, Popes and saints wrote on it. Highlight it, tag it, cite it, or add it to a homily from there.' },
+  { at: '.main-nav a[data-nav="daily"]', title: 'Your daily reading', text: 'Choose what you read each day: the Gospel, a Father, the Imitation of Christ, a psalm, the saint. Keep a journal, and pray with the Gospel in four steps.' },
+  { at: '.main-nav a[data-nav="library"]', title: 'The Library', text: 'Everything in one place: the Story of Salvation, the Summa, the Imitation, the Catechism of Trent, Guéranger, Goffine, the homily workbench and more.' },
+  { at: '#search-input', title: 'Search anything', text: 'A verse (“John 3:16”), a writer (“Augustine”), a teaching (“purgatory”) or a Catechism number (“CCC 1324”). Press / to jump here.' },
+];
+
+let box = null, ring = null, step = 0;
+
+function close() {
+  box?.remove(); ring?.remove(); box = ring = null;
+  store('cc.toured', '1');
+  removeEventListener('resize', place);
+}
+
+function target() {
+  for (const sel of STEPS[step].at.split(',')) {
+    const el = document.querySelector(sel.trim());
+    if (el && el.offsetParent !== null) return el;
+  }
+  return null;
+}
+
+function place() {
+  const el = target();
+  if (!el) { ring.hidden = true; return; }
+  const r = el.getBoundingClientRect();
+  Object.assign(ring.style, { left: `${r.left - 6}px`, top: `${r.top - 6}px`, width: `${r.width + 12}px`, height: `${r.height + 12}px` });
+  ring.hidden = false;
+}
+
+function draw() {
+  const s = STEPS[step];
+  box.innerHTML = `<div class="tour-step">${step + 1} of ${STEPS.length}</div>
+    <h3>${s.title}</h3><p>${s.text}</p>
+    <div class="tour-btns"><button class="linklike" data-tour-skip>${step === STEPS.length - 1 ? 'Close' : 'Skip the tour'}</button>
+    ${step < STEPS.length - 1 ? '<button class="btn primary" data-tour-next>Next</button>' : '<button class="btn primary" data-tour-skip>Begin</button>'}</div>`;
+  target()?.scrollIntoView({ block: 'nearest' });
+  requestAnimationFrame(place);
+}
+
+export function startTour() {
+  close();
+  store('cc.toured', '');
+  step = 0;
+  ring = document.createElement('div');
+  ring.className = 'tour-ring no-print';
+  box = document.createElement('div');
+  box.className = 'tour no-print';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', 'A short tour');
+  document.body.append(ring, box);
+  box.addEventListener('click', (e) => {
+    if (e.target.closest('[data-tour-skip]')) close();
+    else if (e.target.closest('[data-tour-next]')) { step++; draw(); }
+  });
+  addEventListener('resize', place);
+  draw();
+}
+
+/** On a first visit, once the first page has drawn */
+export function maybeTour() {
+  if (store('cc.toured') || /[?&]notour\b/.test(location.hash)) return;
+  setTimeout(() => { if (!store('cc.toured')) startTour(); }, 1800);
+}
+
+document.addEventListener('click', (e) => { if (e.target.closest('[data-start-tour]')) { e.preventDefault(); startTour(); } });

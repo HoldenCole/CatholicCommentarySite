@@ -46,7 +46,7 @@ export function renderLibrary(view) {
   view.classList.add('wide');
   view.innerHTML = `
     <h1 class="page-title">Library</h1>
-    <p class="lede">Everything here, in one place. All of it is connected through Scripture: open a verse and you will find every writer and book on this site that speaks of it.</p>
+    <p class="lede">New here? <a href="#" data-start-tour>Take the short tour</a>. Everything here, in one place. All of it is connected through Scripture: open a verse and you will find every writer and book on this site that speaks of it.</p>
     ${SECTIONS.map((s) => `<h2 class="subhead">${esc(s.title)}</h2>
       <div class="lib-grid">${s.items.map((i) => `<a class="lib-card" href="${i.href}"><span class="lib-name">${esc(i.name)}</span><span class="lib-sub">${esc(i.sub)}</span><span class="lib-text">${esc(i.text)}</span></a>`).join('')}</div>`).join('')}
     <h2 class="subhead">How it all connects</h2>

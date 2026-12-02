@@ -1,13 +1,14 @@
 // Personal study tools, kept in this browser (localStorage): saved excerpts, bookmarked passages,
 // notes on passages; copy-with-citation; footnote / bibliography citations (cite.js); the "My Study" page with export / import.
 import { citation, citeHtml, citePlain } from './cite.js';
-import { authors } from './data.js';
+import { authors, passageVerses } from './data.js';
 import { esc, store, paragraphs } from './util.js';
 import { parseReference } from '../lib/reference.js';
 import { fmtRanges } from './format.js';
 
 const KEY = 'cc.study';
-const empty = () => ({ excerpts: [], passages: [], notes: {} });
+const empty = () => ({ excerpts: [], passages: [], notes: {}, highlights: {} });
+export const HL_COLORS = [['gold', 'Gold'], ['green', 'Green'], ['blue', 'Blue'], ['rose', 'Rose']];
 
 export function load() {
   try { return { ...empty(), ...JSON.parse(store(KEY) || '{}') }; } catch { return empty(); }
@@ -16,6 +17,37 @@ function save(data) { store(KEY, JSON.stringify(data)); updateBadge(); }
 
 const label = (ref) => { const r = parseReference(ref); return r.length ? fmtRanges(r) : ref; };
 const panelLink = (ref) => `#/passage/${encodeURIComponent(ref)}?ps=modern`;
+
+// ---------------------------------------------------------------- highlights (a colour and tags on a passage)
+export const highlightOf = (ref) => load().highlights[ref] || null;
+export function setHighlight(ref, color) {
+  const d = load();
+  if (!color) delete d.highlights[ref];
+  else d.highlights[ref] = { ...(d.highlights[ref] || { tags: [] }), color, at: Date.now() };
+  save(d);
+  document.dispatchEvent(new CustomEvent('study:highlights'));
+}
+export function setTags(ref, tags) {
+  const d = load();
+  if (!d.highlights[ref]) d.highlights[ref] = { color: 'gold', tags: [], at: Date.now() };
+  d.highlights[ref].tags = tags;
+  save(d);
+}
+/** The highlight colour of each verse of a chapter: canon maps the chapter's verse numbers to canonical [c, v] */
+export function chapterHighlights(book, canon) {
+  const out = {};
+  for (const [ref, h] of Object.entries(load().highlights)) {
+    for (const r of parseReference(ref)) {
+      if (r.book !== book) continue;
+      for (const [v, cv] of Object.entries(canon)) {
+        if (!cv) continue;
+        const k = cv[0] * 1000 + cv[1];
+        if (k >= r.start[0] * 1000 + r.start[1] && k <= r.end[0] * 1000 + Math.min(r.end[1], 999)) out[v] = h.color;
+      }
+    }
+  }
+  return out;
+}
 
 // ---------------------------------------------------------------- passages & notes
 export const isBookmarked = (ref) => load().passages.some((p) => p.ref === ref);
@@ -37,10 +69,13 @@ export function setNote(ref, text) {
 export function passageTools(ref) {
   const note = noteFor(ref);
   const marked = isBookmarked(ref);
+  const hl = highlightOf(ref);
   return `<div class="study-tools" data-ref="${esc(ref)}">
     <button class="act" data-bookmark aria-pressed="${marked}">${marked ? '★ Bookmarked' : '☆ Bookmark'}</button>
     <button class="act" data-note-toggle aria-expanded="${!!note}">✎ ${note ? 'My note' : 'Add a note'}</button>
     <button class="act desk-only" data-print>⎙ Print</button>
+    <span class="hl-pick" role="group" aria-label="Highlight">${HL_COLORS.map(([c, l]) => `<button class="hl-dot hl-${c}" data-hl="${c}" aria-pressed="${hl?.color === c}" title="Highlight ${l.toLowerCase()}"></button>`).join('')}${hl ? '<button class="hl-off" data-hl="" title="Remove the highlight">✕</button>' : ''}</span>
+    ${hl ? `<input class="hl-tags" data-tags value="${esc((hl.tags || []).join(', '))}" placeholder="Tags: grace, Advent homily…" aria-label="Tags for this passage">` : ''}
     <textarea class="note-box" data-note placeholder="Your notes on this passage — saved in this browser" ${note ? '' : 'hidden'}>${esc(note)}</textarea>
   </div>`;
 }
@@ -76,6 +111,14 @@ async function copy(text, btn) {
 
 // one delegated handler for every page
 document.addEventListener('click', async (ev) => {
+  const hlb = ev.target.closest('[data-hl]');
+  if (hlb) {
+    const box = hlb.closest('.study-tools');
+    const ref = box.dataset.ref;
+    setHighlight(ref, hlb.dataset.hl);
+    box.outerHTML = passageTools(ref);
+    return;
+  }
   const btn = ev.target.closest('[data-star], [data-copy], [data-cite], [data-homily], [data-cite-copy], [data-bookmark], [data-note-toggle], [data-print]');
   if (!btn) return;
   if (btn.hasAttribute('data-print')) { window.print(); return; }
@@ -125,6 +168,11 @@ document.addEventListener('click', async (ev) => {
 });
 
 let noteTimer;
+document.addEventListener('change', (ev) => {
+  const t = ev.target.closest('[data-tags]');
+  if (!t) return;
+  setTags(t.closest('.study-tools').dataset.ref, t.value.split(',').map((x) => x.trim()).filter(Boolean));
+});
 document.addEventListener('input', (ev) => {
   const ta = ev.target.closest('[data-note]');
   if (!ta) return;
@@ -138,7 +186,7 @@ document.addEventListener('input', (ev) => {
 
 export function updateBadge() {
   const d = load();
-  const n = d.excerpts.length + d.passages.length + Object.keys(d.notes).length;
+  const n = d.excerpts.length + d.passages.length + Object.keys(d.notes).length + Object.keys(d.highlights || {}).length;
   const el = document.getElementById('study-count');
   if (el) { el.textContent = n || ''; el.hidden = !n; }
 }
@@ -148,10 +196,16 @@ export function renderStudy(view) {
   view.classList.add('wide');
   const d = load();
   const notes = Object.entries(d.notes).sort((a, b) => b[1].updated - a[1].updated);
+  const hls = Object.entries(d.highlights || {}).sort((a, b) => b[1].at - a[1].at);
+  const tags = [...new Set(hls.flatMap(([, h]) => h.tags || []))].sort();
   view.innerHTML = `
     <div class="chapter-head"><h1 class="page-title">My Study</h1>
       <div class="jump"><button class="btn" data-export>Export</button><label class="btn">Import<input type="file" accept="application/json" data-import hidden></label><button class="btn desk-only" data-print>Print</button></div></div>
     <p class="hint">Saved in this browser only. Use Export to keep a copy or move it to another device.</p>
+
+    <h2 class="subhead">Highlights <span class="muted">(${hls.length})</span></h2>
+    ${tags.length ? `<div class="chips hl-filter">${['', ...tags].map((t) => `<button class="chip" data-tagf="${esc(t)}" aria-pressed="${t === ''}">${t ? esc(t) : 'All'}${t ? `<span class="n">${hls.filter(([, h]) => (h.tags || []).includes(t)).length}</span>` : ''}</button>`).join('')}</div>` : ''}
+    ${hls.length ? `<ul class="hl-list">${hls.map(([ref, h]) => `<li data-tagset="${esc((h.tags || []).join('|'))}"><span class="hl-bar hl-${h.color}"></span><a href="${panelLink(ref)}">${esc(label(ref))}</a>${(h.tags || []).length ? ` <span class="muted small">${h.tags.map(esc).join(' · ')}</span>` : ''}<p class="hl-text" data-hltext="${esc(ref)}"></p></li>`).join('')}</ul>` : '<p class="muted">Tap a verse, then choose a colour under it. Add tags to gather passages by theme.</p>'}
 
     <h2 class="subhead">Bookmarked passages <span class="muted">(${d.passages.length})</span></h2>
     ${d.passages.length ? `<div class="topic-grid">${d.passages.map((p) => `<a class="topic-card" href="${panelLink(p.ref)}"><span class="topic-title">${esc(label(p.ref))}</span>${d.notes[p.ref] ? `<span class="topic-sum">${esc(d.notes[p.ref].text)}</span>` : ''}</a>`).join('')}</div>` : '<p class="muted">Use ☆ Bookmark in any commentary view.</p>'}
@@ -167,6 +221,16 @@ export function renderStudy(view) {
         <div class="entry-actions"><button class="act" data-star="${esc(x.key)}" aria-pressed="true">★ Saved</button><button class="act" data-copy>Copy</button></div></div>
     </section>`).join('') : '<p class="muted">Use ☆ Save on any excerpt.</p>'}`;
 
+  // the verses of each highlight, and the tag filter
+  for (const el of view.querySelectorAll('[data-hltext]')) {
+    Promise.all(parseReference(el.dataset.hltext).map((r) => passageVerses(r))).then((vs) => { const t = vs.flat().map((v) => v.text).join(' '); el.textContent = t.length > 260 ? `${t.slice(0, 260)}…` : t; }).catch(() => {});
+  }
+  view.querySelector('.hl-filter')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tagf]');
+    if (!b) return;
+    view.querySelectorAll('[data-tagf]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    view.querySelectorAll('[data-tagset]').forEach((li) => { li.hidden = b.dataset.tagf && !li.dataset.tagset.split('|').includes(b.dataset.tagf); });
+  });
   view.querySelector('[data-export]').onclick = () => {
     const blob = new Blob([JSON.stringify(load(), null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -184,6 +248,7 @@ export function renderStudy(view) {
       for (const x of incoming.excerpts || []) if (!d2.excerpts.some((y) => y.key === x.key)) d2.excerpts.push(x);
       for (const p of incoming.passages || []) if (!d2.passages.some((y) => y.ref === p.ref)) d2.passages.push(p);
       for (const [ref, n] of Object.entries(incoming.notes || {})) if (!d2.notes[ref] || d2.notes[ref].updated < n.updated) d2.notes[ref] = n;
+      for (const [ref, h] of Object.entries(incoming.highlights || {})) if (!d2.highlights[ref] || d2.highlights[ref].at < h.at) d2.highlights[ref] = h;
       save(d2);
       renderStudy(view);
     } catch {

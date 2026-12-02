@@ -8,6 +8,7 @@ import { openPanel, panelIsOpen } from './commentary.js';
 import { fmtRanges } from './format.js';
 import { esc, store } from './util.js';
 import { storyBar, eraOf } from './story.js';
+import { chapterHighlights } from './study.js';
 import { ERAS, THREADS } from '../lib/story.js';
 
 const GROUPS = [
@@ -226,6 +227,18 @@ async function renderChapter(view, book, chapter, params) {
 
   // verses with Catholic-tradition commentary get a blue number
   const canonChapters = [...new Set(Object.values(canon).map(([c]) => c))];
+  // highlighted verses (My Study), repainted when a highlight changes
+  const paintHighlights = () => {
+    const hl = chapterHighlights(book, canon);
+    view.querySelectorAll('.verse[data-v]').forEach((el) => {
+      el.classList.remove('hl-gold', 'hl-green', 'hl-blue', 'hl-rose');
+      if (hl[el.dataset.v]) el.classList.add(`hl-${hl[el.dataset.v]}`);
+    });
+  };
+  paintHighlights();
+  document.removeEventListener('study:highlights', window.__glossaHl || (() => {}));
+  window.__glossaHl = paintHighlights;
+  document.addEventListener('study:highlights', paintHighlights);
   Promise.all(canonChapters.map((c) => spans(book, c))).then((lists) => {
     const all = lists.flat();
     for (const v of nums) {
