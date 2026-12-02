@@ -36,7 +36,7 @@ export function gKey(label) {
   if ((m = t.match(/^([IVX]+) SUNDAY (?:OF|AFTER)/)) && season) return `sun:${season}:${ROMAN[m[1]]}`;
   if ((m = t.match(/^FERIA ([IV]+) AFTER (?:THE )?([IVX]+) SUNDAY/)) && season) return `wd:${season}:${ROMAN[m[2]]}:${FERIA[m[1]]}`;
   if ((m = t.match(/^SATURDAY AFTER (?:THE )?([IVX]+) SUNDAY/)) && season) return `wd:${season}:${ROMAN[m[1]]}:sat`;
-  if ((m = t.match(/^EMBER (WEDNESDAY|FRIDAY|SATURDAY)/)) && season) return `wd:${season}:${season === 'advent' ? 3 : 1}:${DAYS[m[1]]}`;
+  if ((m = t.match(/^EMBER (WEDNESDAY|FRIDAY|SATURDAY)/)) && season) return `wd:${season}:${season === 'advent' ? 3 : season === 'pentecost' ? 0 : 1}:${DAYS[m[1]]}`;
   if ((m = t.match(/^(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY) (?:OF|IN) HOLY WEEK/))) return `wd:holy:0:${DAYS[m[1]]}`;
   if ((m = t.match(/^FERIA ([IV]+) OF (PASSION|HOLY) WEEK/))) return m[2] === 'HOLY' ? `wd:holy:0:${FERIA[m[1]]}` : `wd:lent:5:${FERIA[m[1]]}`;
   if ((m = t.match(/^(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY) (?:IN|WITHIN) THE OCTAVE OF EASTER/))) return `wd:easter:0:${DAYS[m[1]]}`;
@@ -44,6 +44,7 @@ export function gKey(label) {
   if ((m = t.match(/^EASTER (MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY)/)) || (m = t.match(/^(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY) (?:OF|IN) EASTER WEEK/))) return `wd:easter:0:${DAYS[m[1]]}`;
   if ((m = t.match(/^(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY) (?:OF|IN) PASSION WEEK/))) return `wd:lent:5:${DAYS[m[1]]}`;
   if ((m = t.match(/^PASSION SUNDAY/))) return 'sun:lent:5';
+  if ((m = t.match(/^(?:FERIA (V|VI)|(THURSDAY|FRIDAY|SATURDAY)) AFTER ASH WEDNESDAY/))) return `wd:ash:${m[1] ? FERIA[m[1]] : DAYS[m[2]]}`;
   if ((m = t.match(/^(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY) IN EMBER WEEK/)) && season) return `wd:${season}:${season === 'advent' ? 3 : 1}:${DAYS[m[1]]}`;
   // Guéranger: "THIRD SUNDAY OF ADVENT", "WEDNESDAY, FOURTH WEEK OF LENT", "OF THE FIRST WEEK OF ADVENT"
   if ((m = t.match(/^(?:THE )?([A-Z]+(?:-[A-Z]+)?) SUNDAY (?:OF|AFTER|IN) /)) && season && ordinalWord(m[1])) return `sun:${season}:${ordinalWord(m[1])}`;

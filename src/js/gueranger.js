@@ -1,5 +1,5 @@
 // Dom Guéranger, The Liturgical Year: the chapters for a day of the 1962 calendar, and a reader (#/gueranger/<id>).
-import { getJSON } from './data.js';
+import { getJSON, liturgyMonth } from './data.js';
 import { esc } from './util.js';
 import { gKey, weekKey } from '../lib/gueranger-keys.js';
 
@@ -9,14 +9,26 @@ const englishish = (p) => (p.match(STOP) || []).length / Math.max(1, p.split(/\s
 const tidyTitle = (t) => t.replace(/^(?:[A-Z][a-z]+\s+\d{1,2}\.?\s*[—–-]+\s*)/, '').replace(/\s+/g, ' ').replace(/\bOp\b/g, 'of').trim();
 
 /** Chapters for a date and the Missal's title of the day: the day's own (seasonal), else its week's, and the saint of the date */
-export async function guerangerFor(date, title) {
+export async function guerangerFor(date, title, { fallback = true } = {}) {
   let ix;
   try { ix = (await index()).chapters; } catch { return []; }
   const k = gKey(title || '');
   const keys = [k, k && !ix.some((c) => c[1] === k) ? weekKey(k) : null, date.slice(5)].filter(Boolean);
   const out = [];
   for (const key of keys) for (const c of ix) if (c[1] === key && !out.some((o) => o[0] === c[0])) out.push(c);
-  return out.map(([id, key, t, vol, volTitle]) => ({ id, key, title: tidyTitle(t), vol, volTitle }));
+  const rows = out.map(([id, key, t, vol, volTitle]) => ({ id, key, title: tidyTitle(t), vol, volTitle }));
+  // a weekday with no chapter of its own: the chapter of its Sunday, which Guéranger meant for the week
+  if (!rows.length && fallback) {
+    const d = new Date(`${date}T12:00:00`);
+    if (d.getDay() !== 0) {
+      d.setDate(d.getDate() - d.getDay());
+      const sun = d.toISOString().slice(0, 10);
+      const m = await liturgyMonth('ef', sun.slice(0, 7)).catch(() => null);
+      const st = m?.days?.[sun]?.[0]?.title;
+      if (st) return (await guerangerFor(sun, st, { fallback: false })).filter((r) => !/^\d/.test(r.key)).map((r) => ({ ...r, fromSunday: st }));
+    }
+  }
+  return rows;
 }
 
 /** The first clean paragraph of a chapter (the scans' page breaks can leave a fragment at the start) */
@@ -29,7 +41,7 @@ export async function guerangerSection(date, title) {
   if (!found.length) return '';
   const full = await Promise.all(found.map((c) => getJSON(`gueranger/${c.id}.json`).catch(() => null)));
   const parts = found.map((c, i) => full[i] && `<article class="gu-card">
-      <div class="gu-head"><span class="gu-title">${esc(c.title)}</span><span class="muted small">${esc(c.volTitle)} (vol. ${c.vol})</span></div>
+      <div class="gu-head"><span class="gu-title">${esc(c.title)}</span><span class="muted small">${c.fromSunday ? 'For this week, from Sunday’s chapter · ' : ''}${esc(c.volTitle)} (vol. ${c.vol})</span></div>
       <p class="gu-preview">${esc(preview(full[i].paras))}</p>
       <a class="btn" href="#/gueranger/${c.id}">Read the whole chapter</a>
     </article>`).filter(Boolean);

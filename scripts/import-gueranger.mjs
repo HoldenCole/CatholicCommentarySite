@@ -96,9 +96,13 @@ function chaptersOf(v, text) {
   const { entries, end } = contents(raw);
   // days: entries with a key; the sub-parts (Mass, Vespers…) stay with their day
   const days = [];
+  // a day named inside a garbled contents line ("The Evening, ibid. Good Friday, The Night Office…")
+  const INNER = /(Passion Sunday|Palm Sunday|Good Friday|Holy Saturday|Easter Sunday|Low Sunday|Trinity Sunday|Whit ?Sunday|(?:First|Second|Third|Fourth|Fifth|Sixth) Sunday after (?:Easter|Pentecost|the Epiphany|Epiphany)|(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday) (?:in|of) (?:Passion|Holy|Easter|Whitsun) Week|(?:The )?Holy Name of Jesus|(?:Feast of )?the Most Holy Trinity)/i;
   for (const e of entries) {
-    if (SUBPART.test(e.title) && days.length) continue;
-    days.push({ ...e, key: gKey(e.title.replace(/^([A-Za-z]+)\s+(\d{1,2})\.?\s*\d?\s*[^A-Za-z0-9]*/, '$1 $2 ')) });
+    if (SUBPART.test(e.title) && days.length && !INNER.test(e.title)) continue;
+    let key = gKey(e.title.replace(/^([A-Za-z]+)\s+(\d{1,2})\.?\s*\d?\s*[^A-Za-z0-9]*/, '$1 $2 '));
+    if (!key) { const m = e.title.match(INNER); if (m) { key = gKey(m[1]); if (key) e.title = m[1]; } }
+    days.push({ ...e, key });
   }
   // the page of every body line, from the printed page numbers (alone on a line or in a running head)
   const pageOf = new Array(raw.length).fill(0);
@@ -118,6 +122,8 @@ function chaptersOf(v, text) {
     pageOf[i] = page;
   }
   const out = [];
+  const starts = []; // the first line of each chapter found through the contents
+  const ends = []; // and the line after its last
   days.forEach((d, k) => {
     if (!d.key) return;
     const last = days.slice(k + 1).find((x) => x.page > d.page)?.page ?? Infinity;
@@ -131,10 +137,35 @@ function chaptersOf(v, text) {
       }
     }
     const lines = [];
-    for (let i = Math.max(from, end + 1); i < raw.length && pageOf[i] < last; i++) lines.push(raw[i]);
+    starts.push(Math.max(from, end + 1));
+    let i = Math.max(from, end + 1);
+    for (; i < raw.length && pageOf[i] < last; i++) lines.push(raw[i]);
+    ends.push(i);
     const paras = paragraphs(lines, vocab);
     if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: d.key, title: d.title, paras });
   });
+  // days the contents did not yield: their own heading in the body ("PASSION SUNDAY", "SECOND SUNDAY AFTER EASTER"),
+  // running to the next chapter
+  const have = new Set(out.map((c) => c.key));
+  const found = [];
+  for (let i = end + 1; i < raw.length; i++) {
+    const l = raw[i];
+    const dated = /^(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER|JAN|FEB|MAR|APR|AUG|SEPT|OCT|NOV|DEC)\.?\s+\d{1,2}\b/.test(l);
+    if (!/^[A-Z][A-Z0-9 .,'’—-]{6,75}$/.test(l) || !(dated || /SUNDAY|WEEK|SATURDAY|FRIDAY|TRINITY|HOLY NAME/.test(l))) continue;
+    const k = gKey(l);
+    if (!k || (/^\d/.test(k) && !dated) || have.has(k) || found.some((f) => f.key === k)) continue;
+    found.push({ key: k, at: i, title: titleCase(l.replace(/\.$/, '')) });
+  }
+  const allStarts = [...starts, ...found.map((f) => f.at)].sort((a, b) => a - b);
+  for (const f of found) {
+    const next = allStarts.find((x) => x > f.at) ?? raw.length;
+    // the heading found may be a running head on a later page: the chapter begins where the one before it ended
+    const prevEnd = Math.max(end + 1, ...ends.filter((x) => x <= f.at), ...found.filter((g) => g.at < f.at).map((g) => g.at + 1));
+    const from = f.at - prevEnd < 400 ? prevEnd : f.at;
+    const paras = paragraphs(raw.slice(from, Math.min(next, f.at + 2500)), vocab);
+    if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: f.key, title: f.title, paras });
+  }
+  out.sort((a, b) => 0);
   return out;
 }
 
