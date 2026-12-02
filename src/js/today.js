@@ -14,6 +14,7 @@ import { decorateDay, dateStrip } from './today-designs.js';
 import { design } from './designs.js';
 import { storyForReadings } from './story.js';
 import { trentSection } from './trent.js';
+import { mode, modeKind } from './prefs.js';
 
 const ORDINAL = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth'];
 const NUM = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 };
@@ -121,6 +122,7 @@ async function renderOF(el, date, d) {
     <section id="saints" class="saints" hidden></section>`;
   renderSaints(el.querySelector('#saints'), date);
   cccSection(d.celebrations).then((html) => { const box = el.querySelector('#ccc-day'); if (box) box.innerHTML = html; });
+  otherForm(el, 'ef', date);
   if (d.readings) trentSection({ form: 'of', date, title: main.name, readings: Object.values(d.readings).map((c) => ({ ranges: c.alternatives[0].ranges })) }).then((html) => { const box = el.querySelector('#trent-day'); if (box) box.innerHTML = html; });
 
   const box = el.querySelector('#readings');
@@ -202,6 +204,17 @@ export function verseHtml(verses, book) {
   return `${html}</p>`;
 }
 
+/** Priest mode, both forms: the same day in the other calendar, one tap away */
+async function otherForm(el, other, date) {
+  if (mode() !== 'priest' || modeKind() !== 'both') return;
+  const month = await liturgyMonth(other, date.slice(0, 7)).catch(() => null);
+  const d = month?.days?.[date];
+  const title = other === 'ef' ? d?.[0]?.title : d?.celebrations?.[0]?.name;
+  if (!title) return;
+  const head = el.querySelector('.day-head');
+  head?.insertAdjacentHTML('beforeend', `<p class="other-form">${other === 'ef' ? 'In the 1962 Missal' : 'In the current calendar'}: <a href="#/today?form=${other}&date=${date}">${esc(title)} →</a></p>`);
+}
+
 // ------------------------------------------------------------------ 1962 Missal
 async function renderEF(el, date, masses, sel = 0) {
   const m = masses[sel];
@@ -257,6 +270,7 @@ async function renderEF(el, date, masses, sel = 0) {
     if (s.id.startsWith('Evangelium') && !box.querySelector('#goffine')) { const g = document.createElement('div'); g.id = 'goffine'; box.append(g); }
   }
   goffineP.then((html) => { const g = el.querySelector('#goffine'); if (g) g.innerHTML = html; });
+  otherForm(el, 'of', date);
   trentSection({ form: 'ef', date, title: m.title }).then((html) => { const g = el.querySelector('#goffine'); if (g && html) g.insertAdjacentHTML('afterend', `<div id="trent-day">${html}</div>`); });
   {
     const gs = (m.sections || []).find((x) => /^Evangelium/.test(x.id) && x.citation);

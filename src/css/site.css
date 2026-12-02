@@ -1292,7 +1292,7 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 [data-hide~="saints"] #day #saints, [data-hide~="gueranger"] #day #gueranger, [data-hide~="goffine"] #day #goffine, [data-hide~="matins"] #day .matins { display: none !important; }
 [data-hide~="t-save"] .entry-actions [data-star], [data-hide~="t-copy"] .entry-actions [data-copy], [data-hide~="t-cite"] .entry-actions [data-cite], [data-hide~="t-homily"] .entry-actions [data-homily] { display: none; }
 [data-hide~="storybar"] .story-bar { display: none; }
-[data-hide~="vn"] .verse .vn { font-size: 0; margin: 0; }
+[data-hide~="vn"] .verse .vn, [data-hide~="vn"] #day .scripture .vn { font-size: 0; margin: 0; }
 [data-hide~="vn"] .verse .vn::after { content: ' '; font-size: 1rem; }
 /* the mode page */
 .mode-list { list-style: none; padding: 0; margin: 14px 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 36px; }
@@ -1318,3 +1318,5 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 .tour-modes button b { font: 600 1rem var(--serif); color: var(--accent); }
 .tour-modes button span { font-size: .8rem; color: var(--ink-3); }
 .tour-modes button:hover b { text-decoration: underline; }
+
+.other-form { font-size: .88rem; margin: 2px 0 6px; color: var(--ink-3); }

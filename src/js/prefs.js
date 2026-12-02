@@ -79,7 +79,8 @@ export function apply() {
   if (pref('numbers') === '0') hide.push('vn');
   if (pref('storybar') === '0') hide.push('storybar');
   root.dataset.hide = hide.join(' ');
-  root.dataset.mode = mode();
+  root.dataset.siteMode = mode();
+  root.dataset.siteKind = mode() === 'priest' ? modeKind() : '';
   // the tabs, in the order of the menu
   const tabs = pref('tabs');
   const nav = document.querySelector('.main-nav');
