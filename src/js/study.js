@@ -104,7 +104,7 @@ document.addEventListener('click', async (ev) => {
     const A = await authors();
     const c = citation({ a: A[entry.dataset.a], t: entry.dataset.t, k: entry.dataset.k, u: entry.dataset.url, b: !!entry.dataset.b, on: x.on });
     const row = (label, text) => `<div class="cite-row"><span class="cite-label">${label}</span><span class="cite-text" data-plain="${esc(text)}">${citeHtml(text, esc)}</span><button class="act" data-cite-copy>Copy</button></div>`;
-    btn.closest('.entry-actions').insertAdjacentHTML('afterend', `<div class="cite-box">${row('Footnote', c.note)}${row('Bibliography', c.bib)}<p class="muted small">Chicago style. Check the edition before submitting; online sources are cited with today’s date.</p></div>`);
+    btn.closest('.entry-actions').insertAdjacentHTML('afterend', `<div class="cite-box">${row('Footnote', c.note)}${row('Bibliography', c.bib)}<p class="muted small">Chicago style. ${c.verified ? 'The printed edition this translation comes from is named; add the page from the printed volume.' : c.unverified ? '<strong>The database does not name this translation’s printed edition</strong>, so it is cited online; for a paper, find the passage in a printed edition.' : 'Online sources are cited with today’s date.'}</p></div>`);
     return;
   }
   const key = btn.dataset.star;

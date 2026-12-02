@@ -1,6 +1,8 @@
 // Footnote and bibliography citations (Chicago style) for any excerpt, for papers and homilies.
 // Built from the excerpt's writer, work, verse, kind and source; known editions are named in full.
 const today = () => new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+import { editionOf, BOOKS } from '../lib/editions.js';
+
 const HCF = 'Historical Christian Faith Commentaries Database';
 const SUMMA_ED = { tr: 'Fathers of the English Dominican Province', ed: '2nd rev. ed. London: Burns Oates & Washbourne, 1920' };
 
@@ -58,9 +60,32 @@ export function citation(x) {
     };
   }
   if (/catena/i.test(t)) {
+    const c = BOOKS.catena;
     return {
-      note: `${name}, quoted in Thomas Aquinas, *Catena Aurea*${on}, ${HCF}${x.u ? `, ${web(x.u)}` : ''}.`,
-      bib: `Thomas Aquinas. *Catena Aurea: Commentary on the Four Gospels, Collected out of the Works of the Fathers*. Oxford: John Henry Parker, 1841–45.`,
+      verified: true,
+      note: `${name}, quoted in Thomas Aquinas, *Catena Aurea*${on}, ed. John Henry Newman (${c.place}: ${c.pub}, ${c.year}).`,
+      bib: `Thomas Aquinas. *${c.title}*. Edited by John Henry Newman. ${c.place}: ${c.pub}, ${c.year}.`,
+    };
+  }
+  // a standard printed edition: the Ante-Nicene and Nicene and Post-Nicene Fathers, the Oxford Library of the Fathers…
+  const ed = x.a && editionOf(x.a.id, t);
+  // "Against Heresies Book 3" → *Against Heresies* 3; "Homily on Matthew 23" → *Homily on Matthew* 23
+  const locm = t.match(/^(.*?)(?:,?\s+(?:Book|Bk\.)\s+|\s+)(\d[\d.:,\s]*|[IVXLC]+)\s*$/);
+  const titled = locm ? `*${locm[1].replace(/,$/, '')}* ${locm[2].trim()}` : t ? `*${t}*` : '';
+  if (ed?.series) {
+    const s = ed.series;
+    return {
+      verified: true,
+      note: `${name}${titled ? `, ${titled}` : ''}${on}, in *${s.title}*, vol. ${ed.vol}, ed. ${s.eds} (${s.place}: ${s.pub}, ${ed.year}).`,
+      bib: `${s.edsInv}, eds. *${s.title}*. Vol. ${ed.vol}. ${s.place}: ${s.pub}, ${ed.year}.`,
+    };
+  }
+  if (ed?.book) {
+    const b = ed.book;
+    return {
+      verified: true,
+      note: `${name}, *${b.title}*${on}, trans. ${b.tr}${b.series ? `, ${b.series}` : ''} (${b.place}: ${b.pub}, ${b.year}).`,
+      bib: `${bname}. *${b.title}*. Translated by ${b.tr}.${b.series ? ` ${b.series}.` : ''} ${b.place}: ${b.pub}, ${b.year}.`,
     };
   }
   // the saints' own words (Seventy-Three): "Work, section (tr. Translator, year)"
@@ -82,6 +107,7 @@ export function citation(x) {
     };
   }
   return {
+    unverified: !!x.u && /historicalchristian/.test(x.u),
     note: `${name}${work ? `, ${work}` : ''}${on}, ${HCF}${x.u && /^https?:/.test(x.u) ? `, ${web(x.u)}` : ''}.`.replace(/, ,/g, ','),
     bib: `${bname}. ${work ? `${work}. ` : ''}${HCF}.${x.u && /^https?:/.test(x.u) ? ` ${x.u}.` : ''}`,
   };
