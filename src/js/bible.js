@@ -5,6 +5,8 @@ import { bibleIndex, bibleBook, latinBook, spans, BIBLE_SCHEME } from './data.js
 import { openPanel, panelIsOpen } from './commentary.js';
 import { fmtRanges } from './format.js';
 import { esc, store } from './util.js';
+import { storyBar } from './story.js';
+import { ERAS } from '../lib/story.js';
 
 const GROUPS = [
   ['The Pentateuch', ['GEN', 'EXO', 'LEV', 'NUM', 'DEU']],
@@ -28,14 +30,24 @@ function renderBooks(view) {
   keyNav = null;
   const last = (store('cc.last') || '').split('/');
   const cont = BOOK_BY_ID[last[0]] && last[1] ? `<a class="continue" href="#/bible/${last[0]}/${last[1]}"><span class="muted small">Continue reading</span><span class="continue-ref">${esc(chapterName(last[0], +last[1]))} →</span></a>` : '';
+  const story = store('cc.books') === 'story';
+  const tile = (id, extra = '') => { const b = BOOK_BY_ID[id]; return `<a href="#/bible/${id}"${extra}>${esc(b.name)}${b.drName ? `<span class="dr">${esc(b.drName)}</span>` : ''}</a>`; };
+  // a book named with chapters ("1 Kings 12-22") opens at its first chapter
+  const storyTile = (ref, along) => { const m = ref.match(/^(.*?)(?:\s+(\d+)(?:-\d+)?)?$/); const b = BOOKS.find((x) => x.name === m[1]); if (!b) return ''; return `<a href="#/bible/${b.id}${m[2] ? `/${m[2]}` : ''}" class="${along ? 'along' : ''}">${esc(ref)}${b.drName && !m[2] ? `<span class="dr">${esc(b.drName)}</span>` : ''}</a>`; };
   view.innerHTML = `
     <h1 class="page-title">The Holy Bible</h1>
     <p class="hint">Douay-Rheims, Challoner revision. Choose a book, or search a passage above. Douay names are shown under the modern names.</p>
     ${cont}
-    ${GROUPS.map(([title, ids]) => `
+    <div class="segmented" role="group" aria-label="Arrange the books" style="margin:6px 0 4px"><button data-books="canon" aria-pressed="${!story}">By section</button><button data-books="story" aria-pressed="${story}">In the order of the story</button></div>
+    ${story
+    ? `<p class="hint">The books that tell each period of salvation history, with the books to read alongside (lighter). <a href="#/story">The Story of Salvation ›</a></p>
+      ${ERAS.map((e, i) => `<section class="book-section"><h2><a class="era-h" href="#/story?era=${e.id}"><b>${i + 1}</b> ${esc(e.title)}</a> <span class="muted small">${esc(e.when)}</span></h2>
+        <div class="book-grid">${e.tell.map((r) => storyTile(r)).join('')}${e.alongside.map((r) => storyTile(r, true)).join('')}</div></section>`).join('')}`
+    : GROUPS.map(([title, ids]) => `
       <section class="book-section"><h2>${title}</h2>
-        <div class="book-grid">${ids.map((id) => { const b = BOOK_BY_ID[id]; return `<a href="#/bible/${id}">${esc(b.name)}${b.drName ? `<span class="dr">${esc(b.drName)}</span>` : ''}</a>`; }).join('')}</div>
+        <div class="book-grid">${ids.map((id) => tile(id)).join('')}</div>
       </section>`).join('')}`;
+  view.querySelectorAll('[data-books]').forEach((b) => { b.onclick = () => { store('cc.books', b.dataset.books); renderBooks(view); }; });
 }
 
 async function renderChapters(view, book) {
@@ -94,6 +106,7 @@ async function renderChapter(view, book, chapter, params) {
       </div>
     </div>
     <div class="toolbar" style="margin:8px 0 10px"><div class="segmented" role="group" aria-label="Text"><button data-latin="0" aria-pressed="${!showLatin}">Douay-Rheims</button><button data-latin="1" aria-pressed="${showLatin}">Latin Vulgate + Douay</button></div></div>
+    ${storyBar([{ book, start: canon[nums[0]] || [chapter, 1], end: canon[nums[nums.length - 1]] || [chapter, 999] }])}
     <p class="hint">Tap a verse to read what the Fathers and saints wrote on it. <span class="has-key">Blue</span> verse numbers have commentary. <span class="desk-only">Shift-click to select several verses · ← → for chapters.</span></p>
     ${showLatin && latin
     ? `<div class="verses parallel">${nums.map((v) => `<div class="vrow"><span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${esc(verses[v])}</span><span class="la-verse" lang="la"><span class="vn">${v}</span>${esc(latin[v] || '')}</span></div>`).join('')}</div>`

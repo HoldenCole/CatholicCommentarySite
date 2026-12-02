@@ -7,6 +7,7 @@ import { renderCommentary } from './commentary.js';
 import { verseHtml } from './today.js';
 import { fmtRanges, psalmMode } from './format.js';
 import { esc, store } from './util.js';
+import { storyBar } from './story.js';
 
 export async function renderPassage(view, refText, params = new URLSearchParams()) {
   // ?ps=douay|modern overrides the reader's Psalm-numbering preference for this one search
@@ -36,6 +37,7 @@ export async function renderPassage(view, refText, params = new URLSearchParams(
     <div class="crumbs"><a href="#/bible">Bible</a> › Passage</div>
     <h1 class="page-title">${esc(title)}</h1>
     ${psalmNote}
+    ${storyBar(ranges)}
     <div class="passage-layout">
       <div class="scripture-col">
         <div class="reading">

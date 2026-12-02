@@ -12,6 +12,7 @@ import { vulgPsalmLabel } from '../lib/versification.js';
 import { renderSaints } from './saints.js';
 import { decorateDay, dateStrip } from './today-designs.js';
 import { design } from './designs.js';
+import { storyForReadings } from './story.js';
 
 const ORDINAL = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth'];
 const NUM = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 };
@@ -113,6 +114,7 @@ async function renderOF(el, date, d) {
     <div id="readings"></div>
     <div id="ccc-day"></div>
     <div id="deeper"></div>
+    <div id="story-day"></div>
     ${proper.length ? '<div id="proper"></div>' : ''}
     <section id="saints" class="saints" hidden></section>`;
   renderSaints(el.querySelector('#saints'), date);
@@ -126,6 +128,7 @@ async function renderOF(el, date, d) {
     const rs = orderedKeys(d.readings).filter((k) => !/acclamation|palm/.test(k)).map((k) => ({ label: readingInfo(k)[0], ranges: d.readings[k].alternatives[0].ranges }));
     const g = rs.findIndex((r) => /Gospel/.test(r.label));
     if (g >= 0) renderDeeper(el.querySelector('#deeper'), [...rs.filter((_, i) => i !== g), rs[g]], date).catch(() => {});
+    el.querySelector('#story-day').innerHTML = storyForReadings(rs.filter((r) => !/Psalm/.test(r.label)));
   }
   {
     const gk = d.readings && orderedKeys(d.readings).find((k) => /gospel/.test(k) && !/palm/.test(k));
@@ -217,10 +220,12 @@ async function renderEF(el, date, masses, sel = 0) {
     <div id="propers" class="${latin ? 'show-latin' : ''}"></div>
     <div id="gueranger"></div>
     <div id="deeper"></div>
+    <div id="story-day"></div>
     <section id="saints" class="saints" hidden></section>`;
   {
     const rs = (m.sections || []).filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation).map((x) => ({ label: x.label, ranges: x.citation.alternatives[0].ranges }));
     if (rs.some((r) => /Gospel|Evangel/i.test(r.label))) renderDeeper(el.querySelector('#deeper'), rs, date).catch(() => {});
+    el.querySelector('#story-day').innerHTML = storyForReadings(rs);
   }
   guerangerSection(date, m.title).then((html) => { const g = el.querySelector('#gueranger'); if (g) g.innerHTML = html; });
   const goffineP = goffineSection((m.sections || []).filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation).map((x) => ({ kind: x.id.startsWith('Evangelium') ? 'Gospel' : 'Epistle', ranges: x.citation.alternatives[0].ranges })))

@@ -7,6 +7,7 @@ const SECTIONS = [
     items: [
       { href: '#/bible', name: 'The Bible', sub: 'Douay-Rheims with the Latin Vulgate', text: 'Tap any verse for what the Fathers, Doctors, Popes and saints wrote on it.' },
       { href: '#/today', name: 'Today’s Mass', sub: 'Both forms of the Roman Rite', text: 'The readings of the day in the current calendar (USA) or the 1962 Missal, with commentary on each.' },
+      { href: '#/story', name: 'The Story of Salvation', sub: 'How the books connect', text: 'The periods of the history the Bible tells, and threads like the Lamb, the Ark and the Bread from Heaven traced from book to book, with the Fathers making the links.' },
       { href: '#/sunday', name: 'Sunday preparation', sub: 'For homilists and study groups', text: 'Next Sunday’s readings with the best commentary, the Catechism paragraphs and the Matins homily.' },
     ],
   },
@@ -61,4 +62,5 @@ export const PLACES = SECTIONS.flatMap((s) => s.items).map((i) => ({ href: i.hre
     { href: '#/imitation', name: 'Thomas à Kempis', sub: 'The Imitation of Christ' },
     { href: '#/gueranger', name: 'Guéranger', sub: 'The Liturgical Year' },
     { href: '#/library', name: 'Library', sub: 'Everything on the site' },
+    { href: '#/story', name: 'Typology and salvation history', sub: 'The Story of Salvation' },
   ]);

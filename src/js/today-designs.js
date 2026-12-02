@@ -98,7 +98,7 @@ function colsC(day) {
   right.innerHTML = '<div class="side-title">Read with the Church</div>';
   main.before(cols);
   left.append(main);
-  for (const id of ['#deeper', '#gueranger', '#ccc-day', '#saints']) { const x = day.querySelector(id); if (x) right.append(x); }
+  for (const id of ['#deeper', '#story-day', '#gueranger', '#ccc-day', '#saints']) { const x = day.querySelector(id); if (x) right.append(x); }
   for (const x of [...day.querySelectorAll('#proper')]) left.append(x);
   cols.append(left, right);
 }

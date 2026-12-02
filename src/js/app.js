@@ -22,6 +22,7 @@ import { renderDaily } from './daily.js';
 import { renderLibrary } from './library.js';
 import { renderGoffine } from './goffine.js';
 import { initSuggest } from './suggest.js';
+import { renderStory } from './story.js';
 import { initDesigns, onDesign } from './designs.js';
 import { registerServiceWorker } from './offline.js';
 
@@ -30,7 +31,7 @@ let lastViewKey = null;
 
 async function renderView(parts, params) {
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', study: document.documentElement.dataset.ui === 'b' ? 'study' : 'library', about: 'library' }[parts[0]] || parts[0];
+  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', story: 'library', study: document.documentElement.dataset.ui === 'b' ? 'study' : 'library', about: 'library' }[parts[0]] || parts[0];
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
   try {
     switch (parts[0]) {
@@ -47,6 +48,7 @@ async function renderView(parts, params) {
       case 'gueranger': await renderGueranger(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'The Liturgical Year'} · Glossa`; break;
       case 'imitation': await renderImitation(view, parts.slice(1)); document.title = `${document.querySelector('.page-title')?.textContent || 'The Imitation of Christ'} · Glossa`; break;
       case 'daily': await renderDaily(view, params); document.title = 'My daily reading · Glossa'; break;
+      case 'story': await renderStory(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'The Story of Salvation'} · Glossa`; break;
       case 'library': renderLibrary(view); document.title = 'Library · Glossa'; break;
       case 'goffine': await renderGoffine(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Devout Instructions'} · Glossa`; break;
       case 'brief': await renderBrief(view, params); document.title = 'Print a brief · Glossa'; break;

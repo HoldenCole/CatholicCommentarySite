@@ -39,6 +39,9 @@ jobs:
       - name: Build cross-references
         run: node scripts/build-xrefs.mjs
 
+      - name: Build the story of salvation links
+        run: node scripts/build-story.mjs
+
       - name: Build site
         run: node scripts/build-site.mjs
 
