@@ -1,5 +1,6 @@
 // Bible reader (Douay-Rheims) with clickable verses.
 import { BOOKS, BOOK_BY_ID, findBook } from '../lib/books.js';
+import { markWords } from './words.js';
 import { BOOK_INTRO, SECTION_INTRO } from '../lib/book-intros.js';
 import { parseReference } from '../lib/reference.js';
 import { toCanonical, vulgPsalmLabel } from '../lib/versification.js';
@@ -216,8 +217,8 @@ async function renderChapter(view, book, chapter, params) {
     ${storyBar([{ book, start: canon[nums[0]] || [chapter, 1], end: canon[nums[nums.length - 1]] || [chapter, 999] }])}
     <p class="hint">Tap a verse to read what the Fathers and saints wrote on it. <span class="has-key">Blue</span> verse numbers have commentary. <span class="desk-only">Shift-click to select several verses · ← → for chapters.</span></p>
     ${showLatin && latin
-    ? `<div class="verses parallel">${nums.map((v) => `<div class="vrow"><span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${esc(verses[v])}</span><span class="la-verse" lang="la"><span class="vn">${v}</span>${esc(latin[v] || '')}</span></div>`).join('')}</div>`
-    : `<div class="verses">${nums.map((v) => `<span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${esc(verses[v])}</span> `).join('')}</div>`}
+    ? `<div class="verses parallel">${nums.map((v) => `<div class="vrow"><span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${markWords(esc(verses[v]), book, chapter, v)}</span><span class="la-verse" lang="la"><span class="vn">${v}</span>${markWords(esc(latin[v] || ''), book, chapter, v, 'latin')}</span></div>`).join('')}</div>`
+    : `<div class="verses">${nums.map((v) => `<span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${markWords(esc(verses[v]), book, chapter, v)}</span> `).join('')}</div>`}
     <div class="selbar" hidden><div class="inner"><span class="sel-label"></span><button data-open>Commentary</button><button class="x" data-clear aria-label="Clear selection">✕</button></div></div>
     <div class="chapter-nav" style="margin-top:32px">${navLink(prev, -1)}${navLink(next, 1)}</div>`;
 

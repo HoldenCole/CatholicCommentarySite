@@ -1369,3 +1369,38 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 .backup-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 [data-restore-ask] { border-left: 3px solid var(--gold); padding: 6px 0 6px 14px; margin-top: 12px; }
 [data-restore-ask] p { margin: 0 0 6px; }
+
+/* words of Scripture in the original */
+.kw { all: unset; cursor: pointer; text-decoration: underline dotted var(--gold); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.kw:hover, .kw:focus-visible { background: var(--select); border-radius: 2px; }
+[data-hide~="kw"] .kw { text-decoration: none; cursor: inherit; pointer-events: none; }
+.kw-sample { cursor: default; }
+.kw-card { position: fixed; z-index: 60; width: min(420px, calc(100vw - 32px)); max-height: min(70vh, 560px); overflow: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-top: 3px solid var(--gold); box-shadow: var(--shadow-lg); padding: 14px 18px 12px; }
+.kw-card.sheet { left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 75vh; border-left: 0; border-right: 0; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+.kw-head { display: flex; justify-content: space-between; align-items: center; }
+.kw-lang { font: 600 .72rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.kw-x { border: 0; background: none; color: var(--ink-3); cursor: pointer; font-size: 1rem; padding: 4px; }
+.kw-word { font: 500 2rem/1.2 "SBL Greek", "Gentium Plus", "Noto Serif", "Times New Roman", var(--serif); margin: 2px 0 0; }
+.kw-word[dir="rtl"] { font-family: "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Times New Roman", serif; text-align: left; }
+.kw-tr { font: italic 1.05rem var(--serif); color: var(--ink-2); }
+.kw-sense { font: 600 .98rem var(--serif); margin: 10px 0 4px; }
+.kw-note { margin: 0 0 8px; font-family: var(--serif); line-height: 1.55; }
+.kw-differ { border-left: 2px solid var(--gold); padding-left: 10px; font-size: .93rem; color: var(--ink-2); }
+.kw-sub { font: 600 .78rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 14px 0 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+.kw-voice { margin: 0 0 12px; }
+.kw-voice blockquote { margin: 0; font: .95rem/1.5 var(--serif); }
+.kw-voice figcaption { font-size: .82rem; margin-top: 3px; }
+.kw-voice figcaption a { text-decoration: none; }
+.kw-more { margin: 4px 0 0; font-weight: 600; font-size: .9rem; }
+.kw-page { max-width: 760px; }
+.kw-page .kw-head .kw-x { display: none; }
+.kw-page .kw-word { font-size: 2.8rem; }
+.kw-refs { padding-left: 18px; }
+.kw-refs li { margin: 4px 0; }
+.kw-list { list-style: none; padding: 0; margin: 0 0 8px; columns: 2 340px; column-gap: 40px; }
+.kw-list li { break-inside: avoid; padding: 8px 0 10px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 1px; }
+.kw-list a { text-decoration: none; color: var(--ink); }
+.kw-list-word { font: 500 1.35rem "Noto Serif", "Times New Roman", var(--serif); }
+.kw-list-tr { font: italic 1rem var(--serif); color: var(--accent); }
+.kw-list-sense { font-size: .9rem; color: var(--ink-2); }
+@media print { .kw { text-decoration: none; } .kw-card { display: none; } }

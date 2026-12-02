@@ -13,6 +13,7 @@ export const PREFS = [
   ['lead', 'Brought to the top of the commentary', 'choice', [['none', 'No one'], ['homily', 'Homilies'], ['mystics', 'The mystics'], ['fathers', 'The Fathers']], 'none'],
   ['sort', 'Commentary order', 'choice', [['date', 'Oldest first'], ['focus', 'Most focused first']], 'date'],
   ['tools', 'Buttons under each excerpt', 'multi', [['save', 'Save'], ['copy', 'Copy'], ['cite', 'Cite'], ['homily', '+ Homily']], ['save', 'copy', 'cite', 'homily']],
+  ['words', 'Key words in the original', 'choice', [['1', 'Marked in the text'], ['0', 'Not marked']], '1'],
   ['luminous', 'The Luminous Mysteries of the Rosary', 'choice', [['1', 'Included (since 2002)'], ['0', 'Not included (the fifteen)']], '1'],
   ['xrefs', 'Related passages', 'choice', [['closed', 'Folded'], ['open', 'Open']], 'closed'],
   ['latin', 'Latin beside the Douay', 'choice', [['0', 'Off'], ['1', 'On']], '0'],
@@ -80,6 +81,7 @@ export function apply() {
   for (const k of ['save', 'copy', 'cite', 'homily']) if (!tools.includes(k)) hide.push(`t-${k}`);
   if (pref('numbers') === '0') hide.push('vn');
   if (pref('storybar') === '0') hide.push('storybar');
+  if (pref('words') === '0') hide.push('kw');
   root.dataset.hide = hide.join(' ');
   root.dataset.siteMode = mode();
   root.dataset.siteKind = mode() === 'priest' ? modeKind() : '';

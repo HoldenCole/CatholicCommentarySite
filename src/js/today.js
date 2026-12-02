@@ -1,5 +1,6 @@
 // Today's Mass: Ordinary Form (current calendar, USA) or 1962 Missal.
 import { cccSection } from './ccc-sunday.js';
+import { markWords } from './words.js';
 import { goffineSection } from './goffine.js';
 import { guerangerSection } from './gueranger.js';
 import { renderDeeper } from './deeper.js';
@@ -198,7 +199,7 @@ export function verseHtml(verses, book) {
       html += '<p>';
     }
     const label = lastC !== v.c && book !== 'PSA' ? `${v.c}:${v.v}` : v.v;
-    html += `<span class="vn">${esc(label)}</span>${esc(v.text)} `;
+    html += `<span class="vn">${esc(label)}</span>${markWords(esc(v.text), book, v.c, v.v)} `;
     lastC = v.c;
   }
   return `${html}</p>`;

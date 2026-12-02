@@ -1,6 +1,7 @@
 // Hash router: #/today?form=of&date=…, #/bible/BOOK/CH?v=3-6, #/passage/<ref>, #/topics, #/topic/<id>,
 // #/search?q=…, #/summa[/PART/Q?a=N], #/brief?form=&date=, #/library, #/gueranger[/id], #/goffine[/id], #/about. Any route may carry ?c=<reference> to show the commentary panel on top.
 import { renderToday } from './today.js';
+import { renderWords, wordsReady } from './words.js';
 import { renderBible } from './bible.js';
 import { renderPassage } from './passage.js';
 import { renderAbout } from './about.js';
@@ -41,9 +42,10 @@ async function renderView(parts, params) {
   view.replaceWith(fresh);
   view = fresh;
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', story: 'library', trent: 'library', rosary: 'library', study: 'study', workbench: 'workbench', mode: 'library', about: 'library' }[parts[0]] || parts[0];
+  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', story: 'library', trent: 'library', rosary: 'library', words: 'library', word: 'library', study: 'study', workbench: 'workbench', mode: 'library', about: 'library' }[parts[0]] || parts[0];
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
   try {
+    await wordsReady();
     switch (parts[0]) {
       case 'today': await renderToday(view, params); document.title = 'Glossa · Today’s Mass'; break;
       case 'bible': await renderBible(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Bible'} · Glossa`; break;
@@ -62,6 +64,7 @@ async function renderView(parts, params) {
       case 'trent': await renderTrent(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'The Catechism of the Council of Trent'} · Glossa`; break;
       case 'workbench': await renderWorkbench(view, params); document.title = 'Homily workbench · Glossa'; break;
       case 'rosary': await renderRosary(view, parts.slice(1)); document.title = `${document.querySelector('.page-title')?.textContent || 'The Mysteries of the Rosary'} · Glossa`; break;
+      case 'words': case 'word': await renderWords(view, parts.slice(1)); document.title = `${document.querySelector('.page-title, .kw-tr')?.textContent || 'Words of Scripture'} · Glossa`; break;
       case 'mode': renderModes(view); document.title = 'How you use Glossa · Glossa'; break;
       case 'library': renderLibrary(view); document.title = 'Library · Glossa'; break;
       case 'goffine': await renderGoffine(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Devout Instructions'} · Glossa`; break;

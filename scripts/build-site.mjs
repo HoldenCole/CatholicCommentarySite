@@ -20,7 +20,7 @@ for (const f of fs.readdirSync(DIST)) {
 }
 fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
 for (const f of fs.readdirSync(path.join(DIST, 'data'))) {
-  if (!['commentary', 'search', 'spans', 'xref', 'story'].includes(f)) fs.rmSync(path.join(DIST, 'data', f), { recursive: true, force: true });
+  if (!['commentary', 'search', 'spans', 'xref', 'story', 'words'].includes(f)) fs.rmSync(path.join(DIST, 'data', f), { recursive: true, force: true });
 }
 
 fs.cpSync(SRC, DIST, { recursive: true });
