@@ -142,6 +142,9 @@ export async function renderCommentary(el, ranges, opts = {}) {
   const width = (e) => span(e.s, e.e);
   const selWidth = ranges.reduce((n, r) => n + span(r.start, r.end), 0);
   const broad = (e) => width(e) > Math.max(20, selWidth * 4 + 5);
+  const lead = pref('lead');
+  const LEAD_NAME = { homily: 'Homilies', mystics: 'The mystics', fathers: 'The Fathers' };
+  const leads = (e) => (lead === 'homily' ? e.k === 'homily' : lead === 'mystics' ? whoMatch.mystics(A[e.a]) : lead === 'fathers' ? whoMatch.fathers(A[e.a]) : false);
   let shownEntries = [];
 
   function visible() {
@@ -165,9 +168,11 @@ export async function renderCommentary(el, ranges, opts = {}) {
 
     // Homilies the Church appoints at Matins come first; Scripture cross-quotations last
     // …and writing on a whole section (a prologue, a sermon on ten chapters) after what is on these verses
-    const rank = (e) => (e.b ? -1 : A[e.a].tradition === 'scripture' ? 2 : broad(e) ? 1 : 0);
+    // …and what the mode brings to the top (homilies, the mystics, the Fathers) before everyone else
+    const rank = (e) => (e.b ? -1 : A[e.a].tradition === 'scripture' ? 2 : broad(e) ? 1 : leads(e) ? -0.5 : 0);
     const byDate = (x, y) => rank(x) - rank(y) || (A[x.a].year ?? 9999) - (A[y.a].year ?? 9999) || A[x.a].name.localeCompare(A[y.a].name) || x.s[0] - y.s[0] || x.s[1] - y.s[1];
-    const ordered = [...shown].sort(state.sort === 'focus' ? (x, y) => width(x) - width(y) || x.q.length - y.q.length || byDate(x, y) : byDate);
+    const ordered = [...shown].sort(state.sort === 'focus' ? (x, y) => leads(y) - leads(x) || width(x) - width(y) || x.q.length - y.q.length || byDate(x, y) : byDate);
+    const nLead = lead !== 'none' ? shown.filter(leads).length : 0;
     shownEntries = ordered.slice(0, state.limit);
 
     // group consecutive entries by author (chronological view groups; focused view rarely repeats)
@@ -201,6 +206,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
         ${design() === 'a' ? '' : '</details>'}
       </div>
       <div class="comm-body">
+        ${nLead ? `<p class="lead-note">${esc(LEAD_NAME[lead])} first (${nLead}), then everyone in order. <a href="#/mode">Change</a></p>` : ''}
         ${blocks.length ? blocks.map((b, i) => `${i === firstWide ? '<h3 class="wider-head">On the wider passage <span class="muted small">These speak of a whole section or book, not of these verses especially.</span></h3>' : ''}<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs, long: isLong(e) }), { book: ranges[0].book })).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : (navigator.onLine ? 'No commentary has been collected for this passage yet.' : 'You’re offline, and the commentary on this passage hasn’t been saved on this device yet. It will be kept once you open it while online.')}</p>`}
         ${ordered.length > shownEntries.length ? `<p><button class="btn" data-more-entries>Show ${Math.min(50, ordered.length - shownEntries.length)} more (${ordered.length - shownEntries.length} remaining)</button></p>` : ''}
       </div>`;

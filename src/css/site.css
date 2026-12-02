@@ -1320,3 +1320,5 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 .tour-modes button:hover b { text-decoration: underline; }
 
 .other-form { font-size: .88rem; margin: 2px 0 6px; color: var(--ink-3); }
+.lead-note { font-size: .82rem; color: var(--ink-3); margin: 6px 0 2px; }
+.lead-note a { color: var(--ink-3); }
