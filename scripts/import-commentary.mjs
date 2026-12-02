@@ -348,7 +348,9 @@ const norm = (q) => q.toLowerCase().replace(/[^a-z]+/g, '').slice(0, 300);
 for (const [key, list] of chapters) {
   const best = new Map();
   for (const e of list) {
-    const k = `${e.a}|${e.s}|${e.e}|${e.b ? '' : e.t || ''}|${norm(e.q)}`;
+    // the same writer's same words on the same verses, whatever the source calls the work (the Summa's articles
+    // can share a sentence, so there the article counts)
+    const k = `${e.a}|${e.s}|${e.e}|${e.k === 'summa' ? e.t : ''}|${norm(e.q)}`;
     const had = best.get(k);
     if (!had) best.set(k, e);
     else { dups++; if (e.q.length > had.q.length) best.set(k, e.b || !had.b ? e : { ...e, b: 1 }); }

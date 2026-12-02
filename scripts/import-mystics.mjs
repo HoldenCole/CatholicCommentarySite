@@ -90,6 +90,36 @@ for (const [p, a, work, tr] of WORKS) {
   }
   console.log(`${work}: ${n} passages citing Scripture`);
 }
+// St. Jerome's letters (tr. W. H. Fremantle, NPNF² 6, 1893), each Scripture reference marked by CCEL. Only his own
+// letters: those "From Augustine", "From Pope Damasus"… are left out, and so is the translator's summary that opens
+// each letter (Jerome's text is in numbered paragraphs).
+{
+  const file = path.join(DIR, 'npnf206.xml');
+  if (!fs.existsSync(file)) fs.writeFileSync(file, await (await fetchRetry('https://ccel.org/ccel/schaff/npnf206.xml')).text());
+  const xml = fs.readFileSync(file, 'utf8');
+  const letters = [...xml.matchAll(/<div2\b[^>]*title="(Letter [IVXLC]+)"[^>]*id="([^"]+)"[^>]*>([\s\S]*?)(?=<div2\b|<div1\b|$)/g)];
+  let n = 0, skipped = 0;
+  for (const [, , id, body] of letters) {
+    const paras = [...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+    const head = strip(paras[0] || '');
+    const m = head.match(/^Letter ([IVXLC]+)\.\s*(.*)$/);
+    if (!m || /^From\b/i.test(m[2])) { skipped++; continue; }
+    const firstOwn = paras.findIndex((p, i) => i > 0 && /^\d+\.\s/.test(strip(p)));
+    const own = paras.slice(firstOwn > 0 ? firstOwn : 2);
+    for (const p of own) {
+      if (!p.includes('<scripRef')) continue;
+      const found = [];
+      for (const r of p.matchAll(/<scripRef\b[^>]*\bparsed="([^"]+)"/g)) found.push(...refs(r[1]));
+      const text = strip(p).replace(/^\d+\.\s*/, '');
+      if (!found.length || text.length < 120) continue;
+      const seen = new Set();
+      citations.push({ a: 'jerome', work: 'Letters', tr: 'tr. W. H. Fremantle, in Nicene and Post-Nicene Fathers, 2nd series, vol. 6 (1893)', section: `Letter ${m[1]}, ${m[2].replace(/\.$/, '')}`, url: `https://ccel.org/ccel/schaff/npnf206.${id}.html`, text, refs: found.filter((r) => { const k = JSON.stringify(r); if (seen.has(k)) return false; seen.add(k); return true; }) });
+      n++;
+    }
+  }
+  console.log(`St. Jerome, Letters: ${n} passages citing Scripture (${skipped} letters by others left out)`);
+}
+
 // St. Teresa's Way of Perfection, from the scan of the 1911 Stanbrook translation (its footnotes give the references)
 {
   const way = wayOfPerfection(path.join(CACHE, 'src'), ROOT);
