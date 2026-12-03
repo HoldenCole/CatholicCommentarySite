@@ -19,6 +19,7 @@ import { TOPICS } from '../lib/topics.js';
 import { parseReference } from '../lib/reference.js';
 import { fmtRanges, refString } from './format.js';
 import { esc, store, isoDate, addDays, longDate, paragraphs } from './util.js';
+import { matinsMeta } from './matins.js';
 
 const SECTIONS = [
   ['gospel', 'Today’s Gospel', 'The Gospel of the day’s Mass'],
@@ -85,6 +86,7 @@ async function dayData(form, date) {
     }
     out.saintIds = (m.saints || []).slice(0, 2);
     out.homily = m.homily;
+    out.homilyFrom = m.homilyFrom;
   }
   return out;
 }
@@ -174,7 +176,7 @@ export async function renderDaily(view, params) {
     matins: async () => {
       if (form !== 'ef' || !day.homily) return '';
       const h = await getJSON(`breviary/${day.homily}.json`).catch(() => null);
-      return h && block('matins', `The homily at Matins <span class="muted small">${esc(h.preacherName || '')}</span>`, `<div class="d-text">${paragraphs(h.text)}</div>`, esc(h.work || ''));
+      return h && block('matins', `${h.kind === 'reading' ? 'From the Fathers at Matins' : 'The homily at Matins'} <span class="muted small">${esc(h.preacherName || '')}</span>`, `<div class="d-text">${paragraphs(h.text)}</div>`, matinsMeta(h, day.homilyFrom));
     },
     imitation: async () => {
       // a chapter chosen for the day: echoing its Gospel, suiting the season or feast

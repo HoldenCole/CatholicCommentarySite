@@ -82,7 +82,10 @@ async function findHomily(file, sets = [[7, 8, 9], [1, 2, 3]]) {
   for (const set of sets) {
     const first = await section(file, `Lectio${set[0]}`);
     if (!first) continue;
-    const lines = first.map((l) => l.trimEnd());
+    // a lesson read as a commemoration begins "!Commemoration for …"; a second, 1960 variant of the lesson may follow
+    let lines = first.map((l) => l.trimEnd()).filter((l) => !/^!Commemoration/i.test(l));
+    const end = lines.findIndex((l) => /^&teDeum|^@:/.test(l));
+    if (end > 0) lines = lines.slice(0, end);
     const sep = lines.indexOf('_');
     const head = lines.slice(0, sep > 0 ? sep : 0);
     const cite = head.find((l) => l.startsWith('!'));
@@ -95,7 +98,7 @@ async function findHomily(file, sets = [[7, 8, 9], [1, 2, 3]]) {
     const text = [clean(body)];
     for (const n of set.slice(1)) {
       const s = await section(file, `Lectio${n}`);
-      if (!s) break;
+      if (!s || s.some((l) => /^!Commemoration/i.test(l.trim()))) break; // another day's homily, read as a commemoration
       const t = clean(s.filter((l) => !l.startsWith('&') && !l.startsWith('$')));
       if (!t || /^(From the|Continuation|Lesson from|The Lesson)/.test(t)) break;
       text.push(t);
@@ -110,6 +113,36 @@ async function findHomily(file, sets = [[7, 8, 9], [1, 2, 3]]) {
     };
   }
   return null;
+}
+
+/** The Fathers' reading at the second nocturn (lessons 4-6), on days whose Office has no homily on the Gospel
+ *  (the Triduum, All Souls): "From the Treatise of St. Augustine … Upon the Psalms" */
+async function findReading(file) {
+  const first = await section(file, 'Lectio4');
+  if (!first) return null;
+  const lines = first.map((l) => l.trimEnd()).filter((l) => l && !l.startsWith('&') && !l.startsWith('$'));
+  const heading = lines[0] || '';
+  if (!/^From (the|a) .*(St\.|Saint|Blessed|Pope)/i.test(heading)) return null;
+  let work = lines[1]?.startsWith('!') ? lines[1].slice(1).trim() : '';
+  const text = [clean(lines.slice(work ? 2 : 1))];
+  // "Cap. 2 & 3" alone: name the book from the heading ("… on the Care for the Deceased")
+  const named = heading.match(/,\s*(on|upon)\s+(the\s+.+)$/i);
+  if (/^Cap\./i.test(work) && named) work = `On ${named[2]}, ch. ${work.replace(/^Cap\.\s*/i, '').replace(/\s*&\s*/g, '–')}`;
+  for (const n of [5, 6]) {
+    const s2 = await section(file, `Lectio${n}`);
+    if (!s2) break;
+    const t = clean(s2.filter((l) => !l.startsWith('&') && !l.startsWith('$') && !l.startsWith('!')));
+    if (!t || /^(From the|Continuation|Lesson from|The Lesson)/.test(t)) break;
+    text.push(t);
+  }
+  // "On Psalm liv, 1" names the psalm it expounds (Vulgate numbering)
+  const ps = work.match(/Psalm\s+([ivxlc]+)\b/i);
+  const roman = (x) => x.toLowerCase().split('').reduce((acc, ch, i, a) => { const v = { i: 1, v: 5, x: 10, l: 50, c: 100 }[ch]; const nx = { i: 1, v: 5, x: 10, l: 50, c: 100 }[a[i + 1]] || 0; return acc + (v < nx ? -v : v); }, 0);
+  return {
+    kind: 'reading', header: heading, gospel: ps ? `Psalm ${roman(ps[1])}` : '', incipit: '',
+    preacher: heading.replace(/^From (the|a)\s+/i, ''), work,
+    text: text.join('\n\n').replace(/^!.*$/gm, '').replace(/\n{3,}/g, '\n\n').trim(),
+  };
 }
 
 /** "vide C4a" style rules point to the Common of saints for the lessons. */
@@ -185,7 +218,35 @@ for (const y of years) {
           break;
         }
       }
-      if (rec) { m.homily = rec.id; found = true; }
+      // a weekday that keeps the Sunday's Mass after a feast took the Sunday (the week after Trinity): the Sunday's
+      // homily is read as a commemoration in the ninth lesson of the feast
+      if (!rec && /^tempora:[^:]+a(:|$)/.test(m.id)) {
+        const f = `Tempora/${m.id.split(':')[1].slice(0, -1)}.txt`;
+        const key = `${f}#c9`;
+        if (out.has(key)) rec = out.get(key);
+        else {
+          const h = await findHomily(f, [[9]]);
+          if (h) {
+            const alts = parseAlternatives(h.gospel, { scheme: 'vulgate' });
+            rec = { id: key.replace(/\.txt/, '').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase(), office: f, ...h, preacherName: preacherName(h.preacher), ranges: alts[0]?.ranges || [], author: authorFor(h.preacher) };
+            out.set(key, rec);
+          }
+        }
+      }
+      // no homily on the Gospel at all (the Triduum, All Souls): the Fathers' reading of the second nocturn
+      if (!rec) for (const f of officeFiles(m.id)) {
+        const key = `${f}#n2`;
+        if (out.has(key)) { rec = out.get(key); break; }
+        const h = await findReading(f);
+        if (h) {
+          const alts = h.gospel ? parseAlternatives(h.gospel, { scheme: 'vulgate' }) : [];
+          rec = { id: key.replace(/\.txt/, '').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase(), office: f, ...h, preacherName: preacherName(h.preacher), ranges: alts[0]?.ranges || [], author: authorFor(h.preacher) };
+          out.set(key, rec);
+          break;
+        }
+      }
+      if (rec) { m.homily = rec.id; delete m.homilyFrom; found = true; }
+      else delete m.homilyFrom;
     }
     if (found) withHomily++;
   }
@@ -193,12 +254,41 @@ for (const y of years) {
   process.stdout.write(`  ${y} done\n`);
 }
 
+// Masses still without a homily whose Gospel is read on another day with a homily on exactly that passage
+// (the days within the Christmas octave and the Saturday Masses of Our Lady): that homily, marked as borrowed
+{
+  const same = (a, b) => a.length && a.length === b.length && a.every((r, i) => r.book === b[i].book && r.start.join() === b[i].start.join() && r.end.join() === b[i].end.join());
+  const recs = [...out.values()].filter((r) => r.kind !== 'reading' && r.ranges.length);
+  // the day whose own Office has the homily, by its title in our calendar
+  const owner = new Map();
+  for (const y of years) for (const masses of Object.values(readJSON(path.join(DATA, 'liturgy', 'ef', `${y}.json`)).days)) for (const m of masses) if (m.homily && !owner.has(m.homily)) owner.set(m.homily, m.title);
+  let borrowed = 0;
+  for (const y of years) {
+    const p = path.join(DATA, 'liturgy', 'ef', `${y}.json`);
+    const data = readJSON(p);
+    for (const masses of Object.values(data.days)) for (const m of masses) {
+      if (m.homily) continue;
+      const g = (m.sections || []).find((x) => x.label === 'Gospel');
+      const cite = (g?.en || '').match(/\*([^*]+)\*/)?.[1];
+      if (!cite) continue;
+      const ranges = parseAlternatives(cite.replace(/^Joann/, 'John').replace(/^Luc\b/, 'Luke'), { scheme: 'vulgate' })[0]?.ranges || [];
+      const rec = recs.find((r) => same(r.ranges, ranges));
+      if (!rec) continue;
+      m.homily = rec.id;
+      m.homilyFrom = owner.get(rec.id) || '';
+      borrowed++;
+    }
+    writeJSON(p, data);
+  }
+  console.log(`${borrowed} Masses given the homily on the same Gospel from another day's Office`);
+}
+
 const dir = path.join(DATA, 'breviary');
 fs.rmSync(dir, { recursive: true, force: true });
 const index = [];
 for (const r of out.values()) {
   writeJSON(path.join(dir, `${r.id}.json`), r);
-  index.push({ id: r.id, office: r.office, gospel: r.gospel, ranges: r.ranges, preacher: r.preacherName, author: r.author, work: r.work });
+  index.push({ id: r.id, office: r.office, gospel: r.gospel, ranges: r.ranges, preacher: r.preacherName, author: r.author, work: r.work, ...(r.kind ? { kind: r.kind } : {}) });
 }
 writeJSON(path.join(dir, 'index.json'), { source: 'Divinum Officium (MIT) – Roman Breviary, Matins', homilies: index }, { pretty: true });
 const unmatched = index.filter((h) => !h.author).map((h) => h.preacher);

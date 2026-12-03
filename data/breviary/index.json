@@ -1609,6 +1609,72 @@
       "work": "50th Tract on John"
     },
     {
+      "id": "tempora-quad6-4-n2",
+      "office": "Tempora/Quad6-4.txt",
+      "gospel": "Psalm 54",
+      "ranges": [
+        {
+          "book": "PSA",
+          "start": [
+            55,
+            1
+          ],
+          "end": [
+            55,
+            999
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo) Upon the Psalms",
+      "author": "augustine-of-hippo",
+      "work": "On Psalm liv, 1",
+      "kind": "reading"
+    },
+    {
+      "id": "tempora-quad6-5-n2",
+      "office": "Tempora/Quad6-5.txt",
+      "gospel": "Psalm 63",
+      "ranges": [
+        {
+          "book": "PSA",
+          "start": [
+            64,
+            1
+          ],
+          "end": [
+            64,
+            999
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo,) Upon the Psalms",
+      "author": "augustine-of-hippo",
+      "work": "On Psalm lxiii, 2",
+      "kind": "reading"
+    },
+    {
+      "id": "tempora-quad6-6r-n2",
+      "office": "Tempora/Quad6-6r.txt",
+      "gospel": "Psalm 63",
+      "ranges": [
+        {
+          "book": "PSA",
+          "start": [
+            64,
+            1
+          ],
+          "end": [
+            64,
+            999
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop (of Hippo,) Upon the Psalms",
+      "author": "augustine-of-hippo",
+      "work": "On Psalm lxiii, 7",
+      "kind": "reading"
+    },
+    {
       "id": "tempora-pasc0-0",
       "office": "Tempora/Pasc0-0.txt",
       "gospel": "Mark 16:1-7",
@@ -2626,6 +2692,27 @@
       "preacher": "Pope St. Gregory the Great",
       "author": "gregory-the-dialogist",
       "work": "12th on the Gospels"
+    },
+    {
+      "id": "tempora-pent01-0-c9",
+      "office": "Tempora/Pent01-0.txt",
+      "gospel": "Luke 6:36-42",
+      "ranges": [
+        {
+          "book": "LUK",
+          "start": [
+            6,
+            36
+          ],
+          "end": [
+            6,
+            42
+          ]
+        }
+      ],
+      "preacher": "St. Augustine, Bishop of Hippo",
+      "author": "augustine-of-hippo",
+      "work": "15th Sermon on Matthew, Words of the Lord"
     },
     {
       "id": "tempora-pent01-4",
@@ -4999,6 +5086,16 @@
       "preacher": "St. Augustine, Bishop (of Hippo.)",
       "author": "augustine-of-hippo",
       "work": "Bk. I on the Lord's Sermon"
+    },
+    {
+      "id": "sancti-11-02-n2",
+      "office": "Sancti/11-02.txt",
+      "gospel": "",
+      "ranges": [],
+      "preacher": "St. Augustine, the Bishop, on the Care for the Deceased",
+      "author": "augustine-of-hippo",
+      "work": "On the Care for the Deceased, ch. 2–3",
+      "kind": "reading"
     },
     {
       "id": "tempora-pent23-0",

@@ -133,7 +133,7 @@ export async function renderBrief(view, params) {
     ${day.gueranger?.length ? `<div class="b-group"><h3>Guéranger, The Liturgical Year</h3>${day.gueranger.map((c) => box(`gu:${c.id}`, esc(c.title), 'opening paragraph')).join('')}</div>` : ''}
     ${day.goffine?.length ? `<div class="b-group"><h3>Goffine’s Devout Instructions</h3>${day.goffine.map((x) => box(`g:${x.id}`, `On the ${esc(x.kind.toLowerCase())}`, esc(x.ref))).join('')}</div>` : ''}
     ${day.trent?.length ? `<div class="b-group"><h3>The Catechism of Trent</h3>${day.trent.map((x) => box(`t:${x.id}`, esc(x.subject), 'the text and the outline')).join('')}</div>` : ''}
-    ${day.matins ? `<div class="b-group"><h3>Homily at Matins</h3>${box('matins', esc(day.matins.preacherName || 'Homily'), esc(day.matins.work || ''))}</div>` : ''}
+    ${day.matins ? `<div class="b-group"><h3>${day.matins.kind === 'reading' ? 'From the Fathers at Matins' : 'Homily at Matins'}</h3>${box('matins', esc(day.matins.preacherName || 'Homily'), esc(day.matins.work || ''))}</div>` : ''}
     ${day.saints.length ? `<div class="b-group"><h3>Saints of the day</h3>${day.saints.map((s) => box(`s:${s.id}`, esc(s.name), s.quotes.length ? 'life and their own words' : 'life')).join('')}</div>` : ''}
     ${saved.length ? `<div class="b-group"><h3>My saved excerpts</h3>${saved.map((x) => box(`x:${x.key}`, esc(x.author), firstWords(x.text, 7))).join('')}</div>` : ''}`;
 
@@ -170,7 +170,7 @@ export async function renderBrief(view, params) {
     if (day.matins && state.on.has('matins')) {
       const h = day.matins;
       const text = state.length === 'full' ? paragraphs(h.text) : excerpt(h.text, {}).html;
-      parts.push(`<section class="bs-sec"><h2>Homily at Matins</h2><blockquote class="bs-quote">${text}<cite>— ${esc(h.preacherName || '')}${h.work ? `, ${esc(h.work)}` : ''} (Roman Breviary)</cite></blockquote></section>`);
+      parts.push(`<section class="bs-sec"><h2>${h.kind === 'reading' ? 'From the Fathers at Matins' : 'Homily at Matins'}</h2><blockquote class="bs-quote">${text}<cite>— ${esc(h.preacherName || '')}${h.work ? `, ${esc(h.work)}` : ''} (Roman Breviary)</cite></blockquote></section>`);
     }
     for (const c of (day.gueranger || []).filter((g) => state.on.has(`gu:${g.id}`))) {
       parts.push(`<section class="bs-sec"><h2>Guéranger <span>${esc(c.title)}</span></h2><p>${esc(c.text)}</p></section>`);

@@ -11,6 +11,7 @@ import { fmtRanges } from './format.js';
 import { TOPICS } from '../lib/topics.js';
 import { parseReference, rangesOverlap } from '../lib/reference.js';
 import { esc, store, isoDate, addDays, longDate, paragraphs, formOf } from './util.js';
+import { matinsLabel, matinsMeta } from './matins.js';
 import { trentSection } from './trent.js';
 
 const OF_KEYS = [['first_reading', 'First Reading'], ['responsorial_psalm', 'Responsorial Psalm'], ['second_reading', 'Second Reading'], ['gospel', 'Gospel']];
@@ -140,7 +141,7 @@ export async function renderSunday(view, params) {
   if (form === 'ef' && d[0].homily) {
     const h = await getJSON(`breviary/${d[0].homily}.json`).catch(() => null);
     const A = await authors();
-    if (h) view.querySelector('#prep-matins').innerHTML = `<section class="proper major matins"><div class="reading-label">Homily at Matins</div><div class="reading-cite">${esc((h.author && A[h.author]?.name) || h.preacherName)}</div><div class="matins-meta">${esc(h.work || '')}${h.work ? ' · ' : ''}on ${esc(h.gospel)} · Roman Breviary</div><div class="proper-text matins-text">${paragraphs(h.text)}</div></section>`;
+    if (h) view.querySelector('#prep-matins').innerHTML = `<section class="proper major matins"><div class="reading-label">${matinsLabel(h)}</div><div class="reading-cite">${esc((h.author && A[h.author]?.name) || h.preacherName)}</div><div class="matins-meta">${matinsMeta(h, d[0].homilyFrom)}</div><div class="proper-text matins-text">${paragraphs(h.text)}</div></section>`;
   }
   if (form === 'of') cccSection(d.celebrations, { date }).then((html) => { const el = view.querySelector('#prep-ccc'); if (el) el.innerHTML = html; });
   if (form === 'ef') guerangerSection(date, d[0].title).then((html) => { const el = view.querySelector('#prep-gueranger'); if (el) el.innerHTML = html; });

@@ -17,6 +17,7 @@ import { decorateDay, dateStrip } from './today-designs.js';
 import { design } from './designs.js';
 import { storyForReadings } from './story.js';
 import { trentSection } from './trent.js';
+import { matinsLabel, matinsMeta } from './matins.js';
 import { mode, modeKind } from './prefs.js';
 
 const ORDINAL = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth'];
@@ -283,7 +284,7 @@ async function renderEF(el, date, masses, sel = 0) {
       commentaryCount(ranges).then((n) => { card.querySelector('.count').textContent = n ? n : '—'; });
     }
     box.append(card);
-    if (s.id.startsWith('Evangelium') && m.homily) box.append(await matinsHomily(m.homily));
+    if (s.id.startsWith('Evangelium') && m.homily) box.append(await matinsHomily(m.homily, m.homilyFrom));
     if (s.id.startsWith('Evangelium') && !box.querySelector('#goffine')) { const g = document.createElement('div'); g.id = 'goffine'; box.append(g); }
   }
   goffineP.then((html) => { const g = el.querySelector('#goffine'); if (g) g.innerHTML = html; });
@@ -317,7 +318,7 @@ function efText(s, cite) {
 }
 
 /** The Father's homily read at Matins in the Roman Breviary for this day. */
-async function matinsHomily(id) {
+async function matinsHomily(id, from) {
   const card = document.createElement('section');
   card.className = 'proper major matins';
   try {
@@ -325,11 +326,11 @@ async function matinsHomily(id) {
     const name = (h.author && A[h.author]?.name) || h.preacherName;
     const paras = h.text.split(/\n\s*\n/);
     card.innerHTML = `
-      <div class="reading-head"><div><div class="reading-label">Homily at Matins</div>
+      <div class="reading-head"><div><div class="reading-label">${matinsLabel(h)}</div>
         <div class="reading-cite">${esc(name)}</div>
-        <div class="matins-meta">${esc(h.work || '')}${h.work ? ' · ' : ''}on ${esc(h.gospel)} · Roman Breviary</div></div></div>
+        <div class="matins-meta">${matinsMeta(h, from)}</div></div></div>
       <div class="proper-text matins-text">${paragraphs(paras[0])}</div>
-      ${paras.length > 1 ? `<div class="proper-text matins-text" hidden>${paragraphs(paras.slice(1).join('\n\n'))}</div><button class="more" data-more-homily>Continue reading the homily</button>` : ''}`;
+      ${paras.length > 1 ? `<div class="proper-text matins-text" hidden>${paragraphs(paras.slice(1).join('\n\n'))}</div><button class="more" data-more-homily>Continue reading</button>` : ''}`;
     card.querySelector('[data-more-homily]')?.addEventListener('click', (e) => { e.target.previousElementSibling.hidden = false; e.target.remove(); });
   } catch {
     card.hidden = true;
