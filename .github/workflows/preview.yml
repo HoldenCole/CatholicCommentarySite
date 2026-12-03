@@ -28,6 +28,8 @@ jobs:
           cache: npm
 
       - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
 
       # Commentary (~146 MB generated) is not committed; build it from the upstream database.
       - name: Build commentary data

@@ -17,7 +17,7 @@ const OUT = path.join(DIST, 'words');
 const authors = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'authors.json'))).authors.map((a) => [a.id, a]));
 const read = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : null);
 const bibles = {};
-const bible = (tr, b) => (bibles[`${tr}/${b}`] ||= read(path.join(DIST, 'bibles', tr, `${b}.json`))?.chapters || {});
+const bible = (tr, b) => (bibles[`${tr}/${b}`] ||= read(path.join(ROOT, 'data', 'bibles', tr, `${b}.json`))?.chapters || {});
 const chapter = (b, c) => read(path.join(DIST, 'commentary', b, `${c}.json`))?.entries || [];
 
 fs.rmSync(OUT, { recursive: true, force: true });

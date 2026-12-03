@@ -22,7 +22,7 @@ const chapter = (b, c) => {
   return chapterCache.get(k);
 };
 const bibles = {};
-const bible = (b) => (bibles[b] ||= JSON.parse(fs.readFileSync(path.join(DIST, 'bibles', 'dra', `${b}.json`))).chapters);
+const bible = (b) => (bibles[b] ||= JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'bibles', 'dra', `${b}.json`))).chapters);
 
 /** Douay text of a range (canonical numbering in, Douay verses out) */
 function textOf(r) {
