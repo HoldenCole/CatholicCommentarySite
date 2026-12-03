@@ -142,12 +142,36 @@ export const DR_COMMENTATORS = [
  * Reviewed corrections (first full review). Each entry: field overrides + the reason.
  * Applied after the lists above, so these win.
  */
+// Writers still under copyright: never imported, whatever the upstream collection holds (links to their books
+// belong in the reading lists, not their text here)
+// Popes whose pontificate did not end with their death, or has not ended
+export const PONTIFICATE = { 'pope-benedict-xvi': { until: 2013 }, 'pope-leo-xiv': { reigning: true } };
+
+export const COPYRIGHTED = list(`CS Lewis|JRR Tolkien|Douglas Wilson`);
+
+/** Entries upstream files under the wrong writer: the id they belong to, given the book they comment on */
+export function reassign(e, book) {
+  const t = e.t || '', q = e.q || '';
+  if (e.a === 'oecumenius' && book !== 'REV') return 'pseudo-oecumenius';
+  if (e.a === 'pseudo-barnabas') return 'epistle-of-barnabas';
+  if (e.a === 'ambrose-of-milan' && /^\(?\s*Ambrosiaster\b/.test(q)) return 'pseudo-ambrose';
+  if (e.a === 'ambrose-of-milan' && /Aurora Lucis/i.test(t)) return 'ambrosian-hymn-writer';
+  if (e.a === 'augustine-of-hippo' && /^\([^)]{0,60}V\. et N\. Test/.test(q)) return 'pseudo-augustine';
+  if (e.a === 'augustine-of-hippo' && /Questions on the Old Testament/i.test(t)) return 'pseudo-augustine';
+  if (e.a === 'augustine-of-hippo' && /^(On )?The Christian Life\b/i.test(t)) return 'fastidius';
+  if (e.a === 'john-chrysostom' && /^\(\s*Vict\. Ant/.test(q)) return 'pseudo-chrysostom';
+  return null;
+}
+
 export const OVERRIDES = {
   // ---- identity / naming
   'Remigius of Rheims': { name: 'Remigius of Auxerre', year: 908, roles: [], wiki: 'https://en.wikipedia.org/wiki/Remigius_of_Auxerre',
     why: 'All excerpts come through the Catena Aurea, whose "Remigius" is the 9th-c. commentator Remigius of Auxerre, not St. Remigius of Rheims.' },
   'Eusebius of Gaul': { name: 'Eusebius Gallicanus (sermon collection)', roles: [], kind: 'compilation', why: 'An anonymous 5th-c. Gallic sermon collection, not a saint.' },
-  'Faustinus of Lyon': { name: 'Faustinus the Luciferian', year: 380, roles: [], why: '"On the Trinity" is by Faustinus the Luciferian presbyter, a schismatic, not the bishop of Lyon.' },
+  'Faustinus of Lyon': { name: 'Faustinus the Luciferian', year: 380, roles: [], note: 'A Luciferian schismatic.', why: '"On the Trinity" is by Faustinus the Luciferian presbyter, a schismatic, not the bishop of Lyon.' },
+  'Bonaventure': { year: 1274, why: 'St. Bonaventure died in 1274.' },
+  'Maximus of Turin': { year: 420, why: 'Died between 408 and 423.' },
+  'Pseudo-Oecumenius': { name: 'Pseudo-Oecumenius (Greek catena)', year: 990, why: 'The 10th-century Greek catena on Acts and the Epistles once credited to Oecumenius, whose own work is the commentary on the Apocalypse.' },
   'Ancient Greek Expositor': { name: 'Anonymous Greek expositor (in the Catena Aurea)', year: null, kind: 'compilation', why: 'Anonymous Greek source cited by St. Thomas.' },
   'Oresiesis-Heru-sa Ast': { name: 'St. Horsiesios', roles: ['saint'], why: 'Abbot Horsiesios (Orsisius), successor of St. Pachomius, venerated as a saint.' },
   'Desert Fathers': { name: 'Sayings of the Desert Fathers', kind: 'compilation' },
@@ -181,7 +205,6 @@ export const OVERRIDES = {
   'Tyrannius Rufinus': { note: 'Defended Origen in the Origenist controversy.' },
   'Potamius of Lisbon': { note: 'Signed the Arian creed of Sirmium (357).' },
   'Cosmas Indicopleustes': { note: 'Close to the Nestorian (Church of the East) school.' },
-  'Faustinus of Lyon': { note: 'A Luciferian schismatic.' },
   'Apostolic Constitutions': { note: 'Contains Arian-leaning interpolations.' },
   'Peter Olivi': { note: 'Some of his teachings were censured.' },
   'Erasmus of Rotterdam': { note: 'Several of his works were placed on the Index.' },
@@ -258,7 +281,7 @@ export const ORDERS = {
     Anselm of Canterbury|Berengaudus`),
   Cistercian: list(`Bernard of Clairvaux|Aelred of Rievaulx`),
   Premonstratensian: list(`Leonard Goffine`),
-  Augustinian: list(`Augustine of Hippo*|Richard of Saint Victor|Bl. John Ruysbroeck|Walter Hilton|Thomas à Kempis`),
+  Augustinian: list(`Augustine of Hippo*|Richard of Saint Victor|Bl. John Ruysbroeck|Walter Hilton|Thomas à Kempis|Pope Leo XIV`),
   Dominican: list(`Thomas Aquinas|Albert the Great|Hugh of Saint-Cher|Nicholas of Gorran|Vincent Ferrer|Catherine of Siena|Bl. Henry Suso`),
   Franciscan: list(`Francis of Assisi*|Clare of Assisi*|Anthony of Padua|Bonaventure|Peter Olivi|Nicholas of Lyra|Bernardine of Siena`),
   Carmelite: list(`John of the Cross*|Teresa of Ávila*|Thérèse of Lisieux|Brother Lawrence of the Resurrection`),

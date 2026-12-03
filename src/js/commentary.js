@@ -55,7 +55,8 @@ export function yearLabel(a) {
   if (a.tradition === 'scripture') return `c. AD ${a.year}`;
   if (a.kind === 'council') return String(a.year);
   if (a.kind && a.kind !== 'person') return `c. ${a.year}`;
-  return a.roles?.includes('pope') && a.year >= 1878 ? `pope until ${a.year}` : `d. ${a.year}`;
+  if (a.roles?.includes('pope') && a.reigning) return 'reigning pope';
+  return a.roles?.includes('pope') && a.year >= 1878 ? `pope until ${a.until || a.year}` : `d. ${a.year}`;
 }
 
 export function badges(a) {

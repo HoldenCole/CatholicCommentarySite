@@ -304,7 +304,7 @@
       "era": "Pseudonymous Works",
       "tradition": "apocryphal",
       "roles": [],
-      "kind": "document",
+      "kind": "pseudonymous",
       "count": 1,
       "note": "Writings once attributed to Book of Biblical Antiquities, now known to be by another author."
     },
@@ -361,20 +361,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "document",
-      "count": 16,
-      "region": "greek"
-    },
-    {
-      "id": "pseudo-barnabas",
-      "name": "Pseudo-Barnabas",
-      "folder": "Pseudo-Barnabas",
-      "year": 132,
-      "era": "Pseudonymous Works",
-      "wiki": "https://en.wikipedia.org/wiki/Epistle_of_Barnabas",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "pseudonymous",
-      "count": 2,
+      "count": 18,
       "region": "greek"
     },
     {
@@ -912,21 +899,6 @@
       "note": "Some of his speculations were condemned at the Second Council of Constantinople (553).",
       "count": 4356,
       "region": "greek"
-    },
-    {
-      "id": "faustinus-of-lyon",
-      "name": "Faustinus of Lyon",
-      "folder": "Faustinus of Lyon",
-      "year": 254,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org/wiki/Faustinus_of_Lyon",
-      "tradition": "catholic",
-      "roles": [],
-      "caution": true,
-      "kind": "person",
-      "note": "A Luciferian schismatic.",
-      "count": 1,
-      "region": "west"
     },
     {
       "id": "novatian",
@@ -1617,6 +1589,21 @@
       "region": "greek"
     },
     {
+      "id": "faustinus-of-lyon",
+      "name": "Faustinus the Luciferian",
+      "folder": "Faustinus of Lyon",
+      "year": 380,
+      "era": "Early Fathers (Pre-Nicaea)",
+      "wiki": "https://en.wikipedia.org/wiki/Faustinus_of_Lyon",
+      "tradition": "catholic",
+      "roles": [],
+      "caution": true,
+      "kind": "person",
+      "note": "A Luciferian schismatic.",
+      "count": 1,
+      "region": "west"
+    },
+    {
       "id": "oresiesis-heru-sa-ast",
       "name": "St. Horsiesios",
       "folder": "Oresiesis-Heru-sa Ast",
@@ -1680,7 +1667,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 8,
+      "count": 12,
       "region": "west"
     },
     {
@@ -1875,7 +1862,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 4395,
+      "count": 4388,
       "region": "west",
       "saint": "ambrose_of_milan_bishop"
     },
@@ -2060,7 +2047,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 7474,
+      "count": 7466,
       "region": "greek",
       "saint": "john_chrysostom_bishop"
     },
@@ -2186,7 +2173,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 2,
+      "count": 14,
       "region": "west"
     },
     {
@@ -2231,6 +2218,21 @@
       "count": 10744,
       "region": "west",
       "saint": "jerome_of_stridon_priest"
+    },
+    {
+      "id": "maximus-of-turin",
+      "name": "St. Maximus of Turin",
+      "folder": "Maximus of Turin",
+      "year": 420,
+      "era": "Western & Medieval Theology",
+      "wiki": "https://en.wikipedia.org/wiki/Maximus_of_Turin",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "kind": "person",
+      "count": 117,
+      "region": "west"
     },
     {
       "id": "paulinus-of-milan",
@@ -2297,7 +2299,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 9259,
+      "count": 9243,
       "region": "west",
       "saint": "augustine_of_hippo_bishop",
       "order": "Augustinian",
@@ -2749,21 +2751,6 @@
       "region": "syriac"
     },
     {
-      "id": "maximus-of-turin",
-      "name": "St. Maximus of Turin",
-      "folder": "Maximus of Turin",
-      "year": 465,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Maximus_of_Turin",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 117,
-      "region": "west"
-    },
-    {
       "id": "basil-of-seleucia",
       "name": "Basil of Seleucia",
       "folder": "Basil of Seleucia",
@@ -2909,7 +2896,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "liturgy",
-      "count": 1,
+      "count": 4,
       "region": "west"
     },
     {
@@ -2948,7 +2935,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 373,
+      "count": 381,
       "region": "greek"
     },
     {
@@ -3253,20 +3240,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 1430,
-      "region": "greek"
-    },
-    {
-      "id": "pseudo-oecumenius",
-      "name": "Pseudo-Oecumenius",
-      "folder": "Pseudo-Oecumenius",
-      "year": 550,
-      "era": "Pseudonymous Works",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 398,
-      "note": "Writings once attributed to Oecumenius, now known to be by another author.",
+      "count": 348,
       "region": "greek"
     },
     {
@@ -4036,6 +4010,19 @@
       "order": "Benedictine"
     },
     {
+      "id": "pseudo-oecumenius",
+      "name": "Pseudo-Oecumenius (Greek catena)",
+      "folder": "Pseudo-Oecumenius",
+      "year": 990,
+      "era": "Pseudonymous Works",
+      "tradition": "catholic",
+      "roles": [],
+      "kind": "pseudonymous",
+      "count": 1480,
+      "note": "Writings once attributed to Oecumenius, now known to be by another author.",
+      "region": "greek"
+    },
+    {
       "id": "symeon-the-new-theologian",
       "name": "St. Symeon the New Theologian",
       "folder": "Symeon the New Theologian",
@@ -4329,10 +4316,24 @@
       "founder": true
     },
     {
+      "id": "hugh-of-saint-cher",
+      "name": "Hugh of Saint-Cher",
+      "folder": "Hugh of Saint-Cher",
+      "year": 1263,
+      "era": "Western & Medieval Theology",
+      "wiki": "https://en.wikipedia.org//wiki/Hugh_of_Saint-Cher",
+      "tradition": "catholic",
+      "roles": [],
+      "kind": "person",
+      "count": 6,
+      "region": "west",
+      "order": "Dominican"
+    },
+    {
       "id": "bonaventure",
       "name": "St. Bonaventure",
       "folder": "Bonaventure",
-      "year": 1257,
+      "year": 1274,
       "era": "Western & Medieval Theology",
       "wiki": "https://en.wikipedia.org/wiki/Bonaventure",
       "tradition": "catholic",
@@ -4346,20 +4347,6 @@
       "saint": "bonaventure_of_bagnoregio_bishop",
       "order": "Franciscan",
       "mystic": true
-    },
-    {
-      "id": "hugh-of-saint-cher",
-      "name": "Hugh of Saint-Cher",
-      "folder": "Hugh of Saint-Cher",
-      "year": 1263,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org//wiki/Hugh_of_Saint-Cher",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 6,
-      "region": "west",
-      "order": "Dominican"
     },
     {
       "id": "thomas-aquinas",
@@ -4482,6 +4469,7 @@
       "kind": "person",
       "count": 3,
       "region": "west",
+      "saint": "henry_suso_priest",
       "order": "Dominican",
       "mystic": true
     },
@@ -4519,6 +4507,7 @@
       "kind": "person",
       "count": 4,
       "region": "west",
+      "saint": "catherine_of_siena_virgin",
       "order": "Dominican",
       "mystic": true
     },
@@ -5340,19 +5329,6 @@
       "region": "west"
     },
     {
-      "id": "cs-lewis",
-      "name": "CS Lewis",
-      "folder": "CS Lewis",
-      "year": 1963,
-      "era": "Reformation & Modern",
-      "wiki": "https://en.wikipedia.org/wiki/C._S._Lewis",
-      "tradition": "protestant",
-      "roles": [],
-      "kind": "person",
-      "count": 1173,
-      "region": "west"
-    },
-    {
       "id": "pope-john-xxiii",
       "name": "Pope St. John XXIII",
       "folder": "Pope John XXIII",
@@ -5366,19 +5342,6 @@
       ],
       "kind": "person",
       "count": 137,
-      "region": "west"
-    },
-    {
-      "id": "jrr-tolkien",
-      "name": "JRR Tolkien",
-      "folder": "JRR Tolkien",
-      "year": 1973,
-      "era": "Reformation & Modern",
-      "wiki": "https://en.wikipedia.org/wiki/J._R._R._Tolkien",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 11,
       "region": "west"
     },
     {
@@ -5414,19 +5377,7 @@
       "region": "west"
     },
     {
-      "id": "douglas-wilson",
-      "name": "Douglas Wilson",
-      "folder": "Douglas Wilson",
-      "year": 2020,
-      "era": "Reformation & Modern",
-      "wiki": "https://en.wikipedia.org/wiki/Douglas_Wilson_(theologian)",
-      "tradition": "protestant",
-      "roles": [],
-      "kind": "person",
-      "count": 16,
-      "region": "west"
-    },
-    {
+      "until": 2013,
       "id": "pope-benedict-xvi",
       "name": "Pope Benedict XVI",
       "folder": "Pope Benedict XVI",
@@ -5458,6 +5409,7 @@
       "order": "Jesuit"
     },
     {
+      "reigning": true,
       "id": "pope-leo-xiv",
       "name": "Pope Leo XIV",
       "folder": "Pope Leo XIV",
@@ -5470,7 +5422,8 @@
       ],
       "kind": "person",
       "count": 105,
-      "region": "west"
+      "region": "west",
+      "order": "Augustinian"
     },
     {
       "id": "ancient-greek-expositor",
@@ -5508,7 +5461,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 59,
+      "count": 63,
       "region": "west"
     },
     {

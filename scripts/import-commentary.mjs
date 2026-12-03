@@ -11,7 +11,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parse as parseToml } from 'smol-toml';
 import { BOOKS } from '../src/lib/books.js';
-import { classifyAuthor, refineAuthor, regionOf, orderOf, MYSTICS, EXTRA_AUTHORS, DR_COMMENTATORS } from '../config/authors.mjs';
+import { classifyAuthor, refineAuthor, regionOf, orderOf, MYSTICS, EXTRA_AUTHORS, DR_COMMENTATORS, COPYRIGHTED, reassign, PONTIFICATE } from '../config/authors.mjs';
 import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
 import { ROOT, CACHE, DATA, SOURCES, readJSON, writeJSON } from './lib/util.mjs';
 
@@ -72,6 +72,7 @@ for (const folder of fs.readdirSync(REPO_DIR).sort()) {
   if (folder.startsWith('.') || !fs.statSync(dir).isDirectory()) continue;
   const metaFile = path.join(dir, 'metadata.toml');
   const meta = fs.existsSync(metaFile) ? parseToml(fs.readFileSync(metaFile, 'utf8')) : {};
+  if (COPYRIGHTED.includes(folder)) continue; // config/authors.mjs
   const id = slug(folder);
   const author = { id, ...refineAuthor(classifyAuthor(folder, meta)), count: 0 };
 
@@ -240,7 +241,7 @@ let papal = 0;
   const file = path.join(DATA, 'papal', 'citations.json');
   if (fs.existsSync(file)) {
     const data = readJSON(file);
-    for (const p of data.popes) authors[p.id] = { id: p.id, name: p.name, folder: p.name.replace(/^(Ven\. )?Pope (St\. )?/, 'Pope '), year: p.year, era: 'Popes', wiki: `https://en.wikipedia.org/wiki/${encodeURIComponent(p.name.replace(/^(Ven\. )?Pope (St\. )?/, 'Pope_').replace(/ /g, '_'))}`, tradition: 'catholic', roles: p.roles, kind: 'person', count: 0 };
+    for (const p of data.popes) authors[p.id] = { ...(PONTIFICATE[p.id] || {}), id: p.id, name: p.name, folder: p.name.replace(/^(Ven\. )?Pope (St\. )?/, 'Pope '), year: p.year, era: 'Popes', wiki: `https://en.wikipedia.org/wiki/${encodeURIComponent(p.name.replace(/^(Ven\. )?Pope (St\. )?/, 'Pope_').replace(/ /g, '_'))}`, tradition: 'catholic', roles: p.roles, kind: 'person', count: 0 };
     for (const c of data.citations) {
       for (const r of c.ranges) {
         const e = { a: c.pope, s: r.start, e: r.end[1] === 999 ? [r.end[0], 199] : r.end, k: 'papal', q: c.excerpt, t: `${c.doc} (${c.kind}${c.year ? `, ${c.year}` : ''})${c.section ? `, §${c.section}` : ''}`, u: c.url };
@@ -323,7 +324,7 @@ let reattributed = 0;
       const pid = `pseudo-${slug(who)}`;
       if (!authors[pid]) {
         const name = `Pseudo-${who}`;
-        authors[pid] = { ...base, id: pid, name, folder: name, roles: [], count: 0, year: base.year, era: 'Pseudonymous Works', note: `Writings once attributed to ${base.name}, now known to be by another author.` };
+        authors[pid] = { ...refineAuthor({ ...base, id: pid, name, folder: name, roles: [], year: base.year, era: 'Pseudonymous Works' }), count: 0, note: `Writings once attributed to ${base.name}, now known to be by another author.` };
         delete authors[pid].saint; delete authors[pid].wiki;
       }
       base.count--; authors[pid].count++;
@@ -347,13 +348,15 @@ let dups = 0;
 const norm = (q) => q.toLowerCase().replace(/[^a-z]+/g, '').slice(0, 300);
 // known misattributions upstream: a sermon of St. Maximus of Turin on the Nativity filed under Maximus the
 // Confessor, its heading "MAXIMUS;" cut to "US;" (the Catena Aurea cites the same words as Turin's, Serm. Nativ. 4)
-const fixAuthor = (e) => {
+const fixAuthor = (e, book) => {
+  const to = reassign(e, book);
+  if (to && authors[to]) { authors[e.a].count--; authors[to].count++; e.a = to; }
   if (e.a === 'maximus-the-confessor' && /^US;\s*/.test(e.q)) { e.a = 'maximus-of-turin'; e.q = e.q.replace(/^US;\s*/, ''); e.t ||= 'Sermon on the Nativity'; }
 };
 for (const [key, list] of chapters) {
   const best = new Map();
   for (const e of list) {
-    fixAuthor(e);
+    fixAuthor(e, key.split('/')[0]);
     // the same writer's same words on the same verses, whatever the source calls the work (the Summa's articles
     // can share a sentence, so there the article counts)
     const k = `${e.a}|${e.s}|${e.e}|${e.k === 'summa' ? e.t : ''}|${norm(e.q)}`;
@@ -364,6 +367,8 @@ for (const [key, list] of chapters) {
   chapters.set(key, [...best.values()]);
 }
 console.log(`dropped ${dups} duplicate entries`);
+// writers left with nothing once their entries moved
+for (const [id, a] of Object.entries(authors)) if (a.count <= 0) delete authors[id];
 for (const [key, list] of chapters) {
   list.sort((x, y) => x.s[1] - y.s[1] || (authors[x.a].year ?? 9999) - (authors[y.a].year ?? 9999));
   const [book, ch] = key.split('/');

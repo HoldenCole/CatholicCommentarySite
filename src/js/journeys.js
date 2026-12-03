@@ -101,7 +101,11 @@ export async function renderJourney(view, id) {
     const i = +box.dataset.body, s = j.steps[i];
     const rs = ranges(s.ref);
     const [verses, entries, ch] = await Promise.all([versesFor(rs), commentaryFor(rs), getJSON(`imitation/${s.im}.json`).catch(() => null)]);
-    const e = entries.find((x) => x.i === s.w);
+    // the writing is named by its author and opening words (entry numbers change whenever the commentary is rebuilt)
+    const flat = (q) => q.replace(/\s+/g, ' ').trim();
+    const e = (s.wa && entries.find((x) => x.a === s.wa && flat(x.q).startsWith(s.wq)))
+      || (s.wq && entries.find((x) => flat(x.q).startsWith(s.wq)))
+      || entries.find((x) => x.i === s.w);
     const match = keywordMatcher(verses.map((v) => v.text));
     const ex = e ? excerpt(e.q, { match, long: true, skipQuoted: true }) : null;
     const [b, c] = s.im.split('-');
