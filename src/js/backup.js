@@ -3,7 +3,7 @@
 // kept, highlights, bookmarks, saved excerpts and chapters read are gathered together. Settings are taken from the
 // file only if asked.
 import { load as loadStudy, mergeStudy } from './study.js';
-import { store, esc, cleanOutline } from './util.js';
+import { store, esc, cleanOutline, isoDate } from './util.js';
 import { apply } from './prefs.js';
 
 const SETTINGS = ['cc.mode', 'cc.modeKind', 'cc.prefs', 'cc.form', 'cc.sort', 'cc.vulgate', 'cc.latin', 'cc.theme', 'cc.scale', 'cc.psalms', 'cc.counts', 'cc.others', 'cc.books', 'cc.daily', 'cc.brief.prefs'];
@@ -96,7 +96,7 @@ export function download() {
   const blob = new Blob([JSON.stringify(collect(), null, 1)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `glossa-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `glossa-backup-${isoDate(new Date())}.json`;
   document.body.append(a);
   a.click();
   a.remove();

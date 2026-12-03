@@ -86,7 +86,7 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
   function sync() {
     const p = new URLSearchParams();
     for (const [k, d] of [['q', ''], ['who', 'all'], ['period', 'all'], ['church', 'all'], ['order', 'all'], ['sort', 'date']]) if (state[k].trim?.() && state[k] !== d) p.set(k, state[k].trim());
-    history.replaceState(null, '', `#/authors${p.size ? `?${p}` : ''}`);
+    history.replaceState(history.state, '', `#/authors${p.size ? `?${p}` : ''}`);
   }
 
   const openEras = new Set();
@@ -241,7 +241,7 @@ export async function renderAuthor(view, id, params = new URLSearchParams()) {
     const p = new URLSearchParams();
     if (state.book) p.set('book', state.book);
     if (state.work) p.set('work', state.work);
-    history.replaceState(null, '', `#/author/${id}${p.size ? `?${p}` : ''}`);
+    history.replaceState(history.state, '', `#/author/${id}${p.size ? `?${p}` : ''}`);
     await renderResults(view.querySelector('#a-results'), scores, [], { emptyHtml: '<p class="empty">No passages match.</p>', others: true, orderLabel: 'in Bible order', hideAuthor: true, highlight: false });
   }
   view.addEventListener('change', (e) => {

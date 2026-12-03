@@ -77,7 +77,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   const scope = new URL(self.registration.scope);
   const rel = url.pathname.slice(scope.pathname.length);
-  if (/^data\/(?:[^/]+|liturgy\/[^/]+)\.json$/.test(rel)) event.respondWith(networkFirst(request, DATA_CACHE));
+  // top-level lists, every index.json, and the search index (whose numbering changes with each release)
+  if (/^data\/(?:[^/]+|liturgy\/[^/]+|.+\/index)\.json$|^data\/search\//.test(rel)) event.respondWith(networkFirst(request, DATA_CACHE));
   else if (rel.startsWith('data/')) event.respondWith(staleWhileRevalidate(request, DATA_CACHE));
   else event.respondWith(fromShell(request));
 });

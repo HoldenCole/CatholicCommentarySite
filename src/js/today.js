@@ -18,7 +18,7 @@ import { design } from './designs.js';
 import { storyForReadings } from './story.js';
 import { trentSection } from './trent.js';
 import { matinsLabel, matinsMeta } from './matins.js';
-import { mode, modeKind } from './prefs.js';
+import { mode, modeKind, setPref } from './prefs.js';
 
 const ORDINAL = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth'];
 const NUM = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 };
@@ -45,8 +45,8 @@ const EF_SCRIPTURE = /^(Lectio|Evangelium)/;
 const colorDot = (c) => `<span class="color-dot" style="background:${OF_COLORS[c] || 'var(--line)'}"></span>`;
 
 export async function renderToday(view, params) {
+  // a shared link's ?form= shows that calendar without changing the reader's own setting
   const form = formOf(params);
-  store('cc.form', form);
   const asked = params.get('date');
   const date = validDate(asked) ? asked : isoDate(new Date());
   const go = (p) => {
@@ -71,7 +71,7 @@ export async function renderToday(view, params) {
     <div id="day"><div class="loading">Loading the readings…</div></div>`;
   if (design() === 'c') { view.classList.add('wide'); requestAnimationFrame(() => { const st = view.querySelector('.datestrip'); const on = st?.querySelector('.on'); if (on) st.scrollLeft = on.offsetLeft - st.clientWidth / 2 + on.offsetWidth / 2; }); }
 
-  view.querySelector('.segmented').onclick = (e) => { const b = e.target.closest('button'); if (b) { store('cc.form', b.dataset.form); go({ form: b.dataset.form }); } };
+  view.querySelector('.segmented').onclick = (e) => { const b = e.target.closest('button'); if (b) { setPref('form', b.dataset.form); go({ form: b.dataset.form }); } };
   view.querySelector('.datenav').onclick = (e) => {
     const b = e.target.closest('button');
     if (!b) return;

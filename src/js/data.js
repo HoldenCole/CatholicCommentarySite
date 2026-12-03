@@ -25,7 +25,11 @@ export const latinBook = (id) => getJSON(`bibles/vul/${id}.json`);
 
 let authorsPromise;
 export function authors() {
-  authorsPromise ||= getJSON('authors.json').then((d) => Object.fromEntries(d.authors.map((a) => [a.id, a])));
+  if (!authorsPromise) {
+    authorsPromise = getJSON('authors.json').then((d) => Object.fromEntries(d.authors.map((a) => [a.id, a])));
+    // a failed load (offline, a dropped connection) is tried again next time, not kept
+    authorsPromise.catch(() => { authorsPromise = null; });
+  }
   return authorsPromise;
 }
 

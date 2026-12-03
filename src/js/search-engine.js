@@ -5,12 +5,15 @@ import { normTerm, shardOf } from '../lib/search-text.js';
 export const STRIDE = 5; // fields per document in docs.json
 let docsP;
 export function docsMeta() {
-  docsP ||= getJSON('search/docs.json').then((d) => {
+  if (docsP) return docsP;
+  docsP = getJSON('search/docs.json').then((d) => {
     const n = d.docs.length / STRIDE;
     let total = 0;
     for (let i = 0; i < n; i++) total += d.docs[i * STRIDE + 4];
     return { ...d, n, avgLen: total / n, common: new Set(d.common) };
   });
+  // a failed load is tried again on the next search, not kept
+  docsP.catch(() => { docsP = null; });
   return docsP;
 }
 

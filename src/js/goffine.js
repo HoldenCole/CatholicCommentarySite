@@ -24,8 +24,8 @@ const TITLE = (s) => s.toLowerCase().replace(/(^|\s)([a-z])/g, (m, a, b) => a + 
 /** Goffine's text: his questions in bold, his headings and prayers set apart */
 export function goffineHtml(text) {
   return text.split(/\n\n+/).map((p) => {
-    if (/^(Prayer|Aspiration|Petition|Explanation|Meditation|Instruction|Practice)[.:]?$/.test(p)) return `<h4>${esc(p.replace(/[.:]$/, ''))}</h4>`;
-    if (/^[A-Z][A-Z ,.'’"-]{10,}\.?$/.test(p)) return `<h4>${esc(TITLE(p))}</h4>`;
+    if (/^(Prayer|Aspiration|Petition|Explanation|Meditation|Instruction|Practice)[.:]?$/.test(p)) return `<h3>${esc(p.replace(/[.:]$/, ''))}</h3>`;
+    if (/^[A-Z][A-Z ,.'’"-]{10,}\.?$/.test(p)) return `<h3>${esc(TITLE(p))}</h3>`;
     if (/\?["”]?$/.test(p) && p.length < 220) return `<p class="g-q">${esc(p.replace(/^["“]/, ''))}</p>`;
     return `<p>${esc(p)}</p>`;
   }).join('');

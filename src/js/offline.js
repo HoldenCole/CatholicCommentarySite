@@ -10,7 +10,17 @@ export const onAppStateChange = (fn) => listeners.add(fn);
 
 export function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  const first = !navigator.serviceWorker.controller;
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  // on a first visit the page loads its data before the worker is there to keep it: store it now, so this
+  // page still works offline (the browser's own cache answers most of these at once)
+  if (first) navigator.serviceWorker.ready.then(async () => {
+    try {
+      const cache = await caches.open(DATA_CACHE);
+      const seen = performance.getEntriesByType('resource').map((e) => e.name).filter((u) => new URL(u).origin === location.origin && /\/data\/.+\.json$/.test(new URL(u).pathname));
+      for (const u of new Set(seen)) if (!(await cache.match(u))) await cache.add(u).catch(() => {});
+    } catch { /* storage refused */ }
+  });
 }
 
 window.addEventListener('beforeinstallprompt', (e) => {

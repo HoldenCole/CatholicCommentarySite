@@ -73,7 +73,7 @@ export async function renderGueranger(view, id) {
   const nav = (c, label) => (c ? `<a class="btn" href="#/gueranger/${c[0]}">${label}</a>` : '<span></span>');
   let started = false;
   const body = ch.paras.map((p) => {
-    if (p.startsWith('## ')) return started ? `<h3 class="gu-h">${esc(p.slice(3).toLowerCase().replace(/(^|\s)\w/g, (m) => m.toUpperCase()))}</h3>` : '';
+    if (p.startsWith('## ')) return started ? `<h2 class="gu-h">${esc(p.slice(3).toLowerCase().replace(/(^|\s)\w/g, (m) => m.toUpperCase()))}</h2>` : '';
     started = true;
     return `<p>${esc(p)}</p>`;
   }).join('');

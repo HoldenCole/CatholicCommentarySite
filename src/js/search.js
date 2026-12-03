@@ -42,6 +42,7 @@ export async function renderSearch(view, q) {
   // Catechism: paragraph number or section headings
   catechism().then((c) => {
     const box = view.querySelector('#s-ccc');
+    if (!box) return;
     const m = q.match(/^\s*(?:ccc|catechism)?\s*(?:no\.?|§|#|para(?:graph)?)?\s*(\d{1,4})\s*$/i);
     let pages = [];
     if (m && +m[1] >= 1 && +m[1] <= 2865) {
@@ -59,7 +60,7 @@ export async function renderSearch(view, q) {
     if (pages.length) {
       box.innerHTML = `<h2 class="subhead">In the Catechism</h2><ul class="ccc-list">${pages.map((p) => `<li><a href="${esc(c.base + p.file)}" target="_blank" rel="noopener">${esc(tidy(p.title))} ↗</a> <span class="muted small">CCC ${p.first}${p.last !== p.first ? `–${p.last}` : ''}</span></li>`).join('')}</ul>`;
     }
-  });
+  }).catch(() => {});
 
   if (/^\s*(?:ccc|catechism)?\s*\d{1,4}\s*$/i.test(q)) {
     view.querySelector('#s-results').innerHTML = '<p class="muted">Enter words to search the writings.</p>';

@@ -8,7 +8,7 @@ import { nextSunday, best } from './sunday.js';
 import { trentFor } from './trent.js';
 import { citation, citePlain } from './cite.js';
 import { fmtRanges } from './format.js';
-import { esc, store, addDays, longDate, cleanOutline, prepNav } from './util.js';
+import { esc, store, addDays, longDate, cleanOutline, prepNav, validDate } from './util.js';
 
 const KEY = (form, date) => `cc.wb.${form}.${date}`;
 const load = (form, date) => { try { return cleanOutline(JSON.parse(store(KEY(form, date)) || 'null')); } catch { return { title: '', blocks: [] }; } };
@@ -50,7 +50,7 @@ async function readingsFor(form, date) {
 export async function renderWorkbench(view, params) {
   view.classList.add('wide');
   const form = params.get('form') === 'ef' ? 'ef' : params.get('form') === 'of' ? 'of' : current().form;
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') || '') ? params.get('date') : nextSunday();
+  const date = validDate(params.get('date')) ? params.get('date') : nextSunday();
   store('cc.wb.current', `${form}|${date}`);
   const go = (p) => { location.hash = `#/workbench?${new URLSearchParams({ form, date, ...p })}`; };
   const day = await readingsFor(form, date).catch(() => null);

@@ -285,8 +285,10 @@ export async function renderCommentary(el, ranges, opts = {}) {
       </div>`;
   }
 
-  el.ontoggle = null;
-  el.addEventListener('toggle', (ev) => { if (ev.target.matches?.('.xrefs')) state.xrefsOpen = ev.target.open; if (ev.target.matches?.('.filt-wrap')) state.filtOpen = ev.target.open; }, true);
+  // the panel's element lives on between passages: one toggle listener, for the current passage
+  if (el._onToggle) el.removeEventListener('toggle', el._onToggle, true);
+  el._onToggle = (ev) => { if (ev.target.matches?.('.xrefs')) state.xrefsOpen = ev.target.open; if (ev.target.matches?.('.filt-wrap')) state.filtOpen = ev.target.open; };
+  el.addEventListener('toggle', el._onToggle, true);
   el.onclick = async (ev) => {
     const t = ev.target.closest('button, input, [data-text]');
     if (!t) return;
@@ -351,6 +353,8 @@ export function openPanel(ranges, opts = {}) {
   pendingOpts.set(ref, opts);
   lastFocus = document.activeElement;
   if (openRef === ref) return;
+  // already open on another verse: change it in place, so ✕ (Back) still closes the panel
+  if (openRef) { history.replaceState(history.state, '', hashWith('c', ref)); syncPanel(ref); return; }
   pushedByUs = true;
   location.hash = hashWith('c', ref);
 }
@@ -358,7 +362,7 @@ export function openPanel(ranges, opts = {}) {
 export function closePanel() {
   if (!openRef) return;
   if (pushedByUs) { pushedByUs = false; history.back(); }
-  else { history.replaceState(null, '', hashWith('c', null)); syncPanel(null); }
+  else { history.replaceState(history.state, '', hashWith('c', null)); syncPanel(null); }
 }
 
 /** Called by the router on every navigation with the current ?c= value. */
@@ -387,11 +391,21 @@ export function syncPanel(ref) {
   scrim().hidden = false;
   document.body.style.overflow = 'hidden';
   // on a phone or tablet the panel covers the page: keep the keyboard inside it
-  document.getElementById('view').inert = matchMedia('(max-width: 999px)').matches;
+  const covers = matchMedia('(max-width: 999px)').matches;
+  document.getElementById('view').inert = covers;
+  // where it covers the page it is a dialog; beside the page on a wide screen it is not modal
+  p.setAttribute('aria-modal', String(covers));
   const inner = document.getElementById('panel-inner');
   inner.scrollTop = 0;
   const opts = pendingOpts.get(ref) || {};
-  renderCommentary(inner, ranges, { showText: true, ...opts, onClose: closePanel }).then(() => inner.focus({ preventScroll: true }));
+  renderCommentary(inner, ranges, { showText: true, ...opts, onClose: closePanel })
+    .then(() => inner.focus({ preventScroll: true }))
+    .catch((err) => {
+      console.error(err);
+      if (openRef !== ref) return;
+      inner.innerHTML = `<div class="comm-head"><button class="close" aria-label="Close" data-close>✕</button></div><p class="empty">${navigator.onLine ? 'The commentary could not be loaded. Close this and try again.' : 'You’re offline, and the commentary on this passage hasn’t been saved on this device yet.'}</p>`;
+      inner.querySelector('[data-close]').onclick = closePanel;
+    });
 }
 
 export const panelIsOpen = () => !!openRef;

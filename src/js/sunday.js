@@ -10,6 +10,7 @@ import { verseHtml } from './today.js';
 import { fmtRanges } from './format.js';
 import { TOPICS } from '../lib/topics.js';
 import { parseReference, rangesOverlap } from '../lib/reference.js';
+import { setPref } from './prefs.js';
 import { esc, store, isoDate, addDays, longDate, paragraphs, formOf, validDate, prepNav } from './util.js';
 import { matinsLabel, matinsMeta } from './matins.js';
 import { trentSection } from './trent.js';
@@ -98,7 +99,7 @@ export async function renderSunday(view, params) {
       <div class="datenav"><button class="btn icon" data-week="-7" aria-label="Previous Sunday">‹</button><span class="prep-date">${esc(longDate(date))}</span><button class="btn icon" data-week="7" aria-label="Next Sunday">›</button></div>
     </div>
     <div id="prep"><div class="loading">Loading Sunday’s readings…</div></div>`;
-  view.querySelector('.segmented').onclick = (e) => { const b = e.target.closest('button'); if (b) { store('cc.form', b.dataset.form); go({ form: b.dataset.form }); } };
+  view.querySelector('.segmented').onclick = (e) => { const b = e.target.closest('button'); if (b) { setPref('form', b.dataset.form); go({ form: b.dataset.form }); } };
   view.querySelector('.datenav').onclick = (e) => { const b = e.target.closest('[data-week]'); if (b) go({ date: addDays(date, +b.dataset.week) }); };
 
   const box = view.querySelector('#prep');

@@ -10,6 +10,7 @@ import { trentFor } from './trent.js';
 import { guerangerFor, preview as guPreview } from './gueranger.js';
 import { excerpt } from './excerpt.js';
 import { load as loadStudy } from './study.js';
+import { setPref } from './prefs.js';
 import { esc, store, isoDate, addDays, longDate, paragraphs, formOf, validDate, prepNav } from './util.js';
 
 const saintFile = (id) => `saints/s/${id.replace(/[^a-z0-9_-]/gi, '_')}.json`;
@@ -77,7 +78,7 @@ export async function renderBrief(view, params) {
       <aside class="brief-choose no-print" id="b-choose"><div class="loading">Loading the day…</div></aside>
       <div class="brief-sheet-wrap"><article class="brief-sheet" id="b-sheet"></article><p class="muted small no-print" id="b-pages"></p></div>
     </div>`;
-  view.querySelector('.segmented').onclick = (e) => { const b = e.target.closest('button'); if (b) { store('cc.form', b.dataset.form); go({ form: b.dataset.form }); } };
+  view.querySelector('.segmented').onclick = (e) => { const b = e.target.closest('button'); if (b) { setPref('form', b.dataset.form); go({ form: b.dataset.form }); } };
   view.querySelector('.datenav').onclick = (e) => {
     const b = e.target.closest('[data-day]');
     if (b) go({ date: addDays(date, +b.dataset.day) });
@@ -121,22 +122,22 @@ export async function renderBrief(view, params) {
   const firstWords = (t, n = 9) => esc(t.replace(/\s+/g, ' ').split(' ').slice(0, n).join(' ')) + '…';
 
   choose.innerHTML = `
-    <div class="b-group"><h3>Title &amp; notes</h3>
+    <div class="b-group"><h2>Title &amp; notes</h2>
       <input type="text" id="b-title" placeholder="Title (optional), e.g. homily title" value="${esc(state.title)}">
       <textarea id="b-notes" rows="5" placeholder="Your outline or notes. They print at the end of the page.">${esc(state.notes)}</textarea></div>
-    <div class="b-group"><h3>Readings</h3>
+    <div class="b-group"><h2>Readings</h2>
       ${day.readings.map((r) => box(`r:${r.id}`, esc(r.label), esc(r.cite))).join('')}
       <div class="b-seg" role="group" aria-label="Reading text"><button data-text="gospel" aria-pressed="${state.text === 'gospel'}">Gospel in full</button><button data-text="full" aria-pressed="${state.text === 'full'}">All in full</button><button data-text="cite" aria-pressed="${state.text === 'cite'}">Citations only</button></div></div>
-    ${day.ccc ? `<div class="b-group"><h3>Catechism</h3>${box('ccc', 'Catechism paragraphs for these readings', `${day.ccc.list.length} themes`)}</div>` : ''}
-    <div class="b-group"><h3>Fathers, Doctors &amp; Popes</h3>
+    ${day.ccc ? `<div class="b-group"><h2>Catechism</h2>${box('ccc', 'Catechism paragraphs for these readings', `${day.ccc.list.length} themes`)}</div>` : ''}
+    <div class="b-group"><h2>Fathers, Doctors &amp; Popes</h2>
       ${day.readings.map((r, i) => (picks[i].picked.length ? `<div class="b-sub">${esc(r.label)}</div>${picks[i].picked.map((e, j) => box(`c:${r.id}:${j}`, `${esc(A[e.a]?.name || '')}`, firstWords(e.q))).join('')}` : '')).join('')}
       <div class="b-seg" role="group" aria-label="Excerpt length"><button data-length="short" aria-pressed="${state.length === 'short'}">Key passage</button><button data-length="full" aria-pressed="${state.length === 'full'}">Whole excerpt</button></div></div>
-    ${day.gueranger?.length ? `<div class="b-group"><h3>Guéranger, The Liturgical Year</h3>${day.gueranger.map((c) => box(`gu:${c.id}`, esc(c.title), 'opening paragraph')).join('')}</div>` : ''}
-    ${day.goffine?.length ? `<div class="b-group"><h3>Goffine’s Devout Instructions</h3>${day.goffine.map((x) => box(`g:${x.id}`, `On the ${esc(x.kind.toLowerCase())}`, esc(x.ref))).join('')}</div>` : ''}
-    ${day.trent?.length ? `<div class="b-group"><h3>The Catechism of Trent</h3>${day.trent.map((x) => box(`t:${x.id}`, esc(x.subject), 'the text and the outline')).join('')}</div>` : ''}
-    ${day.matins ? `<div class="b-group"><h3>${day.matins.kind === 'reading' ? 'From the Fathers at Matins' : 'Homily at Matins'}</h3>${box('matins', esc(day.matins.preacherName || 'Homily'), esc(day.matins.work || ''))}</div>` : ''}
-    ${day.saints.length ? `<div class="b-group"><h3>Saints of the day</h3>${day.saints.map((s) => box(`s:${s.id}`, esc(s.name), s.quotes.length ? 'life and their own words' : 'life')).join('')}</div>` : ''}
-    ${saved.length ? `<div class="b-group"><h3>My saved excerpts</h3>${saved.map((x) => box(`x:${x.key}`, esc(x.author), firstWords(x.text, 7))).join('')}</div>` : ''}`;
+    ${day.gueranger?.length ? `<div class="b-group"><h2>Guéranger, The Liturgical Year</h2>${day.gueranger.map((c) => box(`gu:${c.id}`, esc(c.title), 'opening paragraph')).join('')}</div>` : ''}
+    ${day.goffine?.length ? `<div class="b-group"><h2>Goffine’s Devout Instructions</h2>${day.goffine.map((x) => box(`g:${x.id}`, `On the ${esc(x.kind.toLowerCase())}`, esc(x.ref))).join('')}</div>` : ''}
+    ${day.trent?.length ? `<div class="b-group"><h2>The Catechism of Trent</h2>${day.trent.map((x) => box(`t:${x.id}`, esc(x.subject), 'the text and the outline')).join('')}</div>` : ''}
+    ${day.matins ? `<div class="b-group"><h2>${day.matins.kind === 'reading' ? 'From the Fathers at Matins' : 'Homily at Matins'}</h2>${box('matins', esc(day.matins.preacherName || 'Homily'), esc(day.matins.work || ''))}</div>` : ''}
+    ${day.saints.length ? `<div class="b-group"><h2>Saints of the day</h2>${day.saints.map((s) => box(`s:${s.id}`, esc(s.name), s.quotes.length ? 'life and their own words' : 'life')).join('')}</div>` : ''}
+    ${saved.length ? `<div class="b-group"><h2>My saved excerpts</h2>${saved.map((x) => box(`x:${x.key}`, esc(x.author), firstWords(x.text, 7))).join('')}</div>` : ''}`;
 
   function excerptHtml(e, match) {
     const ex = excerpt(e.q, { match });
@@ -146,7 +147,7 @@ export async function renderBrief(view, params) {
   async function draw() {
     const parts = [];
     parts.push(`<header class="bs-head"><div class="bs-date">${esc(longDate(date))} · ${form === 'of' ? 'Current calendar' : '1962 Missal'}</div>
-      <h1>${esc(state.title || day.title)}</h1>${state.title ? `<div class="bs-sub">${esc(day.title)}${day.sub ? ` · ${esc(day.sub)}` : ''}</div>` : day.sub ? `<div class="bs-sub">${esc(day.sub)}</div>` : ''}</header>`);
+      <h1 role="heading" aria-level="2">${esc(state.title || day.title)}</h1>${state.title ? `<div class="bs-sub">${esc(day.title)}${day.sub ? ` · ${esc(day.sub)}` : ''}</div>` : day.sub ? `<div class="bs-sub">${esc(day.sub)}</div>` : ''}</header>`);
     const readings = day.readings.filter((r) => state.on.has(`r:${r.id}`));
     if (readings.length) {
       const inFull = (r) => state.text === 'full' || (state.text === 'gospel' && /gospel|evangel/i.test(`${r.id} ${r.label}`) && !/palm/i.test(r.id));

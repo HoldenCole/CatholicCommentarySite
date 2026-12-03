@@ -63,7 +63,7 @@ export function renderTopics(view, params = new URLSearchParams()) {
     const box = view.querySelector('#t-list');
     box.innerHTML = html || `<p class="empty">No teaching matches “${esc(q)}”. <a href="#/search?q=${encodeURIComponent(q)}">Search all the writings for it</a>.</p>`;
     box.querySelectorAll('[data-part-sec]').forEach((d) => { d.ontoggle = () => (d.open ? openParts.add(d.dataset.partSec) : openParts.delete(d.dataset.partSec)); });
-    history.replaceState(null, '', `#/topics${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`);
+    history.replaceState(history.state, '', `#/topics${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`);
   };
   view.querySelector('#t-q').addEventListener('input', (e) => draw(e.target.value));
   view.querySelector('.part-nav').addEventListener('click', (e) => {

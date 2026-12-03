@@ -2,7 +2,7 @@
 import { parseReference } from '../lib/reference.js';
 import { BOOK_BY_ID } from '../lib/books.js';
 import { fromCanonical } from '../lib/versification.js';
-import { passageVerses, latinBook } from './data.js';
+import { passageVerses, latinBook, bibleBook } from './data.js';
 import { renderCommentary } from './commentary.js';
 import { verseHtml } from './today.js';
 import { fmtRanges, psalmMode } from './format.js';
@@ -15,8 +15,19 @@ export async function renderPassage(view, refText, params = new URLSearchParams(
   const ranges = parseReference(refText, { psalmScheme: mode === 'douay' ? 'vulgate' : null });
   if (!ranges.length) {
     view.innerHTML = `<h1 class="page-title">Search</h1>
-      <div class="error">“${esc(refText)}” isn’t a passage I recognise. Try something like <a href="#/passage/Romans%208:3-6">Romans 8:3-6</a>, <a href="#/passage/John%206:51-58">John 6:51-58</a> or <a href="#/passage/Psalm%2023">Psalm 23</a>.</div>
+      <p class="error">“${esc(refText)}” isn’t a passage I recognise. Try something like <a href="#/passage/Romans%208:3-6">Romans 8:3-6</a>, <a href="#/passage/John%206:51-58">John 6:51-58</a> or <a href="#/passage/Psalm%2023">Psalm 23</a>.</p>
       <p class="hint" style="margin-top:16px">Or <a href="#/search?q=${encodeURIComponent(refText)}">search the teachings and writings for “${esc(refText)}”</a>.</p>`;
+    return;
+  }
+  // a verse split across two ranges (3a, 3b) is shown once, in the first
+  const seen = new Set();
+  const parts = (await Promise.all(ranges.map(passageVerses))).map((vs) => vs.filter((v) => { const k = `${v.c}:${v.v}`; if (seen.has(k)) return false; seen.add(k); return true; }));
+  // a chapter or verse the book does not have ("John 99"): say so, rather than show an empty page with tools
+  if (!parts.flat().length) {
+    const book = BOOK_BY_ID[ranges[0].book];
+    const n = Object.keys((await bibleBook(ranges[0].book).catch(() => null))?.chapters || {}).length;
+    view.innerHTML = `<h1 class="page-title">${esc(fmtRanges(ranges))}</h1>
+      <p class="error">${n ? `${esc(book.name)} has ${n} chapter${n === 1 ? '' : 's'} in the Douay-Rheims, and this passage isn’t among them.` : 'This passage isn’t in the Douay-Rheims.'} <a href="#/bible/${book.id}">Open ${esc(book.name)}</a>.</p>`;
     return;
   }
   view.classList.add('wide');
@@ -53,9 +64,6 @@ export async function renderPassage(view, refText, params = new URLSearchParams(
     store('cc.psalms', e.target.dataset.psalms);
     location.hash = `#/passage/${encodeURIComponent(refText)}`;
   });
-  // a verse split across two ranges (3a, 3b) is shown once, in the first
-  const seen = new Set();
-  const parts = (await Promise.all(ranges.map(passageVerses))).map((vs) => vs.filter((v) => { const k = `${v.c}:${v.v}`; if (seen.has(k)) return false; seen.add(k); return true; }));
   const drawText = async () => {
     const latin = store('cc.vulgate') === '1';
     if (!latin) { view.querySelector('#ptext').innerHTML = parts.map((vs, i) => verseHtml(vs, ranges[i].book)).join(''); return; }

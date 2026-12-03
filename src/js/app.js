@@ -83,15 +83,29 @@ async function renderView(parts, params) {
       case 'journey': await renderJourney(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Journey'} · Glossa`; break;
       case 'path': await renderPath(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Study path'} · Glossa`; break;
       case 'about': renderAbout(view); document.title = 'About · Glossa'; break;
-      default: view.innerHTML = '<div class="error">Page not found. <a href="#/today">Go to today’s Mass</a>.</div>';
+      default: view.innerHTML = '<h1 class="page-title">Page not found</h1><p class="error">There is no page at this address. <a href="#/today">Go to today’s Mass</a> or <a href="#/library">the Library</a>.</p>'; document.title = 'Page not found · Glossa';
     }
   } catch (err) {
     console.error(err);
-    view.innerHTML = `<div class="error">Something went wrong: ${esc(err.message)}</div>`;
+    view.innerHTML = `<h1 class="page-title">Something went wrong</h1><p class="error">${navigator.onLine ? esc(err.message) : 'You’re offline, and this page hasn’t been saved on this device yet.'} <a href="#/today">Go to today’s Mass</a>.</p>`;
   }
 }
 
 let routeSeq = 0;
+let firstRouteDone = false;
+let scrolls = {};
+try { scrolls = JSON.parse(sessionStorage.getItem('cc.scrolls') || '{}'); } catch { /* none kept */ }
+let entrySeq = Math.max(0, ...Object.keys(scrolls).map(Number), Number(history.state?.glossa) || 0);
+let scrollTimer = 0;
+window.addEventListener('scroll', () => {
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => {
+    const id = history.state?.glossa;
+    if (id == null) return;
+    scrolls[id] = Math.round(window.scrollY);
+    try { sessionStorage.setItem('cc.scrolls', JSON.stringify(scrolls)); } catch { /* full */ }
+  }, 150);
+}, { passive: true });
 async function route() {
   const seq = ++routeSeq;
   const hash = location.hash.replace(/^#\/?/, '') || pref('home');
@@ -105,10 +119,20 @@ async function route() {
     // keep the search box text only on search / passage pages
     if (!/^(search|passage)/.test(path)) document.getElementById('search-input').value = '';
     syncPanel(null);
+    // each history entry gets a number; coming Back (or Forward) to one returns to where it was scrolled
+    const revisit = history.state?.glossa != null;
+    if (!revisit) history.replaceState({ ...(history.state || {}), glossa: ++entrySeq }, '');
+    const entry = history.state.glossa;
+    const fromNav = document.activeElement?.closest?.('.main-nav, .site-footer, #view') || document.activeElement === document.body;
     await renderView(path.split('/').map(decodeURIComponent), params);
     // a newer navigation began while this page was loading: it decides the panel and the scroll
     if (seq !== routeSeq) return;
-    if (!params.get('v')) window.scrollTo(0, 0);
+    const y = revisit ? scrolls[entry] : null;
+    if (y != null) requestAnimationFrame(() => window.scrollTo(0, y));
+    else if (!params.get('v')) window.scrollTo(0, 0);
+    // keyboard and screen-reader users start on the new page, not on the link they left
+    if (fromNav && firstRouteDone && !panelRef) view.focus({ preventScroll: true });
+    firstRouteDone = true;
   }
   syncPanel(panelRef);
 }
