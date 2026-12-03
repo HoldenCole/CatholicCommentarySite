@@ -6,7 +6,7 @@ import { liturgyMonth, liturgyRange, versesFor, passageVerses, getJSON, commenta
 import { verseHtml, orderedKeys, readingInfo } from './today.js';
 import { best } from './sunday.js';
 import { openPanel } from './commentary.js';
-import { excerpt, keywordMatcher } from './excerpt.js';
+import { excerptOf, keywordMatcher } from './excerpt.js';
 import { chapterForReadings, seasonOf, seasonLabel } from './imitation.js';
 import { journeyLine } from './journeys.js';
 import { cccSection } from './ccc-sunday.js';
@@ -157,7 +157,7 @@ export async function renderDaily(view, params) {
   const block = (id, title, inner, foot = '') => `<section class="d-sec" data-sec="${id}"><h2 class="d-title">${title}</h2>${inner}${foot ? `<div class="d-foot">${foot}</div>` : ''}</section>`;
   const textOf = async (r) => verseHtml((await versesFor(r.ranges)), r.ranges[0]?.book);
   const quote = (e, match) => {
-    const ex = excerpt(e.q, { match, long: e.k === 'homily' || !!e.b, skipQuoted: true }); // the Gospel is just above
+    const ex = excerptOf(e, { match, long: e.k === 'homily' || !!e.b, skipQuoted: true }); // the Gospel is just above
     return `<div class="quote${ex.focused ? ' focused' : ''}">${ex.html}</div>${ex.focused ? `<button class="more more-btn" data-whole="${esc(e.a)}">Continue reading ↓</button>` : ''}
       <div class="d-cite">${esc(A[e.a]?.name || '')}${e.t ? `, ${esc(e.t.replace(/\s+[—–-]\s+read at Matins.*$/i, ''))}` : ''}</div>`;
   };
@@ -265,7 +265,7 @@ export async function renderDaily(view, params) {
     const w = e.target.closest('[data-whole]');
     if (w) {
       const e2 = fatherPicks.picked.find((x) => x.a === w.dataset.whole);
-      if (e2) { const q = w.previousElementSibling; q.innerHTML = excerpt(e2.q, { match: fatherPicks.match, long: true, skipQuoted: true }).full?.() || q.innerHTML; q.classList.remove('focused'); w.remove(); }
+      if (e2) { const q = w.previousElementSibling; q.innerHTML = excerptOf(e2, { match: fatherPicks.match, long: true, skipQuoted: true }).full?.() || q.innerHTML; q.classList.remove('focused'); w.remove(); }
     }
   });
   body.addEventListener('input', (e) => {
@@ -280,7 +280,7 @@ export async function renderDaily(view, params) {
     if (!pray.hidden) { pray.hidden = true; return; }
     if (!gospel) return;
     const text = await textOf(gospel);
-    const father = fatherPicks.picked[0];
+    const father = fatherPicks.picked.find((e) => !e.m); // a quotation to ponder, not a summary
     const steps = [
       ['Lectio', 'Read', `<p class="hint">Read the Gospel slowly, aloud if you can. Notice the word or phrase that stays with you.</p><div class="scripture d-text">${text}</div><input class="lectio-in" data-word placeholder="The word that stays with me…">`],
       ['Meditatio', 'Ponder', `<p class="hint">Turn that word over in your heart. What is the Lord saying to you through it? Let the Church’s voice help you.</p>${father ? `<blockquote class="bs-quote">${esc((father.q.match(/[^.!?]+[.!?]+/g) || [father.q]).slice(0, 3).join(' ').slice(0, 600))}<cite>— ${esc(A[father.a]?.name || '')}</cite></blockquote>` : ''}`],

@@ -7,7 +7,6 @@ const VERSION = '__VERSION__';
 const SHELL = __SHELL__;
 const SHELL_CACHE = `glossa-shell-${VERSION}`;
 const DATA_CACHE = 'glossa-data';
-const FONT_CACHE = 'glossa-fonts';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -15,7 +14,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('glossa-shell-') && k !== SHELL_CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if ((k.startsWith('glossa-shell-') && k !== SHELL_CACHE) || k === 'glossa-fonts') await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -70,10 +69,6 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    event.respondWith(staleWhileRevalidate(request, FONT_CACHE));
-    return;
-  }
   if (url.origin !== self.location.origin) return;
   const scope = new URL(self.registration.scope);
   const rel = url.pathname.slice(scope.pathname.length);

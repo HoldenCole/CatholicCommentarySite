@@ -8,7 +8,7 @@ import { cccForDay } from './ccc-sunday.js';
 import { goffineFor, goffineHtml } from './goffine.js';
 import { trentFor } from './trent.js';
 import { guerangerFor, preview as guPreview } from './gueranger.js';
-import { excerpt } from './excerpt.js';
+import { excerpt, excerptOf } from './excerpt.js';
 import { load as loadStudy } from './study.js';
 import { setPref } from './prefs.js';
 import { esc, store, isoDate, addDays, longDate, paragraphs, formOf, validDate, prepNav } from './util.js';
@@ -140,7 +140,7 @@ export async function renderBrief(view, params) {
     ${saved.length ? `<div class="b-group"><h2>My saved excerpts</h2>${saved.map((x) => box(`x:${x.key}`, esc(x.author), firstWords(x.text, 7))).join('')}</div>` : ''}`;
 
   function excerptHtml(e, match) {
-    const ex = excerpt(e.q, { match });
+    const ex = excerptOf(e, { match });
     return state.length === 'full' && ex.full ? ex.full() : ex.html;
   }
 

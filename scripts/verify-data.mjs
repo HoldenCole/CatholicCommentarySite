@@ -78,3 +78,29 @@ if (undated.length) {
   console.error(`Writers without a date (add them to config/authors.mjs, with their tradition): ${undated.map((a) => a.folder || a.name).join(', ')}`);
   process.exitCode = 1;
 }
+
+// Copyright: only public-domain or openly licensed text is published (the Copyright page, #/legal).
+// The popes' own words (© Libreria Editrice Vaticana) are never kept in the data: each citation has only
+// a key to a summary written for Glossa. Modern translations in the upstream commentary database
+// (config/authors.mjs isModernTranslation) are left out of the built commentary.
+{
+  const { isModernTranslation } = await import('../config/authors.mjs');
+  const papal = readJSON(path.join(DATA, 'papal', 'citations.json')).citations;
+  const withText = papal.filter((c) => 'excerpt' in c || 'text' in c);
+  if (withText.length) { console.error(`${withText.length} papal citations carry the popes' text: run scripts/import-papal.mjs`); process.exitCode = 1; }
+  const sumFile = path.join(DATA, 'papal', 'summaries.json');
+  const sums = fs.existsSync(sumFile) ? readJSON(sumFile) : {};
+  const unsummarised = papal.filter((c) => !sums[c.key]).length;
+  if (unsummarised) console.log(`${unsummarised} papal citations without a summary (shown as a link only)`);
+  const comm = path.join(ROOT, 'dist', 'data', 'commentary');
+  if (fs.existsSync(comm)) {
+    let modern = 0;
+    for (const b of fs.readdirSync(comm)) {
+      if (!fs.statSync(path.join(comm, b)).isDirectory()) continue;
+      for (const f of fs.readdirSync(path.join(comm, b))) {
+        for (const e of readJSON(path.join(comm, b, f)).entries || []) if (e.k !== 'papal' && e.t && isModernTranslation(e.t, e.u || '')) modern++;
+      }
+    }
+    if (modern) { console.error(`${modern} passages in modern copyrighted translations are in the built commentary`); process.exitCode = 1; }
+  }
+}

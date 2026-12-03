@@ -47,7 +47,7 @@ export async function renderDeeper(el, readings, date, season = 'ordinary') {
     cards.push(`<article class="dp-card">
       <div class="dp-head"><span class="dp-title">${esc(g.title)}</span><span class="dp-count">${list.length}</span></div>
       ${g.sub ? `<div class="muted small">${esc(g.sub)}</div>` : ''}
-      <blockquote class="dp-quote">${esc(taste(pick.q, grams))}<cite>${esc(A[pick.a].name)}${pick.t ? `, ${esc(pick.t.replace(/\s*\(.*$/, '').replace(/\s+[—–-]\s+read at Matins.*$/i, '').slice(0, 70))}` : ''}</cite></blockquote>
+      <blockquote class="dp-quote${pick.m ? ' dp-sum' : ''}">${pick.m ? `<span class="sum-tag">In summary</span> ${esc(pick.q || 'This paragraph cites the Gospel.')}` : esc(taste(pick.q, grams))}<cite>${esc(A[pick.a].name)}${pick.t ? `, ${esc(pick.t.replace(/\s*\(.*$/, '').replace(/\s+[—–-]\s+read at Matins.*$/i, '').slice(0, 70))}` : ''}</cite></blockquote>
       <button class="btn" data-open="${g.id}">Read ${list.length === 1 ? 'it' : `<span class="n-word">more</span><span class="n-all">all ${list.length}</span>`}</button>
     </article>`);
   }

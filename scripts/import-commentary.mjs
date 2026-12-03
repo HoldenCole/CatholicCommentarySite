@@ -11,7 +11,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parse as parseToml } from 'smol-toml';
 import { BOOKS } from '../src/lib/books.js';
-import { classifyAuthor, refineAuthor, regionOf, orderOf, MYSTICS, EXTRA_AUTHORS, DR_COMMENTATORS, COPYRIGHTED, reassign, PONTIFICATE } from '../config/authors.mjs';
+import { classifyAuthor, refineAuthor, regionOf, orderOf, MYSTICS, EXTRA_AUTHORS, DR_COMMENTATORS, COPYRIGHTED, reassign, PONTIFICATE, isModernTranslation } from '../config/authors.mjs';
 import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
 import { ROOT, CACHE, DATA, SOURCES, readJSON, writeJSON } from './lib/util.mjs';
 
@@ -68,8 +68,11 @@ const CP1252 = '€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008DŽ\u008F\u0090‘’
 
 // 3. walk upstream folders
 const authors = {};
+// every writer met, kept even when none of their passages could be published, so a public-domain
+// Matins homily or quotation by them (below) still has its writer
+const known = {};
 const chapters = new Map(); // "BOOK/ch" -> entries[]
-let files = 0, entries = 0, skipped = 0;
+let files = 0, entries = 0, skipped = 0, modern = 0;
 
 const slug = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -92,6 +95,8 @@ for (const folder of fs.readdirSync(REPO_DIR).sort()) {
     for (const c of doc.commentary || []) {
       const quote = (c.quote || '').trim();
       if (!quote) continue;
+      // modern (copyrighted) translations are not published: config/authors.mjs
+      if (isModernTranslation(c.source_title, c.source_url)) { modern++; continue; }
       const e = { a: id, s: ref.start, e: ref.end, k: kindOf(c.source_title), q: quote };
       if (c.source_title) e.t = c.source_title.trim();
       if (c.source_url) e.u = c.source_url;
@@ -104,6 +109,7 @@ for (const folder of fs.readdirSync(REPO_DIR).sort()) {
       entries++;
     }
   }
+  known[id] = author;
   if (author.count) authors[id] = author;
 }
 
@@ -113,6 +119,7 @@ let brev = 0;
 if (fs.existsSync(path.join(BREV, 'index.json'))) {
   for (const a of EXTRA_AUTHORS) authors[a.id] ||= { ...refineAuthor(a), kind: 'person', count: 0 };
   for (const h of readJSON(path.join(BREV, 'index.json')).homilies) {
+    if (h.author && !authors[h.author] && known[h.author]) authors[h.author] = known[h.author];
     if (!h.author || !authors[h.author] || !h.ranges.length) continue;
     const full = readJSON(path.join(BREV, `${h.id}.json`));
     const r = h.ranges[0];
@@ -167,7 +174,7 @@ let drNotes = 0, quotes = 0;
     const saint = saintById[q.s];
     if (!at || !saint) continue;
     const id = authorForSaint(saint, ourBySlug);
-    if (!authors[id]) authors[id] = saintAuthor(saint, id);
+    if (!authors[id]) authors[id] = { ...refineAuthor(saintAuthor(saint, id)), count: 0 };
     add({ a: id, s: [at.c, at.v], e: [at.c, at.v], k: 'writing', q: q.t, t: [q.w, q.l].filter(Boolean).join(', ') + (q.tr ? ` (tr. ${q.tr}${q.y ? `, ${q.y}` : ''})` : '') }, at.book, at.c, at.c);
     quotes++;
   }
@@ -202,6 +209,7 @@ let mystics = 0;
   for (const file of [path.join(DATA, 'mystics', 'citations.json'), path.join(DATA, 'bellarmine', 'psalms.json')]) {
     if (!fs.existsSync(file)) continue;
     for (const c of readJSON(file).citations) {
+      if (!authors[c.a] && known[c.a]) authors[c.a] = known[c.a];
       if (!authors[c.a]) continue;
       const [book, start, end] = c.refs[0];
       // Bellarmine's is a commentary, verse by verse; the rest are writings that cite the verse
@@ -249,10 +257,14 @@ let papal = 0;
   const file = path.join(DATA, 'papal', 'citations.json');
   if (fs.existsSync(file)) {
     const data = readJSON(file);
+    // the popes' own words are © Libreria Editrice Vaticana: each citation shows a one-sentence summary
+    // written for Glossa (m: 1) and links to the paragraph on vatican.va (scripts/import-papal.mjs)
+    const sumFile = path.join(DATA, 'papal', 'summaries.json');
+    const SUM = fs.existsSync(sumFile) ? readJSON(sumFile) : {};
     for (const p of data.popes) authors[p.id] = { ...(PONTIFICATE[p.id] || {}), id: p.id, name: p.name, folder: p.name.replace(/^(Ven\. )?Pope (St\. )?/, 'Pope '), year: p.year, era: 'Popes', wiki: `https://en.wikipedia.org/wiki/${encodeURIComponent(p.name.replace(/^(Ven\. )?Pope (St\. )?/, 'Pope_').replace(/ /g, '_'))}`, tradition: 'catholic', roles: p.roles, kind: 'person', count: 0 };
     for (const c of data.citations) {
       for (const r of c.ranges) {
-        const e = { a: c.pope, s: r.start, e: r.end[1] === 999 ? [r.end[0], 199] : r.end, k: 'papal', q: c.excerpt, t: `${c.doc} (${c.kind}${c.year ? `, ${c.year}` : ''})${c.section ? `, §${c.section}` : ''}`, u: c.url };
+        const e = { a: c.pope, s: r.start, e: r.end[1] === 999 ? [r.end[0], 199] : r.end, k: 'papal', m: 1, q: SUM[c.key] || '', t: `${c.doc} (${c.kind}${c.year ? `, ${c.year}` : ''})${c.section ? `, §${c.section}` : ''}`, u: c.url };
         for (let ch = r.start[0]; ch <= Math.min(r.end[0], r.start[0] + 3); ch++) {
           const key = `${r.book}/${ch}`;
           if (!chapters.has(key)) chapters.set(key, []);
@@ -413,6 +425,7 @@ writeJSON(path.join(DATA, 'authors.json'), {
 
 const byTradition = {};
 for (const a of Object.values(authors)) byTradition[a.tradition] = (byTradition[a.tradition] || 0) + a.count;
+console.log(`left out ${modern} passages in modern translations`);
 console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations, ${papal} papal citations, ${summa} Summa articles, ${goffine} Goffine instructions, ${mystics} mystics' passages, ${imitation} Imitation chapters), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
 console.log('entries by tradition', byTradition);
 

@@ -2,16 +2,17 @@
 // published in English on vatican.va, Leo XIII → today.
 //
 // For every inline Scripture reference ("… (cf. Mt 26:26; Lk 22:19)") we keep the document,
-// paragraph number, a short excerpt (≤ ~500 characters, the sentence(s) citing the verse) and a link
-// to the full text on vatican.va. The documents themselves are © Libreria Editrice Vaticana and are
-// read on vatican.va.
+// paragraph number and a link to the full text on vatican.va. The documents are © Libreria Editrice
+// Vaticana and are read on vatican.va: the sentence(s) citing the verse are kept only in the local
+// cache, keyed, and the site shows a one-sentence summary written for Glossa (data/papal/summaries.json).
 //
-// Output: data/papal/citations.json
+// Output: data/papal/citations.json; .cache/papal-excerpts.json (not published)
 //   node scripts/import-papal.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseReference } from '../src/lib/reference.js';
 import { findBook } from '../src/lib/books.js';
+import crypto from 'node:crypto';
 import { CACHE, DATA, fetchRetry, readJSON, writeJSON, sleep } from './lib/util.mjs';
 
 // chapters that exist in each book (Douay; Psalms 1-150 either way) – rejects "(col. 696)" etc.
@@ -101,6 +102,7 @@ function modernizeRefs(text, douay) {
 
 const citations = [];
 const docs = [];
+const excerpts = {}; // key -> excerpt, kept only in the local cache
 for (const pope of POPES) {
   for (const [kind, kindLabel] of KINDS) {
     let index;
@@ -138,7 +140,12 @@ for (const pope of POPES) {
         if (sentenceStart > start) start = sentenceStart + 1;
         let excerpt = para.slice(start, endAt).trim();
         if (start > 0) excerpt = `… ${excerpt.replace(/^[^A-Z“"(]*/, '')}`;
-        citations.push({ pope: pope.id, kind: kindLabel, doc: shortTitle(meta.title) || meta.latin, title: meta.title, year: meta.year, section, url, ranges, excerpt });
+        // the popes' words are © Libreria Editrice Vaticana and are not published: the citation keeps only a key
+        // to a summary written for Glossa (data/papal/summaries.json); the excerpts stay in the local cache
+        // (.cache/papal-excerpts.json), for writing summaries of new citations
+        const key = crypto.createHash('sha1').update(excerpt).digest('hex').slice(0, 12);
+        excerpts[key] = excerpt;
+        citations.push({ pope: pope.id, kind: kindLabel, doc: shortTitle(meta.title) || meta.latin, title: meta.title, year: meta.year, section, url, ranges, key });
         n++;
       };
       for (const [pi, para] of paras.entries()) {
@@ -163,8 +170,9 @@ for (const pope of POPES) {
   }
 }
 
+writeJSON(path.join(CACHE, 'papal-excerpts.json'), excerpts);
 writeJSON(path.join(DATA, 'papal', 'citations.json'), {
-  source: 'Scripture citations in papal encyclicals and apostolic exhortations, vatican.va (excerpts ≤ ~500 characters; full texts © Libreria Editrice Vaticana)',
+  source: 'Scripture citations in papal encyclicals and apostolic exhortations, vatican.va (references and links only; summaries in summaries.json are written for Glossa; full texts © Libreria Editrice Vaticana)',
   popes: POPES,
   docs,
   citations,

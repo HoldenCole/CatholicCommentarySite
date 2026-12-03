@@ -120,7 +120,7 @@ export async function renderWorkbench(view, params) {
     const { A, picked } = await best(r.ranges, 3).catch(() => ({ picked: [] }));
     r.picks = picked.map((e) => ({ e, a: A[e.a] }));
     const box = view.querySelector(`[data-picks="${i}"]`);
-    if (box) box.innerHTML = r.picks.length ? r.picks.map((p, j) => `<div class="wb-pick"><p>${esc(taste(p.e.q))}</p><div class="small"><b>${esc(p.a.name)}</b>${p.e.t ? `, ${esc(p.e.t.replace(/\s*[—(].*$/, '').slice(0, 60))}` : ''} <button class="linklike" data-pick="${i}:${j}">+ Add</button></div></div>`).join('') : '<span class="muted small">No commentary on this reading.</span>';
+    if (box) box.innerHTML = r.picks.length ? r.picks.map((p, j) => `<div class="wb-pick"><p>${p.e.m ? `<span class="sum-tag">In summary</span> ${esc(p.e.q)}` : esc(taste(p.e.q))}</p><div class="small"><b>${esc(p.a.name)}</b>${p.e.t ? `, ${esc(p.e.t.replace(/\s*[—(].*$/, '').slice(0, 60))}` : ''} <button class="linklike" data-pick="${i}:${j}">+ Add</button></div></div>`).join('') : '<span class="muted small">No commentary on this reading.</span>';
   });
   // the Catechism of Trent's outline for the day
   trentFor({ form, date, title: day?.title, readings: day?.readings || [] }).then(async (rows) => {
@@ -144,7 +144,7 @@ export async function renderWorkbench(view, params) {
       const [i, j] = b.dataset.pick.split(':').map(Number);
       const p = day.readings[i].picks[j];
       const c = citation({ a: p.a, t: p.e.t, k: p.e.k, u: p.e.u, b: !!p.e.b, on: fmtRanges(day.readings[i].ranges) });
-      doc.blocks.push({ type: 'quote', text: p.e.q.replace(/\s+/g, ' ').trim(), who: p.a.name, cite: c.note, ref: fmtRanges(day.readings[i].ranges) });
+      doc.blocks.push({ type: 'quote', text: p.e.m ? `In summary: ${p.e.q} (${p.e.u || 'vatican.va'})` : p.e.q.replace(/\s+/g, ' ').trim(), who: p.a.name, cite: c.note, ref: fmtRanges(day.readings[i].ranges) });
       b.textContent = '✓ Added';
     } else if (b.dataset.trentAdd != null) doc.blocks.push({ type: 'note', text: view.querySelector('[data-trent]').trentParas[+b.dataset.trentAdd] });
     else if (b.dataset.new) doc.blocks.push({ type: b.dataset.new, text: '' });

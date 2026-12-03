@@ -150,6 +150,26 @@ export const PONTIFICATE = { 'pope-benedict-xvi': { until: 2013 }, 'pope-leo-xiv
 
 export const COPYRIGHTED = list(`CS Lewis|JRR Tolkien|Douglas Wilson`);
 
+// ---------------------------------------------------------------- modern translations
+// The commentaries database also holds excerpts it includes under fair use: modern translations of the
+// Fathers. The site publishes public-domain texts only, so these are left out at import:
+//  • passages cited in the style of the Ancient Christian Commentary on Scripture (IVP, 1998–2010), whose
+//    references are set in capitals ("HOMILIES ON GENESIS 12.5", "SERMON 207.2"); the ACCS quotes modern
+//    translations (Fathers of the Church, Cistercian, Paulist…) and adapts the older ones;
+//  • passages whose source is a modern edition: Google Books (Fathers of the Church volumes, Ward's Desert
+//    Fathers…), personal translation sites, journals, and Wikipedia (CC BY-SA, not public domain).
+const MODERN_HOSTS = /(^|\.)(books\.google\.[a-z.]+|google\.com|sites\.google\.com|catholiclibrary\.org|wikipedia\.org|muse\.jhu\.edu|dec25th\.info|holytrinitymission\.org|classicalchristianity\.com|bible-researcher\.com)$/;
+export function isAccsTitle(title) {
+  const words = (title || '').replace(/[^A-Za-z ]/g, ' ').split(/\s+/).filter((w) => w.length > 2);
+  return words.length > 0 && words.filter((w) => w === w.toUpperCase()).length / words.length >= 0.8;
+}
+export function isModernTranslation(title, url) {
+  if (isAccsTitle(title)) return true;
+  let host = '';
+  try { host = new URL(url).hostname; } catch { return false; }
+  return MODERN_HOSTS.test(host);
+}
+
 /** Entries upstream files under the wrong writer: the id they belong to, given the book they comment on */
 export function reassign(e, book) {
   const t = e.t || '', q = e.q || '';
@@ -174,6 +194,7 @@ export const OVERRIDES = {
   'Macarius Magnes': { year: 400, era: 'Eastern & Byzantine Theology', wiki: 'https://en.wikipedia.org/wiki/Macarius_Magnes',
     why: 'A Greek bishop (Magnesia, c. 400), author of the Apocriticus against a pagan critic; upstream gives no date or era.' },
   'Asterius of Amasea': { year: 410, why: 'Bishop of Amasea, died about 410.' },
+  'Patrick': { year: 461, era: 'Western & Medieval Theology', why: 'St. Patrick, Apostle of Ireland, died about 461; his Confession and Letter are cited only through the saints\' quotations.' },
   'Maximus of Turin': { year: 420, why: 'Died between 408 and 423.' },
   'Pseudo-Oecumenius': { name: 'Pseudo-Oecumenius (Greek catena)', year: 990, why: 'The 10th-century Greek catena on Acts and the Epistles once credited to Oecumenius, whose own work is the commentary on the Apocalypse.' },
   'Ancient Greek Expositor': { name: 'Anonymous Greek expositor (in the Catena Aurea)', year: null, kind: 'compilation', why: 'Anonymous Greek source cited by St. Thomas.' },

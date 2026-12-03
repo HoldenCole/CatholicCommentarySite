@@ -48,7 +48,7 @@
       "tradition": "jewish",
       "roles": [],
       "kind": "person",
-      "count": 24
+      "count": 1
     },
     {
       "id": "galatians",
@@ -267,7 +267,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 132,
+      "count": 85,
       "region": "west",
       "saint": "clement_i_pope"
     },
@@ -294,7 +294,7 @@
       "tradition": "jewish",
       "roles": [],
       "kind": "person",
-      "count": 13
+      "count": 12
     },
     {
       "id": "pseudo-philo",
@@ -307,6 +307,19 @@
       "kind": "pseudonymous",
       "count": 1,
       "note": "Writings once attributed to Book of Biblical Antiquities, now known to be by another author."
+    },
+    {
+      "id": "pseudo-ignatius",
+      "name": "Pseudo-Ignatius",
+      "folder": "Pseudo-Ignatius",
+      "year": 108,
+      "era": "Pseudonymous Works",
+      "tradition": "catholic",
+      "roles": [],
+      "kind": "pseudonymous",
+      "count": 76,
+      "note": "Writings once attributed to St. Ignatius of Antioch, now known to be by another author.",
+      "region": "greek"
     },
     {
       "id": "ignatius-of-antioch",
@@ -361,20 +374,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "document",
-      "count": 18,
-      "region": "greek"
-    },
-    {
-      "id": "epistle-to-diognetus",
-      "name": "Epistle to Diognetus",
-      "folder": "Epistle to Diognetus",
-      "year": 150,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org/wiki/Epistle_to_Diognetus",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "document",
-      "count": 1,
+      "count": 16,
       "region": "greek"
     },
     {
@@ -447,47 +447,6 @@
       "saint": "justin_martyr"
     },
     {
-      "id": "abercius",
-      "name": "St. Abercius",
-      "folder": "Abercius",
-      "year": 167,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org/wiki/Inscription_of_Abercius",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 1,
-      "region": "greek"
-    },
-    {
-      "id": "muratorian-fragment",
-      "name": "Muratorian fragment",
-      "folder": "Muratorian fragment",
-      "year": 170,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org/wiki/Muratorian_fragment",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "document",
-      "count": 1,
-      "region": "west"
-    },
-    {
-      "id": "heracleon",
-      "name": "Heracleon",
-      "folder": "Heracleon",
-      "year": 175,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org/wiki/Heracleon",
-      "tradition": "heterodox",
-      "roles": [],
-      "kind": "person",
-      "count": 2,
-      "region": "greek"
-    },
-    {
       "id": "hegesippus",
       "name": "St. Hegesippus",
       "folder": "Hegesippus",
@@ -531,19 +490,6 @@
       "region": "syriac"
     },
     {
-      "id": "valentinus",
-      "name": "Valentinus",
-      "folder": "Valentinus",
-      "year": 180,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org/wiki/Valentinus_(Gnostic)",
-      "tradition": "heterodox",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "greek"
-    },
-    {
       "id": "theophilus-of-antioch",
       "name": "St. Theophilus of Antioch",
       "folder": "Theophilus of Antioch",
@@ -555,7 +501,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 53,
+      "count": 52,
       "region": "greek"
     },
     {
@@ -568,7 +514,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 9,
+      "count": 6,
       "region": "greek"
     },
     {
@@ -623,19 +569,6 @@
       "region": "syriac"
     },
     {
-      "id": "martyrdom-of-polycarp",
-      "name": "Martyrdom Of Polycarp",
-      "folder": "Martyrdom Of Polycarp",
-      "year": 200,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org/wiki/Martyrdom_of_Polycarp",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "document",
-      "count": 5,
-      "region": "greek"
-    },
-    {
       "id": "the-liturgy-of-the-blessed-apostles",
       "name": "The Liturgy Of The Blessed Apostles",
       "folder": "The Liturgy Of The Blessed Apostles",
@@ -661,7 +594,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 735,
+      "count": 654,
       "region": "west",
       "saint": "irenaeus_of_lyon_bishop"
     },
@@ -688,7 +621,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 981,
+      "count": 980,
       "region": "greek"
     },
     {
@@ -704,7 +637,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 5,
+      "count": 3,
       "region": "west"
     },
     {
@@ -719,7 +652,7 @@
       "caution": true,
       "kind": "person",
       "note": "Joined the Montanist sect late in life.",
-      "count": 3400,
+      "count": 3024,
       "region": "west"
     },
     {
@@ -735,7 +668,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 13,
+      "count": 7,
       "region": "west"
     },
     {
@@ -795,7 +728,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 689,
+      "count": 619,
       "region": "west",
       "saint": "hippolytus_of_rome_priest"
     },
@@ -838,7 +771,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 8,
+      "count": 6,
       "region": "west"
     },
     {
@@ -851,7 +784,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 3,
+      "count": 1,
       "region": "west"
     },
     {
@@ -897,7 +830,7 @@
       "caution": true,
       "kind": "person",
       "note": "Some of his speculations were condemned at the Second Council of Constantinople (553).",
-      "count": 4589,
+      "count": 894,
       "region": "greek"
     },
     {
@@ -910,7 +843,20 @@
       "tradition": "heterodox",
       "roles": [],
       "kind": "person",
-      "count": 124,
+      "count": 111,
+      "region": "west"
+    },
+    {
+      "id": "pseudo-cyprian",
+      "name": "Pseudo-Cyprian",
+      "folder": "Pseudo-Cyprian",
+      "year": 258,
+      "era": "Pseudonymous Works",
+      "tradition": "catholic",
+      "roles": [],
+      "kind": "pseudonymous",
+      "count": 22,
+      "note": "Writings once attributed to St. Cyprian, now known to be by another author.",
       "region": "west"
     },
     {
@@ -941,7 +887,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 50,
+      "count": 43,
       "region": "greek"
     },
     {
@@ -972,7 +918,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 39,
+      "count": 22,
       "region": "greek"
     },
     {
@@ -1002,32 +948,6 @@
       "region": "greek"
     },
     {
-      "id": "archelaus-of-carrhae",
-      "name": "Archelaus of Carrhae",
-      "folder": "Archelaus of Carrhae",
-      "year": 278,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org/wiki/Archelaus_(bishop_of_Carrhae)",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "syriac"
-    },
-    {
-      "id": "ammonius-of-alexandria",
-      "name": "Ammonius of Alexandria",
-      "folder": "Ammonius of Alexandria",
-      "year": 300,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org/wiki/Ammonius_of_Alexandria_(Christian_philosopher)",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 70,
-      "region": "greek"
-    },
-    {
       "id": "liturgy-of-saint-mark",
       "name": "Liturgy of Saint Mark",
       "folder": "Liturgy of Saint Mark",
@@ -1039,19 +959,6 @@
       "kind": "liturgy",
       "count": 4,
       "region": "greek"
-    },
-    {
-      "id": "pseudo-cyprian",
-      "name": "Pseudo-Cyprian",
-      "folder": "Pseudo-Cyprian",
-      "year": 300,
-      "era": "Pseudonymous Works",
-      "wiki": "https://en.wikipedia.org/wiki/Pseudo-Cyprian",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "pseudonymous",
-      "count": 25,
-      "region": "west"
     },
     {
       "id": "theonas-of-alexandria",
@@ -1124,21 +1031,6 @@
       "region": "greek"
     },
     {
-      "id": "pamphilus-of-caesarea",
-      "name": "St. Pamphilus of Caesarea",
-      "folder": "Pamphilus of Caesarea",
-      "year": 309,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org/wiki/Pamphilus_of_Caesarea",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 2,
-      "region": "greek"
-    },
-    {
       "id": "methodius-of-olympus",
       "name": "St. Methodius of Olympus",
       "folder": "Methodius of Olympus",
@@ -1150,7 +1042,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 244,
+      "count": 232,
       "region": "greek"
     },
     {
@@ -1165,7 +1057,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 32,
+      "count": 28,
       "region": "greek"
     },
     {
@@ -1178,7 +1070,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 118,
+      "count": 87,
       "region": "west"
     },
     {
@@ -1193,7 +1085,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 34,
+      "count": 29,
       "region": "greek"
     },
     {
@@ -1210,19 +1102,6 @@
       "region": "west"
     },
     {
-      "id": "arius",
-      "name": "Arius",
-      "folder": "Arius",
-      "year": 336,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Arius",
-      "tradition": "heterodox",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "greek"
-    },
-    {
       "id": "eusebius-of-caesarea",
       "name": "Eusebius of Caesarea",
       "folder": "Eusebius of Caesarea",
@@ -1234,20 +1113,7 @@
       "caution": true,
       "kind": "person",
       "note": "Sympathised with Arius at the time of Nicaea.",
-      "count": 1077,
-      "region": "greek"
-    },
-    {
-      "id": "asterius-of-cappadocia",
-      "name": "Asterius of Cappadocia",
-      "folder": "Asterius of Cappadocia",
-      "year": 341,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Asterius_of_Cappadocia",
-      "tradition": "heterodox",
-      "roles": [],
-      "kind": "person",
-      "count": 13,
+      "count": 933,
       "region": "greek"
     },
     {
@@ -1262,135 +1128,8 @@
         "saint"
       ],
       "kind": "person",
-      "count": 367,
+      "count": 353,
       "region": "syriac"
-    },
-    {
-      "id": "pachomius-the-great",
-      "name": "St. Pachomius the Great",
-      "folder": "Pachomius the Great",
-      "year": 348,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Pachomius_the_Great",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 36,
-      "region": "syriac"
-    },
-    {
-      "id": "julius-firmicus-maternus",
-      "name": "Julius Firmicus Maternus",
-      "folder": "Julius Firmicus Maternus",
-      "year": 350,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Julius_Firmicus_Maternus",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "west"
-    },
-    {
-      "id": "syncletica-of-alexandria",
-      "name": "St. Syncletica of Alexandria",
-      "folder": "Syncletica of Alexandria",
-      "year": 350,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Syncletica_of_Alexandria",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 2,
-      "region": "greek"
-    },
-    {
-      "id": "ammon-of-hadrianopolis",
-      "name": "Ammon of Hadrianopolis",
-      "folder": "Ammon of Hadrianopolis",
-      "year": 355,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://ccdl.claremont.edu/digital/collection/cce/id/1211",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "greek"
-    },
-    {
-      "id": "theodore-of-heraclea",
-      "name": "Theodore of Heraclea",
-      "folder": "Theodore of Heraclea",
-      "year": 355,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Theodorus_(bishop_of_Heraclea_in_Thrace)",
-      "tradition": "heterodox",
-      "roles": [],
-      "kind": "person",
-      "count": 52,
-      "region": "greek"
-    },
-    {
-      "id": "anthony-the-great",
-      "name": "St. Anthony the Great",
-      "folder": "Anthony the Great",
-      "year": 356,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Anthony_the_Great",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 2,
-      "region": "greek"
-    },
-    {
-      "id": "eusebius-of-emesa",
-      "name": "Eusebius of Emesa",
-      "folder": "Eusebius of Emesa",
-      "year": 360,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Eusebius_of_Emesa",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 11,
-      "region": "greek"
-    },
-    {
-      "id": "potamius-of-lisbon",
-      "name": "Potamius of Lisbon",
-      "folder": "Potamius of Lisbon",
-      "year": 360,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Potamius",
-      "tradition": "catholic",
-      "roles": [],
-      "caution": true,
-      "kind": "person",
-      "note": "Signed the Arian creed of Sirmium (357).",
-      "count": 4,
-      "region": "west"
-    },
-    {
-      "id": "eustathius-of-antioch",
-      "name": "St. Eustathius of Antioch",
-      "folder": "Eustathius of Antioch",
-      "year": 360,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Eustathius_of_Antioch",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 2,
-      "region": "greek"
     },
     {
       "id": "gaudentius-of-rimini",
@@ -1408,19 +1147,6 @@
       "region": "west"
     },
     {
-      "id": "acacius-of-caesarea",
-      "name": "Acacius of Caesarea",
-      "folder": "Acacius of Caesarea",
-      "year": 366,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Acacius_of_Caesarea",
-      "tradition": "heterodox",
-      "roles": [],
-      "kind": "person",
-      "count": 3,
-      "region": "greek"
-    },
-    {
       "id": "hilary-of-poitiers",
       "name": "St. Hilary of Poitiers",
       "folder": "Hilary of Poitiers",
@@ -1433,24 +1159,9 @@
         "saint"
       ],
       "kind": "person",
-      "count": 766,
+      "count": 608,
       "region": "west",
       "saint": "hilary_of_poitiers_bishop"
-    },
-    {
-      "id": "theodorus-of-tabennese",
-      "name": "St. Theodorus of Tabennese",
-      "folder": "Theodorus of Tabennese",
-      "year": 368,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Theodorus_of_Tabennese",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 3,
-      "region": "syriac"
     },
     {
       "id": "eusebius-of-caesarea-in-cappadocia",
@@ -1475,37 +1186,8 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 220,
-      "region": "west"
-    },
-    {
-      "id": "lucifer-of-cagliari",
-      "name": "Lucifer of Cagliari",
-      "folder": "Lucifer of Cagliari",
-      "year": 370,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Lucifer_of_Cagliari",
-      "tradition": "heterodox",
-      "roles": [],
-      "kind": "person",
       "count": 1,
       "region": "west"
-    },
-    {
-      "id": "eusebius-of-vercelli",
-      "name": "St. Eusebius of Vercelli",
-      "folder": "Eusebius of Vercelli",
-      "year": 371,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Eusebius_of_Vercelli",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 2,
-      "region": "west",
-      "saint": "eusebius_of_vercelli_bishop"
     },
     {
       "id": "athanasius-of-alexandria",
@@ -1520,7 +1202,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 619,
+      "count": 559,
       "region": "greek",
       "saint": "athanasius_of_alexandria_bishop"
     },
@@ -1537,7 +1219,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 816,
+      "count": 96,
       "region": "syriac",
       "saint": "ephrem_the_syrian_deacon"
     },
@@ -1567,24 +1249,9 @@
         "saint"
       ],
       "kind": "person",
-      "count": 1204,
+      "count": 1078,
       "region": "greek",
       "saint": "basil_the_great_bishop"
-    },
-    {
-      "id": "macrina-the-younger",
-      "name": "St. Macrina the Younger",
-      "folder": "Macrina the Younger",
-      "year": 379,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Macrina_the_Younger",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 4,
-      "region": "greek"
     },
     {
       "id": "apostolic-constitutions",
@@ -1598,50 +1265,7 @@
       "caution": true,
       "kind": "document",
       "note": "Contains Arian-leaning interpolations.",
-      "count": 344,
-      "region": "greek"
-    },
-    {
-      "id": "faustinus-of-lyon",
-      "name": "Faustinus the Luciferian",
-      "folder": "Faustinus of Lyon",
-      "year": 380,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org/wiki/Faustinus_of_Lyon",
-      "tradition": "catholic",
-      "roles": [],
-      "caution": true,
-      "kind": "person",
-      "note": "A Luciferian schismatic.",
-      "count": 1,
-      "region": "west"
-    },
-    {
-      "id": "oresiesis-heru-sa-ast",
-      "name": "St. Horsiesios",
-      "folder": "Oresiesis-Heru-sa Ast",
-      "year": 380,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Orsisius",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 12,
-      "region": "syriac"
-    },
-    {
-      "id": "council-of-constantinople-of-381",
-      "name": "Council of Constantinople of 381",
-      "folder": "Council of Constantinople of 381",
-      "year": 381,
-      "era": "Councils & Canons",
-      "wiki": "https://en.wikipedia.org/wiki/First_Council_of_Constantinople",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "council",
-      "count": 1,
+      "count": 235,
       "region": "greek"
     },
     {
@@ -1654,7 +1278,7 @@
       "tradition": "heterodox",
       "roles": [],
       "kind": "person",
-      "count": 74,
+      "count": 1,
       "region": "greek"
     },
     {
@@ -1667,20 +1291,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 2306,
-      "region": "west"
-    },
-    {
-      "id": "pseudo-ambrose",
-      "name": "Pseudo-Ambrose",
-      "folder": "Pseudo-Ambrose",
-      "year": 384,
-      "era": "Pseudonymous Works",
-      "wiki": "https://en.wikipedia.org/wiki/Ambrosiaster",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "pseudonymous",
-      "count": 12,
+      "count": 1407,
       "region": "west"
     },
     {
@@ -1696,24 +1307,9 @@
         "saint"
       ],
       "kind": "person",
-      "count": 765,
+      "count": 759,
       "region": "greek",
       "saint": "cyril_of_jerusalem_bishop"
-    },
-    {
-      "id": "diodorus-of-tarsus",
-      "name": "Diodorus of Tarsus",
-      "folder": "Diodorus of Tarsus",
-      "year": 390,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Diodorus_of_Tarsus",
-      "tradition": "catholic",
-      "roles": [],
-      "caution": true,
-      "kind": "person",
-      "note": "Later condemned as a forerunner of Nestorianism.",
-      "count": 133,
-      "region": "greek"
     },
     {
       "id": "nemesius-of-emesa",
@@ -1725,7 +1321,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 6,
+      "count": 1,
       "region": "greek"
     },
     {
@@ -1754,38 +1350,9 @@
         "saint"
       ],
       "kind": "person",
-      "count": 517,
+      "count": 507,
       "region": "greek",
       "saint": "gregory_nazianzen_bishop"
-    },
-    {
-      "id": "optatus-of-milevis",
-      "name": "St. Optatus of Milevis",
-      "folder": "Optatus of Milevis",
-      "year": 390,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Optatus",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 1,
-      "region": "west",
-      "saint": "optatus_of_milevis_bishop"
-    },
-    {
-      "id": "ticonius",
-      "name": "Ticonius",
-      "folder": "Ticonius",
-      "year": 390,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Ticonius",
-      "tradition": "heterodox",
-      "roles": [],
-      "kind": "person",
-      "count": 95,
-      "region": "west"
     },
     {
       "id": "macarius-of-egypt",
@@ -1799,7 +1366,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 412,
+      "count": 410,
       "region": "greek"
     },
     {
@@ -1814,22 +1381,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 41,
-      "region": "west"
-    },
-    {
-      "id": "gregory-of-elvira",
-      "name": "St. Gregory of Elvira",
-      "folder": "Gregory of Elvira",
-      "year": 392,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Gregory_of_Elvira",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 32,
+      "count": 30,
       "region": "west"
     },
     {
@@ -1844,22 +1396,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 419,
-      "region": "greek"
-    },
-    {
-      "id": "ammonas-of-egypt",
-      "name": "St. Ammonas",
-      "folder": "Ammonas of Egypt",
-      "year": 396,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Ammonas_of_Egypt",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 1,
+      "count": 146,
       "region": "greek"
     },
     {
@@ -1875,24 +1412,9 @@
         "saint"
       ],
       "kind": "person",
-      "count": 5600,
+      "count": 5555,
       "region": "west",
       "saint": "ambrose_of_milan_bishop"
-    },
-    {
-      "id": "philastrius-of-brescia",
-      "name": "St. Philastrius of Brescia",
-      "folder": "Philastrius of Brescia",
-      "year": 397,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Philastrius",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 2,
-      "region": "west"
     },
     {
       "id": "didymus-the-blind",
@@ -1906,61 +1428,7 @@
       "caution": true,
       "kind": "person",
       "note": "Origenist teachings condemned in 553.",
-      "count": 322,
-      "region": "greek"
-    },
-    {
-      "id": "evagrius-ponticus",
-      "name": "Evagrius Ponticus",
-      "folder": "Evagrius Ponticus",
-      "year": 399,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Evagrius_Ponticus",
-      "tradition": "catholic",
-      "roles": [],
-      "caution": true,
-      "kind": "person",
-      "note": "Origenist teachings condemned in 553.",
-      "count": 115,
-      "region": "greek"
-    },
-    {
-      "id": "adamantius",
-      "name": "Adamantius",
-      "folder": "Adamantius",
-      "year": 400,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/De_recta_in_Deum_fide",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "document",
-      "count": 1,
-      "region": "greek"
-    },
-    {
-      "id": "book-of-steps",
-      "name": "Book of Steps",
-      "folder": "Book of Steps",
-      "year": 400,
-      "era": "Apocrypha, Pseudepigrapha & Early Documents",
-      "wiki": "https://en.wikipedia.org/wiki/Book_of_Steps",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "document",
-      "count": 1,
-      "region": "syriac"
-    },
-    {
-      "id": "hegemonius",
-      "name": "Hegemonius",
-      "folder": "Hegemonius",
-      "year": 400,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Hegemonius",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 3,
+      "count": 15,
       "region": "greek"
     },
     {
@@ -1986,49 +1454,8 @@
       "tradition": "heterodox",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 173,
+      "count": 164,
       "region": "west"
-    },
-    {
-      "id": "pseudo-hegesippus",
-      "name": "Pseudo-Hegesippus",
-      "folder": "Pseudo-Hegesippus",
-      "year": 400,
-      "era": "Pseudonymous Works",
-      "wiki": "https://en.wikipedia.org/wiki/Pseudo-Hegesippus",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "pseudonymous",
-      "count": 1,
-      "region": "west"
-    },
-    {
-      "id": "pseudo-ignatius",
-      "name": "Pseudo-Ignatius",
-      "folder": "Pseudo-Ignatius",
-      "year": 400,
-      "era": "Pseudonymous Works",
-      "wiki": "https://en.wikipedia.org/wiki/Pseudo-Ignatius",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "pseudonymous",
-      "count": 79,
-      "region": "greek"
-    },
-    {
-      "id": "amphilochius-of-iconium",
-      "name": "St. Amphilochius of Iconium",
-      "folder": "Amphilochius of Iconium",
-      "year": 403,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Amphilochius_of_Iconium",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 2,
-      "region": "greek"
     },
     {
       "id": "epiphanius-of-salamis",
@@ -2042,7 +1469,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 45,
+      "count": 9,
       "region": "greek"
     },
     {
@@ -2057,7 +1484,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 120,
+      "count": 2,
       "region": "west"
     },
     {
@@ -2073,22 +1500,9 @@
         "saint"
       ],
       "kind": "person",
-      "count": 7466,
+      "count": 6147,
       "region": "greek",
       "saint": "john_chrysostom_bishop"
-    },
-    {
-      "id": "prudentius",
-      "name": "Prudentius",
-      "folder": "Prudentius",
-      "year": 410,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Prudentius",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 59,
-      "region": "west"
     },
     {
       "id": "asterius-of-amasea",
@@ -2106,34 +1520,6 @@
       "region": "greek"
     },
     {
-      "id": "gaudentius-of-brescia",
-      "name": "St. Gaudentius of Brescia",
-      "folder": "Gaudentius of Brescia",
-      "year": 410,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Gaudentius_of_Brescia",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 15,
-      "region": "west"
-    },
-    {
-      "id": "council-of-carthage-of-411",
-      "name": "Council of Carthage of 411",
-      "folder": "Council of Carthage of 411",
-      "year": 411,
-      "era": "Councils & Canons",
-      "wiki": "https://en.wikipedia.org/wiki/Councils_of_Carthage#Conference_of_411",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "council",
-      "count": 1,
-      "region": "west"
-    },
-    {
       "id": "tyrannius-rufinus",
       "name": "Tyrannius Rufinus",
       "folder": "Tyrannius Rufinus",
@@ -2145,7 +1531,7 @@
       "caution": true,
       "kind": "person",
       "note": "Defended Origen in the Origenist controversy.",
-      "count": 56,
+      "count": 11,
       "region": "west"
     },
     {
@@ -2160,23 +1546,8 @@
         "saint"
       ],
       "kind": "person",
-      "count": 7,
+      "count": 1,
       "region": "greek"
-    },
-    {
-      "id": "nicetas-of-remesiana",
-      "name": "St. Nicetas of Remesiana",
-      "folder": "Nicetas of Remesiana",
-      "year": 414,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Nicetas_of_Remesiana",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 24,
-      "region": "west"
     },
     {
       "id": "pelagius",
@@ -2188,7 +1559,7 @@
       "tradition": "heterodox",
       "roles": [],
       "kind": "person",
-      "count": 467,
+      "count": 3,
       "region": "west"
     },
     {
@@ -2205,45 +1576,6 @@
       "region": "west"
     },
     {
-      "id": "fastidius",
-      "name": "Fastidius",
-      "folder": "Fastidius",
-      "year": 420,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_III/Lives_of_Illustrious_Men/Gennadius/Fastidius_the_bishop",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 14,
-      "region": "west"
-    },
-    {
-      "id": "palladius-of-galatia",
-      "name": "Palladius of Galatia",
-      "folder": "Palladius of Galatia",
-      "year": 420,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Palladius_of_Galatia",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 6,
-      "region": "greek"
-    },
-    {
-      "id": "paulus-orosius",
-      "name": "Paulus Orosius",
-      "folder": "Paulus Orosius",
-      "year": 420,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Orosius",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 7,
-      "region": "west"
-    },
-    {
       "id": "jerome",
       "name": "St. Jerome",
       "folder": "Jerome",
@@ -2256,7 +1588,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 12216,
+      "count": 12095,
       "region": "west",
       "saint": "jerome_of_stridon_priest"
     },
@@ -2272,20 +1604,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 117,
-      "region": "west"
-    },
-    {
-      "id": "paulinus-of-milan",
-      "name": "Paulinus of Milan",
-      "folder": "Paulinus of Milan",
-      "year": 422,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Paulinus_the_Deacon",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 4,
+      "count": 9,
       "region": "west"
     },
     {
@@ -2298,21 +1617,8 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 209,
+      "count": 87,
       "region": "greek"
-    },
-    {
-      "id": "sulpicius-severus",
-      "name": "Sulpicius Severus",
-      "folder": "Sulpicius Severus",
-      "year": 425,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Sulpicius_Severus",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 4,
-      "region": "west"
     },
     {
       "id": "theodore-of-mopsuestia",
@@ -2324,7 +1630,7 @@
       "tradition": "heterodox",
       "roles": [],
       "kind": "person",
-      "count": 493,
+      "count": 5,
       "region": "greek"
     },
     {
@@ -2340,26 +1646,11 @@
         "saint"
       ],
       "kind": "person",
-      "count": 11156,
+      "count": 9487,
       "region": "west",
       "saint": "augustine_of_hippo_bishop",
       "order": "Augustinian",
       "founder": true
-    },
-    {
-      "id": "marcus-eremita",
-      "name": "St. Mark the Ascetic",
-      "folder": "Marcus Eremita",
-      "year": 430,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Marcus_Eremita",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 3,
-      "region": "greek"
     },
     {
       "id": "council-of-ephesus",
@@ -2386,7 +1677,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 24,
+      "count": 1,
       "region": "west",
       "saint": "paulinus_of_nola_bishop"
     },
@@ -2402,37 +1693,9 @@
         "saint"
       ],
       "kind": "person",
-      "count": 872,
+      "count": 866,
       "region": "west",
       "saint": "john_cassian_priest"
-    },
-    {
-      "id": "acacius-of-beroea",
-      "name": "Acacius of Beroea",
-      "folder": "Acacius of Beroea",
-      "year": 437,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Acacius_of_Beroea",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "greek"
-    },
-    {
-      "id": "possidius",
-      "name": "St. Possidius",
-      "folder": "Possidius",
-      "year": 437,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org//wiki/Possidius",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 1,
-      "region": "west"
     },
     {
       "id": "socrates-scholasticus",
@@ -2441,19 +1704,6 @@
       "year": 439,
       "era": "Eastern & Byzantine Theology",
       "wiki": "https://en.wikipedia.org/wiki/Socrates_of_Constantinople",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "greek"
-    },
-    {
-      "id": "john-i-of-antioch",
-      "name": "John I of Antioch",
-      "folder": "John I of Antioch",
-      "year": 441,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/John_I_of_Antioch",
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
@@ -2473,7 +1723,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 2551,
+      "count": 2068,
       "region": "greek",
       "saint": "cyril_of_alexandria_bishop"
     },
@@ -2489,23 +1739,8 @@
         "saint"
       ],
       "kind": "person",
-      "count": 12,
+      "count": 4,
       "region": "west"
-    },
-    {
-      "id": "proclus-of-constantinople",
-      "name": "St. Proclus of Constantinople",
-      "folder": "Proclus of Constantinople",
-      "year": 446,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Proclus_of_Constantinople",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 3,
-      "region": "greek"
     },
     {
       "id": "theodotus-of-ancyra",
@@ -2519,79 +1754,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 4,
-      "region": "greek"
-    },
-    {
-      "id": "eznik-of-kolb",
-      "name": "Eznik of Kolb",
-      "folder": "Eznik of Kolb",
-      "year": 449,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Eznik_of_Kolb",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 7,
-      "region": "syriac"
-    },
-    {
-      "id": "eucherius-of-lyon",
-      "name": "St. Eucherius of Lyon",
-      "folder": "Eucherius of Lyon",
-      "year": 449,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Eucherius_of_Lyon",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 4,
-      "region": "west",
-      "saint": "eucherius_of_lyon_bishop"
-    },
-    {
-      "id": "hilary-of-arles",
-      "name": "St. Hilary of Arles",
-      "folder": "Hilary of Arles",
-      "year": 449,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Hilary_of_Arles",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 166,
-      "region": "west"
-    },
-    {
-      "id": "john-the-solitary",
-      "name": "John the Solitary",
-      "folder": "John the Solitary",
-      "year": 450,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://roger-pearse.com/wiki/index.php?title=John_the_Solitary",
-      "tradition": "oriental",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "syriac"
-    },
-    {
-      "id": "abba-poemen",
-      "name": "St. Abba Poemen",
-      "folder": "Abba Poemen",
-      "year": 450,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Poemen",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 5,
+      "count": 3,
       "region": "greek"
     },
     {
@@ -2606,7 +1769,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 62,
+      "count": 7,
       "region": "greek"
     },
     {
@@ -2621,7 +1784,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 52,
+      "count": 51,
       "region": "greek"
     },
     {
@@ -2637,7 +1800,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 162,
+      "count": 33,
       "region": "west",
       "saint": "peter_chrysologus_bishop"
     },
@@ -2653,50 +1816,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 28,
-      "region": "west"
-    },
-    {
-      "id": "nilus-of-sinai",
-      "name": "St. Nilus of Sinai",
-      "folder": "Nilus of Sinai",
-      "year": 451,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Nilus_of_Sinai",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 25,
-      "region": "greek"
-    },
-    {
-      "id": "julian-of-eclanum",
-      "name": "Julian of Eclanum",
-      "folder": "Julian of Eclanum",
-      "year": 455,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Julian_of_Eclanum",
-      "tradition": "heterodox",
-      "roles": [],
-      "kind": "person",
-      "count": 68,
-      "region": "west"
-    },
-    {
-      "id": "prosper-of-aquitaine",
-      "name": "St. Prosper of Aquitaine",
-      "folder": "Prosper of Aquitaine",
-      "year": 455,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Prosper_of_Aquitaine",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 17,
+      "count": 1,
       "region": "west"
     },
     {
@@ -2711,38 +1831,8 @@
       "caution": true,
       "kind": "person",
       "note": "Some writings against St. Cyril were condemned in 553.",
-      "count": 1775,
+      "count": 742,
       "region": "greek"
-    },
-    {
-      "id": "arnobius-the-younger",
-      "name": "Arnobius the Younger",
-      "folder": "Arnobius the Younger",
-      "year": 460,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Arnobius_the_Younger",
-      "tradition": "catholic",
-      "roles": [],
-      "caution": true,
-      "kind": "person",
-      "note": "Semi-Pelagian sympathies.",
-      "count": 73,
-      "region": "west"
-    },
-    {
-      "id": "valerian-of-cimiez",
-      "name": "St. Valerian of Cimiez",
-      "folder": "Valerian of Cimiez",
-      "year": 460,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://www.wikidata.org/wiki/Q3554325",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 19,
-      "region": "west"
     },
     {
       "id": "leo-the-great",
@@ -2758,14 +1848,14 @@
         "saint"
       ],
       "kind": "person",
-      "count": 465,
+      "count": 413,
       "region": "west",
       "saint": "leo_i_the_great_pope"
     },
     {
       "id": "patrick-of-ireland",
-      "name": "St. Patrick of Ireland",
-      "folder": "Patrick of Ireland",
+      "name": "St. Patrick",
+      "folder": "Patrick",
       "year": 461,
       "era": "Western & Medieval Theology",
       "wiki": "https://en.wikipedia.org/wiki/Saint_Patrick",
@@ -2774,61 +1864,9 @@
         "saint"
       ],
       "kind": "person",
-      "count": 5,
+      "count": 2,
       "region": "west",
       "saint": "patrick_of_ireland_bishop"
-    },
-    {
-      "id": "shenoute-the-archimandrite",
-      "name": "Shenoute the Archimandrite",
-      "folder": "Shenoute the Archimandrite",
-      "year": 465,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Shenoute",
-      "tradition": "oriental",
-      "roles": [],
-      "kind": "person",
-      "count": 5,
-      "region": "syriac"
-    },
-    {
-      "id": "basil-of-seleucia",
-      "name": "Basil of Seleucia",
-      "folder": "Basil of Seleucia",
-      "year": 468,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Basil_of_Seleucia",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 5,
-      "region": "greek"
-    },
-    {
-      "id": "gennadius-of-constantinople",
-      "name": "Gennadius of Constantinople",
-      "folder": "Gennadius of Constantinople",
-      "year": 471,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Gennadius_of_Constantinople",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 53,
-      "region": "greek"
-    },
-    {
-      "id": "besa-the-copt",
-      "name": "Besa The Copt",
-      "folder": "Besa The Copt",
-      "year": 474,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://ccdl.claremont.edu/digital/collection/cce/id/345/",
-      "tradition": "oriental",
-      "roles": [],
-      "kind": "person",
-      "count": 2,
-      "region": "syriac"
     },
     {
       "id": "vigilius-of-thapsus",
@@ -2840,7 +1878,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 27,
+      "count": 15,
       "region": "west"
     },
     {
@@ -2855,50 +1893,6 @@
       "kind": "person",
       "count": 1,
       "region": "west"
-    },
-    {
-      "id": "diadochos-of-photiki",
-      "name": "St. Diadochos of Photiki",
-      "folder": "Diadochos of Photiki",
-      "year": 486,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Diadochos_of_Photiki",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 3,
-      "region": "greek",
-      "mystic": true
-    },
-    {
-      "id": "faustus-of-riez",
-      "name": "Faustus of Riez",
-      "folder": "Faustus of Riez",
-      "year": 490,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Faustus_of_Riez",
-      "tradition": "catholic",
-      "roles": [],
-      "caution": true,
-      "kind": "person",
-      "note": "Semi-Pelagian teaching on grace, rejected at Orange (529).",
-      "count": 3,
-      "region": "west"
-    },
-    {
-      "id": "isaiah-the-solitary",
-      "name": "Isaiah the Solitary",
-      "folder": "Isaiah the Solitary",
-      "year": 491,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Isaiah_the_Solitary",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "greek"
     },
     {
       "id": "gennadius-of-massilia",
@@ -2925,46 +1919,7 @@
       "tradition": "apocryphal",
       "roles": [],
       "kind": "document",
-      "count": 2
-    },
-    {
-      "id": "ambrosian-hymn-writer",
-      "name": "Ambrosian Hymn Writer",
-      "folder": "Ambrosian Hymn Writer",
-      "year": 500,
-      "era": "Liturgies & Hymns",
-      "wiki": "https://en.wikipedia.org/wiki/Ambrosian_hymns",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "liturgy",
-      "count": 4,
-      "region": "west"
-    },
-    {
-      "id": "aponius",
-      "name": "Aponius",
-      "folder": "Aponius",
-      "year": 500,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://referenceworks.brillonline.com/entries/brill-s-new-pauly/aponius-e128770",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 21,
-      "region": "west"
-    },
-    {
-      "id": "eusebius-of-gaul",
-      "name": "Eusebius Gallicanus (sermon collection)",
-      "folder": "Eusebius of Gaul",
-      "year": 500,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://fr.wikipedia.org/wiki/Eus%C3%A8be_gallican",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "compilation",
-      "count": 1,
-      "region": "west"
+      "count": 1
     },
     {
       "id": "pseudo-chrysostom",
@@ -2976,7 +1931,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 416,
+      "count": 413,
       "region": "greek"
     },
     {
@@ -2989,33 +1944,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 196,
-      "region": "west"
-    },
-    {
-      "id": "desert-fathers",
-      "name": "Sayings of the Desert Fathers",
-      "folder": "Desert Fathers",
-      "year": 500,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Desert_Fathers",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "compilation",
-      "count": 276,
-      "region": "greek"
-    },
-    {
-      "id": "victor-of-cartenna",
-      "name": "Victor of Cartenna",
-      "folder": "Victor of Cartenna",
-      "year": 500,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://www.biblicalcyclopedia.com/V/victor-of-cartenna.html",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
+      "count": 182,
       "region": "west"
     },
     {
@@ -3028,20 +1957,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 2,
-      "region": "west"
-    },
-    {
-      "id": "julianus-pomerius",
-      "name": "Julianus Pomerius",
-      "folder": "Julianus Pomerius",
-      "year": 505,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Julianus_Pomerius",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 2,
+      "count": 1,
       "region": "west"
     },
     {
@@ -3054,7 +1970,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 23,
+      "count": 1,
       "region": "west"
     },
     {
@@ -3067,23 +1983,8 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 2,
+      "count": 1,
       "region": "west"
-    },
-    {
-      "id": "jacob-of-serugh",
-      "name": "St. Jacob of Serugh",
-      "folder": "Jacob of Serugh",
-      "year": 521,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://en.wikipedia.org//wiki/Jacob_of_Serugh",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 4,
-      "region": "syriac"
     },
     {
       "id": "philoxenus-of-mabbug",
@@ -3095,7 +1996,7 @@
       "tradition": "oriental",
       "roles": [],
       "kind": "person",
-      "count": 504,
+      "count": 494,
       "region": "syriac"
     },
     {
@@ -3108,7 +2009,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 40,
+      "count": 1,
       "region": "greek"
     },
     {
@@ -3137,36 +2038,9 @@
         "saint"
       ],
       "kind": "person",
-      "count": 165,
+      "count": 7,
       "region": "west",
       "saint": "fulgentius_of_ruspe_bishop"
-    },
-    {
-      "id": "pseudo-macarius",
-      "name": "Pseudo-Macarius",
-      "folder": "Pseudo-Macarius",
-      "year": 534,
-      "era": "Pseudonymous Works",
-      "wiki": "https://en.wikipedia.org/wiki/Pseudo-Macarius",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "pseudonymous",
-      "count": 7,
-      "region": "greek",
-      "mystic": true
-    },
-    {
-      "id": "eugippius",
-      "name": "Eugippius",
-      "folder": "Eugippius",
-      "year": 535,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Eugippius",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 2,
-      "region": "west"
     },
     {
       "id": "severus-of-antioch",
@@ -3178,7 +2052,7 @@
       "tradition": "oriental",
       "roles": [],
       "kind": "person",
-      "count": 39,
+      "count": 1,
       "region": "syriac"
     },
     {
@@ -3193,35 +2067,9 @@
         "saint"
       ],
       "kind": "person",
-      "count": 451,
+      "count": 14,
       "region": "west",
       "saint": "caesarius_of_arles_bishop"
-    },
-    {
-      "id": "arator",
-      "name": "Arator",
-      "folder": "Arator",
-      "year": 544,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Arator",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 45,
-      "region": "west"
-    },
-    {
-      "id": "facundus-of-hermiane",
-      "name": "Facundus of Hermiane",
-      "folder": "Facundus of Hermiane",
-      "year": 544,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Facundus_of_Hermiane",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "west"
     },
     {
       "id": "venerable-barsanuphius-and-john-the-prophet",
@@ -3235,26 +2083,24 @@
         "saint"
       ],
       "kind": "person",
-      "count": 6,
+      "count": 1,
       "region": "greek"
     },
     {
       "id": "benedict-of-nursia",
-      "name": "St. Benedict of Nursia",
-      "folder": "Benedict of Nursia",
-      "year": 548,
-      "era": "Western & Medieval Theology",
+      "name": "St. Benedict",
+      "folder": "Benedict",
+      "year": 547,
+      "era": null,
       "wiki": "https://en.wikipedia.org/wiki/Benedict_of_Nursia",
       "tradition": "catholic",
       "roles": [
         "saint"
       ],
       "kind": "person",
-      "count": 14,
+      "count": 5,
       "region": "west",
-      "saint": "benedict_of_nursia_abbot",
-      "order": "Benedictine",
-      "founder": true
+      "saint": "benedict_of_nursia_abbot"
     },
     {
       "id": "cosmas-indicopleustes",
@@ -3285,19 +2131,6 @@
       "region": "greek"
     },
     {
-      "id": "verecundus-of-junca",
-      "name": "Verecundus of Junca",
-      "folder": "Verecundus of Junca",
-      "year": 552,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Verecundus_of_Junca",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 9,
-      "region": "west"
-    },
-    {
       "id": "second-council-of-constantinople",
       "name": "Second Council of Constantinople",
       "folder": "Second Council of Constantinople",
@@ -3311,65 +2144,6 @@
       "region": "greek"
     },
     {
-      "id": "romanos-the-melodist",
-      "name": "St. Romanos the Melodist",
-      "folder": "Romanos the Melodist",
-      "year": 555,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Romanos_the_Melodist",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 31,
-      "region": "greek"
-    },
-    {
-      "id": "primasius-of-hadrumetum",
-      "name": "Primasius of Hadrumetum",
-      "folder": "Primasius of Hadrumetum",
-      "year": 560,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Primasius_of_Hadrumetum",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 175,
-      "region": "west"
-    },
-    {
-      "id": "dorotheos-of-gaza",
-      "name": "St. Dorotheos of Gaza",
-      "folder": "Dorotheos of Gaza",
-      "year": 565,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Dorotheus_of_Gaza",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 5,
-      "region": "greek"
-    },
-    {
-      "id": "martin-of-braga",
-      "name": "St. Martin of Braga",
-      "folder": "Martin of Braga",
-      "year": 580,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Martin_of_Braga",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 12,
-      "region": "west",
-      "saint": "martin_of_braga_bishop"
-    },
-    {
       "id": "cassiodorus",
       "name": "Cassiodorus",
       "folder": "Cassiodorus",
@@ -3379,21 +2153,8 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 458,
+      "count": 20,
       "region": "west"
-    },
-    {
-      "id": "abraham-of-nathpar",
-      "name": "Abraham of Nathpar",
-      "folder": "Abraham of Nathpar",
-      "year": 600,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://syriaca.org/person/321",
-      "tradition": "oriental",
-      "roles": [],
-      "kind": "person",
-      "count": 2,
-      "region": "syriac"
     },
     {
       "id": "apringius-of-beja",
@@ -3405,50 +2166,8 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 109,
+      "count": 8,
       "region": "west"
-    },
-    {
-      "id": "olympiodorus-of-alexandria",
-      "name": "Olympiodorus of Alexandria",
-      "folder": "Olympiodorus of Alexandria",
-      "year": 600,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://www.biblicalcyclopedia.com/O/olympiodorus-of-alexandria.html",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 94,
-      "region": "greek"
-    },
-    {
-      "id": "paschasius-of-dumium",
-      "name": "Paschasius of Dumium",
-      "folder": "Paschasius of Dumium",
-      "year": 600,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Paschasius_of_Dumium",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 5,
-      "region": "west"
-    },
-    {
-      "id": "leander-of-seville",
-      "name": "St. Leander of Seville",
-      "folder": "Leander of Seville",
-      "year": 601,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Leander_of_Seville",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 18,
-      "region": "west",
-      "saint": "leander_of_seville_bishop"
     },
     {
       "id": "gregory-the-dialogist",
@@ -3464,7 +2183,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 3498,
+      "count": 3467,
       "region": "west",
       "saint": "gregory_i_the_great_pope",
       "order": "Benedictine"
@@ -3479,7 +2198,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 41,
+      "count": 2,
       "region": "west"
     },
     {
@@ -3492,7 +2211,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 544,
+      "count": 389,
       "region": "greek"
     },
     {
@@ -3508,7 +2227,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 26,
+      "count": 6,
       "region": "west",
       "saint": "isidore_of_seville_bishop"
     },
@@ -3524,49 +2243,8 @@
         "saint"
       ],
       "kind": "person",
-      "count": 5,
+      "count": 4,
       "region": "greek"
-    },
-    {
-      "id": "lateran-council-of-649",
-      "name": "Lateran Council of 649",
-      "folder": "Lateran Council of 649",
-      "year": 649,
-      "era": "Councils & Canons",
-      "wiki": "https://en.wikipedia.org/wiki/Lateran_Council_of_649",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "council",
-      "count": 1,
-      "region": "west"
-    },
-    {
-      "id": "sahdona-the-syrian",
-      "name": "Sahdona the Syrian",
-      "folder": "Sahdona the Syrian",
-      "year": 649,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Sahdona",
-      "tradition": "oriental",
-      "roles": [],
-      "kind": "person",
-      "count": 20,
-      "region": "syriac"
-    },
-    {
-      "id": "braulio-of-zaragoza",
-      "name": "St. Braulio of Zaragoza",
-      "folder": "Braulio of Zaragoza",
-      "year": 651,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Braulio_of_Zaragoza",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 11,
-      "region": "west"
     },
     {
       "id": "maximus-the-confessor",
@@ -3580,40 +2258,9 @@
         "saint"
       ],
       "kind": "person",
-      "count": 23,
+      "count": 11,
       "region": "greek",
       "mystic": true
-    },
-    {
-      "id": "fructuosus-of-braga",
-      "name": "St. Fructuosus of Braga",
-      "folder": "Fructuosus of Braga",
-      "year": 665,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Fructuosus_of_Braga",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 7,
-      "region": "west",
-      "saint": "fructuosus_of_braga_bishop"
-    },
-    {
-      "id": "ildefonsus-of-toledo",
-      "name": "St. Ildefonsus of Toledo",
-      "folder": "Ildefonsus of Toledo",
-      "year": 667,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Ildefonsus",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 1,
-      "region": "west"
     },
     {
       "id": "julian-of-toledo",
@@ -3627,7 +2274,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 2,
+      "count": 1,
       "region": "west"
     },
     {
@@ -3669,23 +2316,23 @@
         "saint"
       ],
       "kind": "person",
-      "count": 215,
+      "count": 211,
       "region": "syriac",
       "mystic": true
     },
     {
       "id": "adamnan-of-iona",
-      "name": "St. Adamnán of Iona",
-      "folder": "Adamnán of Iona",
+      "name": "St. Adomnan of Iona",
+      "folder": "Adomnan of Iona",
       "year": 704,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Adomn%C3%A1n",
+      "era": null,
+      "wiki": null,
       "tradition": "catholic",
       "roles": [
         "saint"
       ],
       "kind": "person",
-      "count": 2,
+      "count": 1,
       "region": "west"
     },
     {
@@ -3729,7 +2376,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 7101,
+      "count": 7091,
       "region": "west",
       "saint": "bede_the_venerable_priest",
       "order": "Benedictine"
@@ -3746,7 +2393,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 14,
+      "count": 9,
       "region": "greek"
     },
     {
@@ -3762,7 +2409,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 431,
+      "count": 388,
       "region": "greek",
       "saint": "john_damascene_priest"
     },
@@ -3784,63 +2431,6 @@
       "order": "Benedictine"
     },
     {
-      "id": "cosmas-of-maiuma",
-      "name": "St. Cosmas of Maiuma",
-      "folder": "Cosmas of Maiuma",
-      "year": 773,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Cosmas_of_Maiuma",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 2,
-      "region": "greek"
-    },
-    {
-      "id": "john-of-dalyatha",
-      "name": "John of Dalyatha",
-      "folder": "John of Dalyatha",
-      "year": 780,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://en.wikipedia.org/wiki/John_of_Dalyatha",
-      "tradition": "oriental",
-      "roles": [],
-      "kind": "person",
-      "count": 3,
-      "region": "syriac",
-      "mystic": true
-    },
-    {
-      "id": "pseudo-ephrem",
-      "name": "Pseudo-Ephrem",
-      "folder": "Pseudo-Ephrem",
-      "year": 800,
-      "era": "Pseudonymous Works",
-      "wiki": "https://en.wikipedia.org/wiki/Apocalypse_of_Pseudo-Ephraem",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "pseudonymous",
-      "count": 1,
-      "region": "syriac"
-    },
-    {
-      "id": "john-of-karpathos",
-      "name": "St. John of Karpathos",
-      "folder": "John of Karpathos",
-      "year": 800,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/John_of_Karpathos",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 1,
-      "region": "greek"
-    },
-    {
       "id": "alcuin-of-york",
       "name": "Alcuin of York",
       "folder": "Alcuin of York",
@@ -3850,7 +2440,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 378,
+      "count": 178,
       "region": "west"
     },
     {
@@ -3867,19 +2457,6 @@
       "region": "syriac"
     },
     {
-      "id": "dhuoda-of-septimania",
-      "name": "Dhuoda of Septimania",
-      "folder": "Dhuoda of Septimania",
-      "year": 844,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Dhuoda",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 3,
-      "region": "west"
-    },
-    {
       "id": "theophanes-of-nicaea",
       "name": "St. Theophanes Graptos",
       "folder": "Theophanes of Nicaea",
@@ -3893,33 +2470,6 @@
       "kind": "person",
       "count": 1,
       "region": "greek"
-    },
-    {
-      "id": "walafrid-strabo",
-      "name": "Walafrid Strabo",
-      "folder": "Walafrid Strabo",
-      "year": 849,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Walafrid_Strabo",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "west",
-      "order": "Benedictine"
-    },
-    {
-      "id": "ishodad-of-merv",
-      "name": "Ishodad of Merv",
-      "folder": "Ishodad of Merv",
-      "year": 850,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Ishodad_of_Merv",
-      "tradition": "oriental",
-      "roles": [],
-      "kind": "person",
-      "count": 173,
-      "region": "syriac"
     },
     {
       "id": "haymo-of-halberstadt",
@@ -3947,7 +2497,7 @@
         "blessed"
       ],
       "kind": "person",
-      "count": 951,
+      "count": 784,
       "region": "west",
       "saint": "rabanus_maurus_bishop",
       "order": "Benedictine"
@@ -3995,32 +2545,6 @@
       "count": 738,
       "region": "west",
       "order": "Benedictine"
-    },
-    {
-      "id": "photios-i-of-constantinople",
-      "name": "Photios I of Constantinople",
-      "folder": "Photios I of Constantinople",
-      "year": 893,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Photios_I_of_Constantinople",
-      "tradition": "orthodox",
-      "roles": [],
-      "kind": "person",
-      "count": 42,
-      "region": "greek"
-    },
-    {
-      "id": "arethas-of-caesarea",
-      "name": "Arethas of Caesarea",
-      "folder": "Arethas of Caesarea",
-      "year": 900,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Arethas_of_Caesarea",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "greek"
     },
     {
       "id": "remigius-of-rheims",
@@ -4072,7 +2596,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 1480,
+      "count": 1244,
       "note": "Writings once attributed to Oecumenius, now known to be by another author.",
       "region": "greek"
     },
@@ -4101,7 +2625,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 61,
+      "count": 23,
       "region": "greek",
       "mystic": true
     },
@@ -4187,7 +2711,7 @@
       "tradition": "orthodox",
       "roles": [],
       "kind": "person",
-      "count": 6645,
+      "count": 6641,
       "region": "greek"
     },
     {
@@ -4286,19 +2810,6 @@
       "count": 11,
       "region": "west",
       "saint": "thomas_becket_bishop"
-    },
-    {
-      "id": "dionysius-bar-salibi",
-      "name": "Dionysius bar Salibi",
-      "folder": "Dionysius bar Salibi",
-      "year": 1171,
-      "era": "Syriac & Oriental Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Dionysius_bar_Salibi",
-      "tradition": "oriental",
-      "roles": [],
-      "kind": "person",
-      "count": 65,
-      "region": "syriac"
     },
     {
       "id": "richard-of-saint-victor",
@@ -4493,19 +3004,6 @@
       "count": 1,
       "region": "west",
       "order": "Franciscan"
-    },
-    {
-      "id": "john-of-cressy",
-      "name": "John of Cressy",
-      "folder": "John of Cressy",
-      "year": 1313,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://www.biblicalcyclopedia.com/J/john-the-monk.html",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 4,
-      "region": "west"
     },
     {
       "id": "nicholas-of-lyra",
@@ -4756,7 +3254,7 @@
       "tradition": "protestant",
       "roles": [],
       "kind": "person",
-      "count": 6,
+      "count": 4,
       "region": "west"
     },
     {
@@ -4804,7 +3302,7 @@
       "tradition": "protestant",
       "roles": [],
       "kind": "person",
-      "count": 7,
+      "count": 2,
       "region": "west"
     },
     {
@@ -5244,7 +3742,7 @@
       "tradition": "protestant",
       "roles": [],
       "kind": "person",
-      "count": 4,
+      "count": 2,
       "region": "west"
     },
     {
@@ -5519,19 +4017,6 @@
       "region": "greek"
     },
     {
-      "id": "pseudo-athanasius",
-      "name": "Pseudo-Athanasius",
-      "folder": "Pseudo-Athanasius",
-      "year": null,
-      "era": "Pseudonymous Works",
-      "wiki": "https://en.wikipedia.org/wiki/Athanasius_of_Alexandria#Misattributed_works",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "pseudonymous",
-      "count": 28,
-      "region": "greek"
-    },
-    {
       "id": "pseudo-augustine",
       "name": "Pseudo-Augustine",
       "folder": "Pseudo-Augustine",
@@ -5541,7 +4026,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 63,
+      "count": 33,
       "region": "west"
     },
     {
@@ -5554,20 +4039,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 14,
-      "region": "greek"
-    },
-    {
-      "id": "pseudo-cyril",
-      "name": "Pseudo-Cyril",
-      "folder": "Pseudo-Cyril",
-      "year": null,
-      "era": "Pseudonymous Works",
-      "wiki": "",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "pseudonymous",
-      "count": 1,
+      "count": 10,
       "region": "greek"
     },
     {
@@ -5593,21 +4065,8 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 217,
+      "count": 215,
       "region": "west"
-    },
-    {
-      "id": "pseudo-justin",
-      "name": "Pseudo-Justin",
-      "folder": "Pseudo-Justin",
-      "year": null,
-      "era": "Pseudonymous Works",
-      "wiki": "https://en.wikipedia.org/wiki/Pseudo-Justin",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "pseudonymous",
-      "count": 1,
-      "region": "greek"
     },
     {
       "id": "pseudo-origen",
@@ -5634,7 +4093,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 28,
+      "count": 26,
       "region": "west"
     }
   ]

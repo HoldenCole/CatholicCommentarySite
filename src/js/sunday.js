@@ -5,7 +5,7 @@ import { guerangerSection } from './gueranger.js';
 import { passageGrams, entryQuality } from './quality.js';
 import { liturgyMonth, liturgyRange, versesFor, passageVerses, commentaryFor, authors, getJSON } from './data.js';
 import { openPanel, authorHead, entryHtml, DEFAULT_TRADITIONS } from './commentary.js';
-import { excerpt, keywordMatcher , isLong } from './excerpt.js';
+import { excerptOf, keywordMatcher, isLong } from './excerpt.js';
 import { verseHtml } from './today.js';
 import { fmtRanges } from './format.js';
 import { TOPICS } from '../lib/topics.js';
@@ -69,7 +69,7 @@ async function readingSection(label, cite, ranges, opts = {}) {
   best(ranges, opts.n || 3).then(({ A, picked, total, match }) => {
     const box = el.querySelector('.prep-picks');
     box.innerHTML = picked.length
-      ? `${picked.map((e, i) => `<section class="author">${authorHead(A[e.a])}${entryHtml(e, A[e.a], i, excerpt(e.q, { match, long: isLong(e) }), { book: ranges[0].book })}</section>`).join('')}
+      ? `${picked.map((e, i) => `<section class="author">${authorHead(A[e.a])}${entryHtml(e, A[e.a], i, excerptOf(e, { match, long: isLong(e) }), { book: ranges[0].book })}</section>`).join('')}
          <p class="muted small">${total > picked.length ? `${total - picked.length} more in <button class="more" data-all2>All commentary</button>` : ''}</p>`
       : '<p class="muted">No commentary collected for this reading yet.</p>';
     box.querySelector('[data-all2]')?.addEventListener('click', () => openPanel(ranges, { title: fmtRanges(ranges), subtitle: label }));
@@ -77,7 +77,7 @@ async function readingSection(label, cite, ranges, opts = {}) {
       const b = ev.target.closest('[data-full]');
       if (!b) return;
       const e = picked[+b.dataset.full];
-      b.previousElementSibling.innerHTML = excerpt(e.q, { match, long: isLong(e) }).full();
+      b.previousElementSibling.innerHTML = excerptOf(e, { match, long: isLong(e) }).full();
       b.previousElementSibling.classList.remove('focused');
       b.remove();
     });

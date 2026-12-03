@@ -32,7 +32,7 @@ export function renderAbout(view) {
       <li>“Read with care” marks orthodox writers some of whose opinions were later censured or are disputed (e.g. Origen, Tertullian). “Pseudonymous” marks writings once attributed to a famous Father but by an unknown author.</li>
       <li>The Douay-Rheims numbers the Psalms after the Latin Vulgate (Psalm 22 = Psalm 23 in modern Bibles). The site converts automatically; choose how Psalm numbers you type are read under <strong>Aa</strong>.</li>
       <li>Homilies are shown whole (unless very long); other long writings open on the sentences most relevant to the verse, and “Continue reading” shows everything. Excerpts that reach us through another writer are marked (“via the Catena Aurea”, “preserved by St. Irenaeus”).</li>
-      <li>Papal teaching shows short excerpts of the paragraph citing the verse; follow the link to read the whole document on vatican.va.</li>
+      <li>Papal teaching is given as a one-sentence summary of the paragraph citing the verse, written for Glossa, with its citation; follow the link to read the paragraph itself on vatican.va.</li>
       <li>Every commentary view has its own link — copy the address to share it; Back closes it.</li>
       <li>Readings cover <span id="about-range">several years ahead</span>; new years are added automatically each month, so at least three years ahead are always available. Where no published reading list exists yet, the current-calendar readings are worked out from the Lectionary itself (checked against published years: about 97% identical, the rest being optional alternatives).</li>
     </ul>
@@ -46,7 +46,7 @@ export function renderAbout(view) {
     <h2>Sources</h2>
     <ul>
       <li>Douay-Rheims Bible (1899 American ed.) and Clementine Vulgate (1598): <a href="https://ebible.org/">ebible.org</a>, public domain</li>
-      <li>Fathers and medieval commentary: <a href="https://github.com/HistoricalChristianFaith/commentaries-database">Historical Christian Faith commentaries database</a></li>
+      <li>Fathers and medieval commentary: <a href="https://github.com/HistoricalChristianFaith/commentaries-database">Historical Christian Faith commentaries database</a> (public-domain translations only; modern copyrighted translations in it are left out)</li>
       <li>Haydock’s Catholic Bible Commentary (1859), Challoner’s notes, saints’ quotations and profiles, Roman Martyrology, cross-references: <a href="https://github.com/faustogq/seventy-three">Seventy-Three</a> (texts public domain; profiles CC BY 4.0)</li>
       <li>Cross-references: <a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a> (CC BY 4.0)</li>
       <li>The mystics in their own words (St. John of the Cross, St. Teresa of Ávila, St. Francis de Sales (including the Introduction to the Devout Life), Walter Hilton, Bl. Henry Suso, Julian of Norwich, Brother Lawrence): public-domain translations from the <a href="https://ccel.org/">Christian Classics Ethereal Library</a>, indexed by the verses they cite</li>
@@ -55,11 +55,12 @@ export function renderAbout(view) {
       <li>Goffine’s <em>Devout Instructions on the Epistles and Gospels</em> (New York: Benziger, 1896), public domain: <a href="https://archive.org/details/goffinesdevoutin00goffuoft">Internet Archive</a>; Catechism references for each Sunday: <a href="https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140629_direttorio-omiletico_en.html">Homiletic Directory</a> (2014), Appendix I (paragraph numbers only)</li>
       <li>St. Thomas Aquinas, <em>Summa Theologica</em>, tr. Fathers of the English Dominican Province (1920): <a href="https://www.gutenberg.org/">Project Gutenberg</a>, public domain</li>
       <li>Matins homilies (Roman Breviary): <a href="https://github.com/DivinumOfficium/divinum-officium">Divinum Officium</a> (MIT)</li>
-      <li>Papal documents: Scripture citations indexed from <a href="https://www.vatican.va/">vatican.va</a> (short excerpts; full texts © Libreria Editrice Vaticana)</li>
+      <li>Papal documents: Scripture citations indexed from <a href="https://www.vatican.va/">vatican.va</a> (summaries written for Glossa, with links; the texts are © Libreria Editrice Vaticana)</li>
       <li>Current calendar: <a href="https://litcal.johnromanodorazio.com/">Liturgical Calendar API</a>; daily citations: <a href="https://github.com/cpbjr/catholic-readings-api">Catholic Readings API</a> (USCCB, 2026–27) and Seventy-Three (2028–30), then computed from those years and the <a href="https://github.com/jayarathina/Tamil-Catholic-Lectionary">Tamil Catholic Lectionary</a> (public domain), which also gives the Gospel acclamations</li>
       <li>1962 Missal: <a href="https://www.missalemeum.com/">Missalemeum</a> (from Divinum Officium)</li>
       <li>Catechism: paragraph links to <a href="https://www.vatican.va/archive/ENG0015/_INDEX.HTM">vatican.va</a></li>
       <li>Verse numbering: <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TVTMS</a> (CC BY 4.0)</li>
     </ul>
+    <p>Copyright, privacy and how to report a mistake: <a href="#/legal">Copyright, privacy &amp; terms</a>.</p>
   </div>`;
 }

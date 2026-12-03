@@ -28,6 +28,21 @@ const splitSentences = (p) => p.match(/[^.!?;]+[.!?;]+["'’”)\]]*\s*|[^.!?;]+
  * was shortened. match(word) scores relevance; highlight(word) marks words (optional).
  * refs: strings like "8:28" that indicate the passage is discussed.
  */
+/**
+ * The text to show for a commentary entry. A pope's words are © Libreria Editrice Vaticana and are not
+ * reproduced: such an entry (e.m) carries a one-sentence summary written for Glossa, shown as a summary
+ * with a link to the paragraph itself. Every other entry goes to excerpt().
+ */
+export function excerptOf(e, opts = {}) {
+  if (!e.m) return excerpt(e.q, opts);
+  const sec = (e.t || '').match(/§\s*(.+)$/)?.[1];
+  const link = e.u ? ` <a class="sum-link" href="${esc(e.u)}" target="_blank" rel="noopener">Read ${sec ? `§${esc(sec)}` : 'it'} on vatican.va ↗</a>` : '';
+  const html = e.q
+    ? `<p class="sum"><span class="sum-tag">In summary</span> ${esc(e.q)}${link}</p>`
+    : `<p class="sum">This paragraph cites the verse.${link}</p>`;
+  return { html, focused: false, summary: true };
+}
+
 export function excerpt(text, { match = () => false, highlight = null, refs = [], long = false, skipQuoted = false } = {}) {
   let paras = String(text).split(/\n\s*\n|\n/).map((p) => p.trim()).filter(Boolean);
   // where the passage was just read above, an opening paragraph that only quotes it again is left out

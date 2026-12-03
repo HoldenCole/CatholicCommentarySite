@@ -5,7 +5,7 @@ import { JOURNEYS, JOURNEY_BY_ID } from '../lib/journeys.js';
 import { parseReference } from '../lib/reference.js';
 import { versesFor, commentaryFor, authors, getJSON } from './data.js';
 import { verseHtml } from './today.js';
-import { excerpt, keywordMatcher } from './excerpt.js';
+import { excerptOf, keywordMatcher } from './excerpt.js';
 import { openPanel } from './commentary.js';
 import { fmtRanges } from './format.js';
 import { esc, store } from './util.js';
@@ -107,7 +107,7 @@ export async function renderJourney(view, id) {
       || (s.wq && entries.find((x) => flat(x.q).startsWith(s.wq)))
       || entries.find((x) => x.i === s.w);
     const match = keywordMatcher(verses.map((v) => v.text));
-    const ex = e ? excerpt(e.q, { match, long: true, skipQuoted: true }) : null;
+    const ex = e ? excerptOf(e, { match, long: true, skipQuoted: true }) : null;
     const [b, c] = s.im.split('-');
     box.innerHTML = `
       <p class="ps-note">${esc(s.note)}</p>

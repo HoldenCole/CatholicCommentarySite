@@ -18,11 +18,11 @@ Hosting: a static site on **Cloudflare Pages**. Pages Functions and D1 may be ad
 |---|---|---|---|
 | Douay-Rheims Bible (Challoner, 1899) | [ebible.org](https://ebible.org/engDRA/) | Public domain | `data/bibles/dra/` |
 | Clementine Vulgate (1598) | [ebible.org](https://ebible.org/latVUC/) | Public domain | `data/bibles/vul/` |
-| Fathers & medieval commentary (~104k excerpts) | [HistoricalChristianFaith commentaries-database](https://github.com/HistoricalChristianFaith/commentaries-database) | PD dedication + fair-use excerpts | generated: `dist/data/commentary/` |
+| Fathers & medieval commentary | [HistoricalChristianFaith commentaries-database](https://github.com/HistoricalChristianFaith/commentaries-database) | public-domain translations only: passages in modern copyrighted translations (the *Ancient Christian Commentary on Scripture* and other modern editions) are left out (`isModernTranslation` in `config/authors.mjs`) | generated: `dist/data/commentary/` |
 | Haydock's Commentary (1859), Challoner's notes, saints' quotations & profiles, Roman Martyrology, cross-references | [Seventy-Three](https://github.com/faustogq/seventy-three) (cross-refs from [OpenBible.info](https://www.openbible.info/labs/cross-references/)) | texts PD; profiles & cross-refs CC BY 4.0 | generated + `data/saints/` |
 | Matins homilies (Roman Breviary, 1960) | [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) | MIT | `data/breviary/` |
 | St. Robert Bellarmine, *A Commentary on the Book of Psalms* (tr. John O'Sullivan, 1866): ~1,800 comments filed under their verses | [Internet Archive](https://archive.org/details/commentaryonpsal0000bell) OCR; each comment placed by matching its quotation against the Douay (`scripts/import-bellarmine.mjs`) | Public domain | `data/bellarmine/` |
-| Papal teaching: Scripture citations in 249 encyclicals & exhortations | vatican.va | short excerpts + links | `data/papal/citations.json` |
+| Papal teaching: Scripture citations in 249 encyclicals & exhortations | vatican.va (texts © Libreria Editrice Vaticana) | references + links; a one-sentence summary of each paragraph written for Glossa, never the text | `data/papal/citations.json`, `data/papal/summaries.json` |
 | St. Thomas Aquinas, *Summa Theologica* (Dominican tr., 1920): full text + ~8k Scripture citations | [Project Gutenberg](https://www.gutenberg.org/) #17611, #17897, #18755, #19950 | Public domain | `data/summa/` (`scripts/import-summa.mjs`) |
 | Goffine's *Devout Instructions on the Epistles and Gospels* (1896), 193 instructions | [Internet Archive](https://archive.org/details/goffinesdevoutin00goffuoft) OCR, cleaned by `scripts/import-goffine.mjs` | Public domain | `data/goffine/` |
 | Dom Guéranger, *The Liturgical Year* (15 vols., 1900–1912 eds.): 423 chapters for 412 days | [Internet Archive](https://archive.org/details/V01TheLiturgicalYear) OCR; cut by each volume's contents and page numbers, OCR words repaired (`scripts/import-gueranger.mjs`, `src/lib/gueranger-keys.js`) | Public domain | `data/gueranger/` |
@@ -57,6 +57,10 @@ node scripts/build-xrefs.mjs
 npm run build               # search index + assembles dist/
 npm run serve               # http://localhost:8080
 ```
+
+## Copyright
+
+Only public-domain or openly licensed text is published; the site's [Copyright, privacy & terms](#/legal) page (`src/js/legal.js`) says so to readers and lists the CC BY attributions. `npm run check` fails the build if a papal citation carries the popes' text or a modern translation reaches the built commentary. The typefaces (Inter, Source Serif 4) are served from `src/fonts/` under the SIL Open Font License.
 
 ## Tests
 After building `dist/`, run the browser tests (Chromium, through Playwright):

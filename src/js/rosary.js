@@ -139,7 +139,7 @@ async function renderMystery(view, m) {
     const out = [];
     for (const { e } of pool) {
       if (out.length >= n) break;
-      if (!test(A[e.a]) || used.has(e.a) || used.has(e.q)) continue;
+      if (e.m || !test(A[e.a]) || used.has(e.a) || used.has(e.q)) continue; // quotations only: a pope's paragraph is summarised, not quoted
       used.add(e.a); used.add(e.q); out.push(e);
     }
     return out;
