@@ -134,6 +134,14 @@ function chaptersOf(v, text) {
     }
     pageOf[i] = page;
   }
+  const dateLine = new Map();
+  for (let i = end + 1; i < raw.length; i++) {
+    if (!/^(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}$/.test(raw[i])) continue;
+    // (only where the saint's title follows: a date alone may also be a running head)
+    if (!raw.slice(i + 1, i + 5).some((x) => /^(SAINT|SAINTS|ST\.|SS\.|THE|OUR|BLESSED)\s[A-Z .,'’—-]{4,}$/.test(x))) continue;
+    const k = gKey(raw[i]);
+    if (k && !dateLine.has(k)) dateLine.set(k, i);
+  }
   const out = [];
   const starts = []; // the first line of each chapter found through the contents
   const ends = []; // and the line after its last
@@ -144,6 +152,9 @@ function chaptersOf(v, text) {
     // the chapter's first page rarely has a running head (its number is missed): start at its title on the page before
     const words = sig(d.title);
     let from = raw.findIndex((l, i) => i > end && pageOf[i] >= d.page);
+    // the day's date alone at the head of its first page ("August 23") is surer than page numbers the scan misread
+    const dated = dateLine.get(d.key);
+    if (dated != null && (from < 0 || Math.abs(dated - from) < 3000)) from = dated;
     // a page the body never reaches (the contents misread): leave the day to the search for its heading below
     if (from < 0) return;
     if (from > 0 && words.size) {
@@ -155,7 +166,9 @@ function chaptersOf(v, text) {
     const lines = [];
     starts.push(Math.max(from, end + 1));
     let i = Math.max(from, end + 1);
-    for (; i < raw.length && pageOf[i] < last; i++) {
+    // (where the page numbers are already past the next day's, the next date line ends the chapter)
+    const stop = dated != null && from === dated && pageOf[i] >= last ? Infinity : last;
+    for (const from0 = i; i < raw.length && pageOf[i] < stop && (stop !== Infinity || i - from0 < 4000); i++) {
       // when the next day's page number was misread, its date line or running head still ends this one
       const l = raw[i];
       if (lines.length > 40 && /^(January|February|March|April|May|June|July|August|September|October|November|December|JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\.?\s+\d{1,2}\b\.?(\s*$|\s+[A-Z]{2,}.*)/.test(l)) {
@@ -233,8 +246,15 @@ function paragraphs(lines, vocab) {
       .replace(/(^|\s)([A-Za-z]*[a-z][A-Za-z]*[.,;:!?]?)(\d{1,2})(?=[\s,.;:]|$)/g, (m, sp, w, d) => (/^[ivxlcIVXLC]+\.$/.test(w) ? m : /^[389]$/.test(d) && /[a-z]$/.test(w) && (vocab.get(`${w}s`.toLowerCase()) || 0) >= 20 && !vocab.get(w.toLowerCase()) ? `${sp}${w}s` : sp + w))
       .trim();
     buf = [];
-    if (!joined || (joined.length > 60 && english(joined) < 0.12) || (english(joined) < 0.12 && joined.split(' ').reduce((a, w) => a + lang(w), 0) <= -4) || (joined.length < 40 && !/[a-z]{3,}.*[.!?]$/.test(joined)) || /^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}\.?$/.test(joined)) return;
     const last = paras[paras.length - 1];
+    // a piece that carries on the paragraph before it (begins in lower case after an unfinished sentence) is kept
+    // however short: it is the rest of a sentence the column split or a page break cut
+    const carries = last && !last.startsWith('## ') && !/[.!?"'”’)]$/.test(last) && /^[a-z]/.test(joined);
+    // Latin alone: most words Latin, leaving out the few both languages share
+    const ws = joined.split(' ').filter((w) => !/^(in|a|me|i|is|at|an|et|o|te|de|per|se)$/i.test(w.replace(/\W/g, '')));
+    const latinOnly = ws.length >= 5 && ws.reduce((a, w) => a + lang(w), 0) / ws.length < -0.4;
+    const short = joined.length < 40 && !/[a-z]{3,}.*[.!?]$/.test(joined) && !carries && !/^[a-z]/.test(joined) && !/[,;:]$/.test(joined);
+    if (!joined || latinOnly || (joined.length > 60 && english(joined) < 0.12) || (english(joined) < 0.12 && joined.split(' ').reduce((a, w) => a + lang(w), 0) <= -4) || short || /^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}\.?$/.test(joined)) return;
     if (last && !last.startsWith('## ') && (!/[.!?:;"'”’)]$/.test(last) || (last.length < 80 && last.endsWith(':'))) && /^[a-z]/.test(joined)) paras[paras.length - 1] = /[a-z]-$/.test(last) ? last.slice(0, -1) + joined : `${last} ${joined}`;
     else paras.push(joined);
   };

@@ -302,8 +302,13 @@ for (const y of years) {
 }
 
 const dir = path.join(DATA, 'breviary');
-fs.rmSync(dir, { recursive: true, force: true });
-const index = [];
+// a run for some years only (node scripts/import-breviary.mjs 2027) keeps the homilies the other years use;
+// a full run starts afresh
+const partial = process.argv.slice(2).some((a) => /^\d{4}$/.test(a));
+const ids = new Set([...out.values()].map((r) => r.id));
+const kept = partial && fs.existsSync(path.join(dir, 'index.json')) ? readJSON(path.join(dir, 'index.json')).homilies.filter((h) => !ids.has(h.id)) : [];
+if (!partial) fs.rmSync(dir, { recursive: true, force: true });
+const index = [...kept];
 for (const r of out.values()) {
   writeJSON(path.join(dir, `${r.id}.json`), r);
   index.push({ id: r.id, office: r.office, gospel: r.gospel, ranges: r.ranges, preacher: r.preacherName, author: r.author, work: r.work, ...(r.kind ? { kind: r.kind } : {}) });

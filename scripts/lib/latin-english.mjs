@@ -104,12 +104,15 @@ export function englishColumns(lines, isBreak) {
     const x = info[i];
     if (!x) {
       // a blank line inside a block (the OCR sometimes leaves one after every printed line)
-      if (!l) { const a = content.findLast((k) => k < i), b = content.find((k) => k > i); if (a !== undefined && b !== undefined && block.has(a) && block.has(b)) return null; }
+      // (a block line within three lines on either side: the blank lines inside a two-column passage are not
+      // paragraph breaks, and a paragraph cut there loses its English half to the short-fragment filter)
+      if (!l && [...block].some((k) => k < i && i - k <= 3) && [...block].some((k) => k > i && k - i <= 3)) return null;
       return l;
     }
     const lf = order.get(i);
     if (block.has(i)) { const k = cutAs(x.w, lf); return (lf ? x.w.slice(k) : x.w.slice(0, k)).join(' ') || null; }
-    if (near(i) && x.net < -2) return null; // the end of the Latin column ("mus. Per Dominum.")
+    // the end of the Latin column ("mus. Per Dominum."), unless the line holds English too
+    if (near(i) && x.net < -2 && !(x.s && x.s.en >= 1.5)) return null;
     const j = pos.get(i);
     if (inBlock(j - 1) || inBlock(j + 1)) {
       // a line beside a block whose Latin half is too short to score: cut it if what goes is Latin
