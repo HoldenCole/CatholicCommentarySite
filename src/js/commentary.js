@@ -373,6 +373,7 @@ export function syncPanel(ref) {
     p.setAttribute('aria-hidden', 'true');
     scrim().hidden = true;
     document.body.style.overflow = '';
+    document.getElementById('view').inert = false;
     lastFocus?.focus?.({ preventScroll: true });
     return;
   }
@@ -385,6 +386,8 @@ export function syncPanel(ref) {
   p.setAttribute('aria-hidden', 'false');
   scrim().hidden = false;
   document.body.style.overflow = 'hidden';
+  // on a phone or tablet the panel covers the page: keep the keyboard inside it
+  document.getElementById('view').inert = matchMedia('(max-width: 999px)').matches;
   const inner = document.getElementById('panel-inner');
   inner.scrollTop = 0;
   const opts = pendingOpts.get(ref) || {};

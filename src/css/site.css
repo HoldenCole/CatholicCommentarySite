@@ -1520,3 +1520,51 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 [data-ui="c"] .dp-card .btn::after { content: ' ›'; }
 [data-ui="c"] .dp-card .btn:hover { text-decoration: underline; }
 [data-ui="c"] .dp-count { background: none; padding: 0; }
+
+/* ---- audit fixes: print, overflow, contrast, keyboard, tap targets ---- */
+/* print is black on white whatever the theme */
+@media print {
+  :root, :root[data-theme] {
+    --bg: #fff; --surface: #fff; --surface-2: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --line: #ccc; --line-2: #bbb;
+    --accent: #000; --accent-2: #000; --accent-soft: #eee; --lc-red: #8a1f1f; --gold: #8a6d1f;
+    color-scheme: light;
+  }
+  [data-ui="c"] body > main, [data-ui="c"] .site-footer { margin: 0 !important; width: auto !important; max-width: none !important; }
+  .datestrip, .prep-link, .day-links, .jn-line, .day-actions, .r-unfold, .dp-more, .st-start { display: none !important; }
+  [data-ui="c"] .day-cols { display: block; }
+  [data-ui="c"] .day-side { position: static; max-height: none; overflow: visible; border: 0; padding: 0; }
+}
+/* a closed panel is out of the keyboard's way too */
+.panel:not(.open) { visibility: hidden; transition: transform .24s cubic-bezier(.2, .8, .2, 1), visibility 0s .24s; }
+/* the date row may wrap where it holds more than arrows (Prepare for Sunday, Print a brief) */
+@media (max-width: 720px) {
+  :is([data-ui="b"], [data-ui="c"], [data-ui="d"]) .view .toolbar:has(.prep-date, [data-sunday]) { flex-wrap: wrap; }
+  :is([data-ui="b"], [data-ui="c"], [data-ui="d"]) .view .toolbar:has([data-sunday]) .datenav { flex-wrap: wrap; }
+  .prep-date { white-space: normal; }
+  :is([data-ui="b"], [data-ui="c"], [data-ui="d"]) .view > .toolbar .btn.icon { width: 40px; height: 40px; }
+  .hl-dot { width: 28px; height: 28px; }
+  .act, .sc-ref, .prep-link { min-height: 40px; display: inline-flex; align-items: center; }
+  input[type=checkbox] { width: 20px; height: 20px; }
+}
+/* the Writers badges wrap instead of running out of their column */
+.w-badges { display: flex; flex-wrap: wrap; gap: 0 .6em; }
+.w-badges .badge { white-space: normal; }
+/* with commentary docked, the passage page takes one column */
+@media (min-width: 1000px) {
+  [data-ui="c"] body.panel-open .passage-layout { grid-template-columns: minmax(0, 1fr); }
+  [data-ui="c"] body.panel-open .passage-layout .scripture-col { position: static; max-height: none; }
+  /* the rail's labels may wrap at the largest text size rather than cross its edge */
+  [data-ui="c"] .main-nav a { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+}
+/* the liturgical red, readable on dark */
+:root[data-theme="dark"], :root[data-theme="dominican"] { --lc-red: #e07a6e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --lc-red: #e07a6e; } }
+/* a focused link never hides under the header or the bottom tabs */
+html { scroll-padding-top: 76px; }
+@media (max-width: 720px) { html { scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom)); } }
+/* printed, not boxed: the homily, the saint, the brief's choices and the verses in the panel */
+[data-ui="c"] .matins { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 18px 0 4px; }
+[data-ui="c"] .matins::before { content: ''; display: block; width: 36px; border-top: 2px solid var(--gold); margin: -19px 0 16px; }
+[data-ui="c"] .saint { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 16px 0 4px; }
+[data-ui="c"] .b-group { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0 6px; margin-bottom: 4px; }
+[data-ui="c"] .panel-text { background: none; border: 0; border-left: 2px solid var(--line-2); border-radius: 0; padding: 2px 0 2px 14px; }

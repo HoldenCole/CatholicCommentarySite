@@ -60,7 +60,7 @@ export async function renderBrief(view, params) {
   const go = (p) => { location.hash = `#/brief?${new URLSearchParams({ form, date, ...p })}`; };
   view.innerHTML = `
     <h1 class="page-title no-print">Print a brief</h1>
-    <p class="hint no-print">Choose a day, tick what you want, add your own notes, then print. The page on the right is what prints.</p>
+    <p class="hint no-print">Choose a day, tick what you want, add your own notes, then print. The page shown beside them (below, on a phone) is what prints.</p>
     <div class="toolbar no-print">
       <div class="segmented" role="group" aria-label="Form of the Mass">
         <button data-form="of" aria-pressed="${form === 'of'}">Current calendar</button>
