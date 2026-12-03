@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { gKey } from '../src/lib/gueranger-keys.js';
+import { englishColumns, lang } from './lib/latin-english.mjs';
 
 // misread dates ("June 1 3.", "Nov. 80.") and feasts the 1962 calendar keeps on another day than Guéranger's
 const KEY_FIX = new Proxy({}, { get: (_, k) => {
@@ -192,13 +193,18 @@ function paragraphs(lines, vocab) {
       const a = acc.match(/([A-Za-z]+)-?$/)?.[1] || '', b = l.match(/^([a-z]+)/)?.[1] || '';
       if (a && b && vocab.has((a + b).toLowerCase()) && (!vocab.has(a.toLowerCase()) || !vocab.has(b) || acc.endsWith('-'))) return acc.replace(/-?$/, '') + l;
       return `${acc.replace(/-$/, '')} ${l}`;
-    }, '').replace(/\s+([,;:.!?])/g, '$1').trim();
+    }, '').replace(/\s+([,;:.!?])/g, '$1')
+      // footnote marks glued to a word ("Elias,1", "tree3"), not verse numbers ("xi.3", "v. 4")
+      .replace(/(^|\s)([A-Za-z]*[a-z][A-Za-z]*[.,;:!?]?)\d{1,2}(?=[\s,.;:]|$)/g, (m, sp, w) => (/^[ivxlcIVXLC]+\.$/.test(w) ? m : sp + w))
+      .trim();
     buf = [];
-    if (!joined || (joined.length > 60 && english(joined) < 0.12) || (joined.length < 40 && !/[a-z]{3,}.*[.!?]$/.test(joined)) || /^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}\.?$/.test(joined)) return;
+    if (!joined || (joined.length > 60 && english(joined) < 0.12) || (english(joined) < 0.12 && joined.split(' ').reduce((a, w) => a + lang(w), 0) <= -4) || (joined.length < 40 && !/[a-z]{3,}.*[.!?]$/.test(joined)) || /^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}\.?$/.test(joined)) return;
     const last = paras[paras.length - 1];
-    if (last && !last.startsWith('## ') && !/[.!?:;"'”’)]$/.test(last) && /^[a-z]/.test(joined)) paras[paras.length - 1] = `${last} ${joined}`;
+    if (last && !last.startsWith('## ') && (!/[.!?:;"'”’)]$/.test(last) || (last.length < 80 && last.endsWith(':'))) && /^[a-z]/.test(joined)) paras[paras.length - 1] = /[a-z]-$/.test(last) ? last.slice(0, -1) + joined : `${last} ${joined}`;
     else paras.push(joined);
   };
+  // Latin and English printed side by side: keep the English column
+  lines = englishColumns(lines, (l) => /^\d{1,4}$/.test(l) || isHead(l));
   for (const l of lines) {
     if (!l) { flush(); continue; }
     if (/^\d{1,4}$/.test(l) || isHead(l)) continue;
@@ -219,6 +225,19 @@ function paragraphs(lines, vocab) {
 const SWAPS = [['o', 'c'], ['c', 'o'], ['c', 'e'], ['e', 'c'], ['b', 'h'], ['h', 'b'], ['rn', 'm'], ['m', 'rn'], ['li', 'h'], ['8', 's'], ['0', 'o'], ['1', 'l'], ['o', 'g'], ['e', 'o'], ['n', 'u'], ['u', 'n'], ['B', 'R'], ['E', 'R']];
 let VOCAB = null;
 function repair(text) {
+  text = text
+    // "0 Lord" for "O Lord"
+    .replace(/(^|[\s,;:!(“"])0(?= [A-Z])/g, '$1O')
+    // the many misreadings of "&c." after "Through…"
+    .replace(/(Through(?: the same)?(?: Christ(?: our Lord)?)?,?)\s+(?:dec\.?|<?f?[&dA<][kbt]?[c&]\.?|<£<\?\.|&o\.|&c[,m]|<&&|<bc|<fcc\.|dkc\.|dtc\.)(?=\s|$)/g, '$1 &c.')
+    // a word broken at a line end without its hyphen ("sin  less", "drink  eth")
+    .replace(/\b([A-Za-z]+)  +([a-z]+)\b/g, (m, a, b) => ((VOCAB.get((a + b).toLowerCase()) || 0) >= 2 && !((VOCAB.get(b) || 0) >= 200 && (VOCAB.get(a.toLowerCase()) || 0) >= 200) ? a + b : `${a} ${b}`));
+  text = text.replace(/\b([A-Za-z]+)- ([a-z]+)\b/g, (m, a, b) => {
+    const whole = (a + b).toLowerCase();
+    if ((VOCAB.get(whole) || 0) >= 2) return a + b;
+    if ((VOCAB.get(a.toLowerCase()) || 0) >= 20 && (VOCAB.get(b) || 0) >= 20) return `${a}-${b}`;
+    return m;
+  });
   if (!text.startsWith('## ') && english(text) < 0.15) return text; // leave the Latin alone
   return text.replace(/[A-Za-z0-9]*[A-Za-z][A-Za-z0-9]*/g, (w) => {
     const lw = w.toLowerCase();

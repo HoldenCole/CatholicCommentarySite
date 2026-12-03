@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseReference } from '../src/lib/reference.js';
 import { CACHE, DATA, fetchRetry, writeJSON } from './lib/util.mjs';
+import { englishCount } from './lib/latin-english.mjs';
 
 const ID = 'goffinesdevoutin00goffuoft';
 const file = path.join(CACHE, 'goffine', 'goffine.txt');
@@ -19,7 +20,35 @@ if (!fs.existsSync(file)) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, await (await fetchRetry(`https://archive.org/download/${ID}/${ID}_djvu.txt`)).text());
 }
-const raw = fs.readFileSync(file, 'utf8').split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim());
+// lines the scan garbled past repair (a page scribbled in the margin, a smudged opening): restored where the
+// sense is certain (Scripture quoted, the obvious word), "…" where it is not
+const RAW_FIX = new Map([
+  ['f stubborn unbelief. J He TKaFls^oFlji^ thgj;', 'stubborn unbelief. …'],
+  ["which is Godlike/ When, thereforepwe'l^Sly^", 'which is Godlike. When, therefore, we …'],
+  ['•of God ajlJjOTv^tp^o^what we have heard, we testify that we', 'of God … what we have heard, we testify that we'],
+  ['/ proud man answers with calumny and contempt. Our Saviour', 'proud man answers with calumny and contempt. Our Saviour'],
+  ['V hid Himself from the Jews to teach us to forgive a\'mT^void"', 'hid Himself from the Jews to teach us to forgive and avoid'],
+  ['/ our enemies ratheijlmi^^ on', 'our enemies rather than … on'],
+  ['A them. .', 'them.'],
+  ['/" O friend, what insult can be given to you which your', 'O friend, what insult can be given to you which your'],
+  ['\\ Saviour has notjjwffpre (j ? He w#s called a glutton and a drunk', 'Saviour has not … ? He was called a glutton and a drunk-'],
+  ["'s ard, a heretic and a rebel^a friend and associate of sinners, and", 'ard, a heretic and a rebel, a friend and associate of sinners, and'],
+  ['1 one wEo^SHlSj^e^il^^He was even told thaFJe^Ja^Tou^ devils', 'one who … devil. He was even told that He cast out devils'],
+  ['J by tn"e""prince of devils (Matt. ix. 34). He, therefore, com-', 'by the prince of devils (Matt. ix. 34). He, therefore, com-'],
+  ['*/ ft\\ C f°rts His discigTes^mtir the words, " If they have called the', 'forts His disciples with the words, " If they have called the'],
+  ['J goodman 6ithe jiou^Tl^eelzebub, how much more them of his', 'goodman of the house Beelzebub, how much more them of his'],
+  ['/ *\\ household ? " (Matt. xTs 5 . ) There is no sorrow so bitter that He', 'household ? " (Matt. x. 25.) There is no sorrow so bitter that He'],
+  ['\\ has noTTborne it, for what was more painful and grievous than', 'has not borne it, for what was more painful and grievous than'],
+  ['/? the death of the cross? Christians, "think diligently upon', 'the death of the cross? Christians, "think diligently upon'],
+  ['j Him that endured such opposition from sinners against Himself, ', 'Him that endured such opposition from sinners against Himself,'],
+  ['j Him that endured such opposition from sinners against Himself,', 'Him that endured such opposition from sinners against Himself,'],
+  ['"A that you be not wearied, fainting in your minds, at contempt', 'that you be not wearied, fainting in your minds, at contempt'],
+  ["'and insult\" (Heb. xii. 3).", 'and insult" (Heb. xii. 3).'],
+  ['«, , PaSS!°n 1S finislled> tlie pHest prays first: i, for', 'When the Passion is finished, the priest prays first: 1, for'],
+  ['the Church; 2, for the pope; 8, for the bishops, priests, dea', 'the Church; 2, for the pope; 3, for the bishops, priests, dea'],
+]);
+const raw = fs.readFileSync(file, 'utf8').split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim()).map((l) => RAW_FIX.get(l) ?? l)
+  .map((l) => l.replace(/\bbornej3art\b/, 'borne part').replace(/\btlie\b/g, 'the'));
 
 // ---------------------------------------------------------------- cleaning
 const HEAD = /^(\d{1,4} )?([A-Z][A-Z0-9 ,.'’"“”&()-]{6,}?)\.?( \d{1,4})?$/; // "22 FIRST SUNDAY OF ADVENT." / "FIRST SUNDAY OF ADVENT. 21"
@@ -77,6 +106,18 @@ function paragraphs(run) {
   return merged.map((p) => p.replace(/\s+([,;:.!?])/g, '$1').replace(/\s+/g, ' ').trim()).filter(Boolean);
 }
 
+/** OCR debris: specks read as letters and symbols, words split in two, hyphens left mid-line */
+const hyphened = new Set(raw.flatMap((l) => (l.match(/[A-Za-z]+-[a-z]+/g) || []).map((w) => w.toLowerCase())));
+const known = (w) => (vocab.get(w.toLowerCase()) || 0) + englishCount(w);
+const junkToken = (t) => /[\^£«°\\#|~•]/.test(t) || /[a-z][A-Z].*[A-Z]|[a-z]{2}[A-Z]/.test(t) || /[a-z][;'’"][a-z]{2,}[^a-z]*[a-z]/i.test(t) || /^[b-hj-np-zB-HJ-NP-Z]$/.test(t) || /^[\/\\]+$/.test(t);
+function clean(p) {
+  p = p.replace(/\bT{2,}(?=H)/g, 'T').replace(/^C\\ (?=[A-Z])/, 'O ').replace(/^[^A-Za-z0-9"“(]+(?=[A-Za-z"“(])/, '');
+  p = p.split(' ').filter((t) => !junkToken(t)).join(' ');
+  p = p.replace(/\b([A-Za-z]+)- ([a-z]+)\b/g, (m, a, b) => (hyphened.has(`${a}-${b}`.toLowerCase()) ? `${a}-${b}` : known(a + b) >= 2 ? a + b : known(a) >= 5 && known(b) >= 5 ? `${a} ${b}` : m));
+  p = p.replace(/\b([A-Za-z]+) ([a-z]+)\b/g, (m, a, b) => (known(a + b) >= 3 && (known(a) < 2 || known(b) < 2) ? a + b : m));
+  return p.replace(/\s+([,;:.!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+}
+
 // ---------------------------------------------------------------- references
 const ROMAN = { i: 1, v: 5, x: 10, l: 50, c: 100 };
 function roman(s) {
@@ -128,7 +169,7 @@ for (let k = 0; k < marks.length; k++) {
   const substance = instruction.filter((p, i) => !/^Prayer[.:]?$/.test(p) && !(i > 0 && /^Prayer[.:]?$/.test(instruction[i - 1]) && instruction.length <= 2));
   if (!ref.ranges.length || substance.join(' ').length < 160) continue;
   const day = (lines[m.i].nextHead || '').replace(/\s+/g, ' ');
-  sections.push({ id: sections.length + 1, day: titleCase(day), kind: m.kind, ref: ref.text, ranges: ref.ranges, text: text.join('\n\n'), instruction: instruction.join('\n\n') });
+  sections.push({ id: sections.length + 1, day: titleCase(day), kind: m.kind, ref: ref.text, ranges: ref.ranges, text: text.map(clean).filter(Boolean).join('\n\n'), instruction: instruction.map(clean).filter(Boolean).join('\n\n') });
 }
 /** share of words the book hardly uses elsewhere (OCR garbage) */
 function junk(p) {
