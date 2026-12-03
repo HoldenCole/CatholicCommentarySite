@@ -40,7 +40,15 @@ const SECTIONS = [
   ['journal', 'My journal', 'Your notes for today, kept in this browser'],
 ];
 const DEFAULT = { form: 'of', order: ['gospel', 'father', 'imitation', 'saint', 'psalm', 'journal', 'readings', 'more', 'matins', 'martyrology', 'proverbs', 'teaching', 'catechism', 'gueranger', 'goffine', 'trent', 'rosary'], on: ['gospel', 'father', 'imitation', 'saint', 'journal'] };
-const prefs = () => { try { return { ...DEFAULT, ...JSON.parse(store('cc.daily') || '{}') }; } catch { return { ...DEFAULT }; } };
+const prefs = () => {
+  let p;
+  try { p = { ...DEFAULT, ...JSON.parse(store('cc.daily') || '{}') }; } catch { p = { ...DEFAULT }; }
+  if (!Array.isArray(p.order)) p.order = DEFAULT.order;
+  if (!Array.isArray(p.on)) p.on = DEFAULT.on;
+  // sections added since the order was saved go at the end, so they can be found and turned on
+  p.order = [...p.order.filter((k) => DEFAULT.order.includes(k)), ...DEFAULT.order.filter((k) => !p.order.includes(k))];
+  return p;
+};
 const savePrefs = (p) => store('cc.daily', JSON.stringify(p));
 const dayOfYear = (iso) => { const d = new Date(`${iso}T12:00:00`); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); };
 const saintFile = (id) => `saints/s/${id.replace(/[^a-z0-9_-]/gi, '_')}.json`;
@@ -84,8 +92,9 @@ async function dayData(form, date) {
 export async function renderDaily(view, params) {
   view.classList.add('wide');
   const p = prefs();
-  const date = params.get('date') || isoDate(new Date());
-  const form = params.get('form') || p.form;
+  const asked = params.get('date');
+  const date = asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) && !isNaN(Date.parse(asked)) ? asked : isoDate(new Date());
+  const form = (params.get('form') || p.form) === 'ef' ? 'ef' : 'of';
   const go = (q) => { location.hash = `#/daily?${new URLSearchParams({ date, form, ...q })}`; };
   view.innerHTML = `
     <div class="daily-head">

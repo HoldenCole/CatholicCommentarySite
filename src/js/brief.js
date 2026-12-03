@@ -10,7 +10,7 @@ import { trentFor } from './trent.js';
 import { guerangerFor, preview as guPreview } from './gueranger.js';
 import { excerpt } from './excerpt.js';
 import { load as loadStudy } from './study.js';
-import { esc, store, isoDate, addDays, longDate, paragraphs } from './util.js';
+import { esc, store, isoDate, addDays, longDate, paragraphs, formOf } from './util.js';
 
 const saintFile = (id) => `saints/s/${id.replace(/[^a-z0-9_-]/gi, '_')}.json`;
 const memo = (form, date) => `cc.brief.${form}.${date}`;
@@ -53,8 +53,9 @@ async function dayData(form, date) {
 
 export async function renderBrief(view, params) {
   view.classList.add('wide');
-  const prefs = JSON.parse(store(PREFS) || '{}');
-  const form = params.get('form') || store('cc.form') || 'of';
+  let prefs; try { prefs = JSON.parse(store(PREFS) || '{}'); } catch { prefs = {}; }
+  if (!prefs || typeof prefs !== 'object') prefs = {};
+  const form = formOf(params);
   const date = params.get('date') || isoDate(new Date());
   const go = (p) => { location.hash = `#/brief?${new URLSearchParams({ form, date, ...p })}`; };
   view.innerHTML = `
@@ -98,7 +99,7 @@ export async function renderBrief(view, params) {
   const saved = loadStudy().excerpts.slice(0, 30);
 
   // choices: remembered per day, else sensible defaults
-  const stored = JSON.parse(store(memo(form, date)) || 'null');
+  let stored; try { stored = JSON.parse(store(memo(form, date)) || 'null'); } catch { stored = null; }
   const defaults = new Set([
     ...day.readings.map((r) => `r:${r.id}`), 'ccc',
     ...day.readings.filter((r) => !/psalm/i.test(r.label)).slice(-1).map((r) => `c:${r.id}:0`), // the Gospel's best commentary

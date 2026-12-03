@@ -85,7 +85,9 @@ async function renderView(parts, params) {
   }
 }
 
+let routeSeq = 0;
 async function route() {
+  const seq = ++routeSeq;
   const hash = location.hash.replace(/^#\/?/, '') || pref('home');
   const [path, query = ''] = hash.split('?');
   const params = new URLSearchParams(query);
@@ -98,6 +100,8 @@ async function route() {
     if (!/^(search|passage)/.test(path)) document.getElementById('search-input').value = '';
     syncPanel(null);
     await renderView(path.split('/').map(decodeURIComponent), params);
+    // a newer navigation began while this page was loading: it decides the panel and the scroll
+    if (seq !== routeSeq) return;
     if (!params.get('v')) window.scrollTo(0, 0);
   }
   syncPanel(panelRef);

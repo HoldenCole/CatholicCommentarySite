@@ -18,6 +18,12 @@ export function store(key, value) {
   return value;
 }
 
+/** The calendar asked for: only "of" (current) or "ef" (1962); anything else falls back */
+export function formOf(params) {
+  const f = params.get('form') || store('cc.form');
+  return f === 'ef' ? 'ef' : 'of';
+}
+
 export function isoDate(d) {
   const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
   return z.toISOString().slice(0, 10);

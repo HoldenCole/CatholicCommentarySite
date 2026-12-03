@@ -121,7 +121,10 @@ export function authorHead(a) {
  */
 export async function renderCommentary(el, ranges, opts = {}) {
   el.innerHTML = '<div class="loading">Gathering commentary…</div>';
+  // a later call into the same place wins, however long this one takes
+  const token = (el._ccToken = (el._ccToken || 0) + 1);
   const [A, entries, verses, xrefs] = await Promise.all([authors(), commentaryFor(ranges), Promise.all(ranges.map(passageVerses)), crossRefs(ranges)]);
+  if (el._ccToken !== token) return;
   const verseTexts = verses.flat().map((v) => v.text);
   const match = keywordMatcher(verseTexts);
   // the verses as a writer may cite them: in our numbering and in the Vulgate's (St. Thomas's "Ps. 22:1" is our Psalm 23:1)

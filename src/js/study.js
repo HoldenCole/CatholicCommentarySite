@@ -12,12 +12,32 @@ const KEY = 'cc.study';
 const empty = () => ({ excerpts: [], passages: [], notes: {}, highlights: {} });
 export const HL_COLORS = [['gold', 'Gold'], ['green', 'Green'], ['blue', 'Blue'], ['rose', 'Rose']];
 
+/** Only well-formed pieces are kept, whatever an older version or a restored file left behind */
+function clean(raw) {
+  const d = empty();
+  if (!raw || typeof raw !== 'object') return d;
+  const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+  const str = (x) => typeof x === 'string';
+  if (Array.isArray(raw.excerpts)) d.excerpts = raw.excerpts.filter((x) => obj(x) && str(x.key));
+  if (Array.isArray(raw.passages)) d.passages = raw.passages.filter((x) => obj(x) && str(x.ref));
+  if (obj(raw.notes)) for (const [k, n] of Object.entries(raw.notes)) if (obj(n) && str(n.text)) d.notes[k] = n;
+  if (obj(raw.highlights)) {
+    d.highlights = {};
+    for (const [k, h] of Object.entries(raw.highlights)) {
+      if (!obj(h) || !HL_COLORS.some(([c]) => c === h.color)) continue;
+      d.highlights[k] = { ...h, tags: Array.isArray(h.tags) ? h.tags.filter(str) : [] };
+    }
+  }
+  for (const [k, v] of Object.entries(raw)) if (!(k in d)) d[k] = v;
+  return d;
+}
 export function load() {
-  try { return { ...empty(), ...JSON.parse(store(KEY) || '{}') }; } catch { return empty(); }
+  try { return clean(JSON.parse(store(KEY) || '{}')); } catch { return empty(); }
 }
 function save(data) { store(KEY, JSON.stringify(data)); updateBadge(); }
 /** Add another device's study to this one: nothing is deleted; the newer note or highlight wins */
-export function mergeStudy(incoming) {
+export function mergeStudy(raw) {
+  const incoming = clean(raw);
   const d2 = load();
   for (const x of incoming.excerpts || []) if (!d2.excerpts.some((y) => y.key === x.key)) d2.excerpts.push(x);
   for (const p of incoming.passages || []) if (!d2.passages.some((y) => y.ref === p.ref)) d2.passages.push(p);

@@ -3,7 +3,7 @@
 import { getJSON, passageVerses } from './data.js';
 import { openPanel, commentaryCount } from './commentary.js';
 import { refString, fmtRanges } from './format.js';
-import { esc } from './util.js';
+import { esc, isoDate } from './util.js';
 
 const index = () => getJSON('imitation/index.json');
 
@@ -134,7 +134,7 @@ export async function renderImitation(view, args) {
     const [book, s, e] = ch.gospel[+btn.dataset.gk];
     const ranges = [{ book, start: s, end: e }];
     const text = (await passageVerses(ranges[0])).map((v) => v.text).join(' ');
-    const today = new Date().toISOString().slice(0, 10);
+    const today = isoDate(new Date());
     let box = view.querySelector('.im-med');
     if (!box) { box = document.createElement('section'); box.className = 'im-med'; view.querySelector('.im-text').prepend(box); }
     box.innerHTML = `<div class="im-med-head"><span class="bh-kicker">Meditate with the Gospel</span><button class="linklike small" data-close-med>Close</button></div>
@@ -173,7 +173,7 @@ export async function renderImitation(view, args) {
 }
 
 async function contents(view, ix) {
-  const today = await chapterForDay(new Date().toISOString().slice(0, 10));
+  const today = await chapterForDay(isoDate(new Date()));
   view.innerHTML = `<div class="summa-page">
     <div class="crumbs"><a href="#/library">Library</a> ›</div>
     <h1 class="page-title">The Imitation of Christ</h1>

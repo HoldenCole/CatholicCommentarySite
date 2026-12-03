@@ -9,17 +9,16 @@ import { pref } from './prefs.js';
 import { openPanel } from './commentary.js';
 import { BOOK_BY_ID } from '../lib/books.js';
 import { fmtRanges } from './format.js';
-import { esc, store } from './util.js';
+import { esc, store, addDays } from './util.js';
 
 const COLOR = { purple: 'purple', violet: 'purple', white: 'white', red: 'red', green: 'green', rose: 'rose', pink: 'rose', black: 'black', gold: 'gold' };
-const addDays = (iso, n) => { const d = new Date(`${iso}T12:00:00`); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
 /** A row of nearby days to jump between (design C) */
 export function dateStrip(date, form, today) {
   const days = Array.from({ length: 15 }, (_, i) => addDays(date, i - 7));
   return `<div class="datestrip" role="list">${days.map((d) => {
     const x = new Date(`${d}T12:00:00`);
-    return `<a role="listitem" href="#/today?form=${form}&date=${d}" class="${d === date ? 'on' : ''}${d === today ? ' is-today' : ''}"><span>${x.toLocaleDateString('en-US', { weekday: 'short' })}</span><b>${x.getDate()}</b></a>`;
+    return `<a role="listitem" href="#/today?form=${form === 'ef' ? 'ef' : 'of'}&date=${d}" class="${d === date ? 'on' : ''}${d === today ? ' is-today' : ''}"><span>${x.toLocaleDateString('en-US', { weekday: 'short' })}</span><b>${x.getDate()}</b></a>`;
   }).join('')}</div>`;
 }
 
@@ -126,7 +125,7 @@ function actionsC(day, info) {
   const row = document.createElement('div');
   row.className = 'day-actions';
   // the buttons, the mode's first choice first and filled (prefs: "First button on Today")
-  const nextSun = (() => { const d = new Date(`${info.date}T12:00:00`); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return d.toISOString().slice(0, 10); })();
+  const nextSun = addDays(info.date, (7 - new Date(`${info.date}T12:00:00`).getDay()) % 7);
   const btns = {
     read: (p) => `<button class="btn${p}" data-h="read">Read the Gospel <span class="muted-inv">${esc(fmtRanges(info.gospel.ranges))}</span></button>`,
     pray: (p) => `<a class="btn${p}" href="#/daily?form=${info.form}&date=${info.date}&pray=1">✠ Pray with it</a>`,

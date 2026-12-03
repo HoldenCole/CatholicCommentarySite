@@ -10,7 +10,7 @@ import { verseHtml } from './today.js';
 import { fmtRanges } from './format.js';
 import { TOPICS } from '../lib/topics.js';
 import { parseReference, rangesOverlap } from '../lib/reference.js';
-import { esc, store, isoDate, addDays, longDate, paragraphs } from './util.js';
+import { esc, store, isoDate, addDays, longDate, paragraphs, formOf } from './util.js';
 import { trentSection } from './trent.js';
 
 const OF_KEYS = [['first_reading', 'First Reading'], ['responsorial_psalm', 'Responsorial Psalm'], ['second_reading', 'Second Reading'], ['gospel', 'Gospel']];
@@ -84,7 +84,7 @@ async function readingSection(label, cite, ranges, opts = {}) {
 }
 
 export async function renderSunday(view, params) {
-  const form = params.get('form') || store('cc.form') || 'of';
+  const form = formOf(params);
   const date = params.get('date') || nextSunday();
   const go = (p) => { location.hash = `#/sunday?${new URLSearchParams({ form, date, ...p })}`; };
   view.innerHTML = `

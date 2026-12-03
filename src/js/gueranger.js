@@ -1,6 +1,6 @@
 // Dom Guéranger, The Liturgical Year: the chapters for a day of the 1962 calendar, and a reader (#/gueranger/<id>).
 import { getJSON, liturgyMonth } from './data.js';
-import { esc } from './util.js';
+import { esc, isoDate } from './util.js';
 import { gKey, weekKey } from '../lib/gueranger-keys.js';
 
 const index = () => getJSON('gueranger/index.json');
@@ -22,7 +22,7 @@ export async function guerangerFor(date, title, { fallback = true } = {}) {
     const d = new Date(`${date}T12:00:00`);
     if (d.getDay() !== 0) {
       d.setDate(d.getDate() - d.getDay());
-      const sun = d.toISOString().slice(0, 10);
+      const sun = isoDate(d);
       const m = await liturgyMonth('ef', sun.slice(0, 7)).catch(() => null);
       const st = m?.days?.[sun]?.[0]?.title;
       if (st) return (await guerangerFor(sun, st, { fallback: false })).filter((r) => !/^\d/.test(r.key)).map((r) => ({ ...r, fromSunday: st }));

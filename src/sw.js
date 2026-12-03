@@ -10,7 +10,7 @@ const DATA_CACHE = 'glossa-data';
 const FONT_CACHE = 'glossa-fonts';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -51,6 +51,21 @@ async function staleWhileRevalidate(request, cacheName) {
   }
 }
 
+// Indexes and lists (authors, ranges of dates, …) change with each release: ask the network first, briefly,
+// so a new version never reads an old index; fall back to the stored copy when offline or slow
+async function networkFirst(request, cacheName, ms = 2500) {
+  const cache = await caches.open(cacheName);
+  const net = fetch(request, { cache: 'no-cache' }).then((res) => { if (res.ok) cache.put(request, res.clone()); return res; });
+  const timer = new Promise((resolve) => setTimeout(resolve, ms, null));
+  try {
+    const res = await Promise.race([net, timer]);
+    if (res) return res;
+  } catch { /* offline */ }
+  const hit = await cache.match(request);
+  if (hit) { net.catch(() => {}); return hit; }
+  try { return await net; } catch { return new Response(JSON.stringify({ offline: true }), { status: 503, headers: { 'content-type': 'application/json' } }); }
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -62,6 +77,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   const scope = new URL(self.registration.scope);
   const rel = url.pathname.slice(scope.pathname.length);
-  if (rel.startsWith('data/')) event.respondWith(staleWhileRevalidate(request, DATA_CACHE));
+  if (/^data\/(?:[^/]+|liturgy\/[^/]+)\.json$/.test(rel)) event.respondWith(networkFirst(request, DATA_CACHE));
+  else if (rel.startsWith('data/')) event.respondWith(staleWhileRevalidate(request, DATA_CACHE));
   else event.respondWith(fromShell(request));
 });

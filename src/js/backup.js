@@ -3,7 +3,7 @@
 // kept, highlights, bookmarks, saved excerpts and chapters read are gathered together. Settings are taken from the
 // file only if asked.
 import { load as loadStudy, mergeStudy } from './study.js';
-import { store } from './util.js';
+import { store, esc } from './util.js';
 import { apply } from './prefs.js';
 
 const SETTINGS = ['cc.mode', 'cc.modeKind', 'cc.prefs', 'cc.form', 'cc.sort', 'cc.vulgate', 'cc.latin', 'cc.theme', 'cc.scale', 'cc.psalms', 'cc.counts', 'cc.others', 'cc.books', 'cc.daily', 'cc.brief.prefs'];
@@ -44,14 +44,17 @@ export function restore(b, { settings = false } = {}) {
   mergeStudy(isOld ? b : b.study || {});
   if (isOld) return;
   // the journal: the same day written on two devices keeps both
-  for (const [date, text] of Object.entries(b.journal || {})) {
+  const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+  for (const [date, text] of Object.entries(obj(b.journal) ? b.journal : {})) {
+    if (typeof text !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
     const k = `cc.daily.note.${date}`;
     const mine = store(k) || '';
     if (!mine || text.includes(mine)) store(k, text);
     else if (!mine.includes(text)) store(k, `${mine}\n\n${text}`);
   }
   // homily outlines: the newer, or the fuller
-  for (const [key, wb] of Object.entries(b.workbench || {})) {
+  for (const [key, wb] of Object.entries(obj(b.workbench) ? b.workbench : {})) {
+    if (!obj(wb)) continue;
     const k = `cc.wb.${key}`;
     const mine = json(store(k), null);
     const newer = !mine || (wb.updated || 0) > (mine.updated || 0) || (!wb.updated && !mine.updated && (wb.blocks?.length || 0) > (mine.blocks?.length || 0));
@@ -59,23 +62,30 @@ export function restore(b, { settings = false } = {}) {
   }
   // chapters read: all of them
   const read = json(store('cc.read'), {});
-  for (const [book, list] of Object.entries(b.read || {})) read[book] = [...new Set([...(read[book] || []), ...list])].sort((x, y) => x - y);
+  for (const [book, list] of Object.entries(obj(b.read) ? b.read : {})) if (Array.isArray(list)) read[book] = [...new Set([...(Array.isArray(read[book]) ? read[book] : []), ...list.filter(Number.isInteger)])].sort((x, y) => x - y);
   store('cc.read', JSON.stringify(read));
-  if (b.last && !store('cc.last')) store('cc.last', b.last);
+  if (typeof b.last === 'string' && !store('cc.last')) store('cc.last', b.last);
   // study paths and journeys: the steps done on either device
   // (older backups kept them among the settings)
   for (const k of PROGRESS) {
-    const theirs = b.progress?.[k] || json(b.settings?.[k], null) || {};
-    const mine = json(store(k), {});
+    let theirs = b.progress?.[k] || json(b.settings?.[k], null) || {};
+    if (!obj(theirs)) theirs = {};
+    let mine = json(store(k), {});
+    if (!obj(mine)) mine = {};
     for (const [id, x] of Object.entries(theirs)) {
-      if (!x || !Array.isArray(x.done)) continue;
+      if (!obj(x) || !Array.isArray(x.done)) continue;
       const m = mine[id] || { done: [] };
-      mine[id] = { ...m, done: [...new Set([...(m.done || []), ...x.done])].sort((a, c) => a - c), at: Math.max(m.at || 0, x.at || 0) };
+      mine[id] = { ...m, done: [...new Set([...(Array.isArray(m.done) ? m.done : []), ...x.done.filter(Number.isInteger)])].sort((a, c) => a - c), at: Math.max(m.at || 0, x.at || 0) };
     }
     store(k, JSON.stringify(mine));
   }
   if (settings) {
-    for (const [k, v] of Object.entries(b.settings || {})) if (SETTINGS.includes(k) && typeof v === 'string') store(k, v);
+    for (const [k, v] of Object.entries(obj(b.settings) ? b.settings : {})) {
+      if (!SETTINGS.includes(k) || typeof v !== 'string' || v.length > 5000) continue;
+      if (k === 'cc.form' && !/^(of|ef)$/.test(v)) continue;
+      if (/^(cc\.prefs|cc\.daily|cc\.brief\.prefs)$/.test(k) && !obj(json(v, null))) continue;
+      store(k, v);
+    }
     const t = store('cc.theme');
     if (t && t !== 'auto') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
     apply();
@@ -118,7 +128,7 @@ export function wireBackup(root, after) {
     }
     const what = describe(b);
     ask.hidden = false;
-    ask.innerHTML = `<p><strong>${file.name}</strong>${b.exported ? `, saved ${new Date(b.exported).toLocaleDateString()}` : ''}: ${what.length ? what.join(', ') : 'nothing to restore'}.</p>
+    ask.innerHTML = `<p><strong>${esc(file.name)}</strong>${b.exported ? `, saved ${new Date(b.exported).toLocaleDateString()}` : ''}: ${what.length ? what.join(', ') : 'nothing to restore'}.</p>
       <p class="muted small">It is added to what is here; nothing here is deleted. Where the same note was changed in both places, the newer one is kept; journal entries for the same day are both kept.</p>
       ${b.settings && Object.keys(b.settings).length ? '<label class="small"><input type="checkbox" data-restore-settings> Also use its settings (mode, theme, text size…)</label>' : ''}
       <div class="backup-btns"><button class="btn primary" data-restore-go>Restore</button><button class="btn" data-restore-no>Cancel</button></div>`;

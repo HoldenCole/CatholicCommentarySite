@@ -9,7 +9,7 @@ import { journeyLine } from './journeys.js';
 import { liturgyMonth, liturgyRange, versesFor, getJSON, authors } from './data.js';
 import { paragraphs } from './util.js';
 import { openPanel, commentaryCount } from './commentary.js';
-import { esc, store, isoDate, addDays, longDate } from './util.js';
+import { esc, store, isoDate, addDays, longDate, formOf } from './util.js';
 import { fmtRanges, refString } from './format.js';
 import { vulgPsalmLabel } from '../lib/versification.js';
 import { renderSaints } from './saints.js';
@@ -44,7 +44,7 @@ const EF_SCRIPTURE = /^(Lectio|Evangelium)/;
 const colorDot = (c) => `<span class="color-dot" style="background:${OF_COLORS[c] || 'var(--line)'}"></span>`;
 
 export async function renderToday(view, params) {
-  const form = params.get('form') || store('cc.form') || 'of';
+  const form = formOf(params);
   store('cc.form', form);
   const asked = params.get('date');
   const date = asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) && !isNaN(Date.parse(asked)) ? asked : isoDate(new Date());
@@ -227,7 +227,8 @@ async function otherForm(el, other, date) {
   const title = other === 'ef' ? d?.[0]?.title : d?.celebrations?.[0]?.name;
   if (!title) return;
   const head = el.querySelector('.day-head');
-  head?.insertAdjacentHTML('beforeend', `<p class="other-form">${other === 'ef' ? 'In the 1962 Missal' : 'In the current calendar'}: <a href="#/today?form=${other}&date=${date}">${esc(title)} →</a></p>`);
+  if (!head || head.querySelector('.other-form')) return;
+  head.insertAdjacentHTML('beforeend', `<p class="other-form">${other === 'ef' ? 'In the 1962 Missal' : 'In the current calendar'}: <a href="#/today?form=${other}&date=${date}">${esc(title)} →</a></p>`);
 }
 
 // ------------------------------------------------------------------ 1962 Missal
@@ -287,7 +288,7 @@ async function renderEF(el, date, masses, sel = 0) {
   }
   goffineP.then((html) => { const g = el.querySelector('#goffine'); if (g) g.innerHTML = html; });
   otherForm(el, 'of', date);
-  trentSection({ form: 'ef', date, title: m.title }).then((html) => { const g = el.querySelector('#goffine'); if (g && html) g.insertAdjacentHTML('afterend', `<div id="trent-day">${html}</div>`); });
+  trentSection({ form: 'ef', date, title: m.title }).then((html) => { const g = el.querySelector('#goffine'); if (g && html && !el.querySelector('#trent-day')) g.insertAdjacentHTML('afterend', `<div id="trent-day">${html}</div>`); });
   {
     const gs = (m.sections || []).find((x) => /^Evangelium/.test(x.id) && x.citation);
     decorateDay(el, { form: 'ef', date, title: m.title, color: EF_COLORS[(m.colors || [])[0]] || (m.colors || [])[0], gospel: gs ? { ranges: gs.citation.alternatives[0].ranges } : null });

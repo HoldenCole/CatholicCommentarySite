@@ -1,6 +1,6 @@
 // Installing Glossa as an app, and saving the Bible and coming readings for offline use.
 import { getJSON, BIBLE } from './data.js';
-import { store } from './util.js';
+import { store, isoDate } from './util.js';
 
 const DATA_CACHE = 'glossa-data';
 let deferredPrompt = null;
@@ -77,7 +77,7 @@ export async function saveForOffline(onProgress = () => {}) {
     }
   };
   await Promise.all(Array.from({ length: 6 }, worker));
-  store('cc.offline', new Date().toISOString().slice(0, 10));
+  store('cc.offline', isoDate(new Date()));
   return ok;
 }
 

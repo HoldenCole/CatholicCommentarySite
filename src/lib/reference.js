@@ -35,7 +35,9 @@ export function parseReference(input, { scheme = 'english', book = null, psalmSc
     .replace(/(\d)\.\s+(?=\d)/g, '$1:') // "John 20. 19-31" -> "John 20:19-31"
     .replace(/(\d)\s+([a-e]+)(?=[-,;\s]|$)/gi, '$1$2') // "12 cd-20" -> "12cd-20"
     .replace(/\bEsth(?:er)?\.?\s+C:\s*([\d,\s\-a-e]+)/i, (_, list) => `Esther ${nabreEstherC(list)}`)
-    .replace(/(\d+)\s*\((\d+)\)/g, (_, a, b) => (scheme === 'vulgate' ? a : b)) // "Psalm 66 (67)" 
+    .replace(/\s*\((?:Douay|Heb\.?|Hebrew|Vulgate)\s[^)]*\)/gi, '') // our own labels: "Psalm 23 (Douay 22)"
+    // "Psalm 66 (67)" or "Psalm 67 (66)": the Hebrew number is never the smaller, whichever is written first
+    .replace(/(\d+)\s*\((\d+)\)/g, (_, a, b) => String((psalmScheme || scheme) === 'vulgate' ? Math.min(+a, +b) : Math.max(+a, +b)))
     .replace(/(\d)\s*[.,]\s*(?=\d+:)/g, '$1;') // "5, 6:2" -> chapter switch
     .trim();
 
