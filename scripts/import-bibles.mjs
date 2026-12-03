@@ -11,6 +11,7 @@ import path from 'node:path';
 import { BOOKS } from '../src/lib/books.js';
 import { CACHE, DATA, SOURCES, download, unzip, writeJSON, fetchRetry, sleep } from './lib/util.mjs';
 import { fixVulgate } from './fix-vulgate-verses.mjs';
+import { fixDouay } from './fix-douay.mjs';
 
 const only = process.argv.slice(2);
 
@@ -104,5 +105,6 @@ for (const [id, src] of Object.entries(SOURCES.bibles)) {
   }
   writeJSON(path.join(DATA, 'bibles', id, 'index.json'), index, { pretty: true });
   if (id === 'vul') console.log(`  vul: fixed the verse division of ${fixVulgate()} chapters to the Douay's`);
+  if (id === 'dra') console.log(`  dra: ${fixDouay()} corrections (scanning errors, lost words, verse breaks)`);
   console.log(`  ${index.books.length} books, ${verses} verses`);
 }

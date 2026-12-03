@@ -60,6 +60,12 @@ function kindOf(title = '') {
   return 'writing';
 }
 
+// character references left in upstream texts ("&#8213;", "&mdash;", Windows-1252 "&#156;" for œ)
+const decodeRefs = (q) => q
+  .replace(/&#(\d+);/g, (m, n) => (n >= 128 && n <= 159 ? (CP1252[n - 128] || m) : String.fromCodePoint(+n)))
+  .replace(/&(mdash|ndash|hellip|rsquo|lsquo|rdquo|ldquo|nbsp);/g, (_, e) => ({ mdash: '—', ndash: '–', hellip: '…', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', nbsp: ' ' })[e]);
+const CP1252 = '€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008DŽ\u008F\u0090‘’“”•–—˜™š›œ\u009Džÿ';
+
 // 3. walk upstream folders
 const authors = {};
 const chapters = new Map(); // "BOOK/ch" -> entries[]
@@ -349,6 +355,7 @@ const norm = (q) => q.toLowerCase().replace(/[^a-z]+/g, '').slice(0, 300);
 // known misattributions upstream: a sermon of St. Maximus of Turin on the Nativity filed under Maximus the
 // Confessor, its heading "MAXIMUS;" cut to "US;" (the Catena Aurea cites the same words as Turin's, Serm. Nativ. 4)
 const fixAuthor = (e, book) => {
+  if (e.q.includes('&')) e.q = decodeRefs(e.q);
   const to = reassign(e, book);
   if (to && authors[to]) { authors[e.a].count--; authors[to].count++; e.a = to; }
   if (e.a === 'maximus-the-confessor' && /^US;\s*/.test(e.q)) { e.a = 'maximus-of-turin'; e.q = e.q.replace(/^US;\s*/, ''); e.t ||= 'Sermon on the Nativity'; }

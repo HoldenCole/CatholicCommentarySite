@@ -128,13 +128,18 @@ Requested in the persona review (parish priest, traditional priest, Dominican, s
 17. **More mystics**: St. Teresa's *Way of Perfection* (1911, references from its footnotes checked against the Latin), and St. Catherine's *Dialogue* and Ruysbroeck by strict quotation matching (`scripts/lib/quote-match.mjs`).
 18. **Guéranger**: 88% of 1962 days with their own chapter (was 77%), 96% with a chapter for the day or its week.
 19. **Highlights with tags** on any passage, shown in the Bible and gathered in My Study; a short first-visit tour.
+20. **Study paths and journeys** (`#/path`, `#/journey`): short paths through Scripture on one subject, and a week with Scripture, a saint and the *Imitation* for one struggle (pride, envy, anger, purity…).
+21. **Audit** (December 2026): writers still under copyright removed (`COPYRIGHTED` in `config/authors.mjs`); misattributions moved (`reassign`); corrections to the US calendar (`config/liturgy-fixes.mjs`) and to the Douay-Rheims scan (`scripts/fix-douay.mjs`).
 9. **Relevance checks**: the sentence citing the verse is highlighted; writing on a whole section is listed under "On the wider passage"; chapter-only citations and duplicated Matins homilies are dropped at import.
 
-Still to do (from the second persona review): the Rosary with Scripture and the Fathers; Latin word study (Lewis & Short); the Council of Trent's decrees linked to verses; the Greek New Testament and Hebrew Old Testament; read aloud; volume II of the *Parochial Course* (the first cycle after Pentecost) if a scan appears.
+Still to do (from the second persona review): Latin word study (Lewis & Short); the Council of Trent's decrees linked to verses; the Greek New Testament and Hebrew Old Testament; read aloud; volume II of the *Parochial Course* (the first cycle after Pentecost) if a scan appears.
 
 Still to do:
-- **St. Catherine's *Dialogue* and Ruysbroeck:** their CCEL texts don't mark Scripture, so references would have to be found by matching quotations.
-- ***The Way of Perfection* and *On Loving God*:** waiting until the rights to their translations are confirmed. (The *Introduction to the Devout Life* is in: Rivingtons' *Library of Spiritual Works for English Catholics*, c. 1876.)
+- **St. Catherine's *Dialogue* and Ruysbroeck:** in, but thin (strict quotation matching finds only a handful of passages); a looser matcher, checked by hand, could find more.
+- ***On Loving God*:** waiting until the rights to its translation are confirmed.
+- **Doctors with little or nothing yet:** Peter Damian, Hildegard, Lawrence of Brindisi and Gregory of Narek have no passages; Albert the Great, Alphonsus Liguori, John of Avila, Thérèse and Peter Canisius only one or two. Public-domain candidates: St. Alphonsus (Grimm's edition) and Bellarmine's *Explanation of the Psalms* (1866).
+- **Scanned texts still to clean:** Guéranger (columns of Latin and English run together, line-break hyphens, footnote digits) and Goffine (split words); the 1962 propers' "N." where a saint's name belongs.
+- **Matins homilies** for the weekdays of the Christmas octave, Holy Week and the week after Trinity Sunday, where the Breviary has one.
 
 **Next**
 

@@ -79,7 +79,7 @@ export const PATHS = [
     keys: 'suffering pain grief cross trial sorrow illness death hard why',
     steps: [
       { ref: 'Job 1:13-22', title: '“The Lord gave, and the Lord hath taken away”', note: 'Job loses everything in a day, and blesses God. The rest of the book is honest about how hard that is.' },
-      { ref: 'Psalm 22:1-11', title: '“My God, why hast thou forsaken me?”', note: 'The psalm He prayed on the cross. It begins in desolation and ends in praise.', word: 'eli' },
+      { ref: 'Psalm 22:1-11', title: '“O God my God, why hast thou forsaken me?”', note: 'The psalm He prayed on the cross. It begins in desolation and ends in praise.', word: 'eli' },
       { ref: 'Isaiah 53:1-12', title: 'The suffering servant', note: 'By his bruises we are healed. Read on Good Friday.', topic: 'redemption' },
       { ref: 'Matthew 16:21-26', title: 'Take up your cross', note: 'Peter cannot accept a suffering Messiah. Then the call to every disciple.', im: '2-12' },
       { ref: '2 Corinthians 12:7-10', title: 'Power made perfect in weakness', note: 'St. Paul asked three times for his trial to be taken away, and was answered differently.' },
