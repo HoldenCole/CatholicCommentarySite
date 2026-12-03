@@ -34,6 +34,7 @@ export function renderTopics(view, params = new URLSearchParams()) {
   view.classList.add('wide');
   const q0 = params.get('q') || '';
   view.innerHTML = `
+    <div class="crumbs"><a href="#/library">Library</a> ›</div>
     <h1 class="page-title">Teachings</h1>
     <p class="hint">${TOPICS.length} teachings of the Church, arranged as the Catechism is. Each gathers the key passages of Scripture, the Catechism, St. Thomas’s <em>Summa</em>, and what the Fathers, Doctors, Popes and saints wrote. See also <a href="#/rosary">the Mysteries of the Rosary</a> and <a href="#/story">the Story of Salvation</a>.</p>
     <div class="writer-tools">
@@ -44,25 +45,31 @@ export function renderTopics(view, params = new URLSearchParams()) {
     <div id="t-list"></div>
     <p class="hint">Any other word or theme can be searched in the box at the top (e.g. <a href="#/search?q=guardian%20angel">guardian angel</a>, <a href="#/search?q=CCC%201030">CCC 1030</a>). Or read the <a href="#/summa"><em>Summa Theologica</em></a> of St. Thomas Aquinas, or <a href="#/imitation"><em>The Imitation of Christ</em></a> with the Scripture in each chapter.</p>`;
 
+  const openParts = new Set();
   const draw = (q) => {
     const words = fold(q).split(/\s+/).filter(Boolean);
     const hit = (t) => !words.length || words.every((w) => fold(`${t.title} ${t.aliases.join(' ')} ${t.summary}`).includes(w));
     const html = TOPIC_PARTS.map(([part, name, sub]) => {
       const sections = TOPIC_CATEGORIES.filter(([, , p]) => p === part).map(([label, cat]) => [label, TOPICS.filter((t) => t.cat === cat && hit(t))]).filter(([, l]) => l.length);
       if (!sections.length) return '';
-      return `<section class="part-section" id="part-${part}">
-        <h2 class="part-title"><span class="part-num">Part ${PART_NUM[part]}</span> ${esc(name)}</h2>
-        <p class="hint">${esc(sub)}</p>
+      // folded, so the four Parts of the Catechism show at a glance; a search opens them
+      const n = sections.reduce((a, [, l]) => a + l.length, 0);
+      return `<details class="part-section fold" id="part-${part}"${words.length || openParts.has(part) ? ' open' : ''} data-part-sec="${part}">
+        <summary><h2 class="part-title"><span class="part-num">Part ${PART_NUM[part]}</span> ${esc(name)}</h2>
+        <p class="hint">${esc(sub)} · ${n} ${n === 1 ? 'teaching' : 'teachings'}</p></summary>
         ${sections.map(([label, list]) => `<div class="book-section"><h3 class="section-label">${esc(label)} <span class="muted">(${list.length})</span></h3><div class="topic-grid">${list.map(topicCard).join('')}</div></div>`).join('')}
-      </section>`;
+      </details>`;
     }).join('');
-    view.querySelector('#t-list').innerHTML = html || `<p class="empty">No teaching matches “${esc(q)}”. <a href="#/search?q=${encodeURIComponent(q)}">Search all the writings for it</a>.</p>`;
+    const box = view.querySelector('#t-list');
+    box.innerHTML = html || `<p class="empty">No teaching matches “${esc(q)}”. <a href="#/search?q=${encodeURIComponent(q)}">Search all the writings for it</a>.</p>`;
+    box.querySelectorAll('[data-part-sec]').forEach((d) => { d.ontoggle = () => (d.open ? openParts.add(d.dataset.partSec) : openParts.delete(d.dataset.partSec)); });
     history.replaceState(null, '', `#/topics${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`);
   };
   view.querySelector('#t-q').addEventListener('input', (e) => draw(e.target.value));
   view.querySelector('.part-nav').addEventListener('click', (e) => {
     const b = e.target.closest('[data-part]');
-    if (b) view.querySelector(`#part-${b.dataset.part}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const d = b && view.querySelector(`#part-${b.dataset.part}`);
+    if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
   draw(q0);
 }

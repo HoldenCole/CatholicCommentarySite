@@ -45,8 +45,11 @@ async function renderView(parts, params) {
   view.replaceWith(fresh);
   view = fresh;
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', didache: 'library', story: 'library', trent: 'library', rosary: 'library', words: 'library', word: 'library', study: 'study', path: 'study', journey: 'study', workbench: 'workbench', mode: 'library', about: 'library' }[parts[0]] || parts[0];
-  document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
+  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', didache: 'library', story: 'library', trent: 'library', rosary: 'library', words: 'library', word: 'library', study: 'study', path: 'library', journey: 'library', workbench: 'workbench', mode: 'library', settings: 'library', about: 'library' }[parts[0]] || parts[0];
+  // a page whose own tab is put away (Writers in the Reader mode) belongs to the Library
+  const tabs = pref('tabs');
+  const lit = Array.isArray(tabs) && !tabs.includes(section) && document.querySelector(`[data-nav="${section}"]`) ? 'library' : section;
+  document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === lit));
   const el = fresh;
   try {
     await wordsReady();
@@ -72,7 +75,7 @@ async function renderView(parts, params) {
       case 'workbench': await renderWorkbench(view, params); document.title = 'Homily workbench · Glossa'; break;
       case 'rosary': await renderRosary(view, parts.slice(1)); document.title = `${document.querySelector('.page-title')?.textContent || 'The Mysteries of the Rosary'} · Glossa`; break;
       case 'words': case 'word': await renderWords(view, parts.slice(1)); document.title = `${document.querySelector('.page-title, .kw-tr')?.textContent || 'Words of Scripture'} · Glossa`; break;
-      case 'mode': renderModes(view); document.title = 'How you use Glossa · Glossa'; break;
+      case 'mode': case 'settings': renderModes(view); document.title = 'Settings · Glossa'; break;
       case 'library': renderLibrary(view); document.title = 'Library · Glossa'; break;
       case 'goffine': await renderGoffine(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Devout Instructions'} · Glossa`; break;
       case 'brief': await renderBrief(view, params); document.title = 'Print a brief · Glossa'; break;
@@ -127,7 +130,7 @@ route();
 // A shorter search prompt where the box is narrow
 const searchInput = document.getElementById('search-input');
 const narrow = matchMedia('(max-width: 600px)');
-const setPlaceholder = () => { searchInput.placeholder = narrow.matches ? 'Search' : 'Search a passage, teaching or topic'; };
+const setPlaceholder = () => { searchInput.placeholder = narrow.matches ? 'Search' : 'Search a passage, teaching or writer'; };
 narrow.addEventListener('change', setPlaceholder);
 setPlaceholder();
 
@@ -137,4 +140,6 @@ initDesigns();
 maybeTour();
 // a new design lays the page out afresh
 onDesign(() => { lastViewKey = null; route(); });
+// a reading setting changed under Aa: draw the page again with it
+window.addEventListener('cc:prefs', () => { lastViewKey = null; route(); });
 registerServiceWorker();

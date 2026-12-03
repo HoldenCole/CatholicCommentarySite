@@ -54,6 +54,7 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
   const outside = everyone.filter((a) => !DEFAULT_TRADITIONS.has(a.tradition) || a.tradition === 'scripture').length;
 
   view.innerHTML = `
+    <div class="crumbs"><a href="#/library">Library</a> ›</div>
     <h1 class="page-title">Writers</h1>
     <p class="hint">The Fathers, Doctors, Popes, saints and commentators on this site. Choose one to read everything of theirs, in the order of the Bible.</p>
     <div class="writer-tools">
@@ -88,6 +89,7 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
     history.replaceState(null, '', `#/authors${p.size ? `?${p}` : ''}`);
   }
 
+  const openEras = new Set();
   function draw() {
     const base = everyone.filter((a) => pass(a, null));
     view.querySelector('#w-filters').innerHTML = `<div class="filters">
@@ -101,6 +103,7 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
       </details>
     </div>`;
     view.querySelector('#w-list').innerHTML = listHtml(base);
+    view.querySelectorAll('[data-era]').forEach((d) => { d.ontoggle = () => (d.open ? openEras.add(d.dataset.era) : openEras.delete(d.dataset.era)); });
     sync();
   }
 
@@ -138,9 +141,12 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
       groups.get(p).push(a);
     }
     // the ages of the Church in order, along a line
+    // each age folded, with its best-known writers named, unless a search or a filter has made the list short
+    const open = list.length <= 40;
     return `${count}<div class="w-line">${[...groups].map(([p, items]) => {
       const def = PERIODS.find(([k]) => k === p);
-      return `<section class="book-section w-era"><h2>${esc(def ? def[1] : 'Date uncertain')} ${def ? `<span class="muted small">· ${esc(def[2])}</span>` : ''} <span class="muted">(${items.length})</span></h2>${grid(items)}</section>`;
+      const top = [...items].sort((x, y) => y.count - x.count).slice(0, 4).map((a) => a.name.replace(/^(St\.|Pope|Bl\.)\s+/, '').split(/,| of /)[0]);
+      return `<details class="book-section w-era fold"${open || openEras.has(p) ? ' open' : ''} data-era="${esc(p)}"><summary><h2>${esc(def ? def[1] : 'Date uncertain')} ${def ? `<span class="muted small">· ${esc(def[2])}</span>` : ''} <span class="muted">(${items.length})</span></h2><span class="w-era-names">${esc(top.join(', '))}${items.length > 4 ? '…' : ''}</span></summary>${grid(items)}</details>`;
     }).join('')}</div>`;
   }
 

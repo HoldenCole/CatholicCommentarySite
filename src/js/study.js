@@ -6,7 +6,7 @@ import { authors, passageVerses } from './data.js';
 import { esc, store, paragraphs } from './util.js';
 import { parseReference } from '../lib/reference.js';
 import { fmtRanges } from './format.js';
-import { studyStartHtml, wireStudyStart } from './paths.js';
+import { studyStartHtml, studyContinueHtml, wireStudyStart } from './paths.js';
 
 const KEY = 'cc.study';
 const empty = () => ({ excerpts: [], passages: [], notes: {}, highlights: {} });
@@ -234,7 +234,7 @@ export function renderStudy(view) {
   view.innerHTML = `
     <div class="chapter-head"><h1 class="page-title">My Study</h1>
       <div class="jump"><button class="btn desk-only" data-print>Print</button></div></div>
-    ${studyStartHtml()}
+    ${studyContinueHtml()}
     ${hls.length || d.passages.length || notes.length || d.excerpts.length ? '' : '<p class="muted st-empty">As you read, what you highlight, bookmark, note and save gathers here: tap a verse in the Bible, or ☆ Save under any excerpt.</p>'}
 <div class="st-mine${hls.length || d.passages.length || notes.length || d.excerpts.length ? '' : ' is-empty'}">
     <h2 class="subhead">Highlights <span class="muted">(${hls.length})</span></h2>
@@ -255,6 +255,7 @@ export function renderStudy(view) {
         <div class="entry-actions"><button class="act" data-star="${esc(x.key)}" aria-pressed="true">★ Saved</button><button class="act" data-copy>Copy</button></div></div>
     </section>`).join('') : '<p class="muted">Use ☆ Save on any excerpt.</p>'}
 </div>
+    ${studyStartHtml()}
     <h2 class="subhead">Backup <span class="muted small">your notes, highlights, journal, study paths, homily outlines and settings</span></h2>
     ${backupHtml()}`;
   wireStudyStart(view);

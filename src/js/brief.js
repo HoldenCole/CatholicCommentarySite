@@ -10,7 +10,7 @@ import { trentFor } from './trent.js';
 import { guerangerFor, preview as guPreview } from './gueranger.js';
 import { excerpt } from './excerpt.js';
 import { load as loadStudy } from './study.js';
-import { esc, store, isoDate, addDays, longDate, paragraphs, formOf, validDate } from './util.js';
+import { esc, store, isoDate, addDays, longDate, paragraphs, formOf, validDate, prepNav } from './util.js';
 
 const saintFile = (id) => `saints/s/${id.replace(/[^a-z0-9_-]/gi, '_')}.json`;
 const memo = (form, date) => `cc.brief.${form}.${date}`;
@@ -59,6 +59,7 @@ export async function renderBrief(view, params) {
   const date = validDate(params.get('date')) ? params.get('date') : isoDate(new Date());
   const go = (p) => { location.hash = `#/brief?${new URLSearchParams({ form, date, ...p })}`; };
   view.innerHTML = `
+    ${prepNav('brief', form, date)}
     <h1 class="page-title no-print">Print a brief</h1>
     <p class="hint no-print">Choose a day, tick what you want, add your own notes, then print. The page shown beside them (below, on a phone) is what prints.</p>
     <div class="toolbar no-print">

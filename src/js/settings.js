@@ -1,6 +1,6 @@
 // Reader settings: theme, text size, commentary markers. Stored per browser.
 import { store, esc } from './util.js';
-import { MODES, mode, isCustom } from './prefs.js';
+import { MODES, mode, isCustom, pref, setPref } from './prefs.js';
 import { isInstalled, canPrompt, isIOS, promptInstall, saveForOffline, savedOn, storedMB, onAppStateChange } from './offline.js';
 
 const THEMES = [['auto', 'Auto'], ['light', 'Light'], ['sepia', 'Sepia'], ['dominican', 'Dominican'], ['dark', 'Dark']];
@@ -25,12 +25,16 @@ function draw() {
   const psalms = store('cc.psalms') === 'douay' ? 'douay' : 'modern';
   const m = MODES.find((x) => x.id === mode()) || MODES[0];
   pop.innerHTML = `
-    <div class="row"><h3>Mode</h3><p class="settings-hint" style="margin:0"><strong>${esc(m.name)}</strong>${isCustom() ? ', with your changes' : ''} · <a href="#/mode">Change the mode or its settings</a></p></div>
+    <div class="row"><h3>Mode</h3><p class="settings-hint" style="margin:0"><strong>${esc(m.name)}</strong>${isCustom() ? ', with your changes' : ''} · <a href="#/settings">All settings</a></p></div>
     <div class="row"><h3>Theme</h3><div class="opt-group themes">${THEMES.map(([k, l]) => `<button data-theme="${k}" aria-pressed="${theme === k}"><span class="theme-swatch" style="background:${SWATCH[k]}"></span>${l}</button>`).join('')}</div></div>
     <div class="row"><h3>Text size</h3><div class="opt-group">${SIZES.map(([k, l, fs]) => `<button data-scale="${k}" aria-pressed="${scale === k}" style="font-size:${fs}" aria-label="Text size ${k}">${l}</button>`).join('')}</div></div>
     <div class="row"><h3>Psalm numbers</h3><div class="opt-group">${[['modern', 'Modern (Ps 23)'], ['douay', 'Douay (Ps 22)']].map(([k, l]) => `<button data-psalms="${k}" aria-pressed="${psalms === k}">${l}</button>`).join('')}</div>
       <p class="settings-hint">How Psalm numbers you type are read. The Douay-Rheims and the 1962 Missal follow the Latin numbering.</p></div>
-    <div class="row"><label class="toggle"><input type="checkbox" data-counts ${counts ? 'checked' : ''}> Highlight verse numbers that have commentary</label></div>
+    <div class="row"><h3>Reading</h3>
+      <label class="toggle"><input type="checkbox" data-counts ${counts ? 'checked' : ''}> Highlight verse numbers that have commentary</label>
+      <label class="toggle"><input type="checkbox" data-pref="numbers" ${pref('numbers') === '1' ? 'checked' : ''}> Verse numbers</label>
+      <label class="toggle"><input type="checkbox" data-pref="latin" ${pref('latin') === '1' ? 'checked' : ''}> The Latin beside the Douay</label>
+      <label class="toggle"><input type="checkbox" data-pref="words" ${pref('words') === '1' ? 'checked' : ''}> Key words in the original marked</label></div>
     <div class="row"><h3>App &amp; offline</h3>${appRow()}</div>`;
   storedMB().then((mb) => { const el = pop.querySelector('[data-usage]'); if (el && mb) el.textContent = ` · about ${mb} MB stored`; });
 }
@@ -58,6 +62,7 @@ pop.addEventListener('click', (e) => {
   if (b.dataset.scale) store('cc.scale', b.dataset.scale);
   if (b.hasAttribute('data-counts')) store('cc.counts', b.checked ? '1' : '0');
   if (b.dataset.psalms) store('cc.psalms', b.dataset.psalms);
+  if (b.dataset.pref) { setPref(b.dataset.pref, b.checked ? '1' : '0'); window.dispatchEvent(new Event('cc:prefs')); }
   if (b.hasAttribute('data-install')) { promptInstall(); return; }
   if (b.hasAttribute('data-offline')) {
     if (saving) return;

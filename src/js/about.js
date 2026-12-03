@@ -7,12 +7,13 @@ export function renderAbout(view) {
     if (el && r?.of && r?.ef) el.textContent = `${y(r.of.min)}–${y(r.of.max)} (current calendar) and ${y(r.ef.min)}–${y(r.ef.max)} (1962 Missal)`;
   }).catch(() => {});
   view.innerHTML = `<div class="prose">
+    <div class="crumbs"><a href="#/library">Library</a> ›</div>
     <h1 class="page-title">About Glossa</h1>
     <p><strong>Glossa</strong> — Scripture with the Church. One place to read Scripture as the Church has read it: with the Fathers, Doctors, Popes and saints, the liturgy and the great Catholic commentators. The name comes from the <em>glossa</em>, the commentary the medieval Church wrote around the sacred text.</p>
     <h2>What you can do</h2>
     <ul>
       <li><strong>Today’s Mass</strong>: the readings for the current calendar or the 1962 Missal, each with commentary and homilies; the Father’s homily read at Matins that day (1962); and the saints of the day with their own words and the Roman Martyrology.</li>
-      <li><strong>Prepare for Sunday</strong>: next Sunday’s readings with the best homilies and commentaries on each.</li>
+      <li><strong>Sunday preparation</strong>: next Sunday’s readings with the best homilies and commentaries on each.</li>
       <li><strong>My daily reading</strong> (Daily): compose your own daily page from the day’s Gospel and readings, a Father on the Gospel and more voices, the Matins homily, a chapter of the <em>Imitation of Christ</em>, the saint and the Martyrology, a psalm, a chapter of Proverbs, a teaching, the Catechism, Guéranger and Goffine, and a journal; choose and order them under Customize. “Pray with the Gospel” leads through <em>lectio divina</em> (read, ponder, pray, rest) and keeps your word and prayer in the day’s journal.</li>
       <li><strong>Go deeper</strong>: under today’s readings, what the Fathers, the Doctors, St. Thomas, the Popes, the mystics, the saints, the <em>Imitation of Christ</em> and Haydock say on today’s Gospel, each opening the commentary already filtered, with the teachings in it and the commentary on the other readings.</li>
       <li><strong>The Imitation of Christ</strong>: the whole book with the Latin, a chapter for each day, and the Scripture each chapter uses, found by matching the Latin with the Vulgate; each verse opens with what the Fathers say on it.</li>

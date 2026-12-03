@@ -113,7 +113,7 @@ async function renderOF(el, date, d) {
         ${main.season ? `<span class="meta-pill">${esc(titleCase(main.season))}</span>` : ''}
         ${main.cycle ? `<span class="meta-pill">${esc(cycleLabel(main.cycle))}</span>` : ''}
       </div>
-      <div class="day-links"><a class="prep-link" href="#/daily?form=of&date=${esc(date)}">☼ My daily reading</a><a class="prep-link" href="#/sunday?form=of">Prepare for Sunday →</a><a class="prep-link" href="#/brief?form=of&date=${esc(date)}">⎙ Print a brief</a></div>
+      <div class="day-links"><a class="prep-link" href="#/daily?form=of&date=${esc(date)}">☼ My daily reading</a><a class="prep-link" href="#/sunday?form=of">Sunday preparation →</a><a class="prep-link" href="#/brief?form=of&date=${esc(date)}">⎙ Print a brief</a></div>
       ${journeyLine()}
       ${others.length ? `<div class="also">Also: ${others.map((c) => `${esc(c.name)} <span class="muted small">(${esc(GRADES[c.grade] || '')})</span>`).join('; ')}</div>` : ''}
     </div>
@@ -245,8 +245,9 @@ async function renderEF(el, date, masses, sel = 0) {
         <span class="meta-pill">${esc(EF_RANK[m.rank] || '')}</span>
       </div>
       ${m.commemorations?.length ? `<div class="also">Commemoration: ${esc(m.commemorations.join('; '))}</div>` : ''}
-      <div class="day-links"><a class="prep-link" href="#/daily?form=ef&date=${esc(date)}">☼ My daily reading</a><a class="prep-link" href="#/sunday?form=ef">Prepare for Sunday →</a><a class="prep-link" href="#/brief?form=ef&date=${esc(date)}">⎙ Print a brief</a></div>
+      <div class="day-links"><a class="prep-link" href="#/daily?form=ef&date=${esc(date)}">☼ My daily reading</a><a class="prep-link" href="#/sunday?form=ef">Sunday preparation →</a><a class="prep-link" href="#/brief?form=ef&date=${esc(date)}">⎙ Print a brief</a></div>
       ${journeyLine()}
+      <nav class="day-jumps" aria-label="On this page">${EF_JUMPS.map(([sel, name]) => `<a href="#" data-jump="${sel}" hidden>${name}</a>`).join('')}</nav>
     </div>
     ${masses.length > 1 ? `<div class="tabs" role="tablist">${masses.map((x, i) => `<button role="tab" data-mass="${i}" aria-selected="${i === sel}">${esc(x.title)}</button>`).join('')}</div>` : ''}
     <div class="toolbar" style="margin-bottom:8px"><p class="note" style="margin:0">Propers of the Mass from the 1962 Missale Romanum.</p>
@@ -270,6 +271,7 @@ async function renderEF(el, date, masses, sel = 0) {
     const isScripture = EF_SCRIPTURE.test(s.id);
     const card = document.createElement('section');
     card.className = `proper ${isScripture ? 'major' : ''}`;
+    if (s.id.startsWith('Evangelium')) card.dataset.gospel = '';
     card.innerHTML = `
       <div class="reading-head"><div><div class="reading-label">${esc(s.label)}</div>
         ${s.citation ? `<div class="reading-cite" style="${isScripture ? '' : 'font-size:1.05rem'}"><a href="#/passage/${encodeURIComponent(refString(s.citation.alternatives[0].ranges))}?ps=modern">${esc(s.citation.text)}</a></div>` : ''}</div>
@@ -287,6 +289,15 @@ async function renderEF(el, date, masses, sel = 0) {
     if (s.id.startsWith('Evangelium') && m.homily) box.append(await matinsHomily(m.homily, m.homilyFrom));
     if (s.id.startsWith('Evangelium') && !box.querySelector('#goffine')) { const g = document.createElement('div'); g.id = 'goffine'; box.append(g); }
   }
+  // the jump links to what the long propers push far down the page, each shown once its section is there
+  const jumps = () => el.querySelectorAll('[data-jump]').forEach((a) => { const t = el.querySelector(a.dataset.jump); const h = !t || !t.textContent.trim() || t.hidden; if (a.hidden !== h) a.hidden = h; });
+  el.querySelector('.day-jumps').onclick = (e) => { const a = e.target.closest('[data-jump]'); if (!a) return; e.preventDefault(); el.querySelector(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  jumps();
+  // the sections arrive one by one; only page content is watched (the links' own hidden flag is not)
+  let pend = 0;
+  const watch = new MutationObserver(() => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; jumps(); }); });
+  watch.observe(el, { childList: true, subtree: true });
+  setTimeout(() => watch.disconnect(), 15000);
   goffineP.then((html) => { const g = el.querySelector('#goffine'); if (g) g.innerHTML = html; });
   otherForm(el, 'of', date);
   trentSection({ form: 'ef', date, title: m.title }).then((html) => { const g = el.querySelector('#goffine'); if (g && html && !el.querySelector('#trent-day')) g.insertAdjacentHTML('afterend', `<div id="trent-day">${html}</div>`); });
@@ -318,6 +329,9 @@ function efText(s, cite) {
 }
 
 /** The Father's homily read at Matins in the Roman Breviary for this day. */
+// the sections of the 1962 page a reader may want to jump to
+const EF_JUMPS = [['.proper.major[data-gospel]', 'Gospel'], ['.matins', 'Matins'], ['#goffine', 'Goffine'], ['#gueranger', 'Guéranger'], ['#saints', 'Saints']];
+
 async function matinsHomily(id, from) {
   const card = document.createElement('section');
   card.className = 'proper major matins';

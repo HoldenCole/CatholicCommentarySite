@@ -58,3 +58,10 @@ export function validDate(s) {
   const t = new Date(Date.UTC(y, m - 1, d));
   return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
 }
+
+/** The three pages for preparing a Sunday, each a link to the others for the same day and form */
+export function prepNav(current, form, date) {
+  const q = `form=${encodeURIComponent(form)}&date=${encodeURIComponent(date)}`;
+  const pages = [['sunday', 'Sunday preparation'], ['workbench', 'Homily workbench'], ['brief', 'Print a brief']];
+  return `<nav class="prep-nav no-print" aria-label="Preparing for Sunday"><a href="#/today">Today</a> › ${pages.map(([id, name]) => (id === current ? `<span aria-current="page">${name}</span>` : `<a href="#/${id}?${q}">${name}</a>`)).join(' · ')}</nav>`;
+}

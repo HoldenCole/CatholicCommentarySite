@@ -78,7 +78,7 @@ export async function renderJourney(view, id) {
   const done = new Set(p[id]?.done || []);
   const next = j.steps.findIndex((_, i) => !done.has(i));
   view.innerHTML = `<div class="path-page jn-page">
-    <div class="crumbs"><a href="#/study">My Study</a> › <a href="#/journey">Help with a struggle</a></div>
+    <div class="crumbs"><a href="#/library">Library</a> › <a href="#/journey">Help with a struggle</a></div>
     <h1 class="page-title">${esc(j.title)}</h1>
     <p class="path-blurb">${esc(j.blurb)}</p>
     <p class="muted small path-how">One step a day is enough. Read the Scripture slowly, then what the saint says on it, then the Imitation. End with the one thing to try. Kept only in this browser.</p>

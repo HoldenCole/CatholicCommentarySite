@@ -8,7 +8,7 @@ import { nextSunday, best } from './sunday.js';
 import { trentFor } from './trent.js';
 import { citation, citePlain } from './cite.js';
 import { fmtRanges } from './format.js';
-import { esc, store, addDays, longDate, cleanOutline } from './util.js';
+import { esc, store, addDays, longDate, cleanOutline, prepNav } from './util.js';
 
 const KEY = (form, date) => `cc.wb.${form}.${date}`;
 const load = (form, date) => { try { return cleanOutline(JSON.parse(store(KEY(form, date)) || 'null')); } catch { return { title: '', blocks: [] }; } };
@@ -58,14 +58,13 @@ export async function renderWorkbench(view, params) {
   const put = () => save(form, date, doc);
 
   view.innerHTML = `<div class="wb">
-    <div class="crumbs"><a href="#/library">Library</a> ›</div>
+    ${prepNav('workbench', form, date)}
     <div class="wb-head">
       <div><h1 class="page-title">Homily workbench</h1>
         <p class="muted">${esc(day?.title || 'No readings for this day')} · ${esc(longDate(date))}</p></div>
       <div class="wb-nav no-print">
         <div class="segmented" role="group" aria-label="Form"><button data-form="of" aria-pressed="${form === 'of'}">Current</button><button data-form="ef" aria-pressed="${form === 'ef'}">1962</button></div>
         <button class="btn icon" data-week="-7" aria-label="Previous Sunday">‹</button><button class="btn icon" data-week="7" aria-label="Next Sunday">›</button>
-        <a class="btn" href="#/sunday?form=${form}&date=${date}">Sunday preparation</a>
       </div>
     </div>
     <div class="wb-cols">

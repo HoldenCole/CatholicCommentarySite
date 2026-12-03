@@ -20,15 +20,22 @@ const SECTIONS = [
       { href: '#/words', name: 'Words of Scripture', sub: 'The Hebrew, Greek and Latin behind the words', text: 'Words whose original carries more than a translation can, with what the Fathers and saints wrote about each.' },
       { href: '#/story', name: 'The Story of Salvation', sub: 'How the books connect', text: 'The history the Bible tells, and threads like the Lamb and the Ark traced from book to book.' },
       { href: '#/topics', name: 'Teachings', sub: 'The faith by subject', text: 'Each teaching with its key Scripture, the Catechism and what the saints wrote.' },
+      { href: '#/authors', name: 'Writers', sub: 'Fathers, Doctors, Popes, saints', text: 'Every writer by era, region and religious order, and all each one wrote on Scripture.' },
+    ],
+  },
+  {
+    title: 'Preparing a homily',
+    items: [
       { href: '#/sunday', name: 'Sunday preparation', sub: 'For homilists and study groups', text: 'Next Sunday’s readings with the best commentary, the Catechism and the Matins homily.' },
+      { href: '#/workbench', name: 'Homily workbench', sub: 'Build a homily outline', text: 'The Sunday’s readings and the best commentary beside your outline.' },
+      { href: '#/brief', name: 'Print a brief', sub: 'One page for any day', text: 'The readings, saints and homilies for a day on a single page.' },
     ],
   },
   {
     title: 'Your own',
     items: [
       { href: '#/study', name: 'My Study', sub: 'Saved passages and notes', text: 'Highlights, notes and saved excerpts, kept on this device, with a backup to carry them to another.' },
-      { href: '#/workbench', name: 'Homily workbench', sub: 'Build a homily outline', text: 'The Sunday’s readings and the best commentary beside your outline.' },
-      { href: '#/brief', name: 'Print a brief', sub: 'One page for any day', text: 'The readings, saints and homilies for a day on a single page.' },
+      { href: '#/settings', name: 'Settings', sub: 'How you use Glossa', text: 'Choose a mode (reader, priest, contemplative, study), then change what Today shows, how the commentary opens and which tabs you see.' },
     ],
   },
 ];
@@ -41,7 +48,6 @@ const SOURCES = [
   { href: '#/trent', name: 'The Catechism of Trent', sub: 'The Roman Catechism, by Sunday', text: 'The Catechism for parish priests (1566), arranged for every Sunday and holyday.' },
   { href: '#/goffine', name: 'Devout Instructions', sub: 'Fr. Leonard Goffine', text: 'The Epistle and Gospel of every Sunday and feast of the 1962 Missal.' },
   { href: '#/authors?who=mystics', name: 'The mystics', sub: 'St. John of the Cross, St. Teresa, St. Francis de Sales…', text: 'Their own words wherever they quote Scripture.' },
-  { href: '#/authors', name: 'Writers', sub: 'Fathers, Doctors, Popes, saints', text: 'Every writer by era, region and religious order.' },
   { href: '#/search?q=grace', name: 'Search', sub: 'Press / anywhere', text: 'A verse, a Catechism number, a writer or a word.' },
   { href: '#/about', name: 'Sources & notes', sub: 'Where everything comes from', text: 'Translations, editions and how the commentary is gathered.' },
 ];
@@ -52,12 +58,13 @@ export function renderLibrary(view) {
   view.classList.add('wide');
   view.innerHTML = `
     <h1 class="page-title">Library</h1>
-    <p class="lede">Glossa is for reading Scripture with the Church: to pray with it, to understand it, and to grow. Start with the Mass of the day or your daily reading; open any verse and a few voices from the saints will help you ponder it. New here? <a href="#" data-start-tour>Take the short tour</a>, or <a href="#/mode">choose how you use Glossa</a>.</p>
+    <p class="lede">Glossa is for reading Scripture with the Church: to pray with it, to understand it, and to grow. Start with the Mass of the day or your daily reading; open any verse and a few voices from the saints will help you ponder it.</p>
     ${SECTIONS.map((s) => `<h2 class="subhead">${esc(s.title)}</h2><div class="lib-grid">${s.items.map(card).join('')}</div>`).join('')}
     <details class="lib-more"><summary>The books and writers themselves</summary>
       <p class="muted">Everything Glossa draws on, for when you want to read one through. You don’t need to come here: what they say on a passage comes to you when you open it.</p>
       <div class="lib-grid">${SOURCES.map(card).join('')}</div>
-    </details>`;
+    </details>
+    <p class="muted small lib-tour">New here? <a href="#" data-start-tour>Take the short tour</a>.</p>`;
 }
 
 /** Works and tools, for the search box's suggestions */

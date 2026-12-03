@@ -31,11 +31,16 @@ function inProgress() {
 }
 
 // ------------------------------------------------------------ the prompt on My Study
-export function studyStartHtml() {
+/** What is in progress (a journey, a path): at the top of My Study */
+export function studyContinueHtml() {
   const going = inProgress();
+  const html = `    ${journeyLine()}
+    ${going.length ? `<div class="st-continue">${going.slice(0, 2).map((p) => { const n = doneOf(p.id).length; return `<a href="#/path/${p.id}">Continue <b>${esc(p.title)}</b> <span class="muted">· ${n} of ${p.steps.length} read</span> ›</a>`; }).join('')}</div>` : ''}`;
+  return html.trim() ? `<section class="st-start st-going">${html}</section>` : '';
+}
+
+export function studyStartHtml() {
   return `<section class="st-start">
-    ${journeyLine()}
-    ${going.length ? `<div class="st-continue">${going.slice(0, 2).map((p) => { const n = doneOf(p.id).length; return `<a href="#/path/${p.id}">Continue <b>${esc(p.title)}</b> <span class="muted">· ${n} of ${p.steps.length} read</span> ›</a>`; }).join('')}</div>` : ''}
     <h2 class="st-q">What would you like to study?</h2>
     <p class="muted">Choose something below and you’ll get a short path through Scripture with the Church’s voices, or name a book, a passage or a question of your own.</p>
     <div class="st-chips" role="group" aria-label="Study paths">${PATHS.map((p) => `<button class="chip" data-st-path="${p.id}">${esc(p.short)}</button>`).join('')}</div>
@@ -122,7 +127,7 @@ export async function renderPath(view, id) {
   const done = new Set(doneOf(id));
   const next = p.steps.findIndex((_, i) => !done.has(i));
   view.innerHTML = `<div class="path-page">
-    <div class="crumbs"><a href="#/study">My Study</a> › <a href="#/path">Study paths</a></div>
+    <div class="crumbs"><a href="#/library">Library</a> › <a href="#/path">Study paths</a></div>
     <h1 class="page-title">${esc(p.title)}</h1>
     <p class="path-blurb">${esc(p.blurb)}</p>
     <p class="muted small path-how">Read each passage slowly. “What the Church says” opens a few chosen voices on it; mark it read when you are done, and the path will open where you left off.</p>

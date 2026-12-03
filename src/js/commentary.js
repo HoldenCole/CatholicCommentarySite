@@ -279,7 +279,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
       </div>
       <div class="comm-body">
         ${pref('comm') === 'chosen' ? '<p class="lead-note"><button class="linklike" data-view="chosen">← Back to a few chosen voices</button></p>' : ''}
-        ${nLead ? `<p class="lead-note">${esc(LEAD_NAME[lead])} first (${nLead}), then everyone in order. <a href="#/mode">Change</a></p>` : ''}
+        ${nLead ? `<p class="lead-note">${esc(LEAD_NAME[lead])} first (${nLead}), then everyone in order. <a href="#/settings">Change</a></p>` : ''}
         ${blocks.length ? blocks.map((b, i) => `${i === firstWide ? '<h3 class="wider-head">On the wider passage <span class="muted small">These speak of a whole section or book, not of these verses especially.</span></h3>' : ''}<section class="author">${authorHead(A[b.a])}${b.list.map((e) => entryHtml(e, A[e.a], shownEntries.indexOf(e), excerpt(e.q, { match, refs, long: isLong(e) }), { book: ranges[0].book })).join('')}</section>`).join('') : `<p class="empty">${entries.length ? 'Nothing matches these filters.' : (navigator.onLine ? 'No commentary has been collected for this passage yet.' : 'You’re offline, and the commentary on this passage hasn’t been saved on this device yet. It will be kept once you open it while online.')}</p>`}
         ${ordered.length > shownEntries.length ? `<p><button class="btn" data-more-entries>Show ${Math.min(50, ordered.length - shownEntries.length)} more (${ordered.length - shownEntries.length} remaining)</button></p>` : ''}
       </div>`;
