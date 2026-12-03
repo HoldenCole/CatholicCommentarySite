@@ -9,7 +9,7 @@
 //   node scripts/import-breviary.mjs [years…]
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseAlternatives } from '../src/lib/reference.js';
+import { parseAlternatives, rangesOverlap } from '../src/lib/reference.js';
 import { CACHE, DATA, download, readJSON, writeJSON, sleep } from './lib/util.mjs';
 
 const RAW = 'https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/horas/English/';
@@ -35,10 +35,22 @@ async function office(file, lang = 'English') {
   if (text) {
     let cur = '__head';
     sections[cur] = [];
+    // a section may come twice, the second time for certain rubrics only ("[Lectio7] (nisi rubrica tridentina)"):
+    // keep the text the 1960 rubrics use, never both
+    const for1960 = (cond) => /nisi\s+rubrica\s+(tridentina|monastica|cisterciensis)/i.test(cond) || (!/nisi/i.test(cond) && /rubric\w*\s+(1955|196\d)/i.test(cond));
+    const variant = new Set();
+    let sink = null;
     for (const line of text.split(/\r?\n/)) {
-      const m = line.match(/^\[([^\]]+)\]\s*(?:\(.*\))?\s*$/);
-      if (m) { cur = m[1].trim(); sections[cur] ||= []; continue; }
-      sections[cur].push(line);
+      const m = line.match(/^\[([^\]]+)\]\s*(?:\((.*)\))?\s*$/);
+      if (m) {
+        cur = m[1].trim();
+        const cond = (m[2] || '').trim();
+        if (!cond) sink = variant.has(cur) ? [] : (sections[cur] ||= []);
+        else if (for1960(cond)) { if (sections[cur] && !variant.has(cur)) sections[`${cur}~base`] = sections[cur]; sink = sections[cur] = []; variant.add(cur); }
+        else sink = [];
+        continue;
+      }
+      (sink || sections[cur]).push(line);
     }
   }
   const parsed = text ? { sections } : null;
@@ -225,7 +237,8 @@ for (const y of years) {
         const key = `${f}#c9`;
         if (out.has(key)) rec = out.get(key);
         else {
-          const h = await findHomily(f, [[9]]);
+          // (under the 1960 rubrics the ninth lesson finishes the feast's homily; the Sunday's is the older text)
+          const h = (await findHomily(f, [['9~base']])) || (await findHomily(f, [[9]]));
           if (h) {
             const alts = parseAlternatives(h.gospel, { scheme: 'vulgate' });
             rec = { id: key.replace(/\.txt/, '').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase(), office: f, ...h, preacherName: preacherName(h.preacher), ranges: alts[0]?.ranges || [], author: authorFor(h.preacher) };
@@ -262,25 +275,30 @@ for (const y of years) {
   // the day whose own Office has the homily, by its title in our calendar
   const owner = new Map();
   for (const y of years) for (const masses of Object.values(readJSON(path.join(DATA, 'liturgy', 'ef', `${y}.json`)).days)) for (const m of masses) if (m.homily && !owner.has(m.homily)) owner.set(m.homily, m.title);
-  let borrowed = 0;
+  let borrowed = 0, replaced = 0;
   for (const y of years) {
     const p = path.join(DATA, 'liturgy', 'ef', `${y}.json`);
     const data = readJSON(p);
     for (const masses of Object.values(data.days)) for (const m of masses) {
-      if (m.homily) continue;
       const g = (m.sections || []).find((x) => x.label === 'Gospel');
-      const cite = (g?.en || '').match(/\*([^*]+)\*/)?.[1];
+      const cite = (g?.en || '').match(/\*([^*]+)\*/)?.[1]?.trim().replace(/[.;,]+$/, '');
       if (!cite) continue;
       const ranges = parseAlternatives(cite.replace(/^Joann/, 'John').replace(/^Luc\b/, 'Luke'), { scheme: 'vulgate' })[0]?.ranges || [];
+      if (!ranges.length) continue;
+      // the Office's own homily may be on another Gospel (a saint's Mass from one Common, the Office from another):
+      // a homily on this Mass's own Gospel, read on another day, is the better one
+      const own = m.homily && [...out.values()].find((r) => r.id === m.homily);
+      if (own && (!own.ranges.length || own.ranges.some((a) => ranges.some((b) => rangesOverlap(a, b))))) continue;
       const rec = recs.find((r) => same(r.ranges, ranges));
-      if (!rec) continue;
+      if (!rec || rec.id === m.homily) continue;
+      if (own) replaced++;
       m.homily = rec.id;
       m.homilyFrom = owner.get(rec.id) || '';
       borrowed++;
     }
     writeJSON(p, data);
   }
-  console.log(`${borrowed} Masses given the homily on the same Gospel from another day's Office`);
+  console.log(`${borrowed} Masses given the homily on the same Gospel from another day's Office (${replaced} in place of their own Office's homily on another Gospel)`);
 }
 
 const dir = path.join(DATA, 'breviary');

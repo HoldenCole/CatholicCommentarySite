@@ -10,7 +10,7 @@ import { trentFor } from './trent.js';
 import { guerangerFor, preview as guPreview } from './gueranger.js';
 import { excerpt } from './excerpt.js';
 import { load as loadStudy } from './study.js';
-import { esc, store, isoDate, addDays, longDate, paragraphs, formOf } from './util.js';
+import { esc, store, isoDate, addDays, longDate, paragraphs, formOf, validDate } from './util.js';
 
 const saintFile = (id) => `saints/s/${id.replace(/[^a-z0-9_-]/gi, '_')}.json`;
 const memo = (form, date) => `cc.brief.${form}.${date}`;
@@ -56,7 +56,7 @@ export async function renderBrief(view, params) {
   let prefs; try { prefs = JSON.parse(store(PREFS) || '{}'); } catch { prefs = {}; }
   if (!prefs || typeof prefs !== 'object') prefs = {};
   const form = formOf(params);
-  const date = params.get('date') || isoDate(new Date());
+  const date = validDate(params.get('date')) ? params.get('date') : isoDate(new Date());
   const go = (p) => { location.hash = `#/brief?${new URLSearchParams({ form, date, ...p })}`; };
   view.innerHTML = `
     <h1 class="page-title no-print">Print a brief</h1>

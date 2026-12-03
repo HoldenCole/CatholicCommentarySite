@@ -73,8 +73,9 @@ export function chapterHighlights(book, canon) {
       if (r.book !== book) continue;
       for (const [v, cv] of Object.entries(canon)) {
         if (!cv) continue;
-        const k = cv[0] * 1000 + cv[1];
-        if (k >= r.start[0] * 1000 + r.start[1] && k <= r.end[0] * 1000 + Math.min(r.end[1], 999)) out[v] = h.color;
+        // ×10000: the Song of the Three is numbered from 3:1001
+        const k = cv[0] * 10000 + cv[1];
+        if (k >= r.start[0] * 10000 + r.start[1] && k <= r.end[0] * 10000 + Math.min(r.end[1], 9999)) out[v] = h.color;
       }
     }
   }
@@ -249,7 +250,7 @@ export function renderStudy(view) {
     <h2 class="subhead">Saved excerpts <span class="muted">(${d.excerpts.length})</span></h2>
     ${d.excerpts.length ? d.excerpts.map((x) => `<section class="author">
       <div class="author-head"><span class="author-name">${esc(x.author)}</span>${x.on ? `<span class="author-year">on ${x.ref ? `<a href="${panelLink(x.ref)}">${esc(x.on)}</a>` : esc(x.on)}</span>` : ''}</div>
-      <div class="entry" data-url="${esc(x.url)}" data-ref="${esc(x.ref)}"><div class="entry-meta">${x.source ? `<span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)} ↗</a>` : esc(x.source)}</span>` : ''}</div>
+      <div class="entry" data-url="${esc(x.url)}" data-ref="${esc(x.ref)}"><div class="entry-meta">${x.source ? `<span>${/^https?:\/\//i.test(x.url || '') ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)} ↗</a>` : esc(x.source)}</span>` : ''}</div>
         <div class="quote">${paragraphs(x.text)}</div>
         <div class="entry-actions"><button class="act" data-star="${esc(x.key)}" aria-pressed="true">★ Saved</button><button class="act" data-copy>Copy</button></div></div>
     </section>`).join('') : '<p class="muted">Use ☆ Save on any excerpt.</p>'}

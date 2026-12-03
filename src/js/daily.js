@@ -18,8 +18,9 @@ import { parseReference as pr } from '../lib/reference.js';
 import { TOPICS } from '../lib/topics.js';
 import { parseReference } from '../lib/reference.js';
 import { fmtRanges, refString } from './format.js';
-import { esc, store, isoDate, addDays, longDate, paragraphs } from './util.js';
+import { esc, store, isoDate, addDays, longDate, paragraphs, validDate } from './util.js';
 import { matinsMeta } from './matins.js';
+import { pref } from './prefs.js';
 
 const SECTIONS = [
   ['gospel', 'Today’s Gospel', 'The Gospel of the day’s Mass'],
@@ -40,7 +41,7 @@ const SECTIONS = [
   ['trent', 'The Catechism of Trent', 'Sundays and holydays: the Roman Catechism’s instruction'],
   ['journal', 'My journal', 'Your notes for today, kept in this browser'],
 ];
-const DEFAULT = { form: 'of', order: ['gospel', 'father', 'imitation', 'saint', 'psalm', 'journal', 'readings', 'more', 'matins', 'martyrology', 'proverbs', 'teaching', 'catechism', 'gueranger', 'goffine', 'trent', 'rosary'], on: ['gospel', 'father', 'imitation', 'saint', 'journal'] };
+const DEFAULT = { order: ['gospel', 'father', 'imitation', 'saint', 'psalm', 'journal', 'readings', 'more', 'matins', 'martyrology', 'proverbs', 'teaching', 'catechism', 'gueranger', 'goffine', 'trent', 'rosary'], on: ['gospel', 'father', 'imitation', 'saint', 'journal'] };
 const prefs = () => {
   let p;
   try { p = { ...DEFAULT, ...JSON.parse(store('cc.daily') || '{}') }; } catch { p = { ...DEFAULT }; }
@@ -95,8 +96,11 @@ export async function renderDaily(view, params) {
   view.classList.add('wide');
   const p = prefs();
   const asked = params.get('date');
-  const date = asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) && !isNaN(Date.parse(asked)) ? asked : isoDate(new Date());
-  const form = (params.get('form') || p.form) === 'ef' ? 'ef' : 'of';
+  const date = validDate(asked) ? asked : isoDate(new Date());
+  let saved = null;
+  try { saved = JSON.parse(store('cc.daily') || '{}').form; } catch { /* default */ }
+  // the daily page's own choice, else the site-wide "Form of the Mass" setting
+  const form = (params.get('form') || saved || pref('form')) === 'ef' ? 'ef' : 'of';
   const go = (q) => { location.hash = `#/daily?${new URLSearchParams({ date, form, ...q })}`; };
   view.innerHTML = `
     <div class="daily-head">

@@ -47,8 +47,11 @@ async function renderView(parts, params) {
   view.className = 'view';
   const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', didache: 'library', story: 'library', trent: 'library', rosary: 'library', words: 'library', word: 'library', study: 'study', path: 'study', journey: 'study', workbench: 'workbench', mode: 'library', about: 'library' }[parts[0]] || parts[0];
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
+  const el = fresh;
   try {
     await wordsReady();
+    // another route began while the word list loaded: it owns the page now
+    if (view !== el) return;
     switch (parts[0]) {
       case 'today': await renderToday(view, params); document.title = 'Glossa · Today’s Mass'; break;
       case 'bible': await renderBible(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Bible'} · Glossa`; break;

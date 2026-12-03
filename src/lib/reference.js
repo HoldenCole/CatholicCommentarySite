@@ -126,10 +126,25 @@ function range(scheme, book, c1, v1, c2, v2) {
   const conv = (c, v) => (v === WHOLE ? [toCanonical(scheme, book, c, 1)[0], WHOLE] : toCanonical(scheme, book, c, v));
   const start = conv(c1, v1 === WHOLE ? 1 : v1);
   if (v1 === WHOLE) start[1] = 1;
-  let end = conv(c2, v2);
+  let end = v2 === WHOLE ? wholeEnd(scheme, book, c2) : conv(c2, v2);
   // a verse that doesn't exist in the source numbering maps to itself; never let a range run backwards
   if (end[0] * 10000 + end[1] < start[0] * 10000 + start[1]) end = [start[0], WHOLE];
   return { book, start, end };
+}
+
+/** The canonical end of a whole chapter in another numbering: Vulgate Psalm 9 runs through Hebrew 10, and
+ *  Vulgate 146 is only the first eleven verses of Hebrew 147 (Vulgate 147 is the rest). */
+function wholeEnd(scheme, book, c) {
+  const first = toCanonical(scheme, book, c, 1);
+  let last = null;
+  for (let v = 1; v <= 180; v++) {
+    const [cc, vv] = toCanonical(scheme, book, c, v);
+    if ((cc !== c || vv !== v) && (!last || cc * 10000 + vv > last[0] * 10000 + last[1])) last = [cc, vv];
+  }
+  if (!last) return [first[0], WHOLE];
+  // the next chapter starts inside the same canonical one: stop where this one ends
+  const next = toCanonical(scheme, book, c + 1, 1);
+  return next[0] === last[0] && next[1] > 1 ? last : [last[0], WHOLE];
 }
 
 /** Does range `r` include canonical verse book c:v ? */
@@ -155,6 +170,6 @@ export function formatRange(r) {
   const [c1, v1] = r.start;
   const [c2, v2] = r.end;
   if (v1 === 1 && v2 === WHOLE) return c1 === c2 ? `${name} ${c1}` : `${name} ${c1}–${c2}`;
-  if (c1 === c2) return v1 === v2 ? `${name} ${c1}:${v1}` : `${name} ${c1}:${v1}–${v2}`;
+  if (c1 === c2) return v1 === v2 ? `${name} ${c1}:${v1}` : `${name} ${c1}:${v1}–${v2 === WHOLE ? 'end' : v2}`;
   return `${name} ${c1}:${v1}–${c2}:${v2 === WHOLE ? 'end' : v2}`;
 }

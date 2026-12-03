@@ -266,7 +266,9 @@ async function importOF(year) {
 const EF_CITATION_FIXES = { 'Lev 21:41, 43': 'Lev 23:41, 43' };
 const CITE_RE = /^\s*\*([^*\n]+)\*\s*$/gm;
 function efSection(s) {
-  const [en, la] = s.body?.[0] || [];
+  // a few upstream texts carry HTML entities ("qu&#509;sumus")
+  const decode = (t) => (t || '').replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, '&');
+  const [en, la] = (s.body?.[0] || []).map(decode);
   const out = { id: s.id, label: s.label, en: en || '', la: la || '' };
   if (['Lectio', 'Evangelium', 'Graduale', 'Introitus', 'Offertorium', 'Communio', 'Tractus', 'Sequentia'].some((k) => s.id.startsWith(k))) {
     for (const m of (en || '').matchAll(CITE_RE)) {

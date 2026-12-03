@@ -2717,7 +2717,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 466,
+      "count": 465,
       "region": "west",
       "saint": "leo_i_the_great_pope"
     },
@@ -3423,7 +3423,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 3497,
+      "count": 3498,
       "region": "west",
       "saint": "gregory_i_the_great_pope",
       "order": "Benedictine"
@@ -4883,7 +4883,7 @@
       ],
       "wiki": "https://en.wikipedia.org/wiki/Robert_Bellarmine",
       "kind": "person",
-      "count": 1800,
+      "count": 1794,
       "region": "west",
       "saint": "robert_bellarmine_bishop",
       "order": "Jesuit"

@@ -8,10 +8,10 @@ import { nextSunday, best } from './sunday.js';
 import { trentFor } from './trent.js';
 import { citation, citePlain } from './cite.js';
 import { fmtRanges } from './format.js';
-import { esc, store, addDays, longDate } from './util.js';
+import { esc, store, addDays, longDate, cleanOutline } from './util.js';
 
 const KEY = (form, date) => `cc.wb.${form}.${date}`;
-const load = (form, date) => { try { return JSON.parse(store(KEY(form, date)) || 'null') || { title: '', blocks: [] }; } catch { return { title: '', blocks: [] }; } };
+const load = (form, date) => { try { return cleanOutline(JSON.parse(store(KEY(form, date)) || 'null')); } catch { return { title: '', blocks: [] }; } };
 const save = (form, date, d) => store(KEY(form, date), JSON.stringify({ ...d, updated: Date.now() }));
 const current = () => { const [form, date] = (store('cc.wb.current') || '').split('|'); return form && date ? { form, date } : { form: store('cc.form') || 'of', date: nextSunday() }; };
 const TEMPLATE = ['Opening', 'The Word of God', 'What the Fathers saw in it', 'What the Church teaches', 'For our lives', 'Closing'];

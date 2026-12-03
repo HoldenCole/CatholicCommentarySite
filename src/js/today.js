@@ -9,7 +9,7 @@ import { journeyLine } from './journeys.js';
 import { liturgyMonth, liturgyRange, versesFor, getJSON, authors } from './data.js';
 import { paragraphs } from './util.js';
 import { openPanel, commentaryCount } from './commentary.js';
-import { esc, store, isoDate, addDays, longDate, formOf } from './util.js';
+import { esc, store, isoDate, addDays, longDate, formOf, validDate } from './util.js';
 import { fmtRanges, refString } from './format.js';
 import { vulgPsalmLabel } from '../lib/versification.js';
 import { renderSaints } from './saints.js';
@@ -48,7 +48,7 @@ export async function renderToday(view, params) {
   const form = formOf(params);
   store('cc.form', form);
   const asked = params.get('date');
-  const date = asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) && !isNaN(Date.parse(asked)) ? asked : isoDate(new Date());
+  const date = validDate(asked) ? asked : isoDate(new Date());
   const go = (p) => {
     const q = new URLSearchParams({ form, date, ...p });
     location.hash = `#/today?${q}`;

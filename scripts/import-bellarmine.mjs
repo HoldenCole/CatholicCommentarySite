@@ -37,7 +37,7 @@ for (let l of raw) {
   lines.push(l);
 }
 
-const START = /^(?:[‘'_~]?(\d{1,3})[.,:]?\s+[“"‘']+|[“"‘']+\s*(\d{1,3})[.,:]?\s+)\s*(\S.*)$/;
+const START = /^(?:[‘'_~]?(\d{1,3})[.,:]?\s*(?:[“"‘']+|\*\*)|[“"‘']+\s*(\d{1,3})[.,:]?\s+)\s*(\S.*)$/;
 const num = (m) => +(m[1] || m[2]);
 const STOPS = /^(PSALM\s+[A-Z1]{1,9}\b|EXPLANATION OF|ANOTHER EXPLANATION)/;
 
@@ -53,6 +53,32 @@ function join(ls) {
     .replace(/[‘'"*]*“[‘'"*]*\s*/g, '“').replace(/\s*[’'"]*”[’'"*]*/g, '”').replace(/(^|\s)\* /g, '$1')
     .replace(/\bJ (?=[a-z])/g, 'I ').replace(/\bJn\b/g, 'In').replace(/\bZhou\b/g, 'Thou')
     .replace(/\s+([,;:.!?])/g, '$1').replace(/“\s+/g, '“').replace(/\s+”/g, '”').replace(/\s{2,}/g, ' ').trim();
+}
+
+// The scan reads v as y and n as u ("haying", "heayen", "aud", "mau"), c as e ("whieh") and h as b ("bis"). A word
+// the Douay never uses becomes the one it does, when a single kind of slip explains it.
+const SLIPS = [[/y/g, 'v'], [/u/g, 'n'], [/e/g, 'c'], [/^b/, 'h'], [/rn/g, 'm'], [/li/g, 'h'], [/ii/g, 'n'], [/c/g, 'e']];
+// real words the Douay happens not to use
+const KEEP = new Set(['dye', 'laud', 'lauds', 'sear', 'car', 'cat', 'bor', 'bem', 'ali', 'sclmon', 'eord']);
+const FIXED = { ap: 'up', OLord: 'O Lord', Thow: 'Thou', Ihave: 'I have', Iam: 'I am', Twill: 'I will', Tam: 'I am', Jrom: 'from', ts: 'is' };
+function ocr(text) {
+  return text
+    .replace(/\s*['‘]?COMMENTARY\s+ON\.?\s+T[HI]E\s+PSALMS[.,]?\s*\d*/g, ' ')
+    .replace(/\b([A-Za-z]+)- ([a-z]+)\b/g, (all, a, b) => (englishCount(a + b) ? a + b : englishCount(a) && englishCount(b) ? `${a} ${b}` : all))
+    .replace(/\bT (?=[a-z])/g, 'I ')
+    .replace(/[A-Za-z]+/g, (w) => {
+      if (FIXED[w]) return FIXED[w];
+      if (w.length < 3 || englishCount(w)) return w;
+      const lower = w.toLowerCase();
+      if (KEEP.has(lower)) return w;
+      for (const [re, to] of SLIPS) {
+        // (the dictionary does not tell u from v or i from j: "becayse" is "because", not "becavse")
+        const c = lower.replace(re, to).replace(/v(?![aeiouy])/g, 'u').replace(/^j(?![aeiou])/, 'i');
+        if (c !== lower && englishCount(c) >= 3) return w[0] === w[0].toUpperCase() ? c[0].toUpperCase() + c.slice(1) : c;
+      }
+      return w;
+    })
+    .replace(/\s{2,}/g, ' ').trim();
 }
 
 /** the Psalm and verse a quotation comes from: the best word overlap near (psalm, verse) */
@@ -73,6 +99,16 @@ function locate(quote, verse, psalm) {
   }
   return best && best.hit >= 0.6 ? best : null;
 }
+
+// word trigrams of each Psalm's Douay text: the scan prints the Psalm before its explanation, and that text is not
+// Bellarmine's
+const tri = (s) => { const w = words(s); const out = []; for (let k = 0; k + 2 < w.length; k++) out.push(`${w[k]} ${w[k + 1]} ${w[k + 2]}`); return out; };
+const PSALM_TRI = {};
+const douayShare = (text, p) => {
+  PSALM_TRI[p] ??= new Set(Object.values(DRA[p] || {}).flatMap(tri));
+  const t = tri(text);
+  return t.length ? t.filter((x) => PSALM_TRI[p].has(x)).length / t.length : 0;
+};
 
 const comments = [];
 let psalm = 1;
@@ -99,9 +135,14 @@ for (let i = 0; i < lines.length; i++) {
     // the next Psalm's Douay text, when its heading was lost, starts "1 The Lord…"
     if (STOPS.test(x) || START.test(x) || /^1 [A-Z][a-z]/.test(x)) break;
     const n = x.match(/^[‘'_~]?(\d{1,3})[.,:]?\s+([A-Z].*)$/);
-    if (n && +n[1] > num(m) && +n[1] <= num(m) + 3 && comments.length) {
-      const at = locate(join([x, ...lines.slice(j + 1, j + 4).filter(Boolean)]).replace(/^\S+\s+/, ''), +n[1], psalm);
-      if (at && at.hit >= 0.75 && Math.abs(at.v - +n[1]) <= 1) break;
+    if (n && comments.length) {
+      const ahead = join([x, ...lines.slice(j + 1, j + 3).filter(Boolean)]).replace(/^\S+\s+/, '');
+      // the next comment without its quotation mark, or the Douay text of the Psalm running on
+      if (+n[1] > num(m) && +n[1] <= num(m) + 3) {
+        const at = locate(ahead, +n[1], psalm);
+        if (at && at.hit >= 0.75 && Math.abs(at.v - +n[1]) <= 1) break;
+      }
+      if (douayShare(ahead, psalm) >= 0.85 || douayShare(ahead, psalm + 1) >= 0.85) break;
     }
     if (x) body.push(x);
   }
@@ -117,7 +158,13 @@ for (let i = 0; i < lines.length; i++) {
   i = j - 1;
 }
 
-const citations = comments.filter((c) => c.text.length >= 120).map((c) => {
+// Bellarmine's comments quote their verse and then explain it; a piece with no closing quotation that is mostly the
+// Psalm's own words is the Douay text printed before the explanation
+const isDouay = (c) => douayShare(c.text, c.p) > 0.8 || (douayShare(c.text, c.p) > 0.3 && !/[”"]/.test(c.text.slice(0, 500)));
+for (const c of comments) c.text = ocr(c.text).replace(/\s*(COMMENTARY ON THE PSALMS|EXPLANATION:? OF THE PSALM)\.?[^a-z]*$/g, '').trim();
+const dropped = comments.filter(isDouay).length;
+if (dropped) console.log(`${dropped} pieces of the Douay text (not commentary) left out`);
+const citations = comments.filter((c) => c.text.length >= 120 && !isDouay(c)).map((c) => {
   const ranges = parseReference(`Psalms ${c.p}:${c.v}`, { scheme: 'vulgate' });
   return {
     a: 'robert-bellarmine',

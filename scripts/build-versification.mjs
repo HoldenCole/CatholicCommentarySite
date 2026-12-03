@@ -119,10 +119,18 @@ const LATIN_OVERRIDES = [
   ['REV', 12, 18, 13, 1, 1, 'toEng'],
   ['2MA', 2, 19, 2, 18, 1, 'toEng'], ['2MA', 2, 20, 2, 19, 14, 'both'],
 ];
+// Daniel 3: the Song of the Three Youths. TVTMS maps only Vulgate 3:24-51; verses 52-90 follow on (Azariah 29-67).
+LATIN_OVERRIDES.push(['DAN', 3, 52, 3, 1029, 39, 'both']);
 for (const [book, sc, sv, ec, ev, n, dir] of LATIN_OVERRIDES) {
   for (let k = 0; k < n; k++) {
     pairs.latin.push({ book, sc, sv: sv + k, ec, ev: ev + k, override: true, toEngOnly: dir === 'toEng', fromEngOnly: dir === 'fromEng' });
   }
+}
+
+// NABRE (and so the US Lectionary) numbers Daniel 3 as the Vulgate does, the Song included: "Daniel 3:25, 34-43"
+// is the Prayer of Azariah, 3:91-97 is the English 3:24-30 and 3:98-100 the English 4:1-3.
+for (const [sc, sv, ec, ev, n] of [[3, 24, 3, 1001, 67], [3, 91, 3, 24, 7], [3, 98, 4, 1, 3]]) {
+  for (let k = 0; k < n; k++) pairs.hebrew.push({ book: 'DAN', sc, sv: sv + k, ec, ev: ev + k, override: true, toEngOnly: false, fromEngOnly: false });
 }
 
 // Build two lookup directions, first assignment wins, then RLE-encode non-identity runs.

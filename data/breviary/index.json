@@ -172,23 +172,23 @@
     {
       "id": "sancti-01-16",
       "office": "Sancti/01-16.txt",
-      "gospel": "Matt 5:13-19",
+      "gospel": "Luke 14:26-33",
       "ranges": [
         {
-          "book": "MAT",
+          "book": "LUK",
           "start": [
-            5,
-            13
+            14,
+            26
           ],
           "end": [
-            5,
-            19
+            14,
+            33
           ]
         }
       ],
-      "preacher": "St. Gregory, Pope",
+      "preacher": "Pope St Gregory the Great",
       "author": "gregory-the-dialogist",
-      "work": "From Homily 17 on Luke 10, before the middle"
+      "work": "Homilia 37th on the Gospels."
     },
     {
       "id": "sancti-01-17",
@@ -1929,23 +1929,23 @@
     {
       "id": "sancti-04-22",
       "office": "Sancti/04-22.txt",
-      "gospel": "Matt 5:13-19",
+      "gospel": "Luke 21:9-19",
       "ranges": [
         {
-          "book": "MAT",
+          "book": "LUK",
           "start": [
-            5,
-            13
+            21,
+            9
           ],
           "end": [
-            5,
+            21,
             19
           ]
         }
       ],
-      "preacher": "St. Gregory, Pope",
+      "preacher": "Pope St Gregory (the Great.)",
       "author": "gregory-the-dialogist",
-      "work": "From Homily 17 on Luke 10, before the middle"
+      "work": "35th on the Gospels."
     },
     {
       "id": "sancti-04-24",
@@ -2444,23 +2444,23 @@
     {
       "id": "sancti-05-19",
       "office": "Sancti/05-19.txt",
-      "gospel": "Matt 5:13-19",
+      "gospel": "Matt 25:14-23",
       "ranges": [
         {
           "book": "MAT",
           "start": [
-            5,
-            13
+            25,
+            14
           ],
           "end": [
-            5,
-            19
+            25,
+            23
           ]
         }
       ],
-      "preacher": "St. Gregory, Pope",
+      "preacher": "Pope St Gregory (the Great.)",
       "author": "gregory-the-dialogist",
-      "work": "From Homily 17 on Luke 10, before the middle"
+      "work": "9th on the Gospels."
     },
     {
       "id": "sancti-05-20",
@@ -3200,23 +3200,23 @@
     {
       "id": "sancti-07-03",
       "office": "Sancti/07-03.txt",
-      "gospel": "Matt 5:13-19",
+      "gospel": "Matt 25:14-23",
       "ranges": [
         {
           "book": "MAT",
           "start": [
-            5,
-            13
+            25,
+            14
           ],
           "end": [
-            5,
-            19
+            25,
+            23
           ]
         }
       ],
-      "preacher": "St. Gregory, Pope",
+      "preacher": "Pope St Gregory (the Great.)",
       "author": "gregory-the-dialogist",
-      "work": "From Homily 17 on Luke 10, before the middle"
+      "work": "9th on the Gospels."
     },
     {
       "id": "tempora-pent06-0",
@@ -4817,23 +4817,23 @@
     {
       "id": "sancti-10-14",
       "office": "Sancti/10-14.txt",
-      "gospel": "Matt 16:13-19",
+      "gospel": "Luke 14:26-33",
       "ranges": [
         {
-          "book": "MAT",
+          "book": "LUK",
           "start": [
-            16,
-            13
+            14,
+            26
           ],
           "end": [
-            16,
-            19
+            14,
+            33
           ]
         }
       ],
-      "preacher": "Pope St. Leo (the Great.)",
-      "author": "leo-the-great",
-      "work": "3rd on the Anniversary of his own election"
+      "preacher": "Pope St Gregory the Great",
+      "author": "gregory-the-dialogist",
+      "work": "Homilia 37th on the Gospels."
     },
     {
       "id": "sancti-10-15",
@@ -5457,23 +5457,23 @@
     {
       "id": "sancti-11-23",
       "office": "Sancti/11-23.txt",
-      "gospel": "Matt 5:13-19",
+      "gospel": "Luke 14:26-33",
       "ranges": [
         {
-          "book": "MAT",
+          "book": "LUK",
           "start": [
-            5,
-            13
+            14,
+            26
           ],
           "end": [
-            5,
-            19
+            14,
+            33
           ]
         }
       ],
-      "preacher": "St. Gregory, Pope",
+      "preacher": "Pope St Gregory the Great",
       "author": "gregory-the-dialogist",
-      "work": "From Homily 17 on Luke 10, before the middle"
+      "work": "Homilia 37th on the Gospels."
     },
     {
       "id": "sancti-11-24",
@@ -5709,23 +5709,23 @@
     {
       "id": "sancti-12-11",
       "office": "Sancti/12-11.txt",
-      "gospel": "Matt 5:13-19",
+      "gospel": "Matt 25:14-23",
       "ranges": [
         {
           "book": "MAT",
           "start": [
-            5,
-            13
+            25,
+            14
           ],
           "end": [
-            5,
-            19
+            25,
+            23
           ]
         }
       ],
-      "preacher": "St. Gregory, Pope",
+      "preacher": "Pope St Gregory (the Great.)",
       "author": "gregory-the-dialogist",
-      "work": "From Homily 17 on Luke 10, before the middle"
+      "work": "9th on the Gospels."
     },
     {
       "id": "tempora-adv3-0",
@@ -6150,23 +6150,23 @@
     {
       "id": "sancti-04-26",
       "office": "Sancti/04-26.txt",
-      "gospel": "Matt 5:13-19",
+      "gospel": "Luke 21:9-19",
       "ranges": [
         {
-          "book": "MAT",
+          "book": "LUK",
           "start": [
-            5,
-            13
+            21,
+            9
           ],
           "end": [
-            5,
+            21,
             19
           ]
         }
       ],
-      "preacher": "St. Gregory, Pope",
+      "preacher": "Pope St Gregory (the Great.)",
       "author": "gregory-the-dialogist",
-      "work": "From Homily 17 on Luke 10, before the middle"
+      "work": "35th on the Gospels."
     },
     {
       "id": "sancti-05-10",
@@ -6213,23 +6213,23 @@
     {
       "id": "sancti-05-25",
       "office": "Sancti/05-25.txt",
-      "gospel": "Matt 5:13-19",
+      "gospel": "Matt 25:14-23",
       "ranges": [
         {
           "book": "MAT",
           "start": [
-            5,
-            13
+            25,
+            14
           ],
           "end": [
-            5,
-            19
+            25,
+            23
           ]
         }
       ],
-      "preacher": "St. Gregory, Pope",
+      "preacher": "Pope St Gregory (the Great.)",
       "author": "gregory-the-dialogist",
-      "work": "From Homily 17 on Luke 10, before the middle"
+      "work": "9th on the Gospels."
     },
     {
       "id": "sancti-05-26",
@@ -6591,23 +6591,23 @@
     {
       "id": "sancti-09-23",
       "office": "Sancti/09-23.txt",
-      "gospel": "Matt 5:13-19",
+      "gospel": "Luke 14:26-33",
       "ranges": [
         {
-          "book": "MAT",
+          "book": "LUK",
           "start": [
-            5,
-            13
+            14,
+            26
           ],
           "end": [
-            5,
-            19
+            14,
+            33
           ]
         }
       ],
-      "preacher": "St. Gregory, Pope",
+      "preacher": "Pope St Gregory the Great",
       "author": "gregory-the-dialogist",
-      "work": "From Homily 17 on Luke 10, before the middle"
+      "work": "Homilia 37th on the Gospels."
     },
     {
       "id": "sancti-09-27",
@@ -6927,23 +6927,23 @@
     {
       "id": "sancti-04-11",
       "office": "Sancti/04-11.txt",
-      "gospel": "Matt 5:13-19",
+      "gospel": "Matt 25:14-23",
       "ranges": [
         {
           "book": "MAT",
           "start": [
-            5,
-            13
+            25,
+            14
           ],
           "end": [
-            5,
-            19
+            25,
+            23
           ]
         }
       ],
-      "preacher": "St. Gregory, Pope",
+      "preacher": "Pope St Gregory (the Great.)",
       "author": "gregory-the-dialogist",
-      "work": "From Homily 17 on Luke 10, before the middle"
+      "work": "9th on the Gospels."
     },
     {
       "id": "sancti-06-04",

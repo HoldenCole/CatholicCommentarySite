@@ -40,3 +40,21 @@ export function longDate(iso) {
 }
 
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+// an outline as stored (or restored from a backup file): only the known block types, text always a string
+const TYPES = ['head', 'note', 'quote', 'reading'];
+const str = (x) => (typeof x === 'string' ? x : x == null ? '' : String(x));
+export function cleanOutline(d) {
+  if (!d || typeof d !== 'object') return { title: '', blocks: [] };
+  const blocks = (Array.isArray(d.blocks) ? d.blocks : []).filter((b) => b && TYPES.includes(b.type))
+    .map((b) => ({ type: b.type, text: str(b.text), who: str(b.who), ref: str(b.ref), ...(b.cite && typeof b.cite === 'object' ? { cite: b.cite } : {}) }));
+  return { ...d, title: str(d.title), blocks };
+}
+
+/** A real calendar date "YYYY-MM-DD" (Date.parse accepts "2026-02-30") */
+export function validDate(s) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false;
+  const [y, m, d] = s.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}

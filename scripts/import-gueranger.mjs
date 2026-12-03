@@ -137,12 +137,15 @@ function chaptersOf(v, text) {
   const out = [];
   const starts = []; // the first line of each chapter found through the contents
   const ends = []; // and the line after its last
+  const cuts = []; // the next day's running heads that ended a chapter: where that day begins
   days.forEach((d, k) => {
     if (!d.key) return;
     const last = days.slice(k + 1).find((x) => x.page > d.page)?.page ?? Infinity;
     // the chapter's first page rarely has a running head (its number is missed): start at its title on the page before
     const words = sig(d.title);
     let from = raw.findIndex((l, i) => i > end && pageOf[i] >= d.page);
+    // a page the body never reaches (the contents misread): leave the day to the search for its heading below
+    if (from < 0) return;
     if (from > 0 && words.size) {
       for (let i = from - 1; i > end && pageOf[i] >= d.page - 3 && from - i < 500; i--) {
         const w = sig(raw[i]);
@@ -152,7 +155,17 @@ function chaptersOf(v, text) {
     const lines = [];
     starts.push(Math.max(from, end + 1));
     let i = Math.max(from, end + 1);
-    for (; i < raw.length && pageOf[i] < last; i++) lines.push(raw[i]);
+    for (; i < raw.length && pageOf[i] < last; i++) {
+      // when the next day's page number was misread, its date line or running head still ends this one
+      const l = raw[i];
+      if (lines.length > 40 && /^(January|February|March|April|May|June|July|August|September|October|November|December|JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\.?\s+\d{1,2}\b\.?(\s*$|\s+[A-Z]{2,}.*)/.test(l)) {
+        const k = gKey(l);
+        // (unless it names this day's saint: "MAY 26. ST. BERNARDIN" is a misread running head of May 20)
+        const own = [...sig(l.replace(/^[A-Za-z]+\.?\s+\d{1,2}\b\.?/, ''))].filter((x) => words.has(x) && !/^(saint|st|blessed|martyr|martyrs|bishop|confessor|doctor|church|pope|virgin|abbot)$/.test(x)).length;
+        if (k && /^\d/.test(k) && /^\d/.test(d.key) && k > d.key && !own) { cuts.push({ key: k, at: i, title: titleCase(l.replace(/^(\S+\s+\d{1,2}\b.*?\S)\s+\d{1,4}\s*$/, '$1').replace(/\.$/, '')) }); break; }
+      }
+      lines.push(l);
+    }
     ends.push(i);
     const paras = paragraphs(lines, vocab);
     if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: d.key, title: d.title, paras });
@@ -161,6 +174,19 @@ function chaptersOf(v, text) {
   // running to the next chapter
   const have = new Set(out.map((c) => c.key));
   const found = [];
+  // a day's first page, in some volumes, opens with its date alone ("March 9"): the surest start
+  for (let i = end + 1; i < raw.length; i++) {
+    const m = raw[i].match(/^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})$/);
+    const k = m && gKey(raw[i]);
+    if (!k || have.has(k) || found.some((f) => f.key === k)) continue;
+    // inside a chapter the contents gave ("February 25" in St. Mathias's, for leap years): not a day of its own
+    if (starts.some((a, n) => a <= i && i < ends[n])) continue;
+    const head = raw.slice(i + 1, i + 6).find((x) => /^[A-Z][A-Z .,'’—-]{6,}$/.test(x) && !/^(SEPTUAGESIMA|LENT|PASSIONTIDE|PASCHAL TIME|TIME AFTER PENTECOST|ADVENT|CHRISTMAS)\b/.test(x));
+    // a misread date ("February 28" for 23) on a day the contents already gave
+    const hw = sig(head || '');
+    if (hw.size && out.some((c) => [...sig(c.title)].filter((x) => hw.has(x) && !/^(saint|st|blessed|martyr|martyrs|bishop|confessor|doctor|church|pope|virgin|abbot|apostle)$/.test(x)).length)) continue;
+    found.push({ key: k, at: i, exact: true, title: titleCase(`${raw[i]}. ${head || ''}`.replace(/[. ]+$/, '')) });
+  }
   for (let i = end + 1; i < raw.length; i++) {
     const l = raw[i];
     const dated = /^(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER|JAN|FEB|MAR|APR|AUG|SEPT|OCT|NOV|DEC)\.?\s+\d{1,2}\b/.test(l);
@@ -169,12 +195,16 @@ function chaptersOf(v, text) {
     if (!k || (/^\d/.test(k) && !dated) || have.has(k) || found.some((f) => f.key === k)) continue;
     found.push({ key: k, at: i, title: titleCase(l.replace(/\.$/, '')) });
   }
+  for (const c of cuts) if (!have.has(c.key) && !found.some((f) => f.key === c.key)) found.push(c);
+  found.sort((a, b) => a.at - b.at);
+  // a misread date ("DEC. 81") is no day
+  for (let k = found.length - 1; k >= 0; k--) if (/^\d\d-\d\d$/.test(found[k].key) && (+found[k].key.slice(3) > 31 || +found[k].key.slice(0, 2) > 12)) found.splice(k, 1);
   const allStarts = [...starts, ...found.map((f) => f.at)].sort((a, b) => a - b);
   for (const f of found) {
     const next = allStarts.find((x) => x > f.at) ?? raw.length;
     // the heading found may be a running head on a later page: the chapter begins where the one before it ended
     const prevEnd = Math.max(end + 1, ...ends.filter((x) => x <= f.at), ...found.filter((g) => g.at < f.at).map((g) => g.at + 1));
-    const from = f.at - prevEnd < 400 ? prevEnd : f.at;
+    const from = !f.exact && f.at - prevEnd < 400 ? prevEnd : f.at;
     const paras = paragraphs(raw.slice(from, Math.min(next, f.at + 2500)), vocab);
     if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: f.key, title: f.title, paras });
   }
@@ -191,11 +221,16 @@ function paragraphs(lines, vocab) {
     const joined = buf.reduce((acc, l) => {
       if (!acc) return l;
       const a = acc.match(/([A-Za-z]+)-?$/)?.[1] || '', b = l.match(/^([a-z]+)/)?.[1] || '';
-      if (a && b && vocab.has((a + b).toLowerCase()) && (!vocab.has(a.toLowerCase()) || !vocab.has(b) || acc.endsWith('-'))) return acc.replace(/-?$/, '') + l;
+      // rejoin a word broken at the line end, when the whole is a word the books use more than once and the halves are
+      // not both common words ("Martha then" is not "Marthathen")
+      const n = (w) => vocab.get(w.toLowerCase()) || 0;
+      if (a && b && n(a + b) >= 2 && (acc.endsWith('-') ? !(n(a) >= 50 && n(b) >= 50 && n(a + b) < 5) : n(a) < 2 || n(b) < 2)) return acc.replace(/-?$/, '') + l;
       return `${acc.replace(/-$/, '')} ${l}`;
     }, '').replace(/\s+([,;:.!?])/g, '$1')
-      // footnote marks glued to a word ("Elias,1", "tree3"), not verse numbers ("xi.3", "v. 4")
-      .replace(/(^|\s)([A-Za-z]*[a-z][A-Za-z]*[.,;:!?]?)\d{1,2}(?=[\s,.;:]|$)/g, (m, sp, w) => (/^[ivxlcIVXLC]+\.$/.test(w) ? m : sp + w))
+      // "thus,0 Jesus": the O of address, not a footnote
+      .replace(/([,;:!?])0(?=\s+[A-Z])/g, '$1 O')
+      // footnote marks glued to a word ("Elias,1", "tree3"), not verse numbers ("xi.3", "v. 4"); "wa3" is "was"
+      .replace(/(^|\s)([A-Za-z]*[a-z][A-Za-z]*[.,;:!?]?)(\d{1,2})(?=[\s,.;:]|$)/g, (m, sp, w, d) => (/^[ivxlcIVXLC]+\.$/.test(w) ? m : /^[389]$/.test(d) && /[a-z]$/.test(w) && (vocab.get(`${w}s`.toLowerCase()) || 0) >= 20 && !vocab.get(w.toLowerCase()) ? `${sp}${w}s` : sp + w))
       .trim();
     buf = [];
     if (!joined || (joined.length > 60 && english(joined) < 0.12) || (english(joined) < 0.12 && joined.split(' ').reduce((a, w) => a + lang(w), 0) <= -4) || (joined.length < 40 && !/[a-z]{3,}.*[.!?]$/.test(joined)) || /^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}\.?$/.test(joined)) return;
@@ -255,6 +290,8 @@ function repair(text) {
   });
 }
 
+// the scan's slips in the day titles
+const tidyTitle = (t) => t.replace(/\bSt\.{2,}/g, 'St.').replace(/\bPetee\b/g, 'Peter').replace(/\bFeances\b/g, 'Frances').replace(/\bConfessob\b/g, 'Confessor').replace(/\bPbrpetua\b/g, 'Perpetua').replace(/\bAth Anasius\b/g, 'Athanasius').replace(/\s+\d{3,4}$/, '').replace(/,\s*(and)$/, '');
 const titleCase = (s) => s.toLowerCase().replace(/(^|[\s(-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Of|The|And|In|On|After|To|For|At|Within)\b/g, (w, _x, i) => (i ? w.toLowerCase() : w)).replace(/\bSt\b/g, 'St.');
 VOCAB = new Map();
 for (const v of VOLS) for (const w of (await volume(v)).toLowerCase().match(/[a-z]+/g) || []) VOCAB.set(w, (VOCAB.get(w) || 0) + 1);
@@ -265,7 +302,7 @@ for (const v of VOLS) {
   for (const c of list) {
     const prev = chapters[chapters.length - 1];
     if (prev && prev.key === c.key && prev.vol === c.vol) { prev.paras.push(...c.paras.map(repair)); continue; }
-    chapters.push({ id: chapters.length + 1, key: KEY_FIX[c.key + '|' + (c.title || c.label)] || c.key, title: repair(titleCase(c.title || c.label)), vol: c.vol, volTitle: VOL_TITLE[c.vol - 1], paras: c.paras.map(repair) });
+    chapters.push({ id: chapters.length + 1, key: KEY_FIX[c.key + '|' + (c.title || c.label)] || c.key, title: tidyTitle(repair(titleCase(c.title || c.label))), vol: c.vol, volTitle: VOL_TITLE[c.vol - 1], paras: c.paras.map(repair) });
   }
   console.log(`vol ${v}: ${list.length} chapter pieces`);
 }

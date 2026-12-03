@@ -110,11 +110,31 @@ function paragraphs(run) {
 const hyphened = new Set(raw.flatMap((l) => (l.match(/[A-Za-z]+-[a-z]+/g) || []).map((w) => w.toLowerCase())));
 const known = (w) => (vocab.get(w.toLowerCase()) || 0) + englishCount(w);
 const junkToken = (t) => /[\^£«°\\#|~•]/.test(t) || /[a-z][A-Z].*[A-Z]|[a-z]{2}[A-Z]/.test(t) || /[a-z][;'’"][a-z]{2,}[^a-z]*[a-z]/i.test(t) || /^[b-hj-np-zB-HJ-NP-Z]$/.test(t) || /^[\/\\]+$/.test(t);
+// a token with a speck in it may still be a word: "JesuB" (Jesus), "w^oman", "be«;an" (began), "liOLY" (HOLY)
+function salvage(t) {
+  const m = t.match(/^([("“'‘]*)(.*?)([.,;:!?)"”'’]*)$/);
+  const [, pre, core, post] = m;
+  const bare = core.replace(/[\^£«°\\#|~•;'’"]/g, '');
+  const cands = [bare, bare.replace(/B$/, 's'), bare.replace(/^li/, 'H'), bare.toLowerCase(), bare.replace(/^li/, 'h').toLowerCase()];
+  for (const c of cands) if (/^[A-Za-z]{2,}$/.test(c) && known(c) >= 3) return pre + (/^[A-Z]{2,}$/.test(core.replace(/[^A-Za-z]/g, '').slice(1)) ? c.toUpperCase() : /^[A-Z]/.test(core) ? c[0].toUpperCase() + c.slice(1) : c) + post;
+  // "the^Lord": two words run together
+  const two = core.split(/[\^£«°\\#|~•]+/).filter(Boolean);
+  if (two.length === 2 && two.every((w) => known(w) >= 3)) return pre + two.join(' ') + post;
+  return null;
+}
 function clean(p) {
-  p = p.replace(/\bT{2,}(?=H)/g, 'T').replace(/^C\\ (?=[A-Z])/, 'O ').replace(/^[^A-Za-z0-9"“(]+(?=[A-Za-z"“(])/, '');
-  p = p.split(' ').filter((t) => !junkToken(t)).join(' ');
+  // drop capitals the scan doubles or misreads: "TTHY" (WHY), "TTHAT"/"HAT" (WHAT), '"AY' (MAY), "TN" (IN)
+  p = p.replace(/(?<!^["“]?)\bT{2,}(?=H)/g, 'T').replace(/^C\\ (?=[A-Z])/, 'O ').replace(/^[^A-Za-z0-9"“(]+(?=[A-Za-z"“(])/, '');
+  p = p.replace(/^(["“]?)T{2,}H(Y|AT)\b/m, '$1WH$2').replace(/^(["“]?)HAT\b/m, '$1WHAT').replace(/^(["“])AY\b/m, '$1MAY').replace(/^(["“]?)TN\b/m, '$1IN').replace(/^(["“]?)TH (?=confidence)/m, '$1WITH ');
+  p = p.split(' ').map((t) => (junkToken(t) ? salvage(t) : t)).filter(Boolean).join(' ');
   p = p.replace(/\b([A-Za-z]+)- ([a-z]+)\b/g, (m, a, b) => (hyphened.has(`${a}-${b}`.toLowerCase()) ? `${a}-${b}` : known(a + b) >= 2 ? a + b : known(a) >= 5 && known(b) >= 5 ? `${a} ${b}` : m));
-  p = p.replace(/\b([A-Za-z]+) ([a-z]+)\b/g, (m, a, b) => (known(a + b) >= 3 && (known(a) < 2 || known(b) < 2) ? a + b : m));
+  // a word split in two ("drunk ard", "disci ples"), every pair tried in turn
+  const toks = p.split(' ');
+  for (let k = 0; k + 1 < toks.length; k++) {
+    const a = toks[k].match(/^[("“'‘]*([A-Za-z]+)$/)?.[1], b = toks[k + 1].match(/^([a-z]+)[.,;:!?)"”'’]*$/)?.[1];
+    if (a && b && known(a + b) >= 3 && (known(a) < 2 || known(b) < 2)) { toks.splice(k, 2, toks[k] + toks[k + 1]); k--; }
+  }
+  p = toks.join(' ');
   return p.replace(/\s+([,;:.!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
 }
 
@@ -180,6 +200,8 @@ function titleCase(s) {
   for (const [re, to] of DAY_FIX) s = s.replace(re, to);
   return s.toLowerCase().replace(/(^|[\s(-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Of|The|And|In|On|After|To|For|At)\b/g, (w, _x, i) => (i ? w.toLowerCase() : w));
 }
+// the drop capital misread at the head of a paragraph ("TN the Introit")
+for (const sec of sections) for (const k of Object.keys(sec)) if (typeof sec[k] === 'string') sec[k] = sec[k].replace(/^(["“]?)TN\b/gm, '$1IN').replace(/^(["“]?)T{2,}H(Y|AT)\b/gm, '$1WH$2');
 writeJSON(path.join(DATA, 'goffine', 'sections.json'), { source: `Goffine's Devout Instructions on the Epistles and Gospels (New York: Benziger Brothers, 1896), public domain; https://archive.org/details/${ID}`, sections }, { pretty: false });
 const failed = marks.length - sections.length;
 console.log(`${marks.length} Epistle/Gospel headings, ${sections.length} sections kept (${failed} without a parsable reference or instruction)`);

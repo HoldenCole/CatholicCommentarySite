@@ -3,7 +3,7 @@
 // kept, highlights, bookmarks, saved excerpts and chapters read are gathered together. Settings are taken from the
 // file only if asked.
 import { load as loadStudy, mergeStudy } from './study.js';
-import { store, esc } from './util.js';
+import { store, esc, cleanOutline } from './util.js';
 import { apply } from './prefs.js';
 
 const SETTINGS = ['cc.mode', 'cc.modeKind', 'cc.prefs', 'cc.form', 'cc.sort', 'cc.vulgate', 'cc.latin', 'cc.theme', 'cc.scale', 'cc.psalms', 'cc.counts', 'cc.others', 'cc.books', 'cc.daily', 'cc.brief.prefs'];
@@ -58,7 +58,7 @@ export function restore(b, { settings = false } = {}) {
     const k = `cc.wb.${key}`;
     const mine = json(store(k), null);
     const newer = !mine || (wb.updated || 0) > (mine.updated || 0) || (!wb.updated && !mine.updated && (wb.blocks?.length || 0) > (mine.blocks?.length || 0));
-    if (newer) store(k, JSON.stringify(wb));
+    if (newer) store(k, JSON.stringify(cleanOutline(wb)));
   }
   // chapters read: all of them
   const read = json(store('cc.read'), {});

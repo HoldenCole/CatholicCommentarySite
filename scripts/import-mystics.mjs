@@ -39,7 +39,9 @@ const OSIS = { Gen: 'GEN', Exod: 'EXO', Lev: 'LEV', Num: 'NUM', Deut: 'DEU', Jos
 const strip = (h) => h.replace(/<note\b[\s\S]*?<\/note>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCharCode(parseInt(n, 16))).replace(/\s+/g, ' ').trim();
 
 /** "|Matt|7|14|0|0" -> canonical ranges. These writers cite the Vulgate (the Psalms numbered as in the Douay). */
-function refs(parsed) {
+function refs(parsed, shown = '') {
+  // a translation that prints both numbers, "Ps. 22[23]:1", has already put the Hebrew one in `parsed`
+  const hebrew = new RegExp(`\\d+\\s*\\[(\\d+)\\]`).exec(shown)?.[1];
   const out = [];
   for (const part of parsed.split(';')) {
     const [, b, c1, v1, c2, v2] = part.split('|');
@@ -47,7 +49,8 @@ function refs(parsed) {
     if (!book || !+c1 || !+v1) continue; // a whole chapter ("Romans 8") is too vague to file under its verses
     const name = BOOK_BY_ID[book].name;
     const spec = `${name} ${c1}${+v1 ? `:${v1}` : ''}${+c2 ? `-${+c2 !== +c1 ? `${c2}:` : ''}${v2 || ''}` : ''}`.replace(/-$/, '');
-    for (const r of parseReference(spec, { scheme: book === 'PSA' ? 'vulgate' : 'english' })) out.push([r.book, r.start, r.end]);
+    const vulgate = book === 'PSA' && !(hebrew && +hebrew === +c1);
+    for (const r of parseReference(spec, { scheme: vulgate ? 'vulgate' : 'english' })) out.push([r.book, r.start, r.end]);
   }
   return out;
 }
@@ -74,7 +77,7 @@ for (const [p, a, work, tr, skip] of WORKS) {
       const before = divs.filter((d) => d.at < m.index);
       if (!before.length || before.some((d) => /introduction|preface|translator|biograph/i.test(d.title) && d.level === before[before.length - 1].level)) continue;
       found.push(...findQuotes(strip(body), ROOT));
-    } else for (const r of body.matchAll(/<scripRef\b[^>]*\bparsed="([^"]+)"/g)) found.push(...refs(r[1]));
+    } else for (const r of body.matchAll(/<scripRef\b[^>]*\bparsed="([^"]+)"[^>]*>([\s\S]*?)<\/scripRef>/g)) found.push(...refs(r[1], r[2]));
     if (!found.length) continue;
     const text = strip(body);
     if (text.length < 120) continue;
@@ -113,7 +116,7 @@ for (const [p, a, work, tr, skip] of WORKS) {
     for (const p of own) {
       if (!p.includes('<scripRef')) continue;
       const found = [];
-      for (const r of p.matchAll(/<scripRef\b[^>]*\bparsed="([^"]+)"/g)) found.push(...refs(r[1]));
+      for (const r of p.matchAll(/<scripRef\b[^>]*\bparsed="([^"]+)"[^>]*>([\s\S]*?)<\/scripRef>/g)) found.push(...refs(r[1], r[2]));
       const text = strip(p).replace(/^\d+\.\s*/, '');
       if (!found.length || text.length < 120) continue;
       const seen = new Set();
@@ -130,5 +133,7 @@ for (const [p, a, work, tr, skip] of WORKS) {
   citations.push(...way);
   console.log(`The Way of Perfection: ${way.length} passages citing Scripture`);
 }
+// St. Thérèse's "Counsels and Reminiscences" are her sayings as her novices remembered them, with their own framing
+for (const c of citations) if (/^Counsels and Reminiscences/.test(c.section)) c.section = 'Counsels and Reminiscences (her sayings, as her novices recorded them)';
 writeJSON(path.join(DATA, 'mystics', 'citations.json'), { source: 'Christian Classics Ethereal Library (public-domain translations)', citations }, { pretty: false });
 console.log(`${citations.length} passages, ${citations.reduce((s, c) => s + c.refs.length, 0)} verse references`);
