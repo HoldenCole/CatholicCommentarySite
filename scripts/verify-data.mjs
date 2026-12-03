@@ -69,3 +69,12 @@ for (const [date, ps] of Object.entries(ef.days)) for (const p of ps) for (const
 console.log(`${year}: ${refs} citation ranges, ${missingText} with missing DRA text, ${haveCommentary ? `${withComm} with commentary (${((100 * withComm) / refs).toFixed(1)}%)` : 'commentary not built'}`);
 const uniq = [...new Set(problems.map((p) => p.replace(/^\S+ /, '')))];
 if (uniq.length) console.log(`distinct problems (${uniq.length}):\n  ` + uniq.slice(0, 40).join('\n  '));
+
+// Writers: each person needs a date (for the ages on the Writers page and the order of the commentary).
+// A new writer from the upstream database without one is classified in config/authors.mjs (OVERRIDES,
+// TRADITION) before it is published: this stops the build until that is done.
+const undated = readJSON(path.join(DATA, 'authors.json')).authors.filter((a) => a.kind === 'person' && a.year == null);
+if (undated.length) {
+  console.error(`Writers without a date (add them to config/authors.mjs, with their tradition): ${undated.map((a) => a.folder || a.name).join(', ')}`);
+  process.exitCode = 1;
+}

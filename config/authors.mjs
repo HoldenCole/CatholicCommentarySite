@@ -29,7 +29,7 @@ export const DOCTORS = list(`Jerome|Thomas Aquinas|Augustine of Hippo|John Chrys
 export const POPES = list(`Gregory the Dialogist|Leo the Great|Clement of Rome|Callistus I of Rome|Fabian of Rome|
   Pope Anterus|Pope Dionysius|Pope Pontian|Pope Urban I|Pope Zephyrinus`);
 
-export const SAINTS = list(`Abba Poemen|Alexander of Alexandria|Alexander of Jerusalem|Amphilochius of Iconium|
+export const SAINTS = list(`Abba Poemen|Asterius of Amasea|Alexander of Alexandria|Alexander of Jerusalem|Amphilochius of Iconium|
   Anastasius of Sinai|Andrew of Crete|Anthony the Great|Benedict of Nursia|Braulio of Zaragoza|Caesarius of Arles|
   Chromatius of Aquileia|Cyprian|Diadochos of Photiki|Dionysius of Alexandria|Dionysius of Corinth|Dorotheos of Gaza|
   Epiphanius of Salamis|Eucherius of Lyon|Eusebius of Vercelli|Eustathius of Antioch|Fructuosus of Braga|
@@ -54,7 +54,8 @@ export const TRADITION = {
   orthodox: list(`Theophylact of Ohrid|Gregory Palamas|Photios I of Constantinople`),
   // Oriental Orthodox (Miaphysite) and Church of the East writers
   oriental: list(`Severus of Antioch|Philoxenus of Mabbug|Dionysius bar Salibi|Jacob of Edessa|Nerses of Lambron|Ishodad of Merv|
-    John of Dalyatha|Sahdona the Syrian|Abraham of Nathpar|John the Solitary|Shenoute the Archimandrite|Besa The Copt`),
+    John of Dalyatha|Sahdona the Syrian|Abraham of Nathpar|John the Solitary|Shenoute the Archimandrite|Besa The Copt|
+    Timothy I of Baghdad|Abu al-Khayr ibn al-Tayyib|Abu al-Majdalus`),
   heterodox: list(`Arius|Pelagius|Julian of Eclanum|Valentinus|Heracleon|Theodore of Mopsuestia|Novatian|Tatian the Assyrian|
     Apollinaris of Laodicea|Ticonius|Lucifer of Cagliari|Pseudo-Clement|Asterius of Cappadocia|Acacius of Caesarea|Theodore of Heraclea`),
   protestant: list(`Ulrich Zwingli|Martin Luther|John Calvin|John Wesley|JB Lightfoot|CS Lewis|Douglas Wilson`),
@@ -170,6 +171,9 @@ export const OVERRIDES = {
   'Eusebius of Gaul': { name: 'Eusebius Gallicanus (sermon collection)', roles: [], kind: 'compilation', why: 'An anonymous 5th-c. Gallic sermon collection, not a saint.' },
   'Faustinus of Lyon': { name: 'Faustinus the Luciferian', year: 380, roles: [], note: 'A Luciferian schismatic.', why: '"On the Trinity" is by Faustinus the Luciferian presbyter, a schismatic, not the bishop of Lyon.' },
   'Bonaventure': { year: 1274, why: 'St. Bonaventure died in 1274.' },
+  'Macarius Magnes': { year: 400, era: 'Eastern & Byzantine Theology', wiki: 'https://en.wikipedia.org/wiki/Macarius_Magnes',
+    why: 'A Greek bishop (Magnesia, c. 400), author of the Apocriticus against a pagan critic; upstream gives no date or era.' },
+  'Asterius of Amasea': { year: 410, why: 'Bishop of Amasea, died about 410.' },
   'Maximus of Turin': { year: 420, why: 'Died between 408 and 423.' },
   'Pseudo-Oecumenius': { name: 'Pseudo-Oecumenius (Greek catena)', year: 990, why: 'The 10th-century Greek catena on Acts and the Epistles once credited to Oecumenius, whose own work is the commentary on the Apocalypse.' },
   'Ancient Greek Expositor': { name: 'Anonymous Greek expositor (in the Catena Aurea)', year: null, kind: 'compilation', why: 'Anonymous Greek source cited by St. Thomas.' },
@@ -240,7 +244,7 @@ export function refineAuthor(a) {
   if (a.tradition === 'scripture') { kind = 'scripture'; a.name = SCRIPTURE_NAMES[folder] || a.name; }
   const o = OVERRIDES[folder] || {};
   const out = { ...a, kind: o.kind || kind };
-  for (const key of ['name', 'year', 'roles', 'tradition', 'wiki']) if (key in o) out[key] = o[key];
+  for (const key of ['name', 'year', 'roles', 'tradition', 'wiki', 'era']) if (key in o) out[key] = o[key];
   if (o.note) { out.caution = true; out.note = o.note; }
   if (CAUTION.includes(folder) && !out.note) out.caution = true;
   if (out.year === 9999) out.year = null;

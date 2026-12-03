@@ -1,6 +1,6 @@
 {
   "upstream": "https://github.com/HistoricalChristianFaith/commentaries-database",
-  "sha": "1f737a48c07cdcb1c64c4dd9dbbc789c122476dc",
+  "sha": "8e5463852adbe0fc73ccc82cacd439659ca38296",
   "authors": [
     {
       "id": "book-of-enoch",
@@ -555,7 +555,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 16,
+      "count": 53,
       "region": "greek"
     },
     {
@@ -748,7 +748,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "document",
-      "count": 6,
+      "count": 263,
       "region": "syriac"
     },
     {
@@ -795,7 +795,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 695,
+      "count": 689,
       "region": "west",
       "saint": "hippolytus_of_rome_priest"
     },
@@ -897,7 +897,7 @@
       "caution": true,
       "kind": "person",
       "note": "Some of his speculations were condemned at the Second Council of Constantinople (553).",
-      "count": 4356,
+      "count": 4589,
       "region": "greek"
     },
     {
@@ -1150,7 +1150,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 210,
+      "count": 244,
       "region": "greek"
     },
     {
@@ -1234,7 +1234,7 @@
       "caution": true,
       "kind": "person",
       "note": "Sympathised with Arius at the time of Nicaea.",
-      "count": 945,
+      "count": 1077,
       "region": "greek"
     },
     {
@@ -1453,6 +1453,19 @@
       "region": "syriac"
     },
     {
+      "id": "eusebius-of-caesarea-in-cappadocia",
+      "name": "Eusebius of Caesarea in Cappadocia",
+      "folder": "Eusebius of Caesarea in Cappadocia",
+      "year": 370,
+      "era": "Eastern & Byzantine Theology",
+      "wiki": "",
+      "tradition": "catholic",
+      "roles": [],
+      "kind": "person",
+      "count": 9,
+      "region": "greek"
+    },
+    {
       "id": "gaius-marius-victorinus",
       "name": "Gaius Marius Victorinus",
       "folder": "Gaius Marius Victorinus",
@@ -1524,7 +1537,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 796,
+      "count": 816,
       "region": "syriac",
       "saint": "ephrem_the_syrian_deacon"
     },
@@ -1554,7 +1567,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 1191,
+      "count": 1204,
       "region": "greek",
       "saint": "basil_the_great_bishop"
     },
@@ -1683,7 +1696,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 320,
+      "count": 765,
       "region": "greek",
       "saint": "cyril_of_jerusalem_bishop"
     },
@@ -1786,7 +1799,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 8,
+      "count": 412,
       "region": "greek"
     },
     {
@@ -1862,7 +1875,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 4388,
+      "count": 5600,
       "region": "west",
       "saint": "ambrose_of_milan_bishop"
     },
@@ -1948,6 +1961,19 @@
       "roles": [],
       "kind": "person",
       "count": 3,
+      "region": "greek"
+    },
+    {
+      "id": "macarius-magnes",
+      "name": "Macarius Magnes",
+      "folder": "Macarius Magnes",
+      "year": 400,
+      "era": "Eastern & Byzantine Theology",
+      "wiki": "https://en.wikipedia.org/wiki/Macarius_Magnes",
+      "tradition": "catholic",
+      "roles": [],
+      "kind": "person",
+      "count": 96,
       "region": "greek"
     },
     {
@@ -2063,6 +2089,21 @@
       "kind": "person",
       "count": 59,
       "region": "west"
+    },
+    {
+      "id": "asterius-of-amasea",
+      "name": "St. Asterius of Amasea",
+      "folder": "Asterius of Amasea",
+      "year": 410,
+      "era": "Eastern & Byzantine Theology",
+      "wiki": "https://en.wikipedia.org/wiki/Asterius_of_Amasea",
+      "tradition": "catholic",
+      "roles": [
+        "saint"
+      ],
+      "kind": "person",
+      "count": 44,
+      "region": "greek"
     },
     {
       "id": "gaudentius-of-brescia",
@@ -2215,7 +2256,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 10744,
+      "count": 12216,
       "region": "west",
       "saint": "jerome_of_stridon_priest"
     },
@@ -2257,7 +2298,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 143,
+      "count": 209,
       "region": "greek"
     },
     {
@@ -2299,7 +2340,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 9247,
+      "count": 11156,
       "region": "west",
       "saint": "augustine_of_hippo_bishop",
       "order": "Augustinian",
@@ -2580,7 +2621,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 11,
+      "count": 52,
       "region": "greek"
     },
     {
@@ -2670,7 +2711,7 @@
       "caution": true,
       "kind": "person",
       "note": "Some writings against St. Cyril were condemned in 553.",
-      "count": 1617,
+      "count": 1775,
       "region": "greek"
     },
     {
@@ -2935,7 +2976,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 381,
+      "count": 416,
       "region": "greek"
     },
     {
@@ -3451,7 +3492,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 424,
+      "count": 544,
       "region": "greek"
     },
     {
@@ -3705,7 +3746,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 5,
+      "count": 14,
       "region": "greek"
     },
     {
@@ -3811,6 +3852,19 @@
       "kind": "person",
       "count": 378,
       "region": "west"
+    },
+    {
+      "id": "timothy-i-of-baghdad",
+      "name": "Timothy I of Baghdad",
+      "folder": "Timothy I of Baghdad",
+      "year": 823,
+      "era": "Syriac & Oriental Theology",
+      "wiki": "https://en.wikipedia.org/wiki/Timothy_I_of_Seleucia-Ctesiphon",
+      "tradition": "oriental",
+      "roles": [],
+      "kind": "person",
+      "count": 66,
+      "region": "syriac"
     },
     {
       "id": "dhuoda-of-septimania",
@@ -3992,7 +4046,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 1,
+      "count": 70,
       "region": "syriac"
     },
     {
@@ -4021,6 +4075,19 @@
       "count": 1480,
       "note": "Writings once attributed to Oecumenius, now known to be by another author.",
       "region": "greek"
+    },
+    {
+      "id": "abu-al-majdalus",
+      "name": "Abu al-Majdalus",
+      "folder": "Abu al-Majdalus",
+      "year": 992,
+      "era": "Syriac & Oriental Theology",
+      "wiki": "",
+      "tradition": "oriental",
+      "roles": [],
+      "kind": "person",
+      "count": 54,
+      "region": "syriac"
     },
     {
       "id": "symeon-the-new-theologian",
@@ -4298,6 +4365,19 @@
       "order": "Franciscan"
     },
     {
+      "id": "abu-al-khayr-ibn-al-tayyib",
+      "name": "Abu al-Khayr ibn al-Tayyib",
+      "folder": "Abu al-Khayr ibn al-Tayyib",
+      "year": 1245,
+      "era": "Syriac & Oriental Theology",
+      "wiki": "",
+      "tradition": "oriental",
+      "roles": [],
+      "kind": "person",
+      "count": 1,
+      "region": "syriac"
+    },
+    {
       "id": "clare-of-assisi",
       "name": "St. Clare of Assisi",
       "folder": "Clare of Assisi",
@@ -4361,7 +4441,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 15300,
+      "count": 16313,
       "region": "west",
       "saint": "thomas_aquinas_priest",
       "order": "Dominican"
@@ -5474,7 +5554,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 8,
+      "count": 14,
       "region": "greek"
     },
     {
@@ -5513,7 +5593,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 202,
+      "count": 217,
       "region": "west"
     },
     {
