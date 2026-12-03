@@ -16,6 +16,7 @@ import { CACHE, DATA, SOURCES, fetchRetry, writeJSON, sleep } from './lib/util.m
 import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
 import { learnLectionary, predictReadings } from './lib/lectionary.mjs';
 import { fixDay } from './fix-liturgy.mjs';
+import { fillNames } from '../config/ef-names.mjs';
 
 const args = process.argv.slice(2);
 const years = args.filter((a) => /^\d{4}$/.test(a)).map(Number);
@@ -296,6 +297,7 @@ async function importEF(year) {
       commemorations: (p.info.commemorations || []).map((c) => c.title),
       sections: p.sections.map(efSection),
     }));
+    days[date].forEach(fillNames);
     d.setUTCDate(d.getUTCDate() + 1);
   }
   writeJSON(path.join(DATA, 'liturgy', 'ef', `${year}.json`), {
