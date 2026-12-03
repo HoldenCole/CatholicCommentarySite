@@ -198,12 +198,14 @@ let goffine = 0;
 // 3c''. The mystics in their own words (scripts/import-mystics.mjs)
 let mystics = 0;
 {
-  const file = path.join(DATA, 'mystics', 'citations.json');
-  if (fs.existsSync(file)) {
+  // the mystics (CCEL), and Bellarmine on the Psalms (scripts/import-bellarmine.mjs), in the same form
+  for (const file of [path.join(DATA, 'mystics', 'citations.json'), path.join(DATA, 'bellarmine', 'psalms.json')]) {
+    if (!fs.existsSync(file)) continue;
     for (const c of readJSON(file).citations) {
       if (!authors[c.a]) continue;
       const [book, start, end] = c.refs[0];
-      const e = { a: c.a, s: start, e: end, k: 'writing', q: c.text, t: `${c.work}${c.section ? `, ${c.section}` : ''}`, u: c.url };
+      // Bellarmine's is a commentary, verse by verse; the rest are writings that cite the verse
+      const e = { a: c.a, s: start, e: end, k: /bellarmine/.test(file) ? 'commentary' : 'writing', q: c.text, t: `${c.work}${c.section ? `, ${c.section}` : ''}`, u: c.url };
       // one entry per passage, filed under each verse it cites
       for (const [b, s0, e0] of c.refs) {
         const ent = b === book && s0 === start ? e : { ...e, s: s0, e: e0 };

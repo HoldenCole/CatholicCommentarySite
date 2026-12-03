@@ -29,6 +29,7 @@ const WORKS = [
   ['j/julian/revelations', 'julian-of-norwich', 'Revelations of Divine Love', 'ed. Grace Warrack (1901)'],
   ['h/hilton/ladder', 'walter-hilton', 'The Scale (or Ladder) of Perfection', 'ed. (1869–70)'],
   ['l/lawrence/practice', 'brother-lawrence', 'The Practice of the Presence of God', 'tr. (1895)'],
+  ['t/therese/autobio', 'therese-of-the-child-jesus-and-the-holy-face-of-lisieux', 'The Story of a Soul', 'tr. Thomas N. Taylor (London: Burns, Oates & Washbourne, 1912)', /^(note to|epilogue)/i],
 ];
 const DIR = path.join(CACHE, 'ccel');
 
@@ -52,7 +53,7 @@ function refs(parsed) {
 }
 
 const citations = [];
-for (const [p, a, work, tr] of WORKS) {
+for (const [p, a, work, tr, skip] of WORKS) {
   const file = path.join(DIR, `${p.replace(/\//g, '_')}.xml`);
   if (!fs.existsSync(file)) {
     fs.mkdirSync(DIR, { recursive: true });
@@ -81,7 +82,10 @@ for (const [p, a, work, tr] of WORKS) {
     const chain = [];
     for (let i = before.length - 1; i >= 0 && chain.length < 2; i--) if (!chain.length || before[i].level < chain[0].level) chain.unshift(before[i]);
     const short = (t) => (t.length > 40 ? t.split(/[.:;]/)[0] : t).replace(/\bThe First\b/, 'I').replace(/\bThe Second\b/, 'II').replace(/\bThe Third\b/, 'III').trim();
-    const sect = chain.map((d) => short(d.title)).filter((t) => t && t !== work).join(', ');
+    // titles set in capitals ("CHAPTER IX - THE NIGHT OF THE SOUL") in ordinary case
+    const caps = (t) => (/[a-z]/.test(t) ? t : t.toLowerCase().replace(/(^|[\s(-])(\p{L})/gu, (x, b, c) => b + c.toUpperCase()).replace(/\b(Of|The|And|In|To|A|An|On|As|Her|His)\b/g, (w, _y, i) => (i ? w.toLowerCase() : w)).replace(/\b([IVXLC]+)\b/gi, (r) => (/^[ivxlc]+$/i.test(r) && r.length <= 5 && !/^(civil|mix|live|vivid)$/i.test(r) ? r.toUpperCase() : r)).replace(/ - (\p{L})/gu, (x, c) => `: ${c.toUpperCase()}`));
+    const sect = chain.map((d) => caps(short(d.title))).filter((t) => t && t !== work).join(', ');
+    if (skip && skip.test(sect)) continue;
     const id = chain[chain.length - 1]?.id;
     const seen = new Set();
     const uniq = found.filter((r) => { const k = JSON.stringify(r); if (seen.has(k)) return false; seen.add(k); return true; });

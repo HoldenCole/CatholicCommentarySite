@@ -21,11 +21,12 @@ Hosting: a static site on **Cloudflare Pages**. Pages Functions and D1 may be ad
 | Fathers & medieval commentary (~104k excerpts) | [HistoricalChristianFaith commentaries-database](https://github.com/HistoricalChristianFaith/commentaries-database) | PD dedication + fair-use excerpts | generated: `dist/data/commentary/` |
 | Haydock's Commentary (1859), Challoner's notes, saints' quotations & profiles, Roman Martyrology, cross-references | [Seventy-Three](https://github.com/faustogq/seventy-three) (cross-refs from [OpenBible.info](https://www.openbible.info/labs/cross-references/)) | texts PD; profiles & cross-refs CC BY 4.0 | generated + `data/saints/` |
 | Matins homilies (Roman Breviary, 1960) | [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) | MIT | `data/breviary/` |
+| St. Robert Bellarmine, *A Commentary on the Book of Psalms* (tr. John O'Sullivan, 1866): ~1,800 comments filed under their verses | [Internet Archive](https://archive.org/details/commentaryonpsal0000bell) OCR; each comment placed by matching its quotation against the Douay (`scripts/import-bellarmine.mjs`) | Public domain | `data/bellarmine/` |
 | Papal teaching: Scripture citations in 249 encyclicals & exhortations | vatican.va | short excerpts + links | `data/papal/citations.json` |
 | St. Thomas Aquinas, *Summa Theologica* (Dominican tr., 1920): full text + ~8k Scripture citations | [Project Gutenberg](https://www.gutenberg.org/) #17611, #17897, #18755, #19950 | Public domain | `data/summa/` (`scripts/import-summa.mjs`) |
 | Goffine's *Devout Instructions on the Epistles and Gospels* (1896), 193 instructions | [Internet Archive](https://archive.org/details/goffinesdevoutin00goffuoft) OCR, cleaned by `scripts/import-goffine.mjs` | Public domain | `data/goffine/` |
 | Dom Guéranger, *The Liturgical Year* (15 vols., 1900–1912 eds.): 351 chapters for 345 days | [Internet Archive](https://archive.org/details/V01TheLiturgicalYear) OCR; cut by each volume's contents and page numbers, OCR words repaired (`scripts/import-gueranger.mjs`, `src/lib/gueranger-keys.js`) | Public domain | `data/gueranger/` |
-| The mystics in their own words: 1,251 passages from 11 works that cite Scripture (St. John of the Cross, St. Teresa, St. Francis de Sales, Hilton, Suso, Julian, Br. Lawrence) | [CCEL](https://ccel.org/) ThML (`scripts/import-mystics.mjs`) | public-domain translations only | `data/mystics/` |
+| The mystics in their own words: passages that cite Scripture from 14 works (St. John of the Cross, St. Teresa, St. Catherine, St. Francis de Sales, St. Thérèse's *Story of a Soul* (tr. Taylor, 1912), Hilton, Suso, Ruysbroeck, Julian, Br. Lawrence) | [CCEL](https://ccel.org/) ThML (`scripts/import-mystics.mjs`) | public-domain translations only | `data/mystics/` |
 | Thomas à Kempis, *The Imitation of Christ* (tr. Croft & Bolton, 1940) with the Latin; 209 uses of Scripture found by matching the Latin with the Vulgate | [CCEL](https://ccel.org/ccel/kempis/imitation.html), [The Latin Library](https://www.thelatinlibrary.com/kempis.html) (`scripts/import-imitation.mjs`) | public domain | `data/imitation/` |
 | Catechism paragraphs for each Sunday and holy day | Homiletic Directory (2014), Appendix I (`scripts/import-homiletic.mjs`) | numbers + themes only | `data/liturgy/ccc-sundays.json` |
 | Author curation (saint/doctor/pope, tradition) | this repo | — | `config/authors.mjs` → `data/authors.json` |
@@ -79,6 +80,7 @@ scripts/verify-data.mjs     end-to-end checks
 scripts/build-search.mjs    full-text search index
 scripts/build-xrefs.mjs     cross-references per chapter
 scripts/import-breviary.mjs Matins homilies (Divinum Officium)
+scripts/import-bellarmine.mjs Bellarmine on the Psalms (Internet Archive)
 scripts/import-papal.mjs    papal Scripture citations (vatican.va)
 scripts/import-saints.mjs   saints of the day, quotations, martyrology
 scripts/import-catechism-index.mjs  CCC paragraph → vatican.va page index
@@ -137,9 +139,8 @@ Still to do (from the second persona review): Latin word study (Lewis & Short); 
 Still to do:
 - **St. Catherine's *Dialogue* and Ruysbroeck:** in, but thin (strict quotation matching finds only a handful of passages); a looser matcher, checked by hand, could find more.
 - ***On Loving God*:** waiting until the rights to its translation are confirmed.
-- **Doctors with little or nothing yet:** Peter Damian, Hildegard, Lawrence of Brindisi and Gregory of Narek have no passages; Albert the Great, Alphonsus Liguori, John of Avila, Thérèse and Peter Canisius only one or two. Public-domain candidates: St. Alphonsus (Grimm's edition) and Bellarmine's *Explanation of the Psalms* (1866).
-- **Scanned texts still to clean:** Guéranger (columns of Latin and English run together, line-break hyphens, footnote digits) and Goffine (split words); the 1962 propers' "N." where a saint's name belongs.
-- **Matins homilies** for the weekdays of the Christmas octave, Holy Week and the week after Trinity Sunday, where the Breviary has one.
+- **Doctors still thin:** Peter Damian, Hildegard, Lawrence of Brindisi and Gregory of Narek have no passages; Albert the Great, Alphonsus Liguori, John of Avila and Peter Canisius only one or two. (Bellarmine on the Psalms and Thérèse's *Story of a Soul* are now in.) Public-domain candidate: St. Alphonsus (Grimm's edition, Internet Archive). *On Cleaving to God* is left out: it is no longer thought to be Albert's.
+- **Scanned texts:** Guéranger and Goffine are cleaned (Latin columns separated, broken words rejoined, footnote marks removed); a few hundred OCR slips remain, mostly in Latin quotations and drop capitals.
 
 **Next**
 
