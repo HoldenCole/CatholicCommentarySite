@@ -89,7 +89,7 @@ export async function renderTrent(view, id) {
     return;
   }
   let d;
-  try { d = await getJSON(`trent/${+id}.json`); } catch { view.innerHTML = '<div class="error">Not found. <a href="#/trent">See the contents</a>.</div>'; return; }
+  try { d = await getJSON(`trent/${+id}.json`); } catch { view.innerHTML = '<h1 class="page-title">Not found</h1><p class="error">There is nothing at this address. <a href="#/trent">See the contents</a>.</p>'; return; }
   const i = ix.findIndex((x) => x[0] === d.id);
   const nav = (x, label) => (x ? `<a class="btn" href="#/trent/${x[0]}">${label}</a>` : '<span></span>');
   view.innerHTML = `<div class="gu-page">

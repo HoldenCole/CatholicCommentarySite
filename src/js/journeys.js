@@ -73,7 +73,7 @@ export async function renderJourney(view, id) {
     return;
   }
   const j = JOURNEY_BY_ID[id];
-  if (!j) { view.innerHTML = '<div class="error">That journey was not found. <a href="#/journey">See them all</a>.</div>'; return; }
+  if (!j) { view.innerHTML = '<h1 class="page-title">Journey not found</h1><p class="error">There is nothing at this address. <a href="#/journey">See them all</a>.</p>'; return; }
   const p = read();
   const done = new Set(p[id]?.done || []);
   const next = j.steps.findIndex((_, i) => !done.has(i));

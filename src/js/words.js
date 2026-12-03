@@ -25,8 +25,9 @@ export function markWords(html, book, c, v, which = 'douay') {
   return html;
 }
 
-const card = (w, voices, A, n) => `<div class="kw-head"><span class="kw-lang">${esc(w.lang)}</span><button class="kw-x" data-kw-close aria-label="Close">✕</button></div>
-  <div class="kw-word" lang="${LANG[w.lang] || ''}" ${w.lang === 'Hebrew' || w.lang === 'Aramaic' ? 'dir="rtl"' : ''}>${esc(w.word)}</div>
+// on the word's own page the word is the page's heading
+const card = (w, voices, A, n, page = false) => `<div class="kw-head"><span class="kw-lang">${esc(w.lang)}</span><button class="kw-x" data-kw-close aria-label="Close">✕</button></div>
+  <${page ? 'h1' : 'div'} class="kw-word" lang="${LANG[w.lang] || ''}" ${w.lang === 'Hebrew' || w.lang === 'Aramaic' ? 'dir="rtl"' : ''}>${esc(w.word)}</${page ? 'h1' : 'div'}>
   <div class="kw-tr">${esc(w.tr)}</div>
   <p class="kw-sense">${esc(w.sense)}</p>
   <p class="kw-note">${esc(w.note)}</p>
@@ -71,11 +72,11 @@ export async function renderWords(view, args) {
   const A = await authors();
   if (args[0]) {
     const w = WORD_BY_ID[args[0]];
-    if (!w) { view.innerHTML = '<div class="error">Word not found. <a href="#/words">See all the words</a>.</div>'; return; }
+    if (!w) { view.innerHTML = '<h1 class="page-title">Word not found</h1><p class="error">There is nothing at this address. <a href="#/words">See all the words</a>.</p>'; return; }
     const d = await getJSON(`words/${w.id}.json`).catch(() => ({ voices: [] }));
     view.innerHTML = `<div class="words word-page">
       <div class="crumbs"><a href="#/library">Library</a> › <a href="#/words">Words of Scripture</a> › ${esc(CATS.find(([c]) => c === w.cat)?.[1] || '')}</div>
-      <div class="kw-page">${card(w, d.voices, A, 99)}</div>
+      <div class="kw-page">${card(w, d.voices, A, 99, true)}</div>
       <h3 class="kw-sub">Where it stands</h3>
       <ul class="kw-refs">${w.refs.map(([r, dou, lat]) => `<li><a href="#/passage/${encodeURIComponent(r)}?ps=modern">${esc(r)}</a>${dou ? ` <span class="muted">Douay: “${esc(dou)}”</span>` : ''}${lat ? ` <span class="muted" lang="la">· Vulgate: <em>${esc(lat)}</em></span>` : ''}</li>`).join('')}</ul>
       ${w.sources?.length ? `<p class="muted small">See also: ${w.sources.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join(' · ')}</p>` : ''}

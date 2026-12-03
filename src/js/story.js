@@ -95,7 +95,7 @@ function eraDetail(e) {
 }
 
 async function renderThread(view, t, focus) {
-  if (!t) { view.innerHTML = '<div class="error">Thread not found. <a href="#/story">See all threads</a>.</div>'; return; }
+  if (!t) { view.innerHTML = '<h1 class="page-title">Thread not found</h1><p class="error">There is nothing at this address. <a href="#/story">See all threads</a>.</p>'; return; }
   const [L, A] = await Promise.all([links(), authors()]);
   const tl = L.threads[t.id] || [];
   const steps = t.steps.map(([ref, title, note], i) => ({ ref, title, note, ranges: P(ref), era: eraOf(P(ref))?.era, from: tl.filter(([a]) => a === i) }));

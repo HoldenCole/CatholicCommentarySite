@@ -58,6 +58,19 @@ npm run build               # search index + assembles dist/
 npm run serve               # http://localhost:8080
 ```
 
+## Tests
+After building `dist/`, run the browser tests (Chromium, through Playwright):
+```sh
+npx playwright install chromium   # once
+npm run test:e2e                  # about two minutes
+npm test                          # the data checks, then the browser tests
+```
+They are in `tests/e2e/`, one file per part of the site: every page and every dead-end address
+(`pages`), the commentary panel (`commentary`), modes and the form of the Mass (`settings`), search, Back,
+focus and the folded lists (`navigation`), bad dates, unsafe input and failed downloads (`robustness`),
+bookmarks, notes and the backup (`study`), and offline use (`offline`). Each bug fixed gets a test here, so it
+cannot come back unnoticed. The site is published only when the checks and these tests pass.
+
 ## Building the data
 Requires Node 22+ and git.
 ```sh

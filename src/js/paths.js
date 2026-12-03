@@ -123,7 +123,7 @@ export async function renderPath(view, id) {
     return;
   }
   const p = PATH_BY_ID[id];
-  if (!p) { view.innerHTML = '<div class="error">That study path was not found. <a href="#/path">See them all</a>.</div>'; return; }
+  if (!p) { view.innerHTML = '<h1 class="page-title">Study path not found</h1><p class="error">There is nothing at this address. <a href="#/path">See them all</a>.</p>'; return; }
   const done = new Set(doneOf(id));
   const next = p.steps.findIndex((_, i) => !done.has(i));
   view.innerHTML = `<div class="path-page">

@@ -48,6 +48,16 @@ jobs:
       - name: Build site
         run: node scripts/build-site.mjs
 
+      # The site is published only if the data checks and the browser tests pass (tests/e2e)
+      - name: Check the data
+        run: npm run -s check
+
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser tests
+        run: npm run -s test:e2e
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

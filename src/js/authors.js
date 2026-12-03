@@ -179,7 +179,7 @@ export async function renderAuthor(view, id, params = new URLSearchParams()) {
   view.classList.add('wide');
   const [A, meta] = await Promise.all([authors(), docsMeta()]);
   const a = A[id];
-  if (!a) { view.innerHTML = '<div class="error">Unknown writer. <a href="#/authors">See all writers</a>.</div>'; return; }
+  if (!a) { view.innerHTML = '<h1 class="page-title">Writer not found</h1><p class="error">There is nothing at this address. <a href="#/authors">See all writers</a>.</p>'; return; }
   const idx = meta.authors.indexOf(id);
   const docs = [];
   for (let d = 0; d < meta.n; d++) if (meta.docs[d * STRIDE] === idx) docs.push(d);

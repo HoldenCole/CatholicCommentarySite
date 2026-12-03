@@ -89,7 +89,7 @@ function related(t) {
 
 export async function renderTopic(view, id) {
   const t = TOPIC_BY_ID[id];
-  if (!t) { view.innerHTML = '<div class="error">Unknown teaching. <a href="#/topics">See all teachings</a>.</div>'; return; }
+  if (!t) { view.innerHTML = '<h1 class="page-title">Teaching not found</h1><p class="error">There is nothing at this address. <a href="#/topics">See all teachings</a>.</p>'; return; }
   view.classList.add('wide');
   const section = sectionOf(t), part = partOf(t);
   const rel = related(t);

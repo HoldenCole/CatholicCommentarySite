@@ -51,39 +51,41 @@ async function renderView(parts, params) {
   const lit = Array.isArray(tabs) && !tabs.includes(section) && document.querySelector(`[data-nav="${section}"]`) ? 'library' : section;
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === lit));
   const el = fresh;
+  // a slower page that was left behind must not rename the tab of the page now shown
+  const setTitle = (t) => { if (view === el) document.title = t; };
   try {
     await wordsReady();
     // another route began while the word list loaded: it owns the page now
     if (view !== el) return;
     switch (parts[0]) {
-      case 'today': await renderToday(view, params); document.title = 'Glossa · Today’s Mass'; break;
-      case 'bible': await renderBible(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Bible'} · Glossa`; break;
-      case 'passage': await renderPassage(view, parts.slice(1).join('/'), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Passage'} · Glossa`; break;
-      case 'topics': renderTopics(view, params); document.title = 'Teachings · Glossa'; break;
-      case 'topic': await renderTopic(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Teaching'} · Glossa`; break;
-      case 'search': await renderSearch(view, params.get('q') || ''); document.title = 'Search · Glossa'; break;
-      case 'authors': await renderAuthors(view, params); document.title = 'Writers · Glossa'; break;
-      case 'author': await renderAuthor(view, parts[1], params); document.title = `${document.querySelector('.page-title')?.textContent || 'Writer'} · Glossa`; break;
-      case 'sunday': await renderSunday(view, params); document.title = 'Sunday preparation · Glossa'; break;
-      case 'summa': await renderSumma(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'Summa Theologica'} · Glossa`; break;
-      case 'gueranger': await renderGueranger(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'The Liturgical Year'} · Glossa`; break;
-      case 'didache': await renderDidache(view); document.title = 'The Didache · Glossa'; break;
-      case 'imitation': await renderImitation(view, parts.slice(1)); document.title = `${document.querySelector('.page-title')?.textContent || 'The Imitation of Christ'} · Glossa`; break;
-      case 'daily': await renderDaily(view, params); document.title = 'My daily reading · Glossa'; break;
-      case 'story': await renderStory(view, parts.slice(1), params); document.title = `${document.querySelector('.page-title')?.textContent || 'The Story of Salvation'} · Glossa`; break;
-      case 'trent': await renderTrent(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'The Catechism of the Council of Trent'} · Glossa`; break;
-      case 'workbench': await renderWorkbench(view, params); document.title = 'Homily workbench · Glossa'; break;
-      case 'rosary': await renderRosary(view, parts.slice(1)); document.title = `${document.querySelector('.page-title')?.textContent || 'The Mysteries of the Rosary'} · Glossa`; break;
-      case 'words': case 'word': await renderWords(view, parts.slice(1)); document.title = `${document.querySelector('.page-title, .kw-tr')?.textContent || 'Words of Scripture'} · Glossa`; break;
-      case 'mode': case 'settings': renderModes(view); document.title = 'Settings · Glossa'; break;
-      case 'library': renderLibrary(view); document.title = 'Library · Glossa'; break;
-      case 'goffine': await renderGoffine(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Devout Instructions'} · Glossa`; break;
-      case 'brief': await renderBrief(view, params); document.title = 'Print a brief · Glossa'; break;
-      case 'study': renderStudy(view); document.title = 'My Study · Glossa'; break;
-      case 'journey': await renderJourney(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Journey'} · Glossa`; break;
-      case 'path': await renderPath(view, parts[1]); document.title = `${document.querySelector('.page-title')?.textContent || 'Study path'} · Glossa`; break;
-      case 'about': renderAbout(view); document.title = 'About · Glossa'; break;
-      default: view.innerHTML = '<h1 class="page-title">Page not found</h1><p class="error">There is no page at this address. <a href="#/today">Go to today’s Mass</a> or <a href="#/library">the Library</a>.</p>'; document.title = 'Page not found · Glossa';
+      case 'today': await renderToday(view, params); setTitle('Glossa · Today’s Mass'); break;
+      case 'bible': await renderBible(view, parts.slice(1), params); setTitle(`${el.querySelector('.page-title')?.textContent || 'Bible'} · Glossa`); break;
+      case 'passage': await renderPassage(view, parts.slice(1).join('/'), params); setTitle(`${el.querySelector('.page-title')?.textContent || 'Passage'} · Glossa`); break;
+      case 'topics': renderTopics(view, params); setTitle('Teachings · Glossa'); break;
+      case 'topic': await renderTopic(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'Teaching'} · Glossa`); break;
+      case 'search': await renderSearch(view, params.get('q') || ''); setTitle('Search · Glossa'); break;
+      case 'authors': await renderAuthors(view, params); setTitle('Writers · Glossa'); break;
+      case 'author': await renderAuthor(view, parts[1], params); setTitle(`${el.querySelector('.page-title')?.textContent || 'Writer'} · Glossa`); break;
+      case 'sunday': await renderSunday(view, params); setTitle('Sunday preparation · Glossa'); break;
+      case 'summa': await renderSumma(view, parts.slice(1), params); setTitle(`${el.querySelector('.page-title')?.textContent || 'Summa Theologica'} · Glossa`); break;
+      case 'gueranger': await renderGueranger(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'The Liturgical Year'} · Glossa`); break;
+      case 'didache': await renderDidache(view); setTitle('The Didache · Glossa'); break;
+      case 'imitation': await renderImitation(view, parts.slice(1)); setTitle(`${el.querySelector('.page-title')?.textContent || 'The Imitation of Christ'} · Glossa`); break;
+      case 'daily': await renderDaily(view, params); setTitle('My daily reading · Glossa'); break;
+      case 'story': await renderStory(view, parts.slice(1), params); setTitle(`${el.querySelector('.page-title')?.textContent || 'The Story of Salvation'} · Glossa`); break;
+      case 'trent': await renderTrent(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'The Catechism of the Council of Trent'} · Glossa`); break;
+      case 'workbench': await renderWorkbench(view, params); setTitle('Homily workbench · Glossa'); break;
+      case 'rosary': await renderRosary(view, parts.slice(1)); setTitle(`${el.querySelector('.page-title')?.textContent || 'The Mysteries of the Rosary'} · Glossa`); break;
+      case 'words': case 'word': await renderWords(view, parts.slice(1)); setTitle(`${el.querySelector('.page-title, .kw-tr')?.textContent || 'Words of Scripture'} · Glossa`); break;
+      case 'mode': case 'settings': renderModes(view); setTitle('Settings · Glossa'); break;
+      case 'library': renderLibrary(view); setTitle('Library · Glossa'); break;
+      case 'goffine': await renderGoffine(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'Devout Instructions'} · Glossa`); break;
+      case 'brief': await renderBrief(view, params); setTitle('Print a brief · Glossa'); break;
+      case 'study': renderStudy(view); setTitle('My Study · Glossa'); break;
+      case 'journey': await renderJourney(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'Journey'} · Glossa`); break;
+      case 'path': await renderPath(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'Study path'} · Glossa`); break;
+      case 'about': renderAbout(view); setTitle('About · Glossa'); break;
+      default: view.innerHTML = '<h1 class="page-title">Page not found</h1><p class="error">There is no page at this address. <a href="#/today">Go to today’s Mass</a> or <a href="#/library">the Library</a>.</p>'; setTitle('Page not found · Glossa');
     }
   } catch (err) {
     console.error(err);

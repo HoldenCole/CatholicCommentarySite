@@ -25,7 +25,7 @@ const chapterName = (book, c) => (book === 'PSA' ? `Psalm ${c} (${vulgPsalmLabel
 
 export async function renderBible(view, [book, chapter], params) {
   if (!book) return renderBooks(view);
-  if (!BOOK_BY_ID[book]) { view.innerHTML = '<div class="error">Unknown book.</div>'; return; }
+  if (!BOOK_BY_ID[book]) { view.innerHTML = '<h1 class="page-title">Book not found</h1><p class="error">There is no such book in the Bible. <a href="#/bible">See the books</a>.</p>'; return; }
   if (!chapter) return renderChapters(view, book);
   return renderChapter(view, book, +chapter, params);
 }
@@ -182,7 +182,7 @@ async function renderChapter(view, book, chapter, params) {
   const b = BOOK_BY_ID[book];
   const [data, idx] = await Promise.all([bibleBook(book), bibleIndex()]);
   const verses = data.chapters[chapter];
-  if (!verses) { view.innerHTML = '<div class="error">Chapter not found.</div>'; return; }
+  if (!verses) { view.innerHTML = `<h1 class="page-title">Chapter not found</h1><p class="error">${esc(b.name)} has ${Object.keys(data.chapters).length} chapters in the Douay-Rheims. <a href="#/bible/${book}">Choose one</a>.</p>`; return; }
   store('cc.last', `${book}/${chapter}`);
   markRead(book, chapter);
   const chapters = idx.books.find((x) => x.id === book).chapters;

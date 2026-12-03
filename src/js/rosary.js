@@ -89,7 +89,7 @@ export async function renderRosary(view, args) {
 }
 
 async function renderMystery(view, m) {
-  if (!m) { view.innerHTML = '<div class="error">Mystery not found. <a href="#/rosary">See all the mysteries</a>.</div>'; return; }
+  if (!m) { view.innerHTML = '<h1 class="page-title">Mystery not found</h1><p class="error">There is nothing at this address. <a href="#/rosary">See all the mysteries</a>.</p>'; return; }
   const set = SETS.find((s) => s.id === m.set);
   const lum = pref('luminous') !== '0';
   const seq = setsInOrder(lum).flatMap((s) => MYSTERIES.filter((x) => x.set === s.id));

@@ -67,7 +67,7 @@ export async function renderGoffine(view, id) {
     return;
   }
   let x;
-  try { x = await getJSON(`goffine/${+id}.json`); } catch { view.innerHTML = '<div class="error">Not found. <a href="#/goffine">See the contents</a>.</div>'; return; }
+  try { x = await getJSON(`goffine/${+id}.json`); } catch { view.innerHTML = '<h1 class="page-title">Not found</h1><p class="error">There is nothing at this address. <a href="#/goffine">See the contents</a>.</p>'; return; }
   const i = ix.findIndex((s) => s.id === x.id);
   const nav = (s, label) => (s ? `<a class="btn" href="#/goffine/${s.id}">${label}</a>` : '<span></span>');
   const r = x.ranges?.[0];

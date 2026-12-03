@@ -67,7 +67,7 @@ export async function renderGueranger(view, id) {
   view.classList.add('wide');
   if (!id) { await renderContents(view); return; }
   let ch, ix;
-  try { [ch, ix] = await Promise.all([getJSON(`gueranger/${+id}.json`), index()]); } catch { view.innerHTML = '<div class="error">Chapter not found.</div>'; return; }
+  try { [ch, ix] = await Promise.all([getJSON(`gueranger/${+id}.json`), index()]); } catch { view.innerHTML = '<h1 class="page-title">Chapter not found</h1><p class="error">There is nothing at this address. <a href="#/gueranger">See the contents</a>.</p>'; return; }
   const list = ix.chapters;
   const i = list.findIndex((c) => c[0] === ch.id);
   const nav = (c, label) => (c ? `<a class="btn" href="#/gueranger/${c[0]}">${label}</a>` : '<span></span>');

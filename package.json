@@ -17,9 +17,14 @@
     "build": "node scripts/build-search.mjs && node scripts/build-site.mjs",
     "serve": "python3 -m http.server 8080 --directory dist",
     "import:catechism": "node scripts/import-catechism-index.mjs",
-    "build:search": "node scripts/build-search.mjs"
+    "build:search": "node scripts/build-search.mjs",
+    "test:e2e": "node --test --test-concurrency=1 --test-timeout=300000 'tests/e2e/*.test.mjs'",
+    "test": "npm run -s check && npm run -s test:e2e"
   },
   "dependencies": {
     "smol-toml": "^1.9.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
   }
 }

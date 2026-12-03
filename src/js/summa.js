@@ -43,9 +43,9 @@ export async function renderSumma(view, args, params) {
   if (!args[0]) return renderContents(view, ix);
   const part = ix.parts.find((p) => p.id === args[0]);
   const qn = +args[1];
-  if (!part || !qn) { view.innerHTML = '<div class="error">Unknown part of the Summa. <a href="#/summa">See the contents</a>.</div>'; return; }
+  if (!part || !qn) { view.innerHTML = '<h1 class="page-title">Not in the Summa</h1><p class="error">There is nothing at this address. <a href="#/summa">See the contents</a>.</p>'; return; }
   let Q;
-  try { Q = await question(part.id, qn); } catch { view.innerHTML = `<div class="error">Question not found. <a href="#/summa">See the contents</a>.</div>`; return; }
+  try { Q = await question(part.id, qn); } catch { view.innerHTML = `<h1 class="page-title">Question not found</h1><p class="error">There is nothing at this address. <a href="#/summa">See the contents</a>.</p>`; return; }
   const all = part.treatises.flatMap((t) => t.questions.map((q) => q[0]));
   const i = all.indexOf(qn);
   const nav = (n, label) => (n ? `<a class="btn" href="#/summa/${part.id}/${n}">${label}</a>` : '<span></span>');

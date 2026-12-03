@@ -27,7 +27,7 @@ export function matchTopics(q) {
 
 export async function renderSearch(view, q) {
   view.classList.add('wide');
-  if (!q) { view.innerHTML = '<div class="error">Type a passage, teaching or topic into the search box.</div>'; return; }
+  if (!q) { view.innerHTML = '<h1 class="page-title">Search</h1><p class="error">Type a passage, teaching or topic into the search box.</p>'; return; }
   document.getElementById('search-input').value = q;
   const topics = matchTopics(q);
   const book = /\d/.test(q) ? null : findBook(q);

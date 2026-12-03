@@ -84,7 +84,7 @@ export async function renderToday(view, params) {
   const range = await liturgyRange().catch(() => null);
   const r = range?.[form];
   if (r && (date < r.min || date > r.max)) {
-    day.innerHTML = `<div class="error">Readings for ${esc(longDate(date))} aren’t available. The site covers ${esc(longDate(r.min))} to ${esc(longDate(r.max))}; later years are added automatically as they come within three years.</div>`;
+    day.innerHTML = `<h1 class="page-title">No readings for this day</h1><p class="error">Readings for ${esc(longDate(date))} aren’t available. The site covers ${esc(longDate(r.min))} to ${esc(longDate(r.max))}; later years are added automatically as they come within three years. <a href="#/today?form=${form}">Go to today</a>.</p>`;
     return;
   }
   try {
@@ -94,7 +94,7 @@ export async function renderToday(view, params) {
     if (form === 'of') await renderOF(day, date, d);
     else await renderEF(day, date, d);
   } catch (err) {
-    day.innerHTML = `<div class="error">Could not load the readings: ${esc(err.message)}</div>`;
+    day.innerHTML = `<h1 class="page-title">Readings not loaded</h1><p class="error">${navigator.onLine ? `Could not load the readings: ${esc(err.message)}` : 'You’re offline, and the readings for this day haven’t been saved on this device yet.'}</p>`;
   }
 }
 

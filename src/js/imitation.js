@@ -103,7 +103,7 @@ export async function renderImitation(view, args) {
   const b = +args[0], c = +args[1];
   if (!b) return contents(view, ix);
   let ch;
-  try { ch = await getJSON(`imitation/${b}-${c}.json`); } catch { view.innerHTML = '<div class="error">Chapter not found. <a href="#/imitation">See the contents</a>.</div>'; return; }
+  try { ch = await getJSON(`imitation/${b}-${c}.json`); } catch { view.innerHTML = '<h1 class="page-title">Chapter not found</h1><p class="error">There is nothing at this address. <a href="#/imitation">See the contents</a>.</p>'; return; }
   const all = ix.books.flatMap((bk) => bk.chapters.map((x) => [bk.n, x[0]]));
   const i = all.findIndex(([x, y]) => x === b && y === c);
   const nav = (p, label) => (p ? `<a class="btn" href="#/imitation/${p[0]}/${p[1]}">${label}</a>` : '<span></span>');
