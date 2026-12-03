@@ -8,6 +8,7 @@ const SECTIONS = [
       { href: '#/today', name: 'Today’s Mass', sub: 'Both forms of the Roman Rite', text: 'The readings of the day, in the current calendar (USA) or the 1962 Missal, with a few voices on each.' },
       { href: '#/daily', name: 'My daily reading', sub: 'Choose what you read each day', text: 'The Gospel of the day, a psalm, a Father, the Imitation; pray with the Gospel and keep a journal.' },
       { href: '#/rosary', name: 'The Mysteries of the Rosary', sub: 'The Gospel behind the twenty mysteries', text: 'Each mystery with the Scripture that tells it, what the saints saw in it, and a place to ponder it.' },
+      { href: '#/journey', name: 'Help with a struggle', sub: 'Pride, envy, anger, purity, worry…', text: 'A week with Scripture, the saints and the Imitation on one fault and the virtue that answers it, with one thing to try each day.' },
       { href: '#/imitation', name: 'The Imitation of Christ', sub: 'Thomas à Kempis', text: 'A chapter for each day, with the Gospel passages it echoes.' },
     ],
   },
@@ -15,6 +16,7 @@ const SECTIONS = [
     title: 'Study Scripture',
     items: [
       { href: '#/bible', name: 'The Bible', sub: 'Douay-Rheims with the Latin Vulgate', text: 'Tap any verse for a few chosen voices on it, and everything else if you want it.' },
+      { href: '#/path', name: 'Study paths', sub: 'Prayer, Jesus, the Mass, Our Lady…', text: 'A few passages in order on one subject, with the Church’s voices on each and where to go deeper.' },
       { href: '#/words', name: 'Words of Scripture', sub: 'The Hebrew, Greek and Latin behind the words', text: 'Words whose original carries more than a translation can, with what the Fathers and saints wrote about each.' },
       { href: '#/story', name: 'The Story of Salvation', sub: 'How the books connect', text: 'The history the Bible tells, and threads like the Lamb and the Ark traced from book to book.' },
       { href: '#/topics', name: 'Teachings', sub: 'The faith by subject', text: 'Each teaching with its key Scripture, the Catechism and what the saints wrote.' },

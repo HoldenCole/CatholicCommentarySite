@@ -24,7 +24,27 @@ export function fmtRange(r) {
   return `${modern} (Douay ${dc1}${dc2 !== dc1 ? `–${dc2}` : ''})`;
 }
 
-export const fmtRanges = (ranges) => ranges.map(fmtRange).join('; ');
+/** Several ranges as one label, the book named once: "Matthew 7:21, 24–27", "Isaiah 2:1–5; 4:2",
+ *  "Psalm 118:1, 8–9 (Douay 117)" */
+export function fmtRanges(ranges) {
+  const parts = []; // [text, note, range]
+  for (const r of ranges) {
+    const full = fmtRange(r);
+    const m = full.match(/^(.*?)( \((?:Douay|Heb\.) [^)]*\))?$/);
+    const [main, note = ''] = [m[1], m[2]];
+    const last = parts[parts.length - 1];
+    const prev = last?.[2];
+    const name = main.match(/^(.*?) \d+(?::|$|–)/)?.[1];
+    const prevName = last?.[3];
+    if (!prev || prev.book !== r.book || note !== last[1] || r.end[1] === WHOLE || prev.end[1] === WHOLE || !name || name !== prevName) {
+      parts.push([main, note, r, name]); continue;
+    }
+    const rest = main.slice(name.length + 1);
+    last[0] += r.start[0] === prev.end[0] && r.end[0] === r.start[0] ? `, ${rest.replace(/^\d+:/, '')}` : `; ${rest}`;
+    last[2] = r;
+  }
+  return parts.map(([t, n]) => t + n).join('; ');
+}
 
 /** A parseable canonical reference string for ranges (used in URLs). */
 export function refString(ranges) {

@@ -64,13 +64,21 @@ export function matchJourneys(words) {
 
 // ------------------------------------------------------------ the journey page
 export async function renderJourney(view, id) {
+  if (!id) { // the list of them
+    view.innerHTML = `<div class="path-page"><div class="crumbs"><a href="#/library">Library</a> › Help with a struggle</div>
+      <h1 class="page-title">Help with a struggle</h1>
+      <p class="path-blurb">A week or so with Scripture, the saints and the Imitation of Christ on one fault and the virtue that answers it: a passage, a saint’s words on it, a chapter of the Imitation, and one small thing to try each day.</p>
+      <p class="muted small">What you choose and how far you go stays in this browser.</p>
+      <div class="st-paths">${JOURNEYS.map(journeyCard).join('')}</div></div>`;
+    return;
+  }
   const j = JOURNEY_BY_ID[id];
-  if (!j) { view.innerHTML = '<div class="error">That journey was not found. <a href="#/study">Back to My Study</a>.</div>'; return; }
+  if (!j) { view.innerHTML = '<div class="error">That journey was not found. <a href="#/journey">See them all</a>.</div>'; return; }
   const p = read();
   const done = new Set(p[id]?.done || []);
   const next = j.steps.findIndex((_, i) => !done.has(i));
   view.innerHTML = `<div class="path-page jn-page">
-    <div class="crumbs"><a href="#/study">My Study</a> › Help with a struggle</div>
+    <div class="crumbs"><a href="#/study">My Study</a> › <a href="#/journey">Help with a struggle</a></div>
     <h1 class="page-title">${esc(j.title)}</h1>
     <p class="path-blurb">${esc(j.blurb)}</p>
     <p class="muted small path-how">One step a day is enough. Read the Scripture slowly, then what the saint says on it, then the Imitation. End with the one thing to try. Kept only in this browser.</p>

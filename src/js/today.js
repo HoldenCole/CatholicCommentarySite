@@ -140,7 +140,7 @@ async function renderOF(el, date, d) {
     el.querySelector('#story-day').innerHTML = storyForReadings(rs.filter((r) => !/Psalm/.test(r.label)));
   }
   {
-    const gk = d.readings && orderedKeys(d.readings).find((k) => /gospel/.test(k) && !/palm/.test(k));
+    const gk = d.readings && (d.readings.gospel ? 'gospel' : orderedKeys(d.readings).find((k) => /gospel/.test(k) && !/palm|acclamation/.test(k)));
     decorateDay(el, { form: 'of', date, title: main.name, color: (main.color || [])[0], gospel: gk ? { ranges: d.readings[gk].alternatives[0].ranges } : null });
   }
   if (proper.length) {
@@ -184,7 +184,11 @@ async function readingCard(label, citation) {
       <div class="scripture">${verseHtml(verses, a.ranges[0]?.book)}</div>
       ${/gospel/i.test(label) ? '' : '<button class="linklike r-unfold" data-unfold>Read the whole reading</button>'}`;
     // on a phone the readings before the Gospel open on their first lines; the Gospel is read whole
-    if (!/gospel/i.test(label) && !opened) card.classList.add('r-folded');
+    if (!/gospel/i.test(label) && !opened) {
+      card.classList.add('r-folded');
+      // a short reading has nothing to hide: no fade, no button
+      requestAnimationFrame(() => { const sc = card.querySelector('.scripture'); if (sc && sc.scrollHeight <= sc.clientHeight + 4) card.classList.remove('r-folded'); });
+    }
     card.querySelector('[data-comm]').onclick = () => openPanel(a.ranges, { title: cite, subtitle: label });
     commentaryCount(a.ranges).then((n) => { const c = card.querySelector('.count'); if (c) c.textContent = n ? n : '—'; });
   }

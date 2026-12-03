@@ -34,7 +34,7 @@ export function decorateDay(el, info) {
   // mark the Gospel's card so the designs can single it out
   for (const card of day.querySelectorAll('.reading, .proper.major:not(.matins)')) {
     const label = card.querySelector('.reading-label')?.textContent || '';
-    if (/gospel|evangel/i.test(label)) card.classList.add('is-gospel');
+    if (/gospel|evangel/i.test(label) && !/acclamation|alleluia|tract|gradual|procession/i.test(label)) card.classList.add('is-gospel');
     if (!card.querySelector('.fold-btn')) {
       const b = document.createElement('button');
       b.className = 'fold-btn';

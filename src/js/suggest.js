@@ -6,6 +6,8 @@ import { PLACES } from './library.js';
 import { authors } from './data.js';
 import { DEFAULT_TRADITIONS } from './commentary.js';
 import { esc } from './util.js';
+import { JOURNEYS } from '../lib/journeys.js';
+import { PATHS } from '../lib/paths.js';
 
 const fold = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -36,6 +38,9 @@ export async function suggestions(raw) {
   };
   add('Book', BOOKS.map((b) => ({ href: `#/bible/${b.id}`, name: b.name, sub: b.drName ? `Douay: ${b.drName}` : 'Bible', keys: [b.name, b.drName || ''].filter(Boolean) })), 3);
   add('Go to', PLACES.map((p) => ({ ...p, keys: [p.name, p.sub] })), 3);
+  // a struggle ("envy", "worry") or something to study ("prayer", "the Mass"): the journey or path for it
+  add('Journey', JOURNEYS.map((j) => ({ href: `#/journey/${j.id}`, name: j.title, sub: 'Help with a struggle', keys: [j.vice, j.virtue, ...j.keys.split(' ').filter((k) => k.length > 3)] })), 1);
+  add('Study path', PATHS.map((x) => ({ href: `#/path/${x.id}`, name: x.title, sub: `${x.steps.length} passages`, keys: [x.title, x.short, ...x.keys.split(' ').filter((k) => k.length > 3)] })), 1);
   add('Teaching', TOPICS.map((t) => ({ href: `#/topic/${t.id}`, name: t.title, sub: 'Teaching', keys: [t.title, ...t.aliases] })), 3);
   add('Writer', (await writerList()).map((w) => ({ ...w, keys: [w.name] })), 4);
   return out.slice(0, 9);

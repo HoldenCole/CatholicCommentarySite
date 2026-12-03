@@ -6,7 +6,9 @@ import { load as loadStudy, mergeStudy } from './study.js';
 import { store } from './util.js';
 import { apply } from './prefs.js';
 
-const SETTINGS = ['cc.mode', 'cc.modeKind', 'cc.prefs', 'cc.form', 'cc.sort', 'cc.vulgate', 'cc.latin', 'cc.theme', 'cc.scale', 'cc.psalms', 'cc.counts', 'cc.others', 'cc.books', 'cc.daily', 'cc.brief.prefs', 'cc.paths', 'cc.journeys'];
+const SETTINGS = ['cc.mode', 'cc.modeKind', 'cc.prefs', 'cc.form', 'cc.sort', 'cc.vulgate', 'cc.latin', 'cc.theme', 'cc.scale', 'cc.psalms', 'cc.counts', 'cc.others', 'cc.books', 'cc.daily', 'cc.brief.prefs'];
+// progress through study paths and journeys: kept like notes, merged on restore, not treated as settings
+const PROGRESS = ['cc.paths', 'cc.journeys'];
 const keys = (prefix) => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(prefix)) out.push(k); } } catch { /* storage unavailable */ } return out; };
 const json = (s, d) => { try { return JSON.parse(s) ?? d; } catch { return d; } };
 
@@ -18,6 +20,7 @@ export function collect() {
     workbench: Object.fromEntries(keys('cc.wb.').filter((k) => k !== 'cc.wb.current').map((k) => [k.slice('cc.wb.'.length), json(store(k), null)]).filter(([, v]) => v && (v.title || v.blocks?.length))),
     read: json(store('cc.read'), {}),
     last: store('cc.last') || '',
+    progress: Object.fromEntries(PROGRESS.map((k) => [k, json(store(k), {})])),
     settings: Object.fromEntries(SETTINGS.map((k) => [k, store(k)]).filter(([, v]) => v != null)),
   };
 }
@@ -30,6 +33,7 @@ export function describe(b) {
     [n(s.highlights), 'highlight'], [n(s.notes), 'note'], [n(s.passages), 'bookmark'], [n(s.excerpts), 'saved excerpt'],
     [n(b.journal), 'day of journal', 'days of journal'], [n(b.workbench), 'homily outline'],
     [Object.values(b.read || {}).reduce((t, l) => t + l.length, 0), 'chapter read', 'chapters read'],
+    [Object.values(b.progress || {}).reduce((t, o) => t + Object.values(o || {}).filter((x) => x?.done?.length).length, 0), 'study path or journey under way', 'study paths and journeys under way'],
   ].filter(([c]) => c).map(([c, one, many]) => `${c} ${c === 1 ? one : many || `${one}s`}`);
 }
 
@@ -58,6 +62,18 @@ export function restore(b, { settings = false } = {}) {
   for (const [book, list] of Object.entries(b.read || {})) read[book] = [...new Set([...(read[book] || []), ...list])].sort((x, y) => x - y);
   store('cc.read', JSON.stringify(read));
   if (b.last && !store('cc.last')) store('cc.last', b.last);
+  // study paths and journeys: the steps done on either device
+  // (older backups kept them among the settings)
+  for (const k of PROGRESS) {
+    const theirs = b.progress?.[k] || json(b.settings?.[k], null) || {};
+    const mine = json(store(k), {});
+    for (const [id, x] of Object.entries(theirs)) {
+      if (!x || !Array.isArray(x.done)) continue;
+      const m = mine[id] || { done: [] };
+      mine[id] = { ...m, done: [...new Set([...(m.done || []), ...x.done])].sort((a, c) => a - c), at: Math.max(m.at || 0, x.at || 0) };
+    }
+    store(k, JSON.stringify(mine));
+  }
   if (settings) {
     for (const [k, v] of Object.entries(b.settings || {})) if (SETTINGS.includes(k) && typeof v === 'string') store(k, v);
     const t = store('cc.theme');

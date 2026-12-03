@@ -110,12 +110,19 @@ export function wireStudyStart(root) {
 
 // ------------------------------------------------------------ a path
 export async function renderPath(view, id) {
+  if (!id) { // the list of them
+    view.innerHTML = `<div class="path-page"><div class="crumbs"><a href="#/library">Library</a> › Study paths</div>
+      <h1 class="page-title">Study paths</h1>
+      <p class="path-blurb">A few passages in order on one subject, each with a word on why it is there, the Church’s voices on it, and where to go deeper.</p>
+      <div class="st-paths">${PATHS.map(pathCard).join('')}</div></div>`;
+    return;
+  }
   const p = PATH_BY_ID[id];
-  if (!p) { view.innerHTML = '<div class="error">That study path was not found. <a href="#/study">Back to My Study</a>.</div>'; return; }
+  if (!p) { view.innerHTML = '<div class="error">That study path was not found. <a href="#/path">See them all</a>.</div>'; return; }
   const done = new Set(doneOf(id));
   const next = p.steps.findIndex((_, i) => !done.has(i));
   view.innerHTML = `<div class="path-page">
-    <div class="crumbs"><a href="#/study">My Study</a> › Study path</div>
+    <div class="crumbs"><a href="#/study">My Study</a> › <a href="#/path">Study paths</a></div>
     <h1 class="page-title">${esc(p.title)}</h1>
     <p class="path-blurb">${esc(p.blurb)}</p>
     <p class="muted small path-how">Read each passage slowly. “What the Church says” opens a few chosen voices on it; mark it read when you are done, and the path will open where you left off.</p>

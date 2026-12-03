@@ -12,7 +12,7 @@ const STEPS = [
   { at: '#search-input', title: 'Search anything', text: 'A verse (“John 3:16”), a writer (“Augustine”), a teaching (“purgatory”) or a Catechism number (“CCC 1324”). Press / to jump here.' },
 ];
 
-let box = null, ring = null, step = 0;
+let box = null, ring = null, step = 0, pending = null;
 
 function close() {
   box?.remove(); ring?.remove(); box = ring = null;
@@ -71,7 +71,12 @@ export function startTour() {
   });
   addEventListener('resize', place);
   draw();
+  box.setAttribute('tabindex', '-1');
+  box.focus({ preventScroll: true });
 }
+
+// Escape leaves the tour, as it closes the other panels
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box) close(); });
 
 // The tour starts only on the front page: someone who follows a link to John 1 came to read John 1,
 // not to be asked how they will use the site. They get it the first time they open Today.
@@ -79,8 +84,9 @@ const onFront = () => /^#?\/?(today)?\/?$/.test(location.hash.split('?')[0]);
 
 /** On a first visit to the front page, once it has drawn */
 export function maybeTour() {
-  if (store('cc.toured') || /[?&]notour\b/.test(location.hash) || !onFront()) return;
-  setTimeout(() => { if (!store('cc.toured') && onFront()) startTour(); }, 1800);
+  // never over a tour already open (choosing a mode in it moves to that mode's home page)
+  if (box || pending || store('cc.toured') || /[?&]notour\b/.test(location.hash) || !onFront()) return;
+  pending = setTimeout(() => { pending = null; if (!box && !store('cc.toured') && onFront()) startTour(); }, 1800);
 }
 
 document.addEventListener('click', (e) => { if (e.target.closest('[data-start-tour]')) { e.preventDefault(); startTour(); } });
