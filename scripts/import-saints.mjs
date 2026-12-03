@@ -68,12 +68,28 @@ for (const [day, entries] of Object.entries(mart.days)) writeJSON(path.join(OUT,
 // 1962: match each Mass title / commemoration to a saint ("St. Francis Xavier", "Sts. Peter and Paul" …)
 const norm = (x) => x.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const STOP = new Set(['st', 'sts', 'saint', 'saints', 'and', 'the', 'of', 'bl', 'blessed', 'pope', 'bishop', 'confessor', 'martyr', 'martyrs', 'virgin', 'doctor', 'abbot', 'widow', 'priest', 'king', 'queen', 'apostle', 'apostles', 'evangelist', 'companions', 'holy', 'church', 'deacon', 'religious']);
-const keyWords = (name) => norm(name).split(' ').filter((w) => w.length > 2 && !STOP.has(w));
+// the 1962 books and the saints list spell some names differently
+const SPELL = { theresa: 'therese', teresa: 'therese', laurence: 'lawrence', hedwige: 'hedwig', ephraem: 'ephrem', irenaeus: 'irenaeus', paschal: 'paschal', cajetan: 'cajetan', hilary: 'hilary', nicolas: 'nicholas', ignatius: 'ignatius', basil: 'basil', silvester: 'sylvester' };
+// a pope's number counts ("John Paul II" is not "Sts. John & Paul", "Gregory X" not "Gregory Barbarigo")
+const keyWords = (name) => norm(name).split(' ').filter((w) => (w.length > 2 || /^[ivxl]+$/.test(w)) && !STOP.has(w)).map((w) => SPELL[w] || w);
+const NONE = [/\bSts\.? John (&|and) Paul\b/i]; // the Roman martyrs, not the Apostles
+const ALIAS = [[/\bEphrem\b/i, 'ephrem_the_syrian_deacon'], [/\bIrenaeus\b/i, 'irenaeus_of_lyon_bishop']];
 const candidates = saintsData.saints.map((s) => ({ id: s.id, words: keyWords(s.n), feast: s.f }));
-function matchSaints(title) {
+function matchSaints(title, mmdd) {
   if (!/\b(st|sts|saint|bl|blessed)\b|\bpope\b/i.test(title)) return [];
+  if (NONE.some((re) => re.test(title))) return []; // saints not in the list, whose names would match others
   const t = new Set(keyWords(title));
-  const hits = candidates.filter((c) => c.words.length && c.words.every((w) => t.has(w)));
+  let hits = candidates.filter((c) => c.words.length && c.words.every((w) => t.has(w)));
+  // the 1962 title is often shorter than the saint's full name ("St. Augustine" for Augustine of Hippo):
+  // the first name is enough when the saint's feast is kept on that very day, or within a few days
+  if (!hits.length && mmdd) {
+    const near = (f) => f && f.slice(0, 2) === mmdd.slice(0, 2) && Math.abs(+f.slice(3) - +mmdd.slice(3)) <= 3;
+    hits = candidates.filter((c) => c.words.length && t.has(c.words[0]) && near(c.feast));
+    hits.sort((a, b) => (a.feast === mmdd ? 0 : 1) - (b.feast === mmdd ? 0 : 1));
+    if (hits.some((h) => h.feast === mmdd)) hits = hits.filter((h) => h.feast === mmdd);
+  }
+  // 1962 titles that name a saint differently, kept on another day than now
+  if (!hits.length) for (const [re, id] of ALIAS) if (re.test(title)) hits = candidates.filter((c) => c.id === id);
   // prefer the most specific names (most words), at most 3
   hits.sort((a, b) => b.words.length - a.words.length);
   const out = [];
@@ -85,9 +101,9 @@ for (const f of fs.readdirSync(path.join(DATA, 'liturgy', 'ef'))) {
   if (!/^\d{4}\.json$/.test(f)) continue;
   const p = path.join(DATA, 'liturgy', 'ef', f);
   const data = readJSON(p);
-  for (const masses of Object.values(data.days)) {
+  for (const [date, masses] of Object.entries(data.days)) {
     for (const m of masses) {
-      const ids = [...new Set([m.title, ...(m.commemorations || [])].flatMap(matchSaints))];
+      const ids = [...new Set([m.title, ...(m.commemorations || [])].flatMap((t) => matchSaints(t, date.slice(5))))];
       if (ids.length) { m.saints = ids; efMatched++; } else delete m.saints;
     }
   }

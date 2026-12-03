@@ -125,7 +125,7 @@ async function renderOF(el, date, d) {
     ${proper.length ? '<div id="proper"></div>' : ''}
     <section id="saints" class="saints" hidden></section>`;
   renderSaints(el.querySelector('#saints'), date);
-  cccSection(d.celebrations).then((html) => { const box = el.querySelector('#ccc-day'); if (box) box.innerHTML = html; });
+  cccSection(d.celebrations, { date }).then((html) => { const box = el.querySelector('#ccc-day'); if (box) box.innerHTML = html; });
   otherForm(el, 'ef', date);
   if (d.readings) trentSection({ form: 'of', date, title: main.name, readings: Object.values(d.readings).map((c) => ({ ranges: c.alternatives[0].ranges })) }).then((html) => { const box = el.querySelector('#trent-day'); if (box) box.innerHTML = html; });
 

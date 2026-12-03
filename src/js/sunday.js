@@ -142,7 +142,7 @@ export async function renderSunday(view, params) {
     const A = await authors();
     if (h) view.querySelector('#prep-matins').innerHTML = `<section class="proper major matins"><div class="reading-label">Homily at Matins</div><div class="reading-cite">${esc((h.author && A[h.author]?.name) || h.preacherName)}</div><div class="matins-meta">${esc(h.work || '')}${h.work ? ' · ' : ''}on ${esc(h.gospel)} · Roman Breviary</div><div class="proper-text matins-text">${paragraphs(h.text)}</div></section>`;
   }
-  if (form === 'of') cccSection(d.celebrations).then((html) => { const el = view.querySelector('#prep-ccc'); if (el) el.innerHTML = html; });
+  if (form === 'of') cccSection(d.celebrations, { date }).then((html) => { const el = view.querySelector('#prep-ccc'); if (el) el.innerHTML = html; });
   if (form === 'ef') guerangerSection(date, d[0].title).then((html) => { const el = view.querySelector('#prep-gueranger'); if (el) el.innerHTML = html; });
   if (form === 'ef') { const m = d[0]; goffineSection((m.sections || []).filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation).map((x) => ({ kind: x.id.startsWith('Evangelium') ? 'Gospel' : 'Epistle', ranges: x.citation.alternatives[0].ranges }))).then((html) => { const el = view.querySelector('#prep-ccc'); if (el) el.innerHTML = html; }); }
   {

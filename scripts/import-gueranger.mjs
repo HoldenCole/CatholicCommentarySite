@@ -10,6 +10,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { gKey } from '../src/lib/gueranger-keys.js';
+
+// misread dates ("June 1 3.", "Nov. 80.") and feasts the 1962 calendar keeps on another day than Guéranger's
+const KEY_FIX = new Proxy({}, { get: (_, k) => {
+  const [key, title = ''] = String(k).split('|');
+  if (key === '06-01' && /Anthony of Padua/i.test(title)) return '06-13';
+  if (key === '11-80') return '11-30';
+  if (key === '05-01' && /Philip/i.test(title)) return '05-11';
+  if (key === '07-05' && /Cyril/i.test(title)) return '07-07';
+  if (key === '10-17' && /Hedwig/i.test(title)) return '10-16';
+  if (key === '05-26' && /Gregory the Seventh/i.test(title)) return '05-25';
+  return undefined;
+} });
 import { CACHE, DATA, fetchRetry, writeJSON } from './lib/util.mjs';
 
 const DIR = path.join(CACHE, 'gueranger');
@@ -234,7 +246,7 @@ for (const v of VOLS) {
   for (const c of list) {
     const prev = chapters[chapters.length - 1];
     if (prev && prev.key === c.key && prev.vol === c.vol) { prev.paras.push(...c.paras.map(repair)); continue; }
-    chapters.push({ id: chapters.length + 1, key: c.key, title: repair(titleCase(c.title || c.label)), vol: c.vol, volTitle: VOL_TITLE[c.vol - 1], paras: c.paras.map(repair) });
+    chapters.push({ id: chapters.length + 1, key: KEY_FIX[c.key + '|' + (c.title || c.label)] || c.key, title: repair(titleCase(c.title || c.label)), vol: c.vol, volTitle: VOL_TITLE[c.vol - 1], paras: c.paras.map(repair) });
   }
   console.log(`vol ${v}: ${list.length} chapter pieces`);
 }

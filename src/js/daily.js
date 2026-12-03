@@ -212,7 +212,7 @@ export async function renderDaily(view, params) {
       const t = TOPICS[dayOfYear(date) % TOPICS.length];
       return block('teaching', `A teaching: ${esc(t.title)}`, `<p class="d-text">${esc(t.summary)}</p>`, `<a href="#/topic/${t.id}">The Scripture, the Catechism and the Fathers on it</a>`);
     },
-    catechism: async () => (form === 'of' && day.celebrations ? (await cccSection(day.celebrations, { title: 'The Catechism on the readings' })).replace('<section class="ccc-sunday">', '<section class="d-sec ccc-sunday" data-sec="catechism">') : ''),
+    catechism: async () => (form === 'of' && day.celebrations ? (await cccSection(day.celebrations, { title: 'The Catechism on the readings', date })).replace('<section class="ccc-sunday">', '<section class="d-sec ccc-sunday" data-sec="catechism">') : ''),
     gueranger: async () => {
       if (form !== 'ef') return '';
       const cs = await guerangerFor(date, day.efTitle).catch(() => []);

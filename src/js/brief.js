@@ -30,7 +30,7 @@ async function dayData(form, date) {
       const a = d.readings[k].alternatives[0];
       out.readings.push({ id: k, label: readingInfo(k)[0], cite: a.text, ranges: a.ranges });
     }
-    out.ccc = await cccForDay(d.celebrations).catch(() => null);
+    out.ccc = await cccForDay(d.celebrations, date).catch(() => null);
     const day = await getJSON(`saints/of/${date.slice(5)}.json`).catch(() => []);
     const universal = day.filter(([, gr]) => gr).map(([id]) => id);
     out.saintIds = (universal.length ? universal : day.slice(0, 1).map(([id]) => id)).slice(0, 4);

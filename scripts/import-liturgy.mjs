@@ -15,6 +15,7 @@ import { execFileSync } from 'node:child_process';
 import { CACHE, DATA, SOURCES, fetchRetry, writeJSON, sleep } from './lib/util.mjs';
 import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
 import { learnLectionary, predictReadings } from './lib/lectionary.mjs';
+import { fixDay } from './fix-liturgy.mjs';
 
 const args = process.argv.slice(2);
 const years = args.filter((a) => /^\d{4}$/.test(a)).map(Number);
@@ -247,6 +248,7 @@ async function importOF(year) {
     const mmdd = date.slice(5).replace('-', '');
     out[date] = { readings, usccb: daily[date]?.usccb || `https://bible.usccb.org/bible/readings/${mmdd}${date.slice(2, 4)}.cfm`, celebrations: list };
     if (list.engine) out[date].engine = list.engine;
+    fixDay(date, out[date]); // config/liturgy-fixes.mjs
   }
   writeJSON(path.join(DATA, 'liturgy', 'of', `${year}.json`), {
     form: 'ordinary', calendar: 'USA', year,
