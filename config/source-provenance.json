@@ -1,0 +1,2865 @@
+{
+ "note": "The English text of each work in the Writings-Database that the commentaries database quotes: pd (published before 1930, or the original English), dedicated (released into the public domain by its translator or the project), copyrighted, or unclear. Only pd and dedicated are published (scripts/verify-sources.mjs). keepChapters: the chapters of a mixed work that are the project's own translation.",
+ "works": {
+  "Jerome/Commentary on Isaiah": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Bede/Commentary on Luke": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Jerome/Commentary on Ezekiel": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Matthew": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrose of Milan/Commentary on Luke": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Bede/Commentary on Proverbs": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Bede/Commentary on Revelation": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Bede/Commentary on Samuel": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Jerome/Commentary on Jeremiah": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrose of Milan/Exposition On Psalm 118": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Bede/Commentary on Mark": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Ambrose of Milan/Commentaries on the Twelve Davidic Psalms": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Bede/Commentary on the Catholic Epistles": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Ambrosiaster/Commentary on 1 Corinthians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Andreas of Caesarea/Commentary on the Apocalypse": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Bede/Commentary on Genesis": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Bede/Commentary on Acts": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Theodoret of Cyrus/Commentary on Daniel": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Hosea": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Zechariah": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrose of Milan/Commentary on the Song of Songs": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrosiaster/Commentary on 2 Corinthians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Hebrew Questions on Genesis": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/On Hebrew Names": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Amos": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Ecclesiastes": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Ephesians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Galatians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Bede/Commentary on Ezra and Nehemiah": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Bede/Commentary on the Song of Songs": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Jerome/Commentary on Micah": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Tertullian/On the Resurrection of the Flesh": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Ambrose of Milan/On Abraham": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Aphrahat the Persian Sage/The Demonstrations": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Bede/Retractions on Acts": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Tertullian/Against Praxeas": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Tertullian/On Modesty": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Ambrosiaster/Commentary on Galatians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrose of Milan/Interrogation of Job and David": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrosiaster/Commentary on Ephesians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Habakkuk": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Victorinus of Pettau/Commentary on the Apocalypse of the Blessed John": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Jerome/Commentary on Zephaniah": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrose of Milan/On Jacob and the Blessed Life": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Eusebius of Caesarea/THE CHURCH HISTORY OF EUSEBIUS": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Tertullian/An Answer to the Jews": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Methodius of Olympus/The Banquet of the Ten Virgins": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Jerome/Commentary on Joel": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrosiaster/Commentary on 1 Timothy": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Tertullian/The Prescription Against Heretics": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Ambrose of Milan/On Joseph the Patriarch": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Nahum": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrosiaster/Commentary on Colossians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrose of Milan/On Isaac and the Soul": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Malachi": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrose of Milan/Second Apology for the Prophet David": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Tertullian/On Baptism": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Ambrose of Milan/Death as a Good": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Titus": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrose of Milan/Apology for the Prophet David": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrose of Milan/Flight from the World": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrosiaster/Commentary on Philippians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Tertullian/A Treatise on the Soul": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Tertullian/On Monogamy": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Bede/Commentary on Tobit": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Ambrosiaster/Commentary on 2 Timothy": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Tertullian/On Idolatry": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Tertullian/On the Flesh of Christ": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Ambrosiaster/Commentary on 1 Thessalonians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Tertullian/On Fasting": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Tertullian/Of Patience": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Tertullian/Scorpiace": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Tertullian/On Flight in Persecution": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Hippolytus of Rome/On Christ and Antichrist": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Jerome/Commentary on Haggai": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Ambrose of Milan/On the Blessings of the Patriarchs": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Obadiah": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Justin Martyr/The First Apology": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Bede/Commentary on the Song of Habakkuk": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Ambrosiaster/Commentary on 2 Thessalonians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Hippolytus of Rome/Fragments - Dogmatical and Historical": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Tertullian/Against Hermogenes": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Bede/Questions on the Book of Kings": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Tertullian/On Exhortation to Chastity": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Tertullian/On the Veiling of Virgins": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Tertullian/On Repentance": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Ambrosiaster/Commentary on Titus": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Philemon": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Jerome/Commentary on Song of Deborah": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (ChatGPT)",
+   "year": "",
+   "evidence": "Front matter says translated with ChatGPT from public-domain Latin/Greek."
+  },
+  "Dionysius of Alexandria/Containing Various Sections of the Works": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Ambrosiaster/Commentary on Philemon": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Tertullian/Pseudo-Tertullian": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Clement of Alexandria/Exhortation to the Heathen": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Ambrose of Milan/On Noah and the Ark": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (ChatGPT)",
+   "year": "",
+   "evidence": "Front matter says translated with ChatGPT from public-domain Latin/Greek."
+  },
+  "Tertullian/The Shows, or De Spectaculis": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Tertullian/Against the Valentinians": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Dionysius of Alexandria/Containing Epistles, or Fragments of Epistles": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Bede/Homilies on the Gospels": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine-assisted translation)",
+   "year": "",
+   "evidence": "Front matter: \"Translated from Migne's Patrologia Latina\"; project translation covered by the repo PD statement."
+  },
+  "Origen of Alexandria/Commentary on John": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (ChatGPT)",
+   "year": "",
+   "evidence": "Books 13 and 19 'Translated by ChatGPT from Migne's PG'.",
+   "parts": {
+    "Origen of Alexandria/Commentary on John/Book 2.html": "pd"
+   }
+  },
+  "Ambrose of Milan/Explanation of the Creed": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (new translation)",
+   "year": "2025-26",
+   "evidence": "Front matter: new translation from the cited edition, \"This English translation is released into the public domain.\""
+  },
+  "Tertullian/To the Martyrs": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Tertullian/The Apology": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Tertullian/On the Pallium": {
+   "status": "pd",
+   "translator": "ANF (Thelwall/Holmes)",
+   "year": "1885",
+   "evidence": "ANF translation (translator line in front matter)."
+  },
+  "Tertullian/To Scapula": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Origen of Alexandria/Against Celsus": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Marcus Minucius Felix/The Octavius of Minucius Felix": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Athanasius of Alexandria/On the Incarnation of the Word": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Ambrose of Milan/On the Instruction of the Virgin and the Perpetual Virginity of Mary": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (ChatGPT)",
+   "year": "",
+   "evidence": "Front matter says translated with ChatGPT from public-domain Latin/Greek."
+  },
+  "Tatian the Assyrian/Diatessaron": {
+   "status": "pd",
+   "translator": "ANF/NPNF",
+   "year": "1885-1900",
+   "evidence": "Front matter cites ANF/NPNF translation, public domain."
+  },
+  "Thomas Aquinas/Catena Aurea": {
+   "status": "pd",
+   "translator": "J. H. Newman (ed.), Oxford translation",
+   "year": "1841-1845",
+   "evidence": "No note; text is the Oxford Catena Aurea (archaic style, 'Ver. 1', Father-by-Father with Homily references) throughout all 89 files."
+  },
+  "John Chrysostom/Homilies": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "All series used (Matthew, John, Acts, Romans-Philemon, Hebrews, Statues) are NPNF/Oxford Library of the Fathers texts; Galatians preface names the Oxford translators."
+  },
+  "Augustine of Hippo/ON THE PSALMS": {
+   "status": "pd",
+   "translator": "NPNF I/8 (Oxford Library of the Fathers, abridged)",
+   "year": "1847-1857/1888",
+   "evidence": "Expositions on the Psalms in the NPNF/LF translation; Psalm 1 file marked public domain."
+  },
+  "Thomas Aquinas/Commentary on Isaiah": {
+   "status": "copyrighted",
+   "translator": "Aquinas Institute (Louis St. Hilaire)",
+   "year": "2017",
+   "evidence": "No note; Aquinas Institute conventions (e.g. 'Psalm 44:2[45:1]', '(Isa 48:16)'), polished modern English; matches the Aquinas Institute translation."
+  },
+  "Thomas Aquinas/Commentary on Jeremiah": {
+   "status": "copyrighted",
+   "translator": "probably Benjamin Martin (Aquinas Institute/Emmaus Academic)",
+   "year": "2022",
+   "evidence": "No note; same Aquinas Institute citation style as the Isaiah file; only published English is the 2022 Aquinas Institute volume."
+  },
+  "Thomas Aquinas/Commentary on Romans": {
+   "status": "copyrighted",
+   "translator": "F. R. Larcher, as revised by the Aquinas Institute",
+   "year": "1966 (rev. 2012)",
+   "evidence": "No note; text matches Larcher's Romans with Aquinas Institute citation style '(Rom 9:20)', '(John ...)'."
+  },
+  "Thomas Aquinas/Commentary on 1 Timothy": {
+   "status": "copyrighted",
+   "translator": "Larcher/Duffy as revised by the Aquinas Institute (aquinas.cc)",
+   "year": "1966/2012",
+   "evidence": "No note; aquinas.cc layout ('Prologue Genesis 49:1 49:1 ...') and Aquinas Institute citation style; modern copyrighted translation."
+  },
+  "Thomas Aquinas/Commentary on 2 Timothy": {
+   "status": "copyrighted",
+   "translator": "Larcher/Duffy as revised by the Aquinas Institute (aquinas.cc)",
+   "year": "1966/2012",
+   "evidence": "No note; aquinas.cc layout ('Prologue Genesis 49:1 49:1 ...') and Aquinas Institute citation style; modern copyrighted translation."
+  },
+  "Thomas Aquinas/Commentary on Titus": {
+   "status": "copyrighted",
+   "translator": "Larcher/Duffy as revised by the Aquinas Institute (aquinas.cc)",
+   "year": "1966/2012",
+   "evidence": "No note; aquinas.cc layout ('Prologue Genesis 49:1 49:1 ...') and Aquinas Institute citation style; modern copyrighted translation."
+  },
+  "Thomas Aquinas/Commentary on 2 Thessalonians": {
+   "status": "copyrighted",
+   "translator": "Larcher/Duffy as revised by the Aquinas Institute (aquinas.cc)",
+   "year": "1969/2012",
+   "evidence": "No note; aquinas.cc layout ('Prologue Genesis 49:1 49:1 ...') and Aquinas Institute citation style; modern copyrighted translation."
+  },
+  "Thomas Aquinas/Commentary on Job": {
+   "status": "copyrighted",
+   "translator": "Brian Mulladay",
+   "year": "2002",
+   "evidence": "Front matter: 'translated by Brian Mulladay ... edited and html-formated by Joseph Kenny, O.P.'"
+  },
+  "Thomas Aquinas/Commentary on Matthew": {
+   "status": "copyrighted",
+   "translator": "R. F. Larcher (ch. 1-5, 7-12, revised by Claude); Claude (ch. 6, 13-28)",
+   "year": "1960s / 2020s",
+   "evidence": "Front matter: chapters 1-12 'originally translated by R.F. Larcher, O.P.' then revised; ch. 6 and 13-28 newly translated. Single file, so the Larcher-derived chapters taint it; only ch. 6, 13-28 would be clean.",
+   "keepChapters": [
+    6,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ]
+  },
+  "Thomas Aquinas/Commentary on John": {
+   "status": "copyrighted",
+   "translator": "James A. Weisheipl & Fabian R. Larcher",
+   "year": "1980 (Magi Books)",
+   "evidence": "Kenny HTML of the Larcher/Weisheipl translation (lecture numbering, Kenny files 1.htm ...)."
+  },
+  "Thomas Aquinas/Commentary on the Psalms": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (machine translation of Corpus Thomisticum text)",
+   "year": "",
+   "evidence": "Translates the Corpus Thomisticum page incl. its editor's note and paragraph numbers [86785]; wording differs from the Aquinas Institute version."
+  },
+  "Thomas Aquinas/Commentary on 1 Corinthians": {
+   "status": "copyrighted",
+   "translator": "Fabian Larcher (987-1046 Daniel Keating)",
+   "year": "1960s",
+   "evidence": "Front matter names the modern translator (Kenny HTML edition); no public-domain release."
+  },
+  "Thomas Aquinas/Commentary on Hebrews": {
+   "status": "copyrighted",
+   "translator": "Fabian R. Larcher",
+   "year": "1960s",
+   "evidence": "Front matter names the modern translator (Kenny HTML edition); no public-domain release."
+  },
+  "Thomas Aquinas/Commentary on 2 Corinthians": {
+   "status": "copyrighted",
+   "translator": "Fabian Larcher",
+   "year": "1960s",
+   "evidence": "Front matter names the modern translator (Kenny HTML edition); no public-domain release."
+  },
+  "Thomas Aquinas/Commentary on Galatians": {
+   "status": "copyrighted",
+   "translator": "F. R. Larcher",
+   "year": "1966 (Magi Books)",
+   "evidence": "Front matter names the modern translator (Kenny HTML edition); no public-domain release."
+  },
+  "Thomas Aquinas/Commentary on Philippians": {
+   "status": "copyrighted",
+   "translator": "F. R. Larcher",
+   "year": "1969 (Magi Books)",
+   "evidence": "Front matter names the modern translator (Kenny HTML edition); no public-domain release."
+  },
+  "Thomas Aquinas/Commentary on Colossians": {
+   "status": "copyrighted",
+   "translator": "Fabian Larcher",
+   "year": "1960s",
+   "evidence": "Front matter names the modern translator (Kenny HTML edition); no public-domain release."
+  },
+  "Thomas Aquinas/Commentary on Ephesians": {
+   "status": "copyrighted",
+   "translator": "M. L. Lamb / F. R. Larcher (Magi Books)",
+   "year": "1966",
+   "evidence": "Front matter names the modern translator (Kenny HTML edition); no public-domain release."
+  },
+  "Thomas Aquinas/Commentary on 1 Thessalonians": {
+   "status": "copyrighted",
+   "translator": "Michael Duffy",
+   "year": "1969 (Magi Books)",
+   "evidence": "Front matter names the modern translator (Kenny HTML edition); no public-domain release."
+  },
+  "Thomas Aquinas/Commentary on Lamentations": {
+   "status": "copyrighted",
+   "translator": "F. F. Reilly",
+   "year": "20th c. (unpublished, Kenny site)",
+   "evidence": "Front matter: 'translated by F.F. Reilly ... Use with caution' (Kenny's note); modern, no PD release."
+  },
+  "Thomas Aquinas/Commentary on Philemon": {
+   "status": "copyrighted",
+   "translator": "Ralph McInerny",
+   "year": "1998 (Penguin)",
+   "evidence": "Front matter: 'translated by Ralph McInterny, Thomas Aquinas, Selected Writings (Penguin, 1998)'."
+  },
+  "Thomas Aquinas/Explanation of the Lord's Prayer": {
+   "status": "copyrighted",
+   "translator": "Joseph B. Collins",
+   "year": "1939",
+   "evidence": "No note; text is Collins, Catechetical Instructions of St Thomas (1939); renewal status not verified."
+  },
+  "Thomas Aquinas/Explanation of the Ten Commandments": {
+   "status": "copyrighted",
+   "translator": "Joseph B. Collins; arts. 1-2 Joseph Kenny",
+   "year": "1939 / c.2000",
+   "evidence": "Front matter: 'translated by Joseph B. Collins, New York, 1939', edited with additions by Kenny."
+  },
+  "Thomas Aquinas/On the Angelic Salutation": {
+   "status": "unclear",
+   "translator": "unnamed (tacalumni.org text, probably Collins 1939)",
+   "year": "?",
+   "evidence": "Front matter: 'Translated from the Latin Text of the Marietti Edition: 1954; taken from tacalumni.org'; translator not named."
+  },
+  "Thomas Aquinas/Summa Theologiae": {
+   "status": "pd",
+   "translator": "Fathers of the English Dominican Province",
+   "year": "1920 (Benziger 1947 printing)",
+   "evidence": "Source.html: Dominican Fathers translation via Sacred Texts, identified as public domain in the US."
+  },
+  "Bonaventure/Commentary on Luke": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed, apparently machine translation)",
+   "year": "",
+   "evidence": "No translator line; literal machine-style English (Scripture cited as 'Matthew sixteen', 'Second Corinthians eleven'), consistent with the project's own translations from the Quaracchi Latin; no published translation is reproduced. (No explicit PD statement; inferred.)"
+  },
+  "Bonaventure/Commentary on John": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed, apparently machine translation)",
+   "year": "",
+   "evidence": "No translator line; literal machine-style English (Scripture cited as 'Matthew sixteen', 'Second Corinthians eleven'), consistent with the project's own translations from the Quaracchi Latin; no published translation is reproduced. (No explicit PD statement; inferred.)"
+  },
+  "Bonaventure/Commentary on Wisdom": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed, apparently machine translation)",
+   "year": "",
+   "evidence": "No translator line; literal machine-style English (Scripture cited as 'Matthew sixteen', 'Second Corinthians eleven'), consistent with the project's own translations from the Quaracchi Latin; no published translation is reproduced. (No explicit PD statement; inferred.)"
+  },
+  "Bonaventure/Commentary on Ecclesiastes": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed, apparently machine translation)",
+   "year": "",
+   "evidence": "No translator line; literal machine-style English (Scripture cited as 'Matthew sixteen', 'Second Corinthians eleven'), consistent with the project's own translations from the Quaracchi Latin; no published translation is reproduced. (No explicit PD statement; inferred.)"
+  },
+  "Bonaventure/Collationes de Septem Donis": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed, apparently machine translation)",
+   "year": "",
+   "evidence": "No translator line; literal machine-style English (Scripture cited as 'Matthew sixteen', 'Second Corinthians eleven'), consistent with the project's own translations from the Quaracchi Latin; no published translation is reproduced. (No explicit PD statement; inferred.)"
+  },
+  "Bonaventure/Collationes de Decem Praeceptis": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed, apparently machine translation)",
+   "year": "",
+   "evidence": "No translator line; literal machine-style English (Scripture cited as 'Matthew sixteen', 'Second Corinthians eleven'), consistent with the project's own translations from the Quaracchi Latin; no published translation is reproduced. (No explicit PD statement; inferred.)"
+  },
+  "Bonaventure/Quaestiones Disputatae": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed, apparently machine translation)",
+   "year": "",
+   "evidence": "No translator line; literal machine-style English (Scripture cited as 'Matthew sixteen', 'Second Corinthians eleven'), consistent with the project's own translations from the Quaracchi Latin; no published translation is reproduced. (No explicit PD statement; inferred.)"
+  },
+  "Bonaventure/Breviloquium": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed, apparently machine translation)",
+   "year": "",
+   "evidence": "No translator line; literal machine-style English (Scripture cited as 'Matthew sixteen', 'Second Corinthians eleven'), consistent with the project's own translations from the Quaracchi Latin; no published translation is reproduced. (No explicit PD statement; inferred.)"
+  },
+  "Bonaventure/Itinerarium Mentis in Deum": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed, apparently machine translation)",
+   "year": "",
+   "evidence": "No translator line; literal machine-style English (Scripture cited as 'Matthew sixteen', 'Second Corinthians eleven'), consistent with the project's own translations from the Quaracchi Latin; no published translation is reproduced. (No explicit PD statement; inferred.)"
+  },
+  "Bonaventure/De Reductione Artium ad Theologiam": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed, apparently machine translation)",
+   "year": "",
+   "evidence": "No translator line; literal machine-style English (Scripture cited as 'Matthew sixteen', 'Second Corinthians eleven'), consistent with the project's own translations from the Quaracchi Latin; no published translation is reproduced. (No explicit PD statement; inferred.)"
+  },
+  "Bonaventure/Collations on the Hexaemeron": {
+   "status": "copyrighted",
+   "translator": "José de Vinck, Collations on the Six Days",
+   "year": "1970 (St Anthony Guild Press)",
+   "evidence": "Bilingual pages from a printed book: OCR small caps ('IN THE midst') and a stray running head '148 collations on the six days' = de Vinck's title."
+  },
+  "Gregory the Dialogist/Morals on the Book of Job": {
+   "status": "pd",
+   "translator": "Oxford Library of the Fathers (J. Bliss et al.)",
+   "year": "1844-1850",
+   "evidence": "Archaic LF translation ('THE BOOKS OF THE MORALS OF ST. GREGORY THE POPE'), no modern note."
+  },
+  "Gregory the Dialogist/40 Homilies on the Gospels": {
+   "status": "dedicated",
+   "translator": "Writings-Database project",
+   "year": "",
+   "evidence": "Note 'Other English translations: David Hurst ... Cistercian 1990' = the file's text is the project's own translation, not Hurst's."
+  },
+  "Gregory the Dialogist/Homilies on Ezekiel": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed)",
+   "year": "",
+   "evidence": "No note; literal modern English with Scripture refs spelled out '(Haggai 1:6)', the project's style; not Tomkinson's 2008 translation."
+  },
+  "Gregory the Dialogist/Commentary on 1 Kings": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed)",
+   "year": "",
+   "evidence": "No note; project-style literal translation from the Latin; no other English translation existed to copy."
+  },
+  "Gregory the Dialogist/Commentary on the Song of Songs": {
+   "status": "dedicated",
+   "translator": "Writings-Database project",
+   "year": "",
+   "evidence": "Project editor's note introduces 'the commentary ... translated here' from PL; project-style Scripture refs."
+  },
+  "Robert of Tombelaine/Commentary on the Song of Songs": {
+   "status": "dedicated",
+   "translator": "Writings-Database project",
+   "year": "",
+   "evidence": "Same file/edition as Gregory's Song of Songs: project editor's note and translation from PL."
+  },
+  "Gregory the Dialogist/THE BOOK OF PASTORAL RULE": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "NPNF II/12 (Barmby) text."
+  },
+  "Gregory the Dialogist/Register of Epistles": {
+   "status": "pd",
+   "translator": "James Barmby (NPNF II/12-13)",
+   "year": "1895",
+   "evidence": "Front matter in one file names Barmby, NPNF."
+  },
+  "Gregory the Dialogist/Dialogues": {
+   "status": "pd",
+   "translator": "1608 English translation (P.W., ed. Gardner 1911)",
+   "year": "1608/1911",
+   "evidence": "Early-modern English ('which be eternal'), the 1608 translation."
+  },
+  "Jerome/Letters": {
+   "status": "pd",
+   "translator": "W. H. Fremantle et al. (NPNF II/6)",
+   "year": "1893",
+   "evidence": "Mostly NPNF II/6 (Fremantle); ChatGPT-3.5 and Roger Pearse (PD) letters are dedicated; letter 106 (Michael Metlen, 1937 journal article, no PD claim) and 120 (James Snapp via Google Translate of a French version) unclear.",
+   "parts": {
+    "Jerome/Letters/letter_106.html": "unclear",
+    "Jerome/Letters/letter_120.html": "unclear",
+    "Jerome/Letters/letter_021.html": "dedicated",
+    "Jerome/Letters/letter_121.html": "dedicated",
+    "Jerome/Letters/letter_064.html": "dedicated",
+    "Jerome/Letters/letter_140.html": "dedicated",
+    "Jerome/Letters/letter_018.html": "dedicated",
+    "Jerome/Letters/letter_065.html": "dedicated",
+    "Jerome/Letters/letter_119.html": "dedicated",
+    "Jerome/Letters/letter_149.html": "dedicated",
+    "Jerome/Letters/letter_129.html": "dedicated",
+    "Jerome/Letters/letter_036.html": "dedicated",
+    "Jerome/Letters/letter_073.html": "dedicated",
+    "Jerome/Letters/letter_029.html": "dedicated",
+    "Jerome/Letters/letter_020.html": "dedicated",
+    "Jerome/Letters/letter_078.html": "dedicated",
+    "Jerome/Letters/letter_074.html": "dedicated",
+    "Jerome/Letters/letter_026.html": "dedicated",
+    "Jerome/Letters/letter_072.html": "dedicated",
+    "Jerome/Letters/letter_037.html": "dedicated",
+    "Jerome/Letters/letter_034.html": "dedicated",
+    "Jerome/Letters/letter_030.html": "dedicated",
+    "Jerome/Letters/letter_154.html": "dedicated",
+    "Jerome/Letters/letter_028.html": "dedicated",
+    "Jerome/Letters/letter_025.html": "dedicated"
+   }
+  },
+  "Jerome/Homilies on Psalms": {
+   "status": "dedicated",
+   "translator": "Writings-Database project",
+   "year": "",
+   "evidence": "Latin source Morin 1897 named; 'Other English translations: Ewald, FOTC 48/57' = file text is the project's own."
+  },
+  "Jerome/Commentary on Jonah": {
+   "status": "unclear",
+   "translator": "unnamed (Aquinas Study Bible / 'Patristic Bible Commentary' website)",
+   "year": "?",
+   "evidence": "Front matter: 'Translation from Patristic Bible Commentary website'; translator and licence not stated."
+  },
+  "Jerome/Commentary on Daniel": {
+   "status": "unclear",
+   "translator": "Gleason L. Archer",
+   "year": "1958",
+   "evidence": "Front matter: Archer 1958, 'Transcribed by Roger Pearse ... Public domain'; PD only via US non-renewal (not independently verified). Left out: public domain only in the US, by non-renewal."
+  },
+  "Jerome/Biblical Prefaces": {
+   "status": "dedicated",
+   "translator": "Kevin P. Edgecomb",
+   "year": "2006",
+   "evidence": "Each preface: 'Translated by Kevin P. Edgecomb ... released by him into the public domain'."
+  },
+  "Theophylact of Ohrid/Commentary on Matthew": {
+   "status": "copyrighted",
+   "translator": "Christopher Stade (Chrysostom Press)",
+   "year": "1992",
+   "evidence": "Front matter: 'Please buy the printed copy of this book from: Fr. Christopher Stade ...' - reposted Chrysostom Press text."
+  },
+  "Theophylact of Ohrid/Commentary on John": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on Luke": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on Acts": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on 1 Corinthians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on Romans": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on Mark": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on Hebrews": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on 2 Corinthians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on Ephesians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on Galatians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on 1 Timothy": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on Philippians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on 1 Thessalonians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on Colossians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on 2 Timothy": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on James": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on 1 Peter": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on 1 John": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on 2 Peter": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on 2 Thessalonians": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on Titus": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on Jude": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on Philemon": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on 2 John": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Theophylact of Ohrid/Commentary on 3 John": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (from the Russian translation)",
+   "year": "",
+   "evidence": "Translated from the 19th-c. Russian version (stray 'Предисловие' heading, Russian-style contents); Gospel files note Stade/Chrysostom Press only as 'Other English translations'. Project translation; no explicit PD statement."
+  },
+  "Cyril of Alexandria/Commentary on the Gospel of John": {
+   "status": "pd",
+   "translator": "P. E. Pusey / T. Randell (LF)",
+   "year": "1874-1885",
+   "evidence": "Files headed '[Translated by P. E. Pusey]' / '[Translated by T. Randell]'; Books 7-8 fragments from Randell, transcribed by Pearse as PD."
+  },
+  "Cyril of Alexandria/Commentary on the Gospel of Luke": {
+   "status": "pd",
+   "translator": "R. Payne Smith",
+   "year": "1859",
+   "evidence": "Front matter: Payne Smith (Oxford, 1859), transcribed by Pearse, 'Public domain'."
+  },
+  "Cyril of Alexandria/Commentary on Isaiah": {
+   "status": "dedicated",
+   "translator": "Writings-Database project",
+   "year": "",
+   "evidence": "'Other English translations: Robert C. Hill' = file's text is the project's own translation."
+  },
+  "Cyril of Alexandria/Commentary on the Twelve Minor Prophets": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (unattributed)",
+   "year": "",
+   "evidence": "No note; very literal Greek-order English, not Hill's FOTC version; project translation."
+  },
+  "Berengaudus/Commentary on Revelation": {
+   "status": "dedicated",
+   "translator": "John Litteral",
+   "year": "2020s",
+   "evidence": "Front matter: 'Translated by John Litteral ... released into the public domain'."
+  },
+  "Oecumenius/Commentary on Acts": {
+   "status": "unclear",
+   "translator": "John Litteral",
+   "year": "2020s",
+   "evidence": "Translated by John Litteral (modern); unlike the Berengaudus file, no public-domain release in the file, and his archive.org uploads carry no licence while print editions are sold."
+  },
+  "Oecumenius/Pseudo-Oecumenian Catena on Hebrews": {
+   "status": "unclear",
+   "translator": "John Litteral",
+   "year": "2020s",
+   "evidence": "Translated by John Litteral (modern); unlike the Berengaudus file, no public-domain release in the file, and his archive.org uploads carry no licence while print editions are sold."
+  },
+  "Oecumenius/Commentary on Revelation": {
+   "status": "unclear",
+   "translator": "John Litteral",
+   "year": "2020s",
+   "evidence": "Translated by John Litteral (modern); unlike the Berengaudus file, no public-domain release in the file, and his archive.org uploads carry no licence while print editions are sold."
+  },
+  "Oecumenius/Commentary on the Catholic Epistles": {
+   "status": "unclear",
+   "translator": "John Litteral",
+   "year": "2020s",
+   "evidence": "Translated by John Litteral (modern); unlike the Berengaudus file, no public-domain release in the file, and his archive.org uploads carry no licence while print editions are sold."
+  },
+  "Oecumenius/Commentary on Galatians": {
+   "status": "unclear",
+   "translator": "John Litteral",
+   "year": "2020s",
+   "evidence": "Translated by John Litteral (modern); unlike the Berengaudus file, no public-domain release in the file, and his archive.org uploads carry no licence while print editions are sold."
+  },
+  "Rabanus Maurus/Commentary_on_1_Maccabees": {
+   "status": "unclear",
+   "translator": "John Litteral",
+   "year": "2020s",
+   "evidence": "Translated by John Litteral (modern); unlike the Berengaudus file, no public-domain release in the file, and his archive.org uploads carry no licence while print editions are sold."
+  },
+  "Rabanus Maurus/Commentary_on_the_Wisdom_Of_Solomon": {
+   "status": "unclear",
+   "translator": "John Litteral",
+   "year": "2020s",
+   "evidence": "Translated by John Litteral (modern); unlike the Berengaudus file, no public-domain release in the file, and his archive.org uploads carry no licence while print editions are sold."
+  },
+  "Rabanus Maurus/Commentary on 2 Maccabees": {
+   "status": "unclear",
+   "translator": "John Litteral",
+   "year": "2020s",
+   "evidence": "Translated by John Litteral (modern); unlike the Berengaudus file, no public-domain release in the file, and his archive.org uploads carry no licence while print editions are sold."
+  },
+  "Tertullian/The Five Books Against Marcion": {
+   "status": "pd",
+   "translator": "Peter Holmes (ANF 3)",
+   "year": "1885",
+   "evidence": "ANF text; one file names Holmes, ANF vol. 3."
+  },
+  "Ambrose of Milan/Letters": {
+   "status": "pd",
+   "translator": "H. Walford (Library of the Fathers) / NPNF II/10",
+   "year": "1881/1896",
+   "evidence": "Archaic LF/NPNF translation ('S. AMBROSE ...'), no modern note."
+  },
+  "Eusebius of Caesarea/The Proof of the Gospel": {
+   "status": "pd",
+   "translator": "W. J. Ferrar",
+   "year": "1920 (SPCK)",
+   "evidence": "Preface to the online edition: Ferrar's 1920 SPCK translation, transcribed by Pearse."
+  },
+  "Eusebius of Caesarea/Theophania": {
+   "status": "pd",
+   "translator": "Samuel Lee",
+   "year": "1843",
+   "evidence": "Lee's 1843 translation from the Syriac (archaic notes on Peshitta)."
+  },
+  "Philoxenus of Mabbug/13 Ascetic Discourses": {
+   "status": "pd",
+   "translator": "E. A. Wallis Budge",
+   "year": "1894",
+   "evidence": "Pages cite 'Philoxenus, Ascetic Discourses (1894)'."
+  },
+  "Theodoret of Cyrus/Commentary on Romans": {
+   "status": "pd",
+   "translator": "'E. B.' in The Christian Remembrancer",
+   "year": "1839-1840",
+   "evidence": "Front matter: Christian Remembrancer 1839-40, transcribed by Pearse, 'Public domain'."
+  },
+  "Origen of Alexandria/Commentary on Matthew": {
+   "status": "pd",
+   "translator": "John Patrick (ANF 9)",
+   "year": "1896",
+   "evidence": "ANF vol. 9 text (Books 1-2 fragments, 10-14)."
+  },
+  "Origen of Alexandria/Homilies on the Song of Songs": {
+   "status": "unclear",
+   "translator": "R. P. Lawson (ACW 26)",
+   "year": "1957",
+   "evidence": "Front matter: 'Public domain in the United States (published 1957; the copyright was not renewed)' - non-renewal claim, not independently verified. Left out: public domain only in the US, by non-renewal."
+  },
+  "Cosmas Indicopleustes/The Christian Topography": {
+   "status": "pd",
+   "translator": "J. W. McCrindle",
+   "year": "1897",
+   "evidence": "Pages cite 'Christian Topography (1897)'; Pearse 'public domain'."
+  },
+  "Macarius of Egypt/Fifty Spiritual Homilies": {
+   "status": "pd",
+   "translator": "A. J. Mason",
+   "year": "1921",
+   "evidence": "Front matter: Mason, SPCK 1921."
+  },
+  "Macarius Magnes/Apocriticus": {
+   "status": "pd",
+   "translator": "T. W. Crafer",
+   "year": "1919",
+   "evidence": "Title page: Crafer, SPCK Translations of Christian Literature (1919)."
+  },
+  "Bernard of Clairvaux/Sermons on the Song of Songs": {
+   "status": "dedicated",
+   "translator": "Writings-Database project ('Translated from the Latin by AI')",
+   "year": "2020s",
+   "evidence": "Most sermons say 'Translated from the Latin by AI'; sermons 1,2,4,5,7,8,10,11,13,15,17,18,20,22,24,25,27,29,31,33,35,36,38-40,42 are a modern Cistercian-style translation (likely Walsh/Edmonds, Cistercian Publications 1971-80) falsely labelled 'public domain'.",
+   "parts": {
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 20.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 10.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 8.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 1.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 7.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 22.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 15.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 27.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 38.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 42.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 2.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 4.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 5.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 11.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 13.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 17.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 18.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 24.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 25.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 29.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 31.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 33.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 35.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 36.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 39.html": "copyrighted",
+    "Bernard of Clairvaux/Sermons on the Song of Songs/Sermon 40.html": "copyrighted"
+   }
+  },
+  "Augustine of Hippo/Sermons": {
+   "status": "dedicated",
+   "translator": "Writings-Database project (ChatGPT from augustinus.it Latin)",
+   "year": "2020s",
+   "evidence": "Most sermons are unattributed machine translations of the augustinus.it Latin ('SERMO 19 ... INHABITED IN THE RESTORED BASILICA'); Sermon 46 says ChatGPT 4o.",
+   "parts": {
+    "Augustine of Hippo/Sermons/Sermon 230.html": "pd",
+    "Augustine of Hippo/Sermons/Sermon 265.html": "pd",
+    "Augustine of Hippo/Sermons/Sermon 218.html": "pd"
+   }
+  },
+  "Augustine of Hippo/Exposition of Certain Propositions from the Epistle to the Romans": {
+   "status": "dedicated",
+   "translator": "Writings-Database project",
+   "year": "",
+   "evidence": "'Translated from the Latin text of PL 35 ... as given at augustinus.it'; project translation."
+  },
+  "Augustine of Hippo/Enchiridion- On Faith, Hope and Love": {
+   "status": "unclear",
+   "translator": "Albert C. Outler",
+   "year": "1955",
+   "evidence": "Title page: Outler, 'First published MCMLV'; often treated as PD (non-renewal) but no claim in file."
+  },
+  "Augustine of Hippo/Sermons on Selected Lessons of the New Testament": {
+   "status": "pd",
+   "translator": "R. G. MacMullen (NPNF I/6)",
+   "year": "1888",
+   "evidence": "NPNF text ('Again on Matt. xiv. 25 ...')."
+  },
+  "Basil of Caesarea/Homilies on the Psalms": {
+   "status": "unclear",
+   "translator": "Agnes Clare Way (FOTC 46)",
+   "year": "1963",
+   "evidence": "Front matter: 'Public domain (US copyright not renewed)' - PD only via non-renewal, not independently verified. Left out: public domain only in the US, by non-renewal."
+  },
+  "Basil of Caesarea/The Longer Rules": {
+   "status": "pd",
+   "translator": "W. K. L. Clarke",
+   "year": "1925",
+   "evidence": "Front matter: Clarke, SPCK 1925, 'Public domain in the United States'."
+  },
+  "Basil of Caesarea/Homily on Faith": {
+   "status": "pd",
+   "translator": "Hugh Stuart Boyd",
+   "year": "1834",
+   "evidence": "Front matter: Boyd 1834, public domain."
+  },
+  "Basil of Caesarea/Pseudo-Basil": {
+   "status": "pd",
+   "translator": "Hugh Stuart Boyd",
+   "year": "1834",
+   "evidence": "Front matter: Boyd 1834, public domain."
+  },
+  "Salvian the Presbyter/On the Government of God": {
+   "status": "unclear",
+   "translator": "Eva M. Sanford",
+   "year": "1930",
+   "evidence": "Front matter: Columbia UP 1930, Pearse 'Public domain'; PD via US non-renewal (not independently verified). Left out: public domain only in the US, by non-renewal."
+  },
+  "Ambrose of Milan/The Six Days of Creation": {
+   "status": "unclear",
+   "translator": "John J. Savage (FOTC 42)",
+   "year": "1961",
+   "evidence": "Front matter: 'Public domain (US copyright not renewed)' - PD only via non-renewal, not independently verified. Left out: public domain only in the US, by non-renewal."
+  },
+  "Ambrose of Milan/On Paradise": {
+   "status": "unclear",
+   "translator": "John J. Savage (FOTC 42)",
+   "year": "1961",
+   "evidence": "Front matter: 'Public domain (US copyright not renewed)' - PD only via non-renewal, not independently verified. Left out: public domain only in the US, by non-renewal."
+  },
+  "Ambrose of Milan/On Cain and Abel": {
+   "status": "unclear",
+   "translator": "John J. Savage (FOTC 42)",
+   "year": "1961",
+   "evidence": "Front matter: 'Public domain (US copyright not renewed)' - PD only via non-renewal, not independently verified. Left out: public domain only in the US, by non-renewal."
+  },
+  "Ambrose of Milan/On Tobit": {
+   "status": "unclear",
+   "translator": "Lois Miles Zucker (CUA Patristic Studies 35)",
+   "year": "1933",
+   "evidence": "Front matter: 'Public domain (US copyright not renewed)' - PD only via non-renewal, not independently verified. Left out: public domain only in the US, by non-renewal."
+  },
+  "Ambrose of Milan/On the Sacraments": {
+   "status": "unclear",
+   "translator": "Roy J. Deferrari (FOTC 44)",
+   "year": "1963",
+   "evidence": "Front matter: 'Public domain (US copyright not renewed)' - PD only via non-renewal, not independently verified. Left out: public domain only in the US, by non-renewal."
+  },
+  "Ambrose of Milan/On the Sacrament of the Incarnation of the Lord": {
+   "status": "unclear",
+   "translator": "Roy J. Deferrari (FOTC 44)",
+   "year": "1963",
+   "evidence": "Front matter: 'Public domain (US copyright not renewed)' - PD only via non-renewal, not independently verified. Left out: public domain only in the US, by non-renewal."
+  },
+  "John Damascene/The Philosophical Chapters": {
+   "status": "unclear",
+   "translator": "Frederic H. Chase (FOTC 37)",
+   "year": "1958",
+   "evidence": "Front matter: 'Public domain (US copyright not renewed)' - PD only via non-renewal, not independently verified. Left out: public domain only in the US, by non-renewal."
+  },
+  "John Damascene/On Heresies": {
+   "status": "unclear",
+   "translator": "Frederic H. Chase (FOTC 37)",
+   "year": "1958",
+   "evidence": "Front matter: 'Public domain (US copyright not renewed)' - PD only via non-renewal, not independently verified. Left out: public domain only in the US, by non-renewal."
+  },
+  "Ambrose of Milan/On Elijah and Fasting": {
+   "status": "pd",
+   "translator": "Mary Joseph Aloysius Buck",
+   "year": "1929",
+   "evidence": "Front matter: CUA Patristic Studies, 'Public domain (published 1929)'."
+  },
+  "Ambrose of Milan/On Naboth the Jezreelite": {
+   "status": "pd",
+   "translator": "Martin R. P. McGuire",
+   "year": "1927",
+   "evidence": "Front matter: 'Public domain (published 1927)'."
+  },
+  "Didascalia Apostolorum/Didascalia Apostolorum": {
+   "status": "pd",
+   "translator": "R. Hugh Connolly",
+   "year": "1929",
+   "evidence": "Front matter: 'Public domain (published 1929)'."
+  },
+  "Isaac of Nineveh/Mystic Treatises": {
+   "status": "pd",
+   "translator": "A. J. Wensinck",
+   "year": "1923",
+   "evidence": "Front matter: Wensinck (Amsterdam 1923), public domain."
+  },
+  "Timothy I of Baghdad/Apology for Christianity (Dialogue with the Caliph al-Mahdi)": {
+   "status": "pd",
+   "translator": "Alphonse Mingana",
+   "year": "1928",
+   "evidence": "Front matter: Mingana, Woodbrooke Studies 2 (1928)."
+  },
+  "Severian of Gabala/Homilies": {
+   "status": "pd",
+   "translator": "S. C. Malan",
+   "year": "19th c.",
+   "evidence": "Front matter: translated from the Armenian by S. C. Malan."
+  },
+  "John Chrysostom/Pseudo-Chrysostom": {
+   "status": "pd",
+   "translator": "ANF 6 (Oration on the Palms); S. C. Malan (Palm Sunday homily)",
+   "year": "1886 / 19th c.",
+   "evidence": "Front matter cites ANF vol. 6 and Malan."
+  },
+  "Asterius of Amasea/Sermons": {
+   "status": "pd",
+   "translator": "Galusha Anderson & Edgar J. Goodspeed",
+   "year": "1904",
+   "evidence": "Online-edition preface: 'Ancient Sermons for Modern Times' (1904)."
+  },
+  "Agapius of Hierapolis/Universal History": {
+   "status": "dedicated",
+   "translator": "Roger Pearse",
+   "year": "2009",
+   "evidence": "'This text was turned into English by Roger Pearse, 2009 ... in the public domain'."
+  },
+  "Clement of Alexandria/The Stromata Book 3": {
+   "status": "copyrighted",
+   "translator": "Henry Chadwick (Library of Christian Classics 2)",
+   "year": "1954 (Westminster Press)",
+   "evidence": "Front matter: 'Translation from: Henry Chadwick ... 1954'; transcription by Raskin/Owens; no PD release."
+  },
+  "Aphrahat the Persian Sage/Demonstration 2 On love": {
+   "status": "unclear",
+   "translator": "Frank Hudson Hallock",
+   "year": "1930",
+   "evidence": "Front matter: J. Soc. Oriental Research 14 (1930), transcribed by Pearse; probably PD by non-renewal but no claim in file."
+  },
+  "Aphrahat the Persian Sage/Demonstration 7 On penitents": {
+   "status": "unclear",
+   "translator": "Frank H. Hallock",
+   "year": "1932",
+   "evidence": "Front matter: J. Soc. Oriental Research 16 (1932), transcribed by Pearse; probably PD by non-renewal but no claim in file."
+  },
+  "Methodius of Olympus/De Cibis": {
+   "status": "dedicated",
+   "translator": "Ralph Cleminson for Roger Pearse",
+   "year": "2000s",
+   "evidence": "Front matter: commissioned by Pearse, 'who then released it into the public domain'."
+  },
+  "Isidore of Pelusium/Letters": {
+   "status": "unclear",
+   "translator": "Pearse-commissioned translators (unnamed), Clive Sweeting, Edward Campbell; William Roberts",
+   "year": "2009-2025; 1843",
+   "evidence": "Front matter: 21 letters by Roberts (1843, PD) but 68 from Pearse's blog where 'The posts state no licence'."
+  },
+  "Eusebius of Caesarea/Commentary on the Psalms": {
+   "status": "dedicated",
+   "translator": "Andrew Eastbourne for Roger Pearse",
+   "year": "2010",
+   "evidence": "'Commissioned by Roger Pearse, 2010. Public domain - copy freely.'"
+  },
+  "Abu al-Majdalus/Commentary on the Nicene Creed": {
+   "status": "dedicated",
+   "translator": "Samuel Noble for Roger Pearse",
+   "year": "2009",
+   "evidence": "Pearse 'placed the translation ... in the public domain'."
+  },
+  "Abu al-Khayr ibn al-Tayyib/Refutation of the Muslims who accuse the Christians of Believing in Three Gods": {
+   "status": "dedicated",
+   "translator": "Samuel Noble for Roger Pearse",
+   "year": "2009",
+   "evidence": "'Public domain: This text was commissioned by Roger Pearse, 2009 ...'."
+  },
+  "Andrew of Crete/Encomium on St Nicholas of Myra": {
+   "status": "dedicated",
+   "translator": "Jaakko Olkinuora, rev. Roger Pearse",
+   "year": "2015",
+   "evidence": "'Placed in the public domain by Roger Pearse.'"
+  },
+  "Ephrem the Syrian/Against Heresies, Hymns 23 and 24": {
+   "status": "dedicated",
+   "translator": "Adam C. McCollum for Roger Pearse",
+   "year": "2012",
+   "evidence": "'commissioned by Roger Pearse and placed by him in the public domain (2012)'."
+  },
+  "John Chrysostom/Four Discourses, chiefly on the parable of the rich man and Lazarus": {
+   "status": "pd",
+   "translator": "F. Allen",
+   "year": "1869",
+   "evidence": "Translator's introduction: Allen, Longmans 1869; Pearse 'Public domain'."
+  },
+  "John Chrysostom/Against the Jews": {
+   "status": "unclear",
+   "translator": "unknown (Medieval Sourcebook text)",
+   "year": "?",
+   "evidence": "'derives from a translation of unknown origin ... Believed to be in the public domain.'"
+  },
+  "Eusebius of Caesarea in Cappadocia/Discourse on the Canaanite Woman": {
+   "status": "pd",
+   "translator": "E. A. Wallis Budge",
+   "year": "1910",
+   "evidence": "Front matter: Budge, Coptic Homilies (1910), public domain."
+  },
+  "Hippolytus of Rome/Quotes on Revelation recorded by Dionysius Syrus": {
+   "status": "pd",
+   "translator": "John Gwynn",
+   "year": "1888-1906",
+   "evidence": "Front matter cites Hermathena (1888, 1890) and The Expositor (1906)."
+  },
+  "Irenaeus/The Proof of the Apostolic Preaching": {
+   "status": "pd",
+   "translator": "J. Armitage Robinson",
+   "year": "1920",
+   "evidence": "Title page: Robinson, SPCK 1920."
+  },
+  "Gregory of Nyssa/Life of St. Macrina": {
+   "status": "pd",
+   "translator": "W. K. Lowther Clarke",
+   "year": "1916",
+   "evidence": "Title page: Clarke, SPCK 1916."
+  },
+  "JB Lightfoot/Christian Life in the Second and Third Centuries": {
+   "status": "pd",
+   "translator": "original English (J. B. Lightfoot)",
+   "year": "19th c.",
+   "evidence": "Original English lectures by Lightfoot (d. 1889)."
+  },
+  "Odes of Solomon/Translation-Charlesworth": {
+   "status": "copyrighted",
+   "translator": "James H. Charlesworth",
+   "year": "1973/1977",
+   "evidence": "File title 'Translation-Charlesworth'; text is Charlesworth's modern translation."
+  },
+  "Martyrdom of Colluthus/Martyrdom of Colluthus": {
+   "status": "copyrighted",
+   "translator": "E. A. E. Reymond & J. W. B. Barns",
+   "year": "1973 (Clarendon Press)",
+   "evidence": "Front matter: 'The translation below is that of Reymond and Barns ... (Oxford, 1973)' - reproduced, no PD release."
+  },
+  "Chromatius of Aquileia/Sermons on the Gospel of Matthew - Prologue": {
+   "status": "copyrighted",
+   "translator": "Stephen C. Carlson",
+   "year": "2000s",
+   "evidence": "Front matter '[Translated by Stephen C. Carlson]'; modern, no PD release in file."
+  },
+  "Didymus the Blind/On Genesis": {
+   "status": "unclear",
+   "translator": "unnamed (catholiclibrary.org text)",
+   "year": "?",
+   "evidence": "'Text from catholiclibrary.org (Migne, PG - public domain)'; translator and licence of the English not stated."
+  },
+  "Clement of Rome/First Epistle to the Corinthians": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "ANF vol. 1 text (chapter heads 'Chapter I.-The Salutation ...')."
+  },
+  "Shepherd of Hermas/Translation-ANF": {
+   "status": "pd",
+   "translator": "F. Crombie (ANF 2)",
+   "year": "1885",
+   "evidence": "Folder named Translation-ANF; ANF text."
+  },
+  "Gregory of Nazianzus/Orations": {
+   "status": "pd",
+   "translator": "C. G. Browne & J. E. Swallow (NPNF II/7)",
+   "year": "1894",
+   "evidence": "NPNF text; Oration 38 names Browne & Swallow."
+  },
+  "Basil of Caesarea/Letters": {
+   "status": "pd",
+   "translator": "Blomfield Jackson (NPNF II/8)",
+   "year": "1895",
+   "evidence": "NPNF text; one letter names Jackson."
+  },
+  "Leo the Great/Sermons": {
+   "status": "pd",
+   "translator": "C. L. Feltoe (NPNF II/12)",
+   "year": "1895",
+   "evidence": "NPNF text; Sermon 82 names Feltoe."
+  },
+  "Hilary of Poitiers/Homilies on the Psalms": {
+   "status": "pd",
+   "translator": "NPNF II/9 (E. W. Watson et al.)",
+   "year": "1899",
+   "evidence": "NPNF text (selected psalms)."
+  },
+  "Pacian of Barcelona/Letter 3": {
+   "status": "pd",
+   "translator": "C. H. Collyns (Library of the Fathers)",
+   "year": "1842",
+   "evidence": "Front matter: '[Translated by the Rev. C. H. Collyns]'."
+  },
+  "Pacian of Barcelona/Letter 1": {
+   "status": "pd",
+   "translator": "C. H. Collyns (Library of the Fathers)",
+   "year": "1842",
+   "evidence": "Front matter: '[Translated by the Rev. C. H. Collyns]'."
+  },
+  "Pseudo-Dionysius the Areopagite/Works": {
+   "status": "pd",
+   "translator": "John Parker",
+   "year": "1897-99",
+   "evidence": "Parker's translation (archaic 'CAPUT I', 'Theological Outlines')."
+  },
+  "Ephrem the Syrian/Homily - On Our Lord": {
+   "status": "pd",
+   "translator": "NPNF II/13 (J. B. Morris / A. E. Johnston)",
+   "year": "1898",
+   "evidence": "NPNF text."
+  },
+  "Augustine of Hippo/TRACTATES ON JOHN": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Cyril of Jerusalem/CATECHETICAL LECTURES": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/Reply to Faustus the Manichaean": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/On The Trinity": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/The Harmony of the Gospels": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Jerome/Against Jovinianus": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Athanasius of Alexandria/Letters of Athanasius": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/Ten Homilies on the First Epistle of John": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "John Damascene/An Exact Exposition of the Orthodox Faith": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Cyprian/Letters": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "John Cassian/Conferences of John Cassian - Part I": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Cyprian/Treatise 12. Three Books of Testimonies Against the Jews": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Irenaeus/Irenaeus Against Heresies Book 4": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Irenaeus/Irenaeus Against Heresies Book 3": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "John Cassian/Conferences of John Cassian - Part II": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "John Cassian/The Twelve Books on the Institutes of the Coenobia": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Clement of Alexandria/Fragments": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Hippolytus of Rome/Fragments - Exegetical. Fragments from Commentaries on Various Books of Scripture": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Irenaeus/Irenaeus Against Heresies Book 5": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "John Cassian/Conferences of John Cassian - Part III": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/A Treatise on Grace and Free Will": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Basil of Caesarea/ON THE SPIRIT": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Justin Martyr/Dialogue with Trypho": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Clement of Alexandria/The Stromata Book 4": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Novatian/A Treatise of Novatian Concerning the Trinity": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Clement of Alexandria/The Instructor Book 1": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Tertullian/On Prayer": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Ambrose of Milan/ON THE DUTIES OF THE CLERGY": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Hippolytus of Rome/The Refutation of All Heresies": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Clement of Alexandria/The Stromata Book 1": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Augustine of Hippo/The City of God": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Clement of Alexandria/The Instructor Book 2": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Ambrose of Milan/On the Holy Spirit": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Clement of Rome/Pseudo-Clement": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Ambrose of Milan/Exposition of the Christian Faith": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Tertullian/To His Wife": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Basil of Caesarea/The Hexaemeron": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Clement of Alexandria/The Stromata Book 5": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Clement of Alexandria/The Stromata Book 2": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Clement of Alexandria/The Stromata Book 6": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Clement of Alexandria/The Instructor Book 3": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Apostolic Constitutions/Constitutions of the Holy Apostles Book 2": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Ignatius of Antioch/Epistle to the Ephesians": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Ignatius of Antioch/Pseudo-Ignatius": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Tertullian/On the Apparel of Women": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Clement of Alexandria/The Stromata Book 7": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Irenaeus/Irenaeus Against Heresies Book 2": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Theophilus of Antioch/Theophilus to Autolycus Book 2": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Cyprian/Treatise 4. On the Lord's Prayer": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Lucius Caecilius Firmianus Lactantius/The Divine Institutes Book 4": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Didache/Didache": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Apostolic Constitutions/Constitutions of the Holy Apostles Book 8": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Methodius of Olympus/From the Discourse on the Resurrection": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Hilary of Poitiers/On the Trinity": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Alexander of Alexandria/Epistles on the Arian Heresy": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Apostolic Constitutions/Constitutions of the Holy Apostles Book 5": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Tertullian/The Chaplet, or De Corona": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Ignatius of Antioch/Epistle to the Philadelphians": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Cyprian/Treatise 1. On the Unity of the Church": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Apostolic Constitutions/Constitutions of the Holy Apostles Book 6": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Ambrose of Milan/Concerning Repentance": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Ignatius of Antioch/Epistle to the Magnesians": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Hippolytus of Rome/Dubious and Spurious Pieces": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Augustine of Hippo/Letters": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Ambrose of Milan/On the Decease of His Brother Saytrus": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Peter of Alexandria/The Canonical Epistle": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Cyprian/Treatise 11. Exhortation to Martyrdom, Addressed to Fortunatus": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Methodius of Olympus/Oration Concerning Simeon and Anna": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Victorinus of Pettau/On the Creation of the World": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Apostolic Constitutions/Constitutions of the Holy Apostles Book 7": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Irenaeus/Irenaeus Against Heresies Book 1": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Ambrose of Milan/Concerning Virgins": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Cyprian/Treatise 8. On Works and Alms": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Epistle of Barnabas/The Epistle of Barnabas": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Ignatius of Antioch/Epistle to the Trallians": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Apostolic Constitutions/Constitutions of the Holy Apostles Book 3": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Polycarp of Smyrna/Epistle to the Philippians": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Cyprian/The Seventh Council of Carthage Under Cyprian": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Gregory of Neocaesarea/A Metaphrase of the Book of Ecclesiastes": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Irenaeus/Fragments from the Lost Writings of Irenaeus": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Cyprian/Treatise 2. On the Dress of Virgins": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Cyprian/Pseudo-Cyprian": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Gregory of Nyssa/Against Eunomius": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Ignatius of Antioch/Epistle to the Smyrnaeans": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Tatian the Assyrian/Address of Tatian to the Greeks": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Cyprian/Treatise 9. On the Advantage of Patience": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Cyprian/Treatise 7. On the Mortality": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Gregory of Nyssa/On Virginity": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Ignatius of Antioch/Epistle to the Romans": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Lucius Caecilius Firmianus Lactantius/The Divine Institutes Book 2": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Athanasius of Alexandria/Four Discourses Against the Arians": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Cyprian/Treatise 10. On Jealousy and Envy": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Lucius Caecilius Firmianus Lactantius/The Divine Institutes Book 7": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Ambrose of Milan/Concerning Widows": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Theonas of Alexandria/The Epistle of Theonas, Bishop of Alexandria, to Lucianus, the Chief Chamberlain": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Gregory of Nyssa/On the Making of Man": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Cyprian/Treatise 3. On the Lapsed": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Lucius Caecilius Firmianus Lactantius/The Divine Institutes Book 6": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Dionysius of Alexandria/A Commentary on the Beginning of Ecclesiastes": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Arnobius of Sicca/Against the Heathen Book 2": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "John Chrysostom/TREATISE ON THE PRIESTHOOD": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/Confessions": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Lucius Caecilius Firmianus Lactantius/The Divine Institutes Book 5": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Augustine of Hippo/OUR LORD'S SERMON ON THE MOUNT": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Ignatius of Antioch/Epistle to Polycarp": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Apostolic Constitutions/The Ecclesiastical Canons of the Same Holy Apostles": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Lucius Caecilius Firmianus Lactantius/The Divine Institutes Book 3": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Justin Martyr/On the Resurrection - Fragments": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Augustine of Hippo/A Treatise Concerning the Correction of the Donatists": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/On Nature and Grace, Against Pelagius": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Commodian/On Christian Discipline": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Methodius of Olympus/Fragments": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Ignatius of Antioch/Second Epistle to the Ephesians SYRIAC": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Theophilus of Antioch/Theophilus to Autolycus Book 3": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Lucius Caecilius Firmianus Lactantius/A Treatise on the Anger of God": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "The Liturgy Of The Blessed Apostles/The Liturgy of the Blessed Apostles": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Leo the Great/Letters": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Tertullian/To The Nations": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Gregory of Nyssa/On \"Not Three Gods\"": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/On Marriage and Concupiscence": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Gregory of Nyssa/On the Soul and the Resurrection": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Passion of Saints Perpetua and Felicity/The Passion of the Holy Martyrs Perpetua and Felicitas": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Augustine of Hippo/A Treatise on the Predestination of the Saints": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Hilary of Poitiers/On the Councils, or the Faith of the Easterns": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Cyprian/Treatise 5. An Address to Demetrianus": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Apostolic Constitutions/Constitutions of the Holy Apostles Book 1": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Augustine of Hippo/Against Lying": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Dionysius of Alexandria/The Gospel According to Luke": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Arnobius of Sicca/Against the Heathen Book 7": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Augustine of Hippo/On the Soul and Its Origin": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "John Chrysostom/Eulogy Saint Ignatius": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Acts of Peter and Paul/Acts of Peter and Paul": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Cyprian/Treatise 6. On the Vanity of Idols": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Lucius Caecilius Firmianus Lactantius/Of the Manner in Which the Persecutors Died": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Augustine of Hippo/In Answer to the Letters of Petilian": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Tyrannius Rufinus/The Apology of Rufinus": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Arnobius of Sicca/Against the Heathen Book 1": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Augustine of Hippo/Concerning Man's Perfection in Righteousness": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Jerome/The Perpetual Virginity of Blessed Mary": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Justin Martyr/The Second Apology": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Augustine of Hippo/A Treatise Against Two Letters of the Pelagians": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/On Christian Doctrine": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Jerome/Against the Pelagians": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Dionysius of Alexandria/On Luke 22. 42, Etc": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Augustine of Hippo/The Enchiridion": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/On the Spirit and the Letter": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Julius Africanus/The Epistle to Aristides": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Papias of Hierapolis/Fragments of Papias - ANF": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Council of Carthage of 419/The Canons": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Caius Presbyter of Rome/Fragments of Caius": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Lucius Caecilius Firmianus Lactantius/The Divine Institutes Book 1": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "John Chrysostom/Instructions to Catechumens": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Gregory of Nyssa/The Great Catechism": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Arnobius of Sicca/Against the Heathen Book 5": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "John Chrysostom/Letter to a Young Widow": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Apostolic Constitutions/Constitutions of the Holy Apostles Book 4": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Malchion/The Epistle Written by Malchion": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "John Chrysostom/An Exhortation to Theodore After His Fall": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Justin Martyr/On the Sovereignty of God": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Vincent of Lérins/THE COMMONITORY": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/On Baptism": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Theophilus of Antioch/Theophilus to Autolycus Book 1": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Augustine of Hippo/On the Catechising of the Uninstructed": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Lucius Caecilius Firmianus Lactantius/On the Workmanship of God, or the Formation of Man": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Athanasius of Alexandria/Against the Heathen": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Jerome/To Pammachius Against John of Jerusalem": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Ephrem the Syrian/Nineteen Hymns on the Nativity of Christ in the Flesh": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "John Chrysostom/A Treatise to Prove that No One Can Harm the Man Who Does Not Injure Himself": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Ephrem the Syrian/Homily - On Admonition and Repentance": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Athanasius of Alexandria/Councils of Ariminum and Seleucia": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Socrates Scholasticus/THE ECCLESIASTICAL HISTORY": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Justin Martyr/Discourse to the Greeks": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Theognostus Of Alexandria/From His Seven Books of Hypotyposes or Outlines": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Methodius of Olympus/Some Other Fragments of the Same Methodius": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Methodius of Olympus/Concerning Free-Will": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Athanasius of Alexandria/De Decretis or Defence of the Nicene Definition": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Arnobius of Sicca/Against the Heathen Book 4": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Ambrose of Milan/Sermon Against Auxentius on the Giving Up of the Basilicas": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Dionysius of Alexandria/An Exposition of Luke 22. 46, Etc": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "John Chrysostom/Letters to Olympias": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/A Treatise on Faith and the Creed": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Athanasius of Alexandria/On Luke 10 22 (Matt 11 27)": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Clement of Alexandria/The Stromata Book 8": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "Jerome/Lives of Illustrious Men": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Polycarp of Smyrna/Martyrdom of Polycarp": {
+   "status": "pd",
+   "translator": "ANF (Roberts & Donaldson eds.)",
+   "year": "1885-1896",
+   "evidence": "No translator note in file; text is the ANF translation (archaic English, ANF chapter heads and notes)."
+  },
+  "John Cassian/The Seven Books on the Incarnation of the Lord,": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/On the Proceedings of Pelagius": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/On Patience": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/Treatise on Rebuke and Grace": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Augustine of Hippo/On Continence": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Theodoret of Cyrus/The Ecclesiastical History of Theodoret": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Athanasius of Alexandria/Life of Antony": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  },
+  "Gregory of Nyssa/Letters": {
+   "status": "pd",
+   "translator": "NPNF (Schaff & Wace eds.)",
+   "year": "1886-1900",
+   "evidence": "No translator note in file; text is the NPNF translation (archaic English, NPNF arguments and footnotes)."
+  }
+ }
+}

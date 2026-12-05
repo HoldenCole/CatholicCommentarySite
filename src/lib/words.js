@@ -362,7 +362,7 @@ export const WORDS = [
     refs: [['1 Corinthians 13:4', 'Charity is patient', 'Caritas patiens est'], ['1 John 4:8', 'God is charity', 'Deus caritas est']],
     sense: 'The love that gives itself: what the Douay calls charity.',
     note: 'The Greek had several words for love; the New Testament took up a rare one, agapē, and filled it with the love of God shown in Christ. The Latin rendered it caritas, from carus, "dear", and the Douay "charity". In modern English "charity" has narrowed to almsgiving, so the old word needs explaining. Benedict XVI notes that eros never appears in the New Testament, and agapē is everywhere.',
-    match: 'caritas|ἀγάπ|agape|dilectio|use this word to mean|so much the gift of God that it is called God|meaning of the word|charity[^.]{0,150}(Greek|word|signif|dilect)',
+    match: 'caritas|ἀγάπ|agape|dilectio|use this word to mean|so much the gift of God that it is called God|meaning of the word|charity[^.]{0,150}(Greek|word|signif|dilect)|God is called Love',
     sources: [['Benedict XVI, Deus Caritas Est 3', `${VA}/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html`]],
   },
   {

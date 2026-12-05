@@ -290,18 +290,6 @@
       "saint": "ignatius_of_antioch_bishop"
     },
     {
-      "id": "odes-of-solomon",
-      "name": "Odes of Solomon",
-      "folder": "Odes of Solomon",
-      "year": 125,
-      "era": "Apocrypha, Pseudepigrapha & Early Documents",
-      "wiki": "https://en.wikipedia.org/wiki/Odes_of_Solomon",
-      "tradition": "apocryphal",
-      "roles": [],
-      "kind": "document",
-      "count": 4
-    },
-    {
       "id": "papias-of-hierapolis",
       "name": "St. Papias of Hierapolis",
       "folder": "Papias of Hierapolis",
@@ -313,7 +301,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 15,
+      "count": 10,
       "region": "greek"
     },
     {
@@ -342,18 +330,6 @@
       "count": 1
     },
     {
-      "id": "protoevangelium-of-james",
-      "name": "Protoevangelium of James",
-      "folder": "Protoevangelium of James",
-      "year": 150,
-      "era": "Apocrypha, Pseudepigrapha & Early Documents",
-      "wiki": "https://en.wikipedia.org/wiki/Gospel_of_James",
-      "tradition": "apocryphal",
-      "roles": [],
-      "kind": "document",
-      "count": 2
-    },
-    {
       "id": "polycarp-of-smyrna",
       "name": "St. Polycarp of Smyrna",
       "folder": "Polycarp of Smyrna",
@@ -379,7 +355,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "document",
-      "count": 116,
+      "count": 114,
       "region": "west"
     },
     {
@@ -414,21 +390,6 @@
       "region": "greek"
     },
     {
-      "id": "melito-of-sardis",
-      "name": "St. Melito of Sardis",
-      "folder": "Melito of Sardis",
-      "year": 180,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org//wiki/Melito_of_Sardis",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 3,
-      "region": "greek"
-    },
-    {
       "id": "tatian-the-assyrian",
       "name": "Tatian the Assyrian",
       "folder": "Tatian the Assyrian",
@@ -454,19 +415,6 @@
       ],
       "kind": "person",
       "count": 51,
-      "region": "greek"
-    },
-    {
-      "id": "athenagoras-of-athens",
-      "name": "Athenagoras of Athens",
-      "folder": "Athenagoras of Athens",
-      "year": 190,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://en.wikipedia.org/wiki/Athenagoras_of_Athens",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 4,
       "region": "greek"
     },
     {
@@ -548,7 +496,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 810,
+      "count": 721,
       "region": "greek"
     },
     {
@@ -604,7 +552,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 345,
+      "count": 344,
       "region": "west",
       "saint": "hippolytus_of_rome_priest"
     },
@@ -618,7 +566,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 4,
+      "count": 3,
       "region": "greek"
     },
     {
@@ -659,7 +607,7 @@
       "caution": true,
       "kind": "person",
       "note": "Some of his speculations were condemned at the Second Council of Constantinople (553).",
-      "count": 883,
+      "count": 822,
       "region": "greek"
     },
     {
@@ -777,19 +725,6 @@
       "region": "greek"
     },
     {
-      "id": "liturgy-of-saint-mark",
-      "name": "Liturgy of Saint Mark",
-      "folder": "Liturgy of Saint Mark",
-      "year": 300,
-      "era": "Liturgies & Hymns",
-      "wiki": "https://en.wikipedia.org/wiki/Liturgy_of_Saint_Cyril",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "liturgy",
-      "count": 4,
-      "region": "greek"
-    },
-    {
       "id": "theonas-of-alexandria",
       "name": "St. Theonas of Alexandria",
       "folder": "Theonas of Alexandria",
@@ -802,19 +737,6 @@
       ],
       "kind": "person",
       "count": 8,
-      "region": "greek"
-    },
-    {
-      "id": "martyrdom-of-colluthus",
-      "name": "Martyrdom of Colluthus",
-      "folder": "Martyrdom of Colluthus",
-      "year": 304,
-      "era": "Early Fathers (Pre-Nicaea)",
-      "wiki": "https://www.roger-pearse.com/weblog/2026/07/27/the-trial-of-st-colluthus-ca-304-ad-a-literal-transcription-of-the-court-proceedings/",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "document",
-      "count": 3,
       "region": "greek"
     },
     {
@@ -915,7 +837,7 @@
       "caution": true,
       "kind": "person",
       "note": "Sympathised with Arius at the time of Nicaea.",
-      "count": 931,
+      "count": 926,
       "region": "greek"
     },
     {
@@ -930,7 +852,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 353,
+      "count": 284,
       "region": "syriac"
     },
     {
@@ -976,7 +898,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 492,
+      "count": 490,
       "region": "greek",
       "saint": "athanasius_of_alexandria_bishop"
     },
@@ -1023,7 +945,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 1064,
+      "count": 854,
       "region": "greek",
       "saint": "basil_the_great_bishop"
     },
@@ -1052,7 +974,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 1403,
+      "count": 1402,
       "region": "west"
     },
     {
@@ -1144,7 +1066,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 112,
+      "count": 111,
       "region": "greek"
     },
     {
@@ -1160,7 +1082,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 5397,
+      "count": 5017,
       "region": "west",
       "saint": "ambrose_of_milan_bishop"
     },
@@ -1176,7 +1098,7 @@
       "caution": true,
       "kind": "person",
       "note": "Origenist teachings condemned in 553.",
-      "count": 9,
+      "count": 6,
       "region": "greek"
     },
     {
@@ -1221,21 +1143,6 @@
       "region": "greek"
     },
     {
-      "id": "chromatius-of-aquileia",
-      "name": "St. Chromatius of Aquileia",
-      "folder": "Chromatius of Aquileia",
-      "year": 406,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Chromatius",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 1,
-      "region": "west"
-    },
-    {
       "id": "john-chrysostom",
       "name": "St. John Chrysostom",
       "folder": "John Chrysostom",
@@ -1248,7 +1155,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 6091,
+      "count": 6088,
       "region": "greek",
       "saint": "john_chrysostom_bishop"
     },
@@ -1279,7 +1186,7 @@
       "caution": true,
       "kind": "person",
       "note": "Defended Origen in the Origenist controversy.",
-      "count": 7,
+      "count": 4,
       "region": "west"
     },
     {
@@ -1308,7 +1215,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 11867,
+      "count": 11218,
       "region": "west",
       "saint": "jerome_of_stridon_priest"
     },
@@ -1353,7 +1260,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 9061,
+      "count": 9036,
       "region": "west",
       "saint": "augustine_of_hippo_bishop",
       "order": "Augustinian",
@@ -1476,7 +1383,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 51,
+      "count": 10,
       "region": "greek"
     },
     {
@@ -1555,20 +1462,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 15,
-      "region": "west"
-    },
-    {
-      "id": "cerealis-of-castellum-ripense",
-      "name": "Cerealis of Castellum Ripense",
-      "folder": "Cerealis of Castellum Ripense",
-      "year": 485,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://www.biblicalcyclopedia.com/C/cerealis.html",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
+      "count": 4,
       "region": "west"
     },
     {
@@ -1610,32 +1504,6 @@
       "kind": "pseudonymous",
       "count": 413,
       "region": "greek"
-    },
-    {
-      "id": "salvian-the-presbyter",
-      "name": "Salvian the Presbyter",
-      "folder": "Salvian the Presbyter",
-      "year": 500,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Salvian",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 182,
-      "region": "west"
-    },
-    {
-      "id": "victor-vitensis",
-      "name": "Victor Vitensis",
-      "folder": "Victor Vitensis",
-      "year": 500,
-      "era": "Western & Medieval Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Victor_Vitensis",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 1,
-      "region": "west"
     },
     {
       "id": "philoxenus-of-mabbug",
@@ -1696,19 +1564,6 @@
       "region": "greek"
     },
     {
-      "id": "oecumenius",
-      "name": "Oecumenius",
-      "folder": "Oecumenius",
-      "year": 550,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Oecumenius",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "person",
-      "count": 348,
-      "region": "greek"
-    },
-    {
       "id": "second-council-of-constantinople",
       "name": "Second Council of Constantinople",
       "folder": "Second Council of Constantinople",
@@ -1735,7 +1590,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 3425,
+      "count": 3417,
       "region": "west",
       "saint": "gregory_i_the_great_pope",
       "order": "Benedictine"
@@ -1785,21 +1640,6 @@
       "count": 10,
       "region": "greek",
       "mystic": true
-    },
-    {
-      "id": "anastasius-of-sinai",
-      "name": "St. Anastasius of Sinai",
-      "folder": "Anastasius of Sinai",
-      "year": 700,
-      "era": "Eastern & Byzantine Theology",
-      "wiki": "https://en.wikipedia.org/wiki/Anastasius_Sinaita",
-      "tradition": "catholic",
-      "roles": [
-        "saint"
-      ],
-      "kind": "person",
-      "count": 4,
-      "region": "greek"
     },
     {
       "id": "isaac-of-nineveh",
@@ -1893,7 +1733,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 323,
+      "count": 314,
       "region": "greek",
       "saint": "john_damascene_priest"
     },
@@ -1966,7 +1806,7 @@
         "blessed"
       ],
       "kind": "person",
-      "count": 766,
+      "count": 258,
       "region": "west",
       "saint": "rabanus_maurus_bishop",
       "order": "Benedictine"
@@ -2027,19 +1867,6 @@
       "kind": "person",
       "count": 70,
       "region": "syriac"
-    },
-    {
-      "id": "pseudo-oecumenius",
-      "name": "Pseudo-Oecumenius (Greek catena)",
-      "folder": "Pseudo-Oecumenius",
-      "year": 990,
-      "era": "Pseudonymous Works",
-      "tradition": "catholic",
-      "roles": [],
-      "kind": "pseudonymous",
-      "count": 1239,
-      "note": "Writings once attributed to Oecumenius, now known to be by another author.",
-      "region": "greek"
     },
     {
       "id": "abu-al-majdalus",
@@ -2123,7 +1950,7 @@
       "tradition": "orthodox",
       "roles": [],
       "kind": "person",
-      "count": 6629,
+      "count": 5983,
       "region": "greek"
     },
     {
@@ -2170,7 +1997,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 294,
+      "count": 212,
       "region": "west",
       "saint": "bernard_of_clairvaux_abbot",
       "order": "Cistercian",
@@ -2290,7 +2117,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 4818,
+      "count": 3976,
       "region": "west",
       "saint": "bonaventure_of_bagnoregio_bishop",
       "order": "Franciscan",
@@ -2309,7 +2136,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 16310,
+      "count": 9487,
       "region": "west",
       "saint": "thomas_aquinas_priest",
       "order": "Dominican"
@@ -2625,7 +2452,7 @@
       "name": "St. John of the Cross",
       "folder": "John of the Cross",
       "year": 1591,
-      "era": "Reformation & Modern",
+      "era": null,
       "wiki": "https://en.wikipedia.org/wiki/John_of_the_Cross",
       "tradition": "catholic",
       "roles": [
@@ -2633,7 +2460,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 541,
+      "count": 540,
       "region": "west",
       "saint": "john_of_the_cross_priest",
       "order": "Carmelite",
