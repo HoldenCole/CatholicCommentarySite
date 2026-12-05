@@ -107,9 +107,9 @@ export function passageTools(ref) {
     <button class="act" data-bookmark aria-pressed="${marked}">${marked ? '★ Saved' : '☆ Save passage'}</button>
     <button class="act" data-note-toggle aria-expanded="${!!note}">✎ ${note ? 'My note' : 'Add a note'}</button>
     <button class="act desk-only" data-study-print>⎙ Print</button>
-    <span class="hl-pick" role="group" aria-label="Highlight">${HL_COLORS.map(([c, l]) => `<button class="hl-dot hl-${c}" data-hl="${c}" aria-pressed="${hl?.color === c}" title="Highlight ${l.toLowerCase()}"></button>`).join('')}${hl ? '<button class="hl-off" data-hl="" title="Remove the highlight">✕</button>' : ''}</span>
+    <span class="hl-pick" role="group" aria-label="Highlight">${HL_COLORS.map(([c, l]) => `<button class="hl-dot hl-${c}" data-hl="${c}" aria-pressed="${hl?.color === c}" title="Highlight ${l.toLowerCase()}" aria-label="Highlight ${l.toLowerCase()}"></button>`).join('')}${hl ? '<button class="hl-off" data-hl="" title="Remove the highlight" aria-label="Remove the highlight">✕</button>' : ''}</span>
     ${hl ? `<input class="hl-tags" data-tags value="${esc((hl.tags || []).join(', '))}" placeholder="Tags: grace, Advent homily…" aria-label="Tags for this passage">` : ''}
-    <textarea class="note-box" data-note placeholder="Your notes on this passage — saved in this browser" ${note ? '' : 'hidden'}>${esc(note)}</textarea>
+    <textarea class="note-box" data-note placeholder="Your notes on this passage — saved in this browser" ${note ? '' : 'hidden'}>${esc(note)}</textarea><span class="note-saved muted small" aria-live="polite"></span>
   </div>`;
 }
 
@@ -218,6 +218,9 @@ document.addEventListener('input', (ev) => {
     setNote(ta.closest('.study-tools').dataset.ref, ta.value);
     const t = ta.closest('.study-tools').querySelector('[data-note-toggle]');
     if (t) t.textContent = `✎ ${ta.value.trim() ? 'My note' : 'Add a note'}`;
+    // notes save as they are typed: say so, so no one goes looking for a Save button
+    const ok = ta.closest('.study-tools').querySelector('.note-saved');
+    if (ok) ok.textContent = '✓ Saved automatically';
   }, 400);
 });
 

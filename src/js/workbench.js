@@ -170,7 +170,7 @@ export async function renderWorkbench(view, params) {
   const put = () => save(form, date, doc);
   const sun = nextSunday();
 
-  view.innerHTML = `<div class="wb">
+  view.innerHTML = `<div class="wb" data-here="#/workbench?form=${form}&date=${date}">
     ${prepNav('workbench', form, date)}
     <div class="wb-head">
       <div><h1 class="page-title">Homily preparation</h1>
@@ -220,8 +220,10 @@ export async function renderWorkbench(view, params) {
     view.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   };
   const blocksEl = view.querySelector('[data-blocks]');
+  // the writer's own line breaks kept: a blank line starts a paragraph, a single one breaks the line
+  const paras = (t) => String(t || '').split(/\n\s*\n/).map((p) => `<p>${esc(p.trim()).replace(/\n/g, '<br>')}</p>`).join('');
   const printCopy = () => {
-    view.querySelector('[data-print-copy]').innerHTML = `${doc.title ? `<h2>${esc(doc.title)}</h2>` : ''}<p class="muted">${esc(day?.title || '')} · ${esc(longDate(date))}</p>${doc.blocks.map((b) => (b.type === 'head' ? `<h3>${esc(b.text)}</h3>` : b.type === 'note' ? `<p>${esc(b.text)}</p>` : `<blockquote><p>${esc(b.text)}</p><footer>${b.type === 'quote' ? `— ${esc(b.who || '')}` : esc(b.ref)}${b.cite ? `<br><small>${esc(citePlain(b.cite))}</small>` : ''}</footer></blockquote>`)).join('')}`;
+    view.querySelector('[data-print-copy]').innerHTML = `${doc.title ? `<h2>${esc(doc.title)}</h2>` : ''}<p class="muted">${esc(day?.title || '')} · ${esc(longDate(date))}</p>${doc.blocks.map((b) => (b.type === 'head' ? `<h3>${esc(b.text)}</h3>` : b.type === 'note' ? paras(b.text) : `<blockquote>${paras(b.text)}<footer>${b.type === 'quote' ? `— ${esc(b.who || '')}` : esc(b.ref)}${b.cite ? `<br><small>${esc(citePlain(b.cite))}</small>` : ''}</footer></blockquote>`)).join('')}`;
   };
   const draw = (flash = -1) => {
     printCopy();
@@ -319,7 +321,11 @@ export async function renderWorkbench(view, params) {
       const entries = (await Promise.all(readings.map((r) => commentaryFor(r.ranges).then((es) => es.map((e) => ({ e, r }))).catch(() => []))))
         .flat();
       const seen = new Set();
-      const papal = entries.filter(({ e }) => e.m && e.q && !seen.has(e.q) && seen.add(e.q)).sort((x, y) => (y.r.gospel - x.r.gospel) || (A[y.e.a]?.year || 0) - (A[x.e.a]?.year || 0)).slice(0, 4);
+      // only what is about these verses: a citation of a whole chapter or book ("Romans 15") says little about
+      // this Mass, so it is left out; the most focused come first
+      const span = (e) => (e.e[0] - e.s[0]) * 30 + Math.min(e.e[1], 40) - Math.min(e.s[1], 40) + 1;
+      const focused = ({ e }) => e.s && e.e && span(e) <= 8;
+      const papal = entries.filter(focused).filter(({ e }) => e.m && e.q && !seen.has(e.q) && seen.add(e.q)).sort((x, y) => (y.r.gospel - x.r.gospel) || (A[y.e.a]?.year || 0) - (A[x.e.a]?.year || 0)).slice(0, 4);
       if (papal.length) {
         out.push(`<h3 class="wb-h3">The popes</h3><ul class="wb-list">${papal.map(({ e, r }) => {
           const c = citation({ a: A[e.a], t: e.t, k: e.k, u: e.u, on: fmtRanges(r.ranges) });
@@ -327,7 +333,7 @@ export async function renderWorkbench(view, params) {
           return `<li><span class="sum-tag">In summary</span> ${esc(e.q)} <span class="muted small">${esc(A[e.a]?.name || '')}, ${esc(e.t)}</span> ${e.u ? `<a class="small" href="${esc(e.u)}" target="_blank" rel="noopener">vatican.va ↗</a>` : ''} <button class="linklike small" data-church-add="${j}">+ Add</button></li>`;
         }).join('')}</ul>`);
       }
-      const summa = entries.filter(({ e }) => e.k === 'summa' && !seen.has(e.t) && seen.add(e.t)).sort((x, y) => y.r.gospel - x.r.gospel).slice(0, 4);
+      const summa = entries.filter(focused).filter(({ e, r }) => e.k === 'summa' && !r.psalm && !seen.has(e.t) && seen.add(e.t)).sort((x, y) => (y.r.gospel - x.r.gospel) || span(x.e) - span(y.e)).slice(0, 4);
       if (summa.length) {
         out.push(`<h3 class="wb-h3">St Thomas, <em>Summa Theologica</em></h3><ul class="wb-list">${summa.map(({ e, r }) => {
           const title = e.t.replace(/^Summa Theologica\s*/, '');
@@ -339,7 +345,8 @@ export async function renderWorkbench(view, params) {
         const h = await getJSON(`breviary/${day.homily}.json`).catch(() => null);
         if (h) {
           const who = (h.author && A[h.author]?.name) || h.preacherName || '';
-          const j = church.push({ type: 'quote', text: taste(h.text, 600), who, cite: '', ref: h.gospel || '' }) - 1;
+          const hc = citation({ a: A[h.author] || { name: who }, t: h.work || '', b: true, on: h.gospel || '' });
+          const j = church.push({ type: 'quote', text: taste(h.text, 600), who, cite: hc.note, ref: h.gospel || '' }) - 1;
           out.unshift(`<h3 class="wb-h3">${esc(matinsLabel(h))}</h3><p class="wb-text">${esc(taste(h.text, 300))}</p><p class="small"><b>${esc(who)}</b> · <button class="linklike" data-church-add="${j}">+ Add the opening</button> · <a href="#/today?form=ef&date=${date}">Read it in full on the day’s page</a></p>`);
         }
       }
@@ -387,7 +394,16 @@ export async function renderWorkbench(view, params) {
     else if (b.hasAttribute('data-clear')) { if (!confirm('Clear this outline?')) return; doc = { title: '', blocks: [] }; view.querySelector('[data-title]').value = ''; }
     else if (b.hasAttribute('data-wb-print')) { window.print(); return; }
     else if (b.hasAttribute('data-copy-all')) {
-      const text = [doc.title, `${day?.title || ''} · ${longDate(date)}`, ...doc.blocks.map((x) => (x.type === 'head' ? `\n${x.text.toUpperCase()}` : x.type === 'quote' ? `“${x.text}” — ${x.who}${x.cite ? ` [${citePlain(x.cite)}]` : ''}` : x.type === 'reading' ? `${x.text} (${x.ref})` : x.text))].filter(Boolean).join('\n\n');
+      // every quotation the same way: the words, the writer and a note number; the full references gathered at the end
+      const notes = [];
+      const quote = (x) => {
+        const c = x.cite ? citePlain(x.cite) : x.ref ? `${x.who}, on ${x.ref}.` : '';
+        let n = c ? notes.indexOf(c) + 1 : 0;
+        if (c && !n) n = notes.push(c);
+        return `“${x.text}” — ${x.who || 'Unknown'}${n ? ` [${n}]` : ''}`;
+      };
+      const body = doc.blocks.map((x) => (x.type === 'head' ? `\n${x.text.toUpperCase()}` : x.type === 'quote' ? quote(x) : x.type === 'reading' ? `${x.text} (${x.ref})` : x.text));
+      const text = [doc.title, `${day?.title || ''} · ${longDate(date)}`, ...body, notes.length ? `\nNOTES\n${notes.map((c, i) => `${i + 1}. ${c}`).join('\n')}` : ''].filter(Boolean).join('\n\n');
       navigator.clipboard?.writeText(text).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy as text'; }, 1500); });
       return;
     } else return;

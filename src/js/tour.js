@@ -13,12 +13,14 @@ const STEPS = [
   { at: '#search-input', title: 'Search anything', text: 'A verse (“John 3:16”), a writer (“Augustine”), a teaching (“purgatory”) or a Catechism number (“CCC 1324”). Press / to jump here.' },
 ];
 
-let box = null, ring = null, step = 0, pending = null;
+let box = null, ring = null, step = 0, pending = null, follow = null;
 
 function close() {
   box?.remove(); ring?.remove(); box = ring = null;
   store('cc.toured', '1');
   removeEventListener('resize', place);
+  removeEventListener('scroll', place);
+  clearInterval(follow); follow = null;
 }
 
 function target() {
@@ -30,11 +32,16 @@ function target() {
 }
 
 function place() {
+  if (!ring) return;
   const el = target();
   if (!el) { ring.hidden = true; return; }
   const r = el.getBoundingClientRect();
   Object.assign(ring.style, { left: `${r.left - 6}px`, top: `${r.top - 6}px`, width: `${r.width + 12}px`, height: `${r.height + 12}px` });
   ring.hidden = false;
+  // the card never sits over what it points at (on a phone, the buttons of the day): it moves to the top
+  box.classList.remove('tour-top');
+  const b = box.getBoundingClientRect();
+  if (r.bottom > b.top - 8 && r.top < b.bottom + 8) box.classList.add('tour-top');
 }
 
 const touch = () => matchMedia('(hover: none), (pointer: coarse)').matches;
@@ -51,6 +58,10 @@ function draw() {
     ${step < STEPS.length - 1 ? '<button class="btn primary" data-tour-next>Next</button>' : '<button class="btn primary" data-tour-skip>Begin</button>'}</div>`;
   target()?.scrollIntoView({ block: 'nearest' });
   requestAnimationFrame(place);
+  // the page may still be loading under the tour: the ring follows what it points at as the page settles
+  clearInterval(follow);
+  let n = 0;
+  follow = setInterval(() => { place(); if (++n > 20 && !document.querySelector('#view .loading')) { clearInterval(follow); follow = null; } }, 250);
 }
 
 export function startTour() {
@@ -73,13 +84,18 @@ export function startTour() {
       // the page is redrawn for the new mode even when it is already the one shown
       if (location.hash === home || (!location.hash && home === '#/today')) dispatchEvent(new HashChangeEvent('hashchange'));
       else location.hash = home;
-      step++; setTimeout(draw, 350);
+      // the next step waits for the new page to finish loading, so it points at the page and not at a placeholder
+      step++;
+      let waited = 0;
+      const ready = () => (box && (document.querySelector('#view .loading') && (waited += 150) < 4000) ? setTimeout(ready, 150) : box && draw());
+      setTimeout(ready, 350);
       return;
     }
     if (e.target.closest('[data-tour-skip]')) close();
     else if (e.target.closest('[data-tour-next]')) { step++; draw(); }
   });
   addEventListener('resize', place);
+  addEventListener('scroll', place, { passive: true });
   draw();
   box.setAttribute('tabindex', '-1');
   box.focus({ preventScroll: true });

@@ -21,6 +21,9 @@ import { trentSection } from './trent.js';
 import { matinsLabel, matinsMeta } from './matins.js';
 import { mode, modeKind, setPref } from './prefs.js';
 
+// a reference breaks only between its parts ("Isaiah 35:1-6a, 10"), never inside "Isaiah 35:1-6a"
+const refHtml = (t) => String(t || '').split(/(?<=[;,])\s+/).map((x) => `<span class="nw">${esc(x)}</span>`).join(' ');
+
 const ORDINAL = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth'];
 const NUM = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 };
 /** Label and liturgical order for a reading key (first_reading, responsorial_psalm_3, epistle, palm_gospel …). */
@@ -184,7 +187,7 @@ async function readingCard(label, citation) {
     card.innerHTML = `
       <div class="reading-head">
         <div><div class="reading-label">${esc(label)}</div>
-        <div class="reading-cite"><a href="#/passage/${encodeURIComponent(refString(a.ranges))}?ps=modern" title="Study this passage">${esc(a.text)}</a></div></div>
+        <div class="reading-cite"><a href="#/passage/${encodeURIComponent(refString(a.ranges))}?ps=modern" title="Study this passage">${refHtml(a.text)}</a></div></div>
         <button class="comm-btn" data-comm>Commentary <span class="count">…</span></button>
       </div>
       ${citation.alternatives.length > 1 ? `<div class="alt-cite">or ${citation.alternatives.map((x, i) => i === alt ? '' : `<button class="more" data-alt="${i}">${esc(x.text)}</button>`).filter(Boolean).join(', ')}</div>` : ''}
@@ -281,7 +284,7 @@ async function renderEF(el, date, masses, sel = 0) {
     if (s.id.startsWith('Evangelium')) card.dataset.gospel = '';
     card.innerHTML = `
       <div class="reading-head"><div><div class="reading-label">${esc(s.label)}</div>
-        ${s.citation ? `<div class="reading-cite" style="${isScripture ? '' : 'font-size:1.05rem'}"><a href="#/passage/${encodeURIComponent(refString(s.citation.alternatives[0].ranges))}?ps=modern">${esc(s.citation.text)}</a></div>` : ''}</div>
+        ${s.citation ? `<div class="reading-cite" style="${isScripture ? '' : 'font-size:1.05rem'}"><a href="#/passage/${encodeURIComponent(refString(s.citation.alternatives[0].ranges))}?ps=modern">${refHtml(s.citation.text)}</a></div>` : ''}</div>
         ${s.citation ? '<button class="comm-btn" data-comm>Commentary <span class="count">…</span></button>' : ''}</div>
       <div class="proper-cols">
         <div class="proper-text en">${efText(s.en, s.citation?.text)}</div>

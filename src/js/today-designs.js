@@ -126,7 +126,7 @@ function actionsC(day, info) {
   row.className = 'day-actions';
   // the buttons, the mode's first choice first and filled (prefs: "First button on Today")
   const btns = {
-    read: (p) => `<button class="btn${p}" data-h="read">Read the Gospel <span class="muted-inv">${esc(fmtRanges(info.gospel.ranges))}</span></button>`,
+    read: (p) => `<button class="btn${p}" data-h="read">Read the Gospel <span class="muted-inv">${fmtRanges(info.gospel.ranges).split(/(?<=[;,])\s+/).map((x) => `<span class="nw">${esc(x)}</span>`).join(' ')}</span></button>`,
     pray: (p) => `<a class="btn${p}" href="#/daily?form=${info.form}&date=${info.date}&pray=1">✠ Pray with it</a>`,
     fathers: (p) => `<button class="btn${p}" data-h="fathers">What the Fathers say</button>`,
     prepare: (p) => `<a class="btn${p}" href="#/workbench?form=${info.form}&date=${info.date}">✎ Prepare the homily</a>`,

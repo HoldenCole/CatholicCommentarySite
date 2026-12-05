@@ -84,7 +84,7 @@ test('quick links in the rail: add one, add this page, remove one, reset', async
   const names = () => page.locator('.nav-quick-row a').allInnerTexts();
   const before = await names();
   // the Reader's defaults: prayer and reading, not the preaching tools
-  assert.ok(before.includes('Pray the Rosary') && !before.includes('Prepare a homily'), `defaults: ${before}`);
+  assert.ok(before.includes('The Mysteries of the Rosary') && !before.includes('Prepare a homily'), `defaults: ${before}`);
   await page.click('.nav-quick [data-quick-pick]');
   await page.click('.nav-quick [data-quick-add="didache"]');
   assert.ok((await names()).includes('The Didache'));
@@ -93,18 +93,18 @@ test('quick links in the rail: add one, add this page, remove one, reset', async
   await page.click('.nav-quick [data-quick-here]');
   const added = await names();
   assert.ok(added.some((n) => /Augustine/.test(n)), `this page: ${added}`);
-  await page.locator('.nav-quick-row', { hasText: 'Pray the Rosary' }).hover();
-  await page.locator('.nav-quick-row', { hasText: 'Pray the Rosary' }).locator('.nav-quick-x').click();
-  assert.ok(!(await names()).includes('Pray the Rosary'));
+  await page.locator('.nav-quick-row', { hasText: 'The Mysteries of the Rosary' }).hover();
+  await page.locator('.nav-quick-row', { hasText: 'The Mysteries of the Rosary' }).locator('.nav-quick-x').click();
+  assert.ok(!(await names()).includes('The Mysteries of the Rosary'));
   // …and put back with Undo, then removed again
   await page.click('.nav-quick [data-quick-undo]');
-  assert.ok((await names()).includes('Pray the Rosary'));
-  await page.locator('.nav-quick-row', { hasText: 'Pray the Rosary' }).hover();
-  await page.locator('.nav-quick-row', { hasText: 'Pray the Rosary' }).locator('.nav-quick-x').click();
+  assert.ok((await names()).includes('The Mysteries of the Rosary'));
+  await page.locator('.nav-quick-row', { hasText: 'The Mysteries of the Rosary' }).hover();
+  await page.locator('.nav-quick-row', { hasText: 'The Mysteries of the Rosary' }).locator('.nav-quick-x').click();
   // kept after a reload
   await page.reload();
   await page.waitForSelector('.nav-quick-row');
-  assert.ok((await names()).includes('The Didache') && !(await names()).includes('Pray the Rosary'));
+  assert.ok((await names()).includes('The Didache') && !(await names()).includes('The Mysteries of the Rosary'));
   await page.click('.nav-quick [data-quick-pick]');
   await page.click('.nav-quick [data-quick-reset]');
   assert.deepEqual(await names(), before);

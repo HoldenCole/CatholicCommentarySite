@@ -1726,3 +1726,22 @@ details > summary { min-height: 24px; }
 .st-journal li, .st-outlines li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
 .st-jtext { color: var(--ink-2); font-size: .95rem; margin-top: .3rem; white-space: pre-line; }
 .st-jtext p { margin: .2rem 0; }
+/* Phones: dropdowns take the row (not cut to "Most focuse"), and buttons are big enough for a finger */
+@media (max-width: 600px) {
+  .sort-row label { flex: 1 1 100%; justify-content: space-between; }
+  .sort-row select { flex: 1 1 auto; min-width: 0; max-width: none; }
+}
+@media (pointer: coarse) {
+  .entry-actions .act, .study-tools button { min-height: 44px; min-width: 44px; padding-left: 10px; padding-right: 10px; }
+  .btn.icon { min-width: 44px; min-height: 44px; }
+  .hl-dot { width: 36px; height: 36px; }
+  .hl-pick { gap: 8px; }
+}
+.note-saved { display: block; min-height: 1.2em; }
+/* hints and source lines: darker, for reading in low light and for older eyes */
+.hint, .lectio .hint, .entry-meta { color: var(--ink-2); }
+
+.page-title .st-ref { display: block; font-size: 0.55em; color: var(--ink-2); font-weight: 400; letter-spacing: 0.02em; }
+.tour.tour-top { top: calc(70px + env(safe-area-inset-top)); bottom: auto; }
+.nw { white-space: nowrap; }
+@media (max-width: 600px) { .reading-cite { font-size: 1.2rem; } }

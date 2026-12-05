@@ -29,6 +29,8 @@ export async function best(ranges, n = 3, { prefer = [] } = {}) {
     if (a.roles.includes('pope')) s += 2;
     if (a.roles.includes('saint')) s += 1;
     if (span(e) <= 6) s += 2;
+    // written on a whole chapter or more, not on these verses: rarely a line to preach from
+    if (span(e) >= 200) s -= 6;
     if (e.q.length < 300) s -= 3;
     if (e.q.length > 6000) s -= 2;
     return s + entryQuality(e.q, grams); // more than a restatement, less than a dispute

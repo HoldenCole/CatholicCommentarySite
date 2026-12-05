@@ -4,10 +4,19 @@
 import { store, esc } from './util.js';
 
 /** Everything that can be a quick link: [id, address, name] */
+// the name a "This page" link gets: the page heading, with the day for homily preparation
+function hereName() {
+  const v = document.querySelector('#view');
+  let t = (v?.querySelector('.page-title, .day-title')?.textContent || document.title.replace(/\s*·\s*Glossa$/, '')).trim();
+  const day = v?.querySelector('.wb-day strong')?.textContent;
+  if (day && /^Homily preparation/.test(t)) t = `Homily: ${day}`;
+  return t.replace(/\s+/g, ' ').slice(0, 60);
+}
+
 export const QUICK = [
   ['workbench', '#/workbench', 'Prepare a homily'],
   ['pray', '#/daily?pray=1', 'Pray with the Gospel'],
-  ['rosary', '#/rosary', 'Pray the Rosary'],
+  ['rosary', '#/rosary', 'The Mysteries of the Rosary'],
   ['journey', '#/journey', 'Help with a struggle'],
   ['imitation', '#/imitation', 'The Imitation of Christ'],
   ['path', '#/path', 'Study paths'],
@@ -58,7 +67,7 @@ let removed = null;
 /** The tabs shown, so a link repeating a tab is left out (set from prefs.js) */
 let tabs = [];
 
-const here = () => (location.hash || '#/today').replace(/^#?\/?/, '#/');
+const here = () => document.querySelector('#view [data-here]')?.dataset.here || (location.hash || '#/today').replace(/^#?\/?/, '#/');
 const routeOf = (href) => href.replace(/^#\//, '').split(/[/?]/)[0];
 
 export function drawQuick(shownTabs = tabs) {
@@ -71,7 +80,7 @@ export function drawQuick(shownTabs = tabs) {
   const shown = items.map((x, i) => [x, i]).filter(([x]) => !(x.id && tabs.includes(x.id)));
   const have = new Set(items.map((x) => x.href));
   const choices = QUICK.filter(([id, href]) => !have.has(href) && !tabs.includes(id));
-  const pageTitle = (document.querySelector('#view .page-title, #view .day-title')?.textContent || document.title.replace(/\s*·\s*Glossa$/, '')).trim().slice(0, 60);
+  const pageTitle = hereName();
   box.innerHTML = `<div class="nav-quick-head"><span class="nav-quick-h" id="nav-quick-h">Quick links</span>
       <button class="nav-quick-btn" data-quick-pick aria-expanded="${picking}" title="${picking ? 'Done' : 'Add a quick link'}" aria-label="${picking ? 'Done adding quick links' : 'Add a quick link'}">${picking ? '✓' : '+'}</button></div>
     ${shown.map(([x, i]) => `<div class="nav-quick-row"><a href="${esc(x.href)}"${isCurrent(x) ? ' aria-current="page"' : ''}>${esc(x.name)}</a><button class="nav-quick-x" data-quick-del="${i}" title="Remove from quick links" aria-label="Remove ${esc(x.name)} from quick links">×</button></div>`).join('')}
@@ -106,7 +115,7 @@ export function initQuick() {
     }
     else if (b.dataset.quickAdd) { items.push(BY_ID[b.dataset.quickAdd]); save(items); }
     else if (b.hasAttribute('data-quick-here')) {
-      const name = (document.querySelector('#view .page-title, #view .day-title')?.textContent || document.title.replace(/\s*·\s*Glossa$/, '')).trim().slice(0, 60);
+      const name = hereName();
       items.push({ href: here(), name }); save(items);
     } else if (b.hasAttribute('data-quick-reset')) { store('cc.quick', ''); picking = false; }
     drawQuick();

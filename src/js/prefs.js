@@ -32,7 +32,7 @@ export const MODES = [
     set: { first: 'prepare', lead: 'homily', tabs: ['today', 'workbench', 'bible', 'topics', 'authors', 'library'] },
     kind: { parish: { form: 'of' }, traditional: { form: 'ef', latin: '1', luminous: '0' }, both: { form: 'of' } } },
   { id: 'contemplative', name: 'Contemplative', sub: 'Prayer and the spiritual life', text: 'My daily reading as home, “Pray with it” first, the mystics at the top of the commentary, the Imitation, plain reading without verse numbers, and the study tools put away.',
-    set: { home: 'daily', first: 'pray', lead: 'mystics', today: ['deeper', 'story', 'saints', 'gueranger', 'matins'], numbers: '0', storybar: '0', tools: ['save'], tabs: ['today', 'daily', 'bible', 'study', 'library'] } },
+    set: { home: 'daily', first: 'pray', lead: 'mystics', today: ['deeper', 'story', 'saints', 'gueranger', 'matins'], numbers: '0', words: '0', storybar: '0', tools: ['save'], tabs: ['today', 'daily', 'bible', 'study', 'library'] } },
   { id: 'study', name: 'Study', sub: 'Seminarians, Bible study groups, catechists', text: 'The Bible as home with each passage’s place in the Story of Salvation, all the commentary with filters and the most focused first, related passages open, the teachings and the writers as tabs, and “Cite” on every excerpt. The seminary form adds the Latin beside the Douay.',
     kinds: [['group', 'Bible study and catechesis'], ['academic', 'Seminary and academic']],
     set: { home: 'bible', first: 'fathers', sort: 'focus', comm: 'all', xrefs: 'open', tools: ['save', 'copy', 'cite'], tabs: ['today', 'bible', 'topics', 'authors', 'study', 'library'] },
