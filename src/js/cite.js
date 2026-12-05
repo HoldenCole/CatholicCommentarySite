@@ -20,6 +20,15 @@ function bibName(a) {
   return parts.length > 1 ? `${parts[parts.length - 1]}, ${parts.slice(0, -1).join(' ')}` : n;
 }
 
+/** A work's title and the place cited in it: "Sermon 62, Chapter 2" → { work: "Sermon 62", loc: "Chapter 2" } */
+const LOC_WORD = '(?:Books?|Bk\\.|Chapters?|Ch\\.|Sections?|Sect\\.|Parts?|Questions?|Articles?|Paragraphs?|Para\\.|Verses?|§)';
+function splitWork(t) {
+  const m = t.match(/^(.*?),\s*((?:Tractate|Homily|Sermon|Discourse|Letter|Epistle|Oration|Lecture)\s+[\dIVXLC].*)$/)
+    || t.match(new RegExp(`^(.*?)(?:,\\s*|\\s+)(${LOC_WORD}\\s*[\\dIVXLC].*)$`, 'i'))
+    || t.match(/^(.*?\S)\s+(\d[\d.:,\s–-]*|[IVXLC]+)\s*$/);
+  return m && m[1] ? { work: m[1].replace(/,$/, '').trim(), loc: m[2].trim().replace(/(\d)-(\d)/g, '$1–$2') } : { work: t, loc: '' };
+}
+
 /**
  * x: { a: author record, t: work title, k: kind, u: source URL, b: Breviary flag, on: "John 6:51" }
  * returns { note, bib } as plain text (titles in *asterisks* for italics)
@@ -53,9 +62,9 @@ export function citation(x) {
     };
   }
   if (x.b) {
-    const work = t.replace(/\s+[—–-]\s+read at Matins.*$/i, '');
+    const work = t.replace(/\s*[—–-]?\s*read at Matins.*$/i, '').replace(/[\s.,;]+$/, '');
     return {
-      note: `${name}, ${work}${on}, read at Matins in *Breviarium Romanum* (1960); English from Divinum Officium, https://www.divinumofficium.com.`,
+      note: `${name}${work ? `, ${work}` : ''}${on}, read at Matins in *Breviarium Romanum* (1960); English from Divinum Officium, ${web('https://www.divinumofficium.com')}.`,
       bib: `*Breviarium Romanum*. Typical edition, 1960. English translation from Divinum Officium. https://www.divinumofficium.com.`,
     };
   }
@@ -69,22 +78,24 @@ export function citation(x) {
   }
   // a standard printed edition: the Ante-Nicene and Nicene and Post-Nicene Fathers, the Oxford Library of the Fathers…
   const ed = x.a && editionOf(x.a.id, t);
-  // "Against Heresies Book 3" → *Against Heresies* 3; "Homily on Matthew 23" → *Homily on Matthew* 23
-  const locm = t.match(/^(.*?)(?:,?\s+(?:Book|Bk\.)\s+|\s+)(\d[\d.:,\s]*|[IVXLC]+)\s*$/);
-  const titled = locm ? `*${locm[1].replace(/,$/, '')}* ${locm[2].trim()}` : t ? `*${t}*` : '';
+  // the work and the place in it: "Against Heresies Book 3" → *Against Heresies*, Book 3; "Homily on Matthew 23" →
+  // *Homily on Matthew* 23; "The Proof of the Gospel, Book 7, Chapter 1" → *The Proof of the Gospel*, Book 7, Chapter 1
+  const { work: wk, loc } = splitWork(t.replace(/\s*\(tr\. [^)]*\)\s*$/, ''));
+  const titled = wk ? `*${wk}*${loc ? (/^\d|^[IVXLC]+$/.test(loc) ? ` ${loc}` : `, ${loc}`) : ''}` : '';
   if (ed?.series) {
     const s = ed.series;
     return {
       verified: true,
       note: `${name}${titled ? `, ${titled}` : ''}${on}, in *${s.title}*, vol. ${ed.vol}, ed. ${s.eds} (${s.place}: ${s.pub}, ${ed.year}).`,
-      bib: `${s.edsInv}, eds. *${s.title}*. Vol. ${ed.vol}. ${s.place}: ${s.pub}, ${ed.year}.`,
+      bib: `${s.edsInv}, ${/ and /.test(s.eds) ? 'eds' : 'ed'}. *${s.title}*. Vol. ${ed.vol}. ${s.place}: ${s.pub}, ${ed.year}.`,
     };
   }
   if (ed?.book) {
     const b = ed.book;
+    // the book's own title stands for the work; the place in it is kept ("Book 7, Chapter 1")
     return {
       verified: true,
-      note: `${name}, *${b.title}*${on}, trans. ${b.tr}${b.series ? `, ${b.series}` : ''} (${b.place}: ${b.pub}, ${b.year}).`,
+      note: `${name}, *${b.title}*${loc ? `, ${loc}` : ''}${on}, trans. ${b.tr}${b.series ? `, ${b.series}` : ''} (${b.place}: ${b.pub}, ${b.year}).`,
       bib: `${bname}. *${b.title}*. Translated by ${b.tr}.${b.series ? ` ${b.series}.` : ''} ${b.place}: ${b.pub}, ${b.year}.`,
     };
   }

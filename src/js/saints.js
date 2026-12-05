@@ -3,7 +3,8 @@ import { getJSON } from './data.js';
 import { esc } from './util.js';
 
 const file = (id) => `saints/s/${id.replace(/[^a-z0-9_-]/gi, '_')}.json`;
-const life = (s) => [s.born, s.died].some(Boolean) ? `${s.born || '?'}–${s.died || '?'}` : '';
+// "c. 250–304"; with one year only, "d. 304" or "b. 1891" (never "?–304")
+const life = (s) => (s.born && s.died ? `${s.born}–${s.died}` : s.died ? `d. ${s.died}` : s.born ? `b. ${s.born}` : '');
 
 function dayIndex(iso) {
   const d = new Date(`${iso}T12:00:00`);
