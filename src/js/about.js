@@ -10,6 +10,7 @@ export function renderAbout(view) {
     <div class="crumbs"><a href="#/library">Library</a> ›</div>
     <h1 class="page-title">About Glossa</h1>
     <p><strong>Glossa</strong> — Scripture with the Church. One place to read Scripture as the Church has read it: with the Fathers, Doctors, Popes and saints, the liturgy and the great Catholic commentators. The name comes from the <em>glossa</em>, the commentary the medieval Church wrote around the sacred text.</p>
+    <p class="made-by">Made by <strong>Holden Cole</strong>.</p>
     <h2>What you can do</h2>
     <ul>
       <li><strong>Today’s Mass</strong>: the readings for the current calendar or the 1962 Missal, each with commentary and homilies; the Father’s homily read at Matins that day (1962); and the saints of the day with their own words and the Roman Martyrology.</li>
@@ -24,7 +25,7 @@ export function renderAbout(view) {
       <li><strong>Install &amp; offline</strong>: add Glossa to your home screen and it works like an app. Under <strong>Aa</strong>, “Save for offline” keeps the whole Bible and the next three months of readings on your device; any commentary you open is kept too.</li>
       <li><strong>Writers</strong>: every Father, Doctor, Pope, saint and commentator. Find one by name, or filter by who they were, when they lived and whether they wrote in the Latin West, the Greek East or the Oriental Churches. Each writer’s page has a short life (for saints), and everything of theirs in Bible order, filterable by book of the Bible and by work.</li>
       <li><strong>Search</strong>: a passage (<a href="#/passage/Romans%208:3-6">Romans 8:3-6</a>), a teaching, any word or theme (<a href="#/search?q=real%20presence">real presence</a>), or a Catechism paragraph (<a href="#/search?q=CCC%201030">CCC 1030</a>).</li>
-      <li><strong>My Study</strong> (☆): save excerpts, bookmark passages, keep notes, copy with citations, print. <strong>Cite</strong> on any excerpt gives a footnote and a bibliography entry (Chicago style) for papers. Saved in your browser; export to keep a copy.</li>
+      <li><strong>My Study</strong> (☆): save passages and excerpts, keep notes, copy with citations, print. <strong>Cite</strong> on any excerpt gives a footnote and a bibliography entry (Chicago style) for papers. Saved in your browser; export to keep a copy.</li>
     </ul>
     <h2>Notes</h2>
     <ul>

@@ -5,7 +5,7 @@ export function renderLegal(view) {
   view.innerHTML = `<div class="prose legal">
     <div class="crumbs"><a href="#/library">Library</a> › <a href="#/about">About</a> ›</div>
     <h1 class="page-title">Copyright, privacy &amp; terms</h1>
-    <p class="lede">Glossa is an independent, unofficial project. It is not a publication of the Holy See, a bishops’ conference or any diocese, and it carries no <em>imprimatur</em>.</p>
+    <p class="lede">Glossa is an independent, unofficial project, made by Holden Cole. It is not a publication of the Holy See, a bishops’ conference or any diocese, and it carries no <em>imprimatur</em>.</p>
 
     <h2 id="copyright">Copyright and sources</h2>
     <p>Glossa publishes only texts that are in the public domain or openly licensed. Where a text is still under copyright, Glossa gives the reference and a link to it, and nothing more.</p>
@@ -27,7 +27,7 @@ export function renderLegal(view) {
       </li>
     </ul>
     <p>The full list, with each source’s edition, is on the <a href="#/about">About</a> page.</p>
-    <p>Glossa’s own work (the site, its design and code, and the summaries, notes and arrangements written for it) is © ${new Date().getFullYear()} Glossa. All rights reserved. The public-domain and openly licensed texts above remain free for anyone to use under their own terms.</p>
+    <p>Glossa’s own work (the site, its design and code, and the summaries, notes and arrangements written for it) is © ${new Date().getFullYear()} Holden Cole. All rights reserved. The public-domain and openly licensed texts above remain free for anyone to use under their own terms.</p>
 
     <h2 id="corrections">Corrections and removal requests</h2>
     <p>If you hold the rights to something shown here and believe it should not be, or you find a wrong attribution, a misplaced verse or a damaged text, please <a href="${ISSUES}" target="_blank" rel="noopener">open an issue on the project’s GitHub page</a>, naming the page (copy its address) and the passage. Material shown in error is removed as soon as it is confirmed.</p>
@@ -35,7 +35,7 @@ export function renderLegal(view) {
     <h2 id="privacy">Privacy</h2>
     <ul>
       <li>There are no accounts, no advertising, no analytics and no cookies.</li>
-      <li>Your settings, bookmarks, notes, highlights and saved excerpts are kept only in this browser (its local storage) and never leave your device. Clearing this site’s data in your browser deletes them; the <a href="#/study">backup</a> in My Study saves them to a file you keep.</li>
+      <li>Your settings, saved passages and excerpts, notes and highlights are kept only in this browser (its local storage) and never leave your device. Clearing this site’s data in your browser deletes them; the <a href="#/study">backup</a> in My Study saves them to a file you keep.</li>
       <li>Everything the site loads, including the typefaces, comes from this site itself. Links to other sites (vatican.va, Wikipedia, archive.org and others) open those sites, which have their own policies.</li>
       <li>The site is hosted on GitHub Pages; GitHub may keep its own server logs (see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub’s privacy statement</a>).</li>
     </ul>

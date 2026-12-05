@@ -30,7 +30,7 @@ export function describe(b) {
   const s = b.study || b; // a study-only export from before
   const n = (x) => (Array.isArray(x) ? x.length : Object.keys(x || {}).length);
   return [
-    [n(s.highlights), 'highlight'], [n(s.notes), 'note'], [n(s.passages), 'bookmark'], [n(s.excerpts), 'saved excerpt'],
+    [n(s.highlights), 'highlight'], [n(s.notes), 'note'], [n(s.passages), 'saved passage'], [n(s.excerpts), 'saved excerpt'],
     [n(b.journal), 'day of journal', 'days of journal'], [n(b.workbench), 'homily outline'],
     [Object.values(b.read || {}).reduce((t, l) => t + l.length, 0), 'chapter read', 'chapters read'],
     [Object.values(b.progress || {}).reduce((t, o) => t + Object.values(o || {}).filter((x) => x?.done?.length).length, 0), 'study path or journey under way', 'study paths and journeys under way'],

@@ -104,7 +104,7 @@ export function passageTools(ref) {
   const marked = isBookmarked(ref);
   const hl = highlightOf(ref);
   return `<div class="study-tools" data-ref="${esc(ref)}">
-    <button class="act" data-bookmark aria-pressed="${marked}">${marked ? '★ Bookmarked' : '☆ Bookmark'}</button>
+    <button class="act" data-bookmark aria-pressed="${marked}">${marked ? '★ Saved' : '☆ Save passage'}</button>
     <button class="act" data-note-toggle aria-expanded="${!!note}">✎ ${note ? 'My note' : 'Add a note'}</button>
     <button class="act desk-only" data-study-print>⎙ Print</button>
     <span class="hl-pick" role="group" aria-label="Highlight">${HL_COLORS.map(([c, l]) => `<button class="hl-dot hl-${c}" data-hl="${c}" aria-pressed="${hl?.color === c}" title="Highlight ${l.toLowerCase()}"></button>`).join('')}${hl ? '<button class="hl-off" data-hl="" title="Remove the highlight">✕</button>' : ''}</span>
@@ -161,7 +161,7 @@ document.addEventListener('click', async (ev) => {
     if (btn.hasAttribute('data-bookmark')) {
       const on = toggleBookmark(ref);
       btn.setAttribute('aria-pressed', String(on));
-      btn.textContent = on ? '★ Bookmarked' : '☆ Bookmark';
+      btn.textContent = on ? '★ Saved' : '☆ Save passage';
     } else {
       const ta = box.querySelector('[data-note]');
       ta.hidden = !ta.hidden;
@@ -235,14 +235,14 @@ export function renderStudy(view) {
     <div class="chapter-head"><h1 class="page-title">My Study</h1>
       <div class="jump"><button class="btn desk-only" data-study-print>Print</button></div></div>
     ${studyContinueHtml()}
-    ${hls.length || d.passages.length || notes.length || d.excerpts.length ? '' : '<p class="muted st-empty">As you read, what you highlight, bookmark, note and save gathers here: tap a verse in the Bible, or ☆ Save under any excerpt.</p>'}
+    ${hls.length || d.passages.length || notes.length || d.excerpts.length ? '' : '<p class="muted st-empty">As you read, what you highlight, note and save gathers here: tap a verse in the Bible, or ☆ Save under any excerpt.</p>'}
 <div class="st-mine${hls.length || d.passages.length || notes.length || d.excerpts.length ? '' : ' is-empty'}">
     <h2 class="subhead">Highlights <span class="muted">(${hls.length})</span></h2>
     ${tags.length ? `<div class="chips hl-filter">${['', ...tags].map((t) => `<button class="chip" data-tagf="${esc(t)}" aria-pressed="${t === ''}">${t ? esc(t) : 'All'}${t ? `<span class="n">${hls.filter(([, h]) => (h.tags || []).includes(t)).length}</span>` : ''}</button>`).join('')}</div>` : ''}
     ${hls.length ? `<ul class="hl-list">${hls.map(([ref, h]) => `<li data-tagset="${esc((h.tags || []).join('|'))}"><span class="hl-bar hl-${h.color}"></span><a href="${panelLink(ref)}">${esc(label(ref))}</a>${(h.tags || []).length ? ` <span class="muted small">${h.tags.map(esc).join(' · ')}</span>` : ''}<p class="hl-text" data-hltext="${esc(ref)}"></p></li>`).join('')}</ul>` : '<p class="muted">Tap a verse, then choose a colour under it. Add tags to gather passages by theme.</p>'}
 
-    <h2 class="subhead">Bookmarked passages <span class="muted">(${d.passages.length})</span></h2>
-    ${d.passages.length ? `<div class="topic-grid">${d.passages.map((p) => `<a class="topic-card" href="${panelLink(p.ref)}"><span class="topic-title">${esc(label(p.ref))}</span>${d.notes[p.ref] ? `<span class="topic-sum">${esc(d.notes[p.ref].text)}</span>` : ''}</a>`).join('')}</div>` : '<p class="muted">Use ☆ Bookmark in any commentary view.</p>'}
+    <h2 class="subhead">Saved passages <span class="muted">(${d.passages.length})</span></h2>
+    ${d.passages.length ? `<div class="topic-grid">${d.passages.map((p) => `<a class="topic-card" href="${panelLink(p.ref)}"><span class="topic-title">${esc(label(p.ref))}</span>${d.notes[p.ref] ? `<span class="topic-sum">${esc(d.notes[p.ref].text)}</span>` : ''}</a>`).join('')}</div>` : '<p class="muted">Use ☆ Save passage above the commentary on any verse.</p>'}
 
     <h2 class="subhead">My notes <span class="muted">(${notes.length})</span></h2>
     ${notes.length ? notes.map(([ref, n]) => `<div class="note-card"><a href="${panelLink(ref)}" class="sc-ref">${esc(label(ref))}</a><div class="study-tools" data-ref="${esc(ref)}"><textarea class="note-box" data-note>${esc(n.text)}</textarea></div></div>`).join('') : '<p class="muted">Use ✎ Add a note in any commentary view.</p>'}
