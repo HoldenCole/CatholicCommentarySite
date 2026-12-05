@@ -104,3 +104,27 @@ if (undated.length) {
     if (modern) { console.error(`${modern} passages in modern copyrighted translations are in the built commentary`); process.exitCode = 1; }
   }
 }
+
+// Gospel acclamations checked by hand against the Lectionary: each must stay as it is (an acclamation
+// belongs to its day's Mass, so a matching mistake shows up here first).
+{
+  const KNOWN = {
+    '2026-12-05': 'Isaiah 33:22', '2026-12-13': 'Isaiah 61:1ac', '2026-11-15': 'John 15:4a, 5b', '2026-11-01': 'Matthew 11:28',
+    '2026-03-19': 'Psalm 84:5', '2026-08-28': 'Luke 21:36', '2027-12-19': 'Luke 1:38', '2027-04-04': 'John 20:29',
+    '2027-01-24': 'Mark 1:15', '2027-09-19': '2 Thessalonians 2:14', '2026-12-31': 'John 1:14, 12b',
+  };
+  let bad = 0;
+  for (const [date, want] of Object.entries(KNOWN)) {
+    const f = path.join(ROOT, 'data', 'liturgy', 'of', `${date.slice(0, 4)}.json`);
+    if (!fs.existsSync(f)) continue;
+    const got = readJSON(f).days[date]?.readings?.gospel_acclamation?.text;
+    if (got !== want) { console.error(`Gospel acclamation for ${date}: "${got}", expected "${want}"`); bad++; }
+  }
+  // Antiphons with no Scripture reference (17–24 December, Christmas) must not borrow one
+  for (const date of ['2026-12-17', '2026-12-18', '2026-12-25', '2026-12-28']) {
+    const got = readJSON(path.join(ROOT, 'data', 'liturgy', 'of', '2026.json')).days[date]?.readings?.gospel_acclamation?.text;
+    if (got) { console.error(`Gospel acclamation for ${date} should have no reference, has "${got}"`); bad++; }
+  }
+  if (bad) process.exitCode = 1;
+  else console.log('Gospel acclamations: known days correct');
+}

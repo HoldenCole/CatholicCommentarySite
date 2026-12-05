@@ -11,11 +11,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseAlternatives } from '../src/lib/reference.js';
+import { V11N } from '../src/lib/v11n-data.js';
 import { execFileSync } from 'node:child_process';
 import { CACHE, DATA, SOURCES, fetchRetry, writeJSON, sleep } from './lib/util.mjs';
 import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
 import { learnLectionary, predictReadings } from './lib/lectionary.mjs';
 import { fixDay } from './fix-liturgy.mjs';
+import { tamilLectionary } from './lib/tamil.mjs';
 import { fillNames } from '../config/ef-names.mjs';
 
 const args = process.argv.slice(2);
@@ -144,8 +146,155 @@ function dailyReadingsS73(year) {
 
 // Gospel -> acclamation, learned from every cached year of the Liturgical Calendar API
 const ACCLAMATIONS = new Map();
-// Gospel -> acclamation from the full Lectionary (scripts/import-acclamations.mjs)
-const LECTIONARY_ACC = fs.existsSync(path.join(DATA, 'liturgy', 'acclamations.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'liturgy', 'acclamations.json'), 'utf8')).acclamations : {};
+
+// The acclamation belongs to a Mass, not to a Gospel: the same Gospel (or one starting at the same verse)
+// is read on other days with other acclamations. So it is taken from the Lectionary entry for the same
+// liturgical day (Saturday of Advent week 1 = "AW01-6Sat", the 14th Sunday of Ordinary Time in Year B =
+// "OW14-0Sun B", a saint by name), and only when that entry's Gospel is ours. With no such entry, a
+// Lectionary Gospel identical to ours whose acclamation is the same wherever it is read; otherwise none.
+const chapterLens = new Map();
+function chapterLen(book, c) {
+  if (!chapterLens.has(book)) {
+    const f = path.join(DATA, 'bibles', 'dra', `${book}.json`);
+    const ch = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).chapters : {};
+    chapterLens.set(book, Object.fromEntries(Object.entries(ch).map(([n, vv]) => [n, Math.max(...Object.keys(vv).map(Number))])));
+  }
+  return chapterLens.get(book)[c] || 60;
+}
+function verseSet(ranges) {
+  const s = new Set();
+  for (const r of ranges || []) {
+    for (let c = r.start[0]; c <= r.end[0]; c++) {
+      const a = c === r.start[0] ? r.start[1] : 1, z = c === r.end[0] ? r.end[1] : chapterLen(r.book, c);
+      for (let v = a; v <= z && v < 400; v++) s.add(`${r.book}${c}:${v}`);
+    }
+  }
+  return s;
+}
+const jaccard = (x, y) => { let i = 0; for (const v of x) if (y.has(v)) i++; return i ? i / (x.size + y.size - i) : 0; };
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const pad = (n) => String(n).padStart(2, '0');
+/** The Tamil Lectionary's code for one of our calendar's celebrations on a date (null for saints and the like) */
+function lectCode(key, date) {
+  const dt = new Date(`${date}T12:00:00Z`), d = dt.getUTCDay(), wd = `${d}${DOW[d]}`, m = dt.getUTCMonth() + 1, day = dt.getUTCDate();
+  let x;
+  if (m === 12 && day >= 17 && day <= 24 && d !== 0 && /^Advent/.test(key)) return `AW05-Dec${day}`;
+  if ((x = key.match(/^AdventWeekday(\d)/))) return `AW0${x[1]}-${wd}`;
+  if ((x = key.match(/^Advent(\d)$/))) return `AW0${x[1]}-0Sun`;
+  if ((x = key.match(/^OrdWeekday(\d+)/))) return `OW${pad(x[1])}-${wd}`;
+  if ((x = key.match(/^OrdSunday(\d+)$/))) return `OW${pad(x[1])}-0Sun`;
+  if (key === 'ChristKing') return 'OW34-0Sun';
+  if (/^(AshWednesday|\w+AfterAshWednesday)$/.test(key)) return `LW00-${wd}`;
+  if ((x = key.match(/^LentWeekday(\d)/))) return `LW0${x[1]}-${wd}`;
+  if ((x = key.match(/^Lent(\d)$/))) return `LW0${x[1]}-0Sun`;
+  if (key === 'PalmSun') return 'LW06-0Sun';
+  if (/HolyWeek$|^HolyThurs$|^GoodFri$/.test(key)) return `LW06-${wd}`;
+  if (key === 'HolyThursChrism') return 'LW06-4Thu~Chrism';
+  if (key === 'EasterVigil') return 'LW06-6Sat';
+  if (key === 'Easter') return 'EW01-0Sun';
+  if (/OctaveEaster$/.test(key)) return `EW01-${wd}`;
+  if ((x = key.match(/^EasterWeekday(\d)/))) return `EW0${x[1]}-${wd}`;
+  if ((x = key.match(/^Easter(\d)$/))) return `EW0${x[1]}-0Sun`;
+  if (key === 'Ascension') return 'EW07-Ascension';
+  if (key === 'Pentecost') return 'EW08-Pentecost';
+  if (/^(Trinity|CorpusChristi|SacredHeart|ImmaculateHeart)$/.test(key)) return `OW00-${key}`;
+  if (key === 'MaryMotherChurch') return 'OW00-MaryMotherofChurch';
+  if (key === 'HolyFamily') return 'CW01-HolyFamily';
+  if (m === 12 && day >= 29) return `CW01-Dec${day}`;
+  if ((x = key.match(/^DayAfterEpiphany(\w+)/))) return `CW03-Day${DOW.indexOf(x[1].slice(0, 3))}`;
+  if (key === 'Christmas2') return 'CW02-0Sun';
+  if (m === 1 && day >= 2 && day <= 7 && /^ChristmasWeekday|^Christmas/.test(key)) return `CW02-Jan${day}`;
+  if (key === 'Epiphany') return 'CW03-Epiphany';
+  if (key === 'BaptismLord') return 'CW04-Baptism';
+  return null;
+}
+const nameWords = (t) => new Set((t || '').toLowerCase().normalize('NFD').replace(/[^a-z ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !/^(the|and|of|saint|saints|sts|bishop|bishops|martyr|martyrs|virgin|priest|doctor|church|religious|abbot|pope|deacon|companions|apostle|apostles|his|her)$/.test(w)));
+// The Tamil Bible numbers psalm verses without the title (as English Bibles do); the Lectionary (NAB) counts it
+const PSA_SHIFT = V11N.hebrew.fromEnglish.PSA;
+function hebrewPsalm(text) {
+  const m = text.match(/^Psalms?\s+(\d+):(.*)$/);
+  if (!m) return text;
+  const c = +m[1];
+  const verses = m[2].replace(/\d+/g, (v) => {
+    const sh = PSA_SHIFT.find(([ec, ev, hc, hv, n]) => ec === c && +v >= ev && +v < ev + n && hc === c);
+    return sh ? String(+v - sh[1] + sh[3]) : v;
+  });
+  return `Psalm ${c}:${verses}`;
+}
+let LECT = null;
+function lectionary() {
+  if (LECT) return LECT;
+  const { byDay, toEnglish } = tamilLectionary();
+  const raw = new Map(); // code -> { al, gos }
+  for (const [code, rows] of byDay) {
+    const al = rows.filter((r) => Math.floor(r.type) === 5).map((r) => toEnglish(r.ref.replace(/~.*$/, ''))).filter((a) => a && /\d/.test(a)).map(hebrewPsalm);
+    const gos = rows.filter((r) => Math.floor(r.type) === 6).map((r) => toEnglish(r.ref.replace(/~.*$/, ''))).map((g) => g && parseAlternatives(g, { scheme: 'hebrew' })?.[0]?.ranges).filter((g) => g?.length);
+    raw.set(code, { al, gos });
+  }
+  // A Sunday's cycle ("OW14-0Sun B") may give only its Gospel, the acclamation standing on the base day, or the reverse
+  const days = new Map(); // code -> { acc, gospels: [verse set…], words }
+  const byGospel = new Map(); // exact gospel key -> Set of acclamations
+  for (const [code, r] of raw) {
+    const base = raw.get(code.replace(/ [A-C12]$/, '')) || r;
+    const al = r.al.length ? r.al : base.al, gos = r.gos.length ? r.gos : base.gos;
+    if (!al.length || !gos.length) continue;
+    days.set(code, { acc: al[0], gospels: gos.map(verseSet), words: /^[A-Z]W\d/.test(code) ? null : nameWords(code) });
+    for (const g of gos) {
+      const k = g.map((x) => `${x.book}${x.start.join(':')}-${x.end.join(':')}`).join(';');
+      if (!byGospel.has(k)) byGospel.set(k, new Set());
+      byGospel.get(k).add(al[0]);
+    }
+  }
+  return (LECT = { days, byGospel });
+}
+/** The seasonal weekday a saint's day falls on, when the calendar lists only the saint ("OrdWeekday3Wednesday") */
+const WEEKDAY = /^(OrdWeekday|LentWeekday|EasterWeekday|AdventWeekday)(\d+)/;
+const SUNDAY = { OrdSunday: 'OrdWeekday', Lent: 'LentWeekday', Easter: 'EasterWeekday', Advent: 'AdventWeekday' };
+function weekdayKey(date, days) {
+  const dt = new Date(`${date}T12:00:00Z`), d = dt.getUTCDay();
+  const name = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d];
+  if (!d) return null;
+  for (let back = -d; back <= 6 - d; back++) {
+    if (!back) continue;
+    const o = new Date(dt.getTime() + back * 864e5).toISOString().slice(0, 10);
+    for (const c of days[o] || []) {
+      let x = c.key.match(WEEKDAY);
+      if (x) return `${x[1]}${x[2]}${name}`;
+      x = c.key.match(/^(OrdSunday|Lent|Easter|Advent)(\d+)$/);
+      if (x) return `${SUNDAY[x[1]]}${x[2]}${name}`;
+    }
+  }
+  return null;
+}
+function acclamationFor(ranges, date, list, calendar) {
+  if (!ranges?.length) return null;
+  if (!list.some((c) => WEEKDAY.test(c.key))) {
+    const wk = weekdayKey(date, calendar);
+    if (wk) list = [...list, { key: wk, name: '', cycle: list[0]?.cycle }];
+  }
+  const { days, byGospel } = lectionary();
+  const ours = verseSet(ranges);
+  const fits = (e) => e && e.gospels.some((g) => jaccard(g, ours) >= 0.5);
+  for (const c of list) {
+    if (c.vigil || /_vigil$/.test(c.key)) continue;
+    const code = lectCode(c.key, date);
+    const cyc = (c.cycle || '').slice(-1);
+    if (code) {
+      for (const k of [`${code} ${cyc}`, code]) if (fits(days.get(k))) return days.get(k).acc;
+      continue;
+    }
+    const w = nameWords(c.name);
+    if (!w.size) continue;
+    for (const [k, e] of days) {
+      if (!e.words || !fits(e)) continue;
+      let n = 0; for (const x of w) if (e.words.has(x)) n++;
+      if (n / w.size >= 0.6) return e.acc;
+    }
+  }
+  const same = byGospel.get(ranges.map((r) => `${r.book}${r.start.join(':')}-${r.end.join(':')}`).join(';'));
+  return same?.size === 1 ? [...same][0] : null;
+}
+
 function learnAcclamations() {
   const dir = path.join(CACHE, 'litcal');
   if (!fs.existsSync(dir)) return;
@@ -234,8 +383,7 @@ async function importOF(year) {
         }
       }
       const g = readings.gospel?.alternatives?.[0]?.ranges || [];
-      const k = g.map((r) => `${r.book}${r.start.join(':')}-${r.end.join(':')}`).join(';');
-      const known = !readings.gospel_acclamation && (ACCLAMATIONS.get(normCite(readings.gospel)) || LECTIONARY_ACC[k] || (g[0] && LECTIONARY_ACC[`@${g[0].book}${g[0].start.join(':')}`]));
+      const known = !readings.gospel_acclamation && (acclamationFor(g, date, list, days) || ACCLAMATIONS.get(normCite(readings.gospel)));
       const kc = known && cite(known, 'hebrew');
       if (kc && kc.alternatives?.length) readings = { ...readings, gospel_acclamation: kc };
     }
