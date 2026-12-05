@@ -27,6 +27,7 @@ export function renderLegal(view) {
       </li>
     </ul>
     <p>The full list, with each source’s edition, is on the <a href="#/about">About</a> page.</p>
+    <p>Glossa’s own work (the site, its design and code, and the summaries, notes and arrangements written for it) is © ${new Date().getFullYear()} Glossa. All rights reserved. The public-domain and openly licensed texts above remain free for anyone to use under their own terms.</p>
 
     <h2 id="corrections">Corrections and removal requests</h2>
     <p>If you hold the rights to something shown here and believe it should not be, or you find a wrong attribution, a misplaced verse or a damaged text, please <a href="${ISSUES}" target="_blank" rel="noopener">open an issue on the project’s GitHub page</a>, naming the page (copy its address) and the passage. Material shown in error is removed as soon as it is confirmed.</p>
