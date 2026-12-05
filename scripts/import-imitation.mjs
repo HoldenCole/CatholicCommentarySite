@@ -55,17 +55,22 @@ for (const b of xml.matchAll(/<div1 type="Book"[^>]*\bn="(\w+)"[^>]*\btitle="([^
 for (let i = 1; i <= 4; i++) {
   const html = fs.readFileSync(path.join(latDir, `lat${i}.html`), 'latin1');
   const text = html.replace(/<br\s*\/?>|<\/p>|<p[^>]*>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&aelig;/g, 'æ').replace(/&oelig;/g, 'œ').replace(/&[a-z]+;/g, ' ');
-  const parts = text.split(/\n\s*Cap\.\s*([IVXLC]+|\d+)\.?/).slice(1);
+  // chapters headed "Cap. 24." (once, in Book III, "Chap. 24.": missing it ran De evitatione curiosae inquisitionis
+  // into chapter 23 and set every later Latin chapter against the English one before it); matched by number
+  const parts = text.split(/\n\s*C(?:h)?ap\.\s*([IVXLC]+|\d+)\.?/).slice(1);
+  const ROM = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+  const num = (r) => (/^\d+$/.test(r) ? +r : [...r].reduce((n, ch, k) => n + (ROM[ch] < (ROM[r[k + 1]] || 0) ? -ROM[ch] : ROM[ch]), 0));
   for (let k = 0; k < parts.length; k += 2) {
-    const ch = books[i - 1]?.chapters[k / 2];
+    const ch = books[i - 1]?.chapters.find((c) => c.n === num(parts[k])) || books[i - 1]?.chapters[k / 2];
     if (!ch) continue;
+    if (ch.latin.length) throw new Error(`Imitation: two Latin chapters for ${i}.${ch.n}`);
     const body = parts[k + 1].split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
     ch.latinTitle = body.shift();
     // paragraphs are numbered "1. … 2. …"; lines between belong to the paragraph before
     const paras = [];
     for (const l of body) {
       if (/^The Latin Library|^Thomas à Kempis|^Christian Latin/i.test(l)) continue;
-      if (/^\d+\.\s/.test(l) || !paras.length) paras.push(l); else paras[paras.length - 1] += ` ${l}`;
+      if (/^\d+\.\s/.test(l) || !paras.length) paras.push(l.replace(/^(\d+\.)(?=[A-Z])/, '$1 ')); else paras[paras.length - 1] += ` ${l}`;
     }
     ch.latin = paras;
   }
@@ -84,7 +89,7 @@ for (let i = 1; i <= 4; i++) {
     return false;
   };
   const words = [...freq].filter(([w]) => w.length >= 5);
-  const PHRASE_FIX = [[/\bDeo et figenda\b/, 'Deo est figenda']];
+  const PHRASE_FIX = [[/\bDeo et figenda\b/, 'Deo est figenda'], [/\bde interna conversationes\b/, 'de interna conversatione']];
   for (const b of books) for (const c of b.chapters) {
     if (!c.latinTitle) continue;
     c.latinTitle = c.latinTitle.replace(/[a-zæœ]{6,}/gi, (w) => {
