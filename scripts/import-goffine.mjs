@@ -13,6 +13,8 @@ import path from 'node:path';
 import { parseReference } from '../src/lib/reference.js';
 import { CACHE, DATA, fetchRetry, writeJSON } from './lib/util.mjs';
 import { englishCount } from './lib/latin-english.mjs';
+import { words as contentWords } from './lib/quote-match.mjs';
+import { fromCanonical } from '../src/lib/versification.js';
 
 const ID = 'goffinesdevoutin00goffuoft';
 const file = path.join(CACHE, 'goffine', 'goffine.txt');
@@ -49,6 +51,20 @@ const RAW_FIX = new Map([
 ]);
 const raw = fs.readFileSync(file, 'utf8').split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim()).map((l) => RAW_FIX.get(l) ?? l)
   .map((l) => l.replace(/\bbornej3art\b/, 'borne part').replace(/\btlie\b/g, 'the'));
+// In Holy Week the Passion is read "instead of the gospel", under a heading of its own ("THE PASSION OF OUR LORD
+// JESUS CHRIST, / According to St. Mark xiv. and xv."): it is that day's Gospel, not part of the Epistle before it
+{
+  const R = { i: 1, v: 5, x: 10, l: 50 };
+  const num = (r) => [...r].reduce((n, ch, k) => n + (R[ch] < (R[r[k + 1]] || 0) ? -R[ch] : R[ch]), 0);
+  raw.forEach((l, i) => {
+    if (!/^THE PASSION OF OUR LORD JESUS CHRIST,?$/.test(l)) return;
+    const j = raw.findIndex((x, k) => k > i && x);
+    const m = raw[j]?.match(/^According to (?:St\. )?(Matt|Mark|Luke|John)\.? ([ivxl]+)\. and ([ivxl]+)\.$/);
+    if (!m) return;
+    raw[i] = `GOSPEL. ${m[1]}${m[1] === 'Matt' ? '.' : ''} ${num(m[2])}-${num(m[3])}`;
+    raw[j] = '';
+  });
+}
 
 // ---------------------------------------------------------------- cleaning
 // Running heads: the day's name in capitals, with the page number before or after it as the scan read it
@@ -198,7 +214,8 @@ function clean(p) {
 // ---------------------------------------------------------------- references
 const ROMAN = { i: 1, v: 5, x: 10, l: 50, c: 100 };
 function roman(s) {
-  let t = s.toLowerCase().replace(/^in$|^m$|^hi$/, 'iii').replace(/h/g, 'ii').replace(/1/g, 'l').replace(/n/g, 'ii').replace(/[^ivxlc]/g, '');
+  // chapters are printed in small letters, so a capital I before them is a misread l ("Is. Ix." is Isaias lx)
+  let t = s.replace(/^I(?=[ivxlc]+$)/, 'l').toLowerCase().replace(/^in$|^m$|^hi$/, 'iii').replace(/h/g, 'ii').replace(/1/g, 'l').replace(/n/g, 'ii').replace(/[^ivxlc]/g, '');
   let n = 0;
   for (let i = 0; i < t.length; i++) { const v = ROMAN[t[i]], w = ROMAN[t[i + 1]] || 0; n += v < w ? -v : v; }
   return n;
@@ -238,16 +255,62 @@ for (let k = 0; k < marks.length; k++) {
   }
   // drop the blackletter titles the OCR garbles ("Second Sunfca^ of SLent")
   paras = paras.filter((p) => !(p.length < 90 && (/[\^*]|\bjf\b|Sunfca|SLent|tbe\b/.test(p) || junk(p) > 0.4)));
-  let q = paras.findIndex((p, i) => i > 0 && (/\?$/.test(p) || /^(Explanation|Meditation|Instruction|Note|NOTE|Prayer|Aspiration|Petition|Practice)[.—:-]|^Salutation\b/.test(p)));
-  if (q < 0 && paras.length > 1) q = 1;
+  const ref = reference(m.ref);
+  // Where the reading begins: Goffine's instruction starts at his first question or heading ("Explanation.").
+  // But the reading itself is often cut into paragraphs (a page break, a verse ending in a question: "Why seek
+  // you to kill / Me?"), and some weekdays give the reading with no instruction at all. So when the first
+  // paragraph is recognisably the Scripture of the reference (matched against the Douay-Rheims), the reading
+  // runs on to the first paragraph that is not; only where the reference cannot be matched (a misprinted
+  // chapter) are the markers relied on alone.
+  const reading = readingTest(ref.ranges);
+  const MARKER = /^(Explanation|Meditation|Instruction|Note|NOTE|Aspiration|Petition|Practice|Remark|Brief Lessons?)[.—:-]|^Prayer\b|^Salutation\b|^(ON|OF) [A-Z]{3,}/;
+  const asked = (p) => /\?["”]?$/.test(p) || /^["“]?(How|Why|What|Who|Whom|Which|When|Where|Wherein|Whence|Wherefore|Is|Are|Was|Were|Do|Does|Did|Can|Could|May|Must|Should|Will|Would|Has|Have|Had)\b[^.!]{0,250}\?/.test(p);
+  let q;
+  if (paras.length && reading.score(paras[0]) >= 0.3) {
+    // a short paragraph (an OCR speck, a stray line) neither continues nor ends the reading; a
+    // heading always ends it, and so does a question the reading does not go on after (Goffine's, though it
+    // quote the reading: "How can we present our bodies a living sacrifice …?")
+    const goesOn = (i) => i + 1 < paras.length && reading.score(paras[i + 1]) >= 0.4;
+    q = paras.findIndex((p, i) => i > 0 && (MARKER.test(p) || (asked(p) && !goesOn(i) && (p.length < 300 || reading.question(p))) || (contentWords(p).length >= 6 && reading.score(p) < 0.4)));
+  } else {
+    q = paras.findIndex((p, i) => i > 0 && (asked(p) || MARKER.test(p)));
+    if (q < 0 && paras.length > 1) q = 1;
+  }
   const text = q < 0 ? paras : paras.slice(0, q);
   const instruction = q < 0 ? [] : paras.slice(q);
-  const ref = reference(m.ref);
   // nothing but the day's collect is not an instruction
   const substance = instruction.filter((p, i) => !/^Prayer[.:]?$/.test(p) && !(i > 0 && /^Prayer[.:]?$/.test(instruction[i - 1]) && instruction.length <= 2));
   if (!ref.ranges.length || substance.join(' ').length < 160) continue;
   const day = dayOf(m.i).replace(/\s+/g, " ");
   sections.push({ id: sections.length + 1, day: titleCase(day), kind: m.kind, ref: ref.text, ranges: ref.ranges, text: text.map(clean).filter(Boolean).join('\n\n'), instruction: instruction.map(clean).filter(Boolean).join('\n\n') });
+}
+/** how much of a paragraph is the text of the reading: the share of its runs of three content words found in
+ *  the Douay-Rheims of the chapters the reading is taken from */
+function readingTest(ranges) {
+  const grams = new Set();
+  for (const r of ranges) {
+    let chs = null;
+    try { chs = JSON.parse(fs.readFileSync(path.join(DATA, 'bibles', 'dra', `${r.book}.json`), 'utf8')).chapters; } catch { continue; }
+    const c1 = fromCanonical('vulgate', r.book, r.start[0], Math.max(1, r.start[1]))[0], c2 = fromCanonical('vulgate', r.book, r.end[0], Math.max(1, Math.min(r.end[1], 999)))[0];
+    for (let c = Math.min(c1, c2); c <= Math.max(c1, c2); c++) for (const v of Object.values(chs[c] || {})) {
+      const ws = contentWords(v);
+      for (let i = 0; i + 3 <= ws.length; i++) grams.add(`${ws[i]} ${ws[i + 1]} ${ws[i + 2]}`);
+    }
+  }
+  return {
+    score(p) {
+      const ws = contentWords(p);
+      let n = 0, t = 0;
+      for (let i = 0; i + 3 <= ws.length; i++, t++) if (grams.has(`${ws[i]} ${ws[i + 1]} ${ws[i + 2]}`)) n++;
+      return t ? n / t : 0;
+    },
+    // Goffine's questions quote the reading ("Why did the leper say, Lord, if Thou wilt …?") but are his own;
+    // a question the reading itself asks ("Why seek you to kill Me?") is not one of them
+    question(p) {
+      const m = p.match(/^["“]?(How|Why|What|Who|Whom|Which|When|Where|Wherein|Whence|Wherefore|Is|Are|Was|Were|Do|Does|Did|Can|Could|May|Must|Should|Will|Would|Has|Have|Had|In what|For what|By what|To what|Of what)\b[^.!?]{0,250}\?/);
+      return !!m && this.score(m[0]) < 0.6;
+    },
+  };
 }
 /** share of words the book hardly uses elsewhere (OCR garbage) */
 function junk(p) {
