@@ -6,6 +6,7 @@
 //   data/authors.json           (committed: curated author list + counts)
 //
 //   node scripts/import-commentary.mjs [--no-fetch]
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -72,7 +73,8 @@ const authors = {};
 // Matins homily or quotation by them (below) still has its writer
 const known = {};
 const chapters = new Map(); // "BOOK/ch" -> entries[]
-let files = 0, entries = 0, skipped = 0, modern = 0;
+let files = 0, entries = 0, skipped = 0, modern = 0, unverifiedLeft = 0;
+const UNVERIFIED = new Set(fs.existsSync(path.join(DATA, 'hcf-unverified.json')) ? readJSON(path.join(DATA, 'hcf-unverified.json')).keys : []);
 
 const slug = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -97,6 +99,8 @@ for (const folder of fs.readdirSync(REPO_DIR).sort()) {
       if (!quote) continue;
       // modern (copyrighted) translations are not published: config/authors.mjs
       if (isModernTranslation(c.source_title, c.source_url)) { modern++; continue; }
+      // and passages not found in their public-domain source (scripts/verify-sources.mjs)
+      if (UNVERIFIED.has(crypto.createHash('sha1').update(quote).digest('hex').slice(0, 12))) { unverifiedLeft++; continue; }
       const e = { a: id, s: ref.start, e: ref.end, k: kindOf(c.source_title), q: quote };
       if (c.source_title) e.t = c.source_title.trim();
       if (c.source_url) e.u = c.source_url;
@@ -425,7 +429,7 @@ writeJSON(path.join(DATA, 'authors.json'), {
 
 const byTradition = {};
 for (const a of Object.values(authors)) byTradition[a.tradition] = (byTradition[a.tradition] || 0) + a.count;
-console.log(`left out ${modern} passages in modern translations`);
+console.log(`left out ${modern} passages in modern translations and ${unverifiedLeft} not found in their public-domain source`);
 console.log(`files ${files}, entries ${entries} (${brev} Breviary homilies, ${drNotes} Haydock/Challoner notes, ${quotes} saints' quotations, ${papal} papal citations, ${summa} Summa articles, ${goffine} Goffine instructions, ${mystics} mystics' passages, ${imitation} Imitation chapters), skipped ${skipped}, chapter files ${chapters.size}, ${(bytes / 1e6).toFixed(1)} MB`);
 console.log('entries by tradition', byTradition);
 
