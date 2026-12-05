@@ -84,6 +84,13 @@ function romanToInt(r) {
 }
 
 /**
+ * "(Matt. 16, 18)": in the older documents a comma parts chapter from verse, as with Roman chapters ("Matth. IX, 37"),
+ * not two chapters (Aeterna Dei Sapientia §22 was filed under all of Matthew 16 and 18). Applied to the reference
+ * alone, so the excerpt (and the key of its summary) is unchanged.
+ */
+const commaVerse = (ref, douay) => (douay ? ref.replace(/^((?:[1-4]|I{1,3})\s*)?([A-Z][a-z]{1,10})\.?\s+(\d{1,3}),\s*(\d{1,3}(?:\s*[-–]\s*\d{1,3})?)\s*$/, (m, num, name, c, v) => (findBook(`${num ? `${num.trim()} ` : ''}${name}`, { douay }) ? `${num || ''}${name}. ${c}:${v}` : m)) : ref);
+
+/**
  * Older documents cite "Matth. IX, 37-38", "Ps. xviii. 5", "I Kings xvi, 7" (Douay names before 1960).
  * Rewrite such references as "Matth. 9:37-38" so the reference parser can read them.
  */
@@ -129,7 +136,7 @@ for (const pope of POPES) {
         const num = +(m?.[1] || m?.[2]);
         const body = m?.[3];
         if (!m || !NOTE_REF.test(body)) return;
-        const ranges = parseReference(body.replace(/^(cf\.?|see)\s*/i, '').replace(/\.\s*$/, ''), opts);
+        const ranges = parseReference(commaVerse(body.replace(/^(cf\.?|see)\s*/i, '').replace(/\.\s*$/, ''), !!pope.vulgatePsalms), opts);
         if (plausible(ranges)) { notes[num] = ranges; isNote.add(i); }
       });
       let section = null;
@@ -158,7 +165,7 @@ for (const pope of POPES) {
         for (const pm of para.matchAll(/[([]([^()[\]]{3,160})[)\]]/g)) {
           const inner = pm[1].replace(/^\s*(cf\.?|see|compare)\s*/i, '').trim();
           if (!/[a-z]/i.test(inner) || !/\d+\s*[:,.]\s*\d+|\b\d+\b/.test(inner)) continue;
-          const ranges = parseReference(inner, opts);
+          const ranges = parseReference(commaVerse(inner, !!pope.vulgatePsalms), opts);
           if (!plausible(ranges)) continue;
           // excerpt: the sentence(s) leading up to and including the citation, ≤ ~500 chars
           cite(para, pm.index + pm[0].length, ranges);
