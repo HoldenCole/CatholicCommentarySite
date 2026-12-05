@@ -68,7 +68,8 @@ function contents(raw) {
     if (!l || /^(PAGE|PAdK|Page|HAPTBR PAGE|CHAPTER PAGE|[ivxl]+ CONTENTS\.?|CONTENTS\.?( [IVXL]+)?)$/i.test(l)) continue;
     const m = l.match(/^(.*?)[\s.,…]*\b(\d{1,4})\s*$/);
     if (m && m[1].length > 1) {
-      const title = `${buf} ${m[1]}`.replace(/[\s.,—–-]+$/, '').replace(/\s+/g, ' ').trim()
+      // (a word broken at the line end, "Saint Saturni- / nus", is joined again)
+      const title = (/[a-z]-$/.test(buf) && /^[a-z]/.test(m[1]) ? `${buf.slice(0, -1)}${m[1]}` : `${buf.replace(/-$/, "")} ${m[1]}`).replace(/,?-r-/g, ' — ').replace(/[\s.,—–-]+$/, '').replace(/\s+/g, ' ').trim()
         .replace(/^.*?\b(?:PA[GOD][EK]|Page)\s+/, '') // "vii PAGE The Second Sunday…"
         .replace(/^(?:[A-Z]{2,}[A-Z.,'’]*\s+)+(?=[A-Z][a-z])/, '') // "PROPER OF THE TIME The First Sunday…"
         .replace(/^(?:[ivxlc]+\.?\s+)(?=[A-Z])/, '');
@@ -78,7 +79,7 @@ function contents(raw) {
       continue;
     }
     if (l.length > 70 && /[a-z]{4,} [a-z]{3,} [a-z]{3,}/.test(l)) { if (++prose > 4) break; } // the body has begun
-    buf = `${buf} ${l.replace(/-$/, '')}`.trim();
+    buf = (/[a-z]-$/.test(buf) && /^[a-z]/.test(l) ? `${buf.slice(0, -1)}${l}` : `${buf} ${l}`).trim();
     if (buf.length > 200) buf = '';
   }
   // a synopsis followed by the day ("… On schism. Fifth Sunday"): keep the day; "Fifth Sunday" takes the season of the entries around it
@@ -88,7 +89,8 @@ function contents(raw) {
     if (e.title.length > 45 && tail) e.title = tail[1].replace(/"/g, '');
     const sm = e.title.match(/(after Pentecost|after (?:the )?Epiphany|of Advent|of Lent|after Easter)/i);
     if (sm) season = sm[1];
-    else if (/^(?:The )?[A-Z][a-z]+(?:-[A-Za-z]+)? Sunday$/.test(e.title) && season) e.title = `${e.title} ${season}`;
+    // (only a numbered Sunday: "Septuagesima Sunday" is no Sunday "after the Epiphany")
+    else if (/^(?:The )?[A-Z][a-z]+(?:-[A-Za-z]+)? Sunday$/.test(e.title) && !/^(?:The )?(?:Septuagesima|Sexagesima|Quinquagesima|Passion|Palm|Low|Easter|Trinity|Whit|Pentecost)\b/.test(e.title) && season) e.title = `${e.title} ${season}`;
   }
   // weekdays listed bare after a full entry inherit its week
   let ctx = null;
@@ -103,7 +105,10 @@ function contents(raw) {
 }
 
 function chaptersOf(v, text) {
-  const raw = text.split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => !/^Digitized\s+by|^Google$/i.test(l));
+  let raw = text.split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => !/^Digitized\s+by|^Google$/i.test(l));
+  // the work ends at "END OF CHRISTMAS." (the publisher's list and the library's slip after it are no chapter's)
+  const fin = raw.findIndex((l, i) => i > raw.length * 0.8 && (/^[BE]ND OF\b.*\b(VOLUME|CHRISTMAS|ADVENT|LENT|SEPTUAGESIMA|PASSIONTIDE|TIME|PENTECOST)\b/.test(l) || /^(A FINE IS INCURRED|THE BORROWER WILL BE)\b/.test(l)));
+  if (fin > 0) raw = raw.slice(0, fin);
   const vocab = new Map();
   for (const l of raw) for (const w of l.toLowerCase().match(/[a-z]+/g) || []) vocab.set(w, (vocab.get(w) || 0) + 1);
   const { entries, end } = contents(raw);
@@ -181,7 +186,7 @@ function chaptersOf(v, text) {
     }
     ends.push(i);
     const paras = paragraphs(lines, vocab);
-    if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: d.key, title: d.title, paras });
+    if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: d.key, title: d.title, paras, at: starts[starts.length - 1] });
   });
   // days the contents did not yield: their own heading in the body ("PASSION SUNDAY", "SECOND SUNDAY AFTER EASTER"),
   // running to the next chapter
@@ -205,7 +210,7 @@ function chaptersOf(v, text) {
     const dated = /^(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER|JAN|FEB|MAR|APR|AUG|SEPT|OCT|NOV|DEC)\.?\s+\d{1,2}\b/.test(l);
     if (!/^[A-Z][A-Z0-9 .,'’—-]{6,75}$/.test(l) || !(dated || /SUNDAY|WEEK|SATURDAY|FRIDAY|TRINITY|HOLY NAME/.test(l))) continue;
     const k = gKey(l);
-    if (!k || (/^\d/.test(k) && !dated) || have.has(k) || found.some((f) => f.key === k)) continue;
+    if (!k || /\b(null|undefined)\b/.test(k) || (/^\d/.test(k) && !dated) || have.has(k) || found.some((f) => f.key === k)) continue;
     found.push({ key: k, at: i, title: titleCase(l.replace(/\.$/, '')) });
   }
   for (const c of cuts) if (!have.has(c.key) && !found.some((f) => f.key === c.key)) found.push(c);
@@ -219,7 +224,7 @@ function chaptersOf(v, text) {
     const prevEnd = Math.max(end + 1, ...ends.filter((x) => x <= f.at), ...found.filter((g) => g.at < f.at).map((g) => g.at + 1));
     const from = !f.exact && f.at - prevEnd < 400 ? prevEnd : f.at;
     const paras = paragraphs(raw.slice(from, Math.min(next, f.at + 2500)), vocab);
-    if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: f.key, title: f.title, paras });
+    if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: f.key, title: f.title, paras, at: from });
   }
   out.sort((a, b) => 0);
   return out;
@@ -364,9 +369,52 @@ function fixWord(w) {
       for (const [x, n] of COMMON) if (n > bn && Math.abs(x.length - lw.length) <= max && editDistance(lw, x) <= max) { best = x; bn = n; }
       out = best ? likeCase(w, best) : digits ? likeCase(w, lw) : w;
     } else out = digits ? likeCase(w, lw) : w;
+    // still a word the books hardly use: the letters the scan confuses in capitals ("RESPONSOBIES", "NOCTTJRN",
+    // "PBNTBCOST", "SATUKNINUS", "Ohbisti")
+    if (out === w && /^[a-z]+$/.test(lw) && lw.length >= 5 && (freq(lw) <= 2 || (caps && freq(lw) < 30))) out = confusable(w, lw) || out;
   }
   fixedWords.set(w, out);
   return out;
+}
+// letters the scan reads for one another in capitals, and pairs it reads for one letter ("TT", "TJ" for U)
+const CONFUSED = new Set(['BR', 'BE', 'BH', 'BS', 'BP', 'EF', 'EK', 'EB', 'KN', 'KR', 'KH', 'KE', 'XN', 'XU', 'OC', 'OG', 'OQ', 'OD', 'CG', 'TI', 'TY', 'JI', 'IL', 'HN', 'HM', 'PF', 'PR', 'YV', 'UV', 'ZS', 'DO', 'SE', 'FP', 'YT', 'MN', 'BD', 'JL']
+  .flatMap((p) => [p, p[1] + p[0]]));
+const CONFUSED2 = new Set(['TT:U', 'TJ:U', 'JJ:U', 'II:U', 'IJ:U', 'VV:W', 'RN:M', 'NN:M', 'IN:M', 'LI:H', 'CL:D', 'JB:Æ', 'JB:E', 'TL:U', 'XJ:U']);
+let CANDIDATES = null;
+/** the word of the books a rare word is a misreading of, through confusable letters only (one other slip allowed
+ *  in a long word), the commonest such word, and only one far commoner than the rare word itself */
+function confusable(w, lw) {
+  CANDIDATES ??= [...VOCAB].filter(([x, n]) => n >= 10 && x.length >= 4 && /^[a-z]+$/.test(x)).map(([x, n]) => [x.toUpperCase(), n]);
+  const W = lw.toUpperCase(), own = freq(lw);
+  let best = null, bn = 0;
+  for (const [x, n] of CANDIDATES) {
+    if (n < 10 * Math.max(1, own) || Math.abs(x.length - W.length) > 3) continue;
+    // cost: [confusions, other slips], a DP over both words
+    const rows = W.length + 1, cols = x.length + 1, D = Array.from({ length: rows }, () => new Array(cols).fill(null));
+    D[0][0] = [0, 0];
+    const better = (a, b) => (!b || a[1] < b[1] || (a[1] === b[1] && a[0] < b[0]) ? a : b);
+    for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+      const c = D[i][j];
+      if (!c || c[1] > 1) continue;
+      if (i < W.length && j < x.length) {
+        const same = W[i] === x[j];
+        D[i + 1][j + 1] = better(same ? c : CONFUSED.has(W[i] + x[j]) ? [c[0] + 1, c[1]] : [c[0], c[1] + 1], D[i + 1][j + 1]);
+      }
+      if (i + 1 < W.length && j < x.length && CONFUSED2.has(W[i] + W[i + 1] + ':' + x[j])) D[i + 2][j + 1] = better([c[0] + 1, c[1]], D[i + 2][j + 1]);
+      // (a letter dropped or added is no misreading: "COLLEGTIO" is not "COLLECTION")
+      if (i < W.length) D[i + 1][j] = better([c[0], c[1] + 2], D[i + 1][j]);
+      if (j < x.length) D[i][j + 1] = better([c[0], c[1] + 2], D[i][j + 1]);
+    }
+    const r = D[W.length][x.length];
+    if (!r) continue;
+    const slips = r[1], changed = r[0] + r[1];
+    if (changed === 0 || slips > (W.length >= 8 && own <= 2 ? 1 : 0) || changed > Math.max(1, Math.floor(W.length * 0.3))) continue;
+    // the commonest word, each change counting against it ("JTJDE" is JUDE, not JUBE; "Ohbisti" Christi, not the
+    // misreading "Ohristi")
+    if (n / 4 ** changed > bn) { best = x; bn = n / 4 ** changed; }
+  }
+  // (the word found may itself be a common misreading: "PBATKB" → "PRATER" → "PRAYER")
+  return best ? fixWord(likeCase(w, best.toLowerCase())) : null;
 }
 /** the words of a title or heading mended, and words split in two by the scan rejoined ("Con Fessor", "Chris Tians") */
 function fixWords(s) {
@@ -377,7 +425,21 @@ function fixWords(s) {
     const whole = freq(a + b[1]);
     if (whole >= 10 && whole > 3 * Math.min(freq(a), freq(b[1])) && !(freq(a) >= 200 && freq(b[1]) >= 200)) { toks.splice(i, 2, a + (/^[A-Z]{2,}$/.test(a) ? b[1].toUpperCase() : b[1].toLowerCase()) + b[2]); i--; }
   }
-  return toks.map((t) => (WORD_FIX[t.toLowerCase()] ? fixWord(t) : t.replace(/[A-Za-z0-9]*[A-Za-z][A-Za-z0-9]*/g, fixWord))).join(' ');
+  // a word the scan spaced out or the contents broke at a line end, in two to four pieces ("Saturni Nus", "Eras
+  // Mus", "SEPTU AGE SIM A", "M A RCELLINUS"): joined when the whole is a word of the books at least a quarter as
+  // common as its rarest piece, and the pieces are not all common words in their own right ("a rose")
+  for (let i = 0; i + 1 < toks.length; i++) {
+    for (let n = Math.min(4, toks.length - i); n >= 2; n--) {
+      const parts = toks.slice(i, i + n), m = parts.map((t, k) => t.match(k === n - 1 ? /^([A-Za-zÆæ]+)([,.;:]?)$/ : /^([A-Za-zÆæ]+)$/));
+      if (m.some((x) => !x)) continue;
+      const ws = m.map((x) => x[1]), whole = freq(ws.join(''));
+      if (whole < 3 || ws.every((w) => freq(w) >= 100) || whole < Math.min(...ws.map(freq)) / 4) continue;
+      const caps = ws.every((w) => /^[A-ZÆ]+$/.test(w));
+      toks.splice(i, n, ws[0] + ws.slice(1).map((w) => (caps ? w.toUpperCase() : w.toLowerCase())).join('') + m[n - 1][2]);
+      break;
+    }
+  }
+  return toks.map((t) => (WORD_FIX[t.toLowerCase()] ? fixWord(t) : t.replace(/[A-Za-z0-9Ææ]*[A-Za-z][A-Za-z0-9Ææ]*/g, fixWord))).join(' ');
 }
 const SMALL = (s) => s.replace(/\b(Of|The|And|In|On|After|To|For|At|Within|Or|Before)\b/g, (w, _x, i) => (i ? w.toLowerCase() : w)).replace(/\bOp\b/g, 'of').replace(/\bSt\b(?!\.)/g, 'St.');
 /** a chapter's title: for a saint's day "December 26 — Saint Stephen, the First Martyr", the date from its key */
@@ -432,11 +494,35 @@ for (const v of VOLS) {
     const label = c.title || c.label, key = KEY_FIX[c.key + '|' + label] || c.key;
     // (the title keeps Guéranger's own date where the 1962 calendar moved the feast; a misread date takes the key's)
     const dated = key !== c.key && !/^\d\d-([0-2]\d|3[01])$/.test(c.key) || /Anthony of Padua|Gregory the Seventh/i.test(label) ? key : c.key;
-    chapters.push({ id: chapters.length + 1, key, title: tidyTitle(repair(titleCase(label)), dated), vol: c.vol, volTitle: VOL_TITLE[c.vol - 1], paras: c.paras.map(repair) });
+    chapters.push({ id: chapters.length + 1, key, title: tidyTitle(repair(titleCase(label)), dated), vol: c.vol, volTitle: VOL_TITLE[c.vol - 1], paras: c.paras.map(repair), at: c.at });
   }
   console.log(`vol ${v}: ${list.length} chapter pieces`);
 }
 for (const c of chapters) c.paras = tidyHeads(c.paras, c.title);
+// A chapter begins with the first line of its first page, so it may open with the end of the chapter before it
+// ("of these captives, and thy hand broke the chains…" before St. Apollonia): a first paragraph that carries on an
+// unfinished sentence goes back to the chapter printed before it
+for (const c of chapters) {
+  if (!/^[a-z]/.test(c.paras[0] || '')) continue;
+  const prev = chapters.filter((x) => x.vol === c.vol && x.at < c.at).sort((a, b) => b.at - a.at)[0];
+  if (!prev) continue;
+  const p = c.paras.shift(), last = prev.paras[prev.paras.length - 1];
+  if (last && !last.startsWith('## ') && !/[.!?:;"'”’)]$/.test(last)) prev.paras[prev.paras.length - 1] = /[a-z]-$/.test(last) ? last.slice(0, -1) + p : `${last} ${p}`;
+  else prev.paras.push(p);
+}
+for (const c of chapters) delete c.at;
+// Sundays a volume gives only the prayers of, "explained in the next volume" (Christmas II has the Mass prayers of
+// Septuagesima, Sexagesima and Quinquagesima): the day's chapter is the next volume's, so these are dropped
+const WORD_N = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+for (const c of [...chapters]) {
+  const note = c.paras.slice(0, 3).join(' ').match(/\bthis and the (\w+) following Sundays\b[^.]*\bexplained in the next volume/i);
+  if (!note) continue;
+  const later = new Set(chapters.filter((x) => x.vol === c.vol + 1).map((x) => x.key));
+  const gone = chapters.filter((x) => x.vol === c.vol && later.has(x.key)).slice(0, 1 + (WORD_N[note[1].toLowerCase()] || 0));
+  for (const x of gone) chapters.splice(chapters.indexOf(x), 1);
+  console.log(`vol ${c.vol}: prayers only, given in full in vol ${c.vol + 1}: ${gone.map((x) => x.title).join(', ')}`);
+}
+chapters.forEach((c, i) => { c.id = i + 1; });
 writeJSON(path.join(DATA, 'gueranger', 'chapters.json'), { source: 'Dom Prosper Guéranger, The Liturgical Year, tr. L. Shepherd and the Benedictines of Stanbrook (1900–1912 eds.), public domain; https://archive.org/details/V01TheLiturgicalYear …V15', chapters }, { pretty: false });
 const keys = new Set(chapters.map((c) => c.key));
 console.log(`${chapters.length} chapters, ${keys.size} days (${[...keys].filter((k) => /^\d/.test(k)).length} dates, ${[...keys].filter((k) => !/^\d/.test(k)).length} seasonal)`);
