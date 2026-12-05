@@ -84,7 +84,7 @@ export async function renderPassage(view, refText, params = new URLSearchParams(
   view.querySelector('[data-vulgate]').onchange = (e) => { store('cc.vulgate', e.target.checked ? '1' : '0'); drawText(); };
   const first = parts.flat()[0];
   if (first) {
-    view.querySelector('#plinks').innerHTML = `<a class="btn" href="#/bible/${ranges[0].book}/${first.c}?v=${first.v}">Read ${esc(BOOK_BY_ID[ranges[0].book].name)} ${first.c} in context</a>`;
+    view.querySelector('#plinks').innerHTML = `<a class="btn" href="#/bible/${ranges[0].book}/${first.c}?v=${first.v}">Read ${esc((BOOK_BY_ID[ranges[0].book].singular || BOOK_BY_ID[ranges[0].book].name))} ${first.c} in context</a>`;
   }
   renderCommentary(view.querySelector('#pcomm'), ranges, { title: 'Commentary & homilies', inline: true });
 }
