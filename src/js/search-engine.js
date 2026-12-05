@@ -120,8 +120,15 @@ const queryTerms = (words) => [...new Set(words.map((w) => {
   return t && t.length >= 6 ? `${t}*` : t;
 }).filter(Boolean))];
 
+// Words a reader may know from later theology, and the words the translations of the Fathers use for the same thing
+const OLDER_WORDS = {
+  theosis: 'deified', divinization: 'deified', divinisation: 'deified', homoousios: 'consubstantial', homoousion: 'consubstantial',
+  kenosis: 'emptied', perichoresis: 'coinherence', parousia: 'coming', eschaton: 'judgment', eschatology: 'judgment',
+  synoptic: 'evangelists', christology: 'incarnation', mariology: 'virgin',
+};
+
 /**
- * Free-text query -> { scores, terms, partial, corrected }.
+ * Free-text query -> { scores, terms, partial, corrected, older }.
  * All words must match; misspelt words are corrected; if still nothing, any word may match.
  */
 export async function searchText(q) {
@@ -129,7 +136,14 @@ export async function searchText(q) {
   let terms = queryTerms(words);
   if (!terms.length) return { scores: new Map(), terms, partial: false, corrected: null };
   let scores = await searchGroups([terms]);
-  let corrected = null;
+  let corrected = null, older = null;
+  // "theosis": the Fathers' translators say "deified", which is not a misspelling of it ("thesis")
+  if (!scores.size && words.some((w) => OLDER_WORDS[w])) {
+    const swapped = words.map((w) => OLDER_WORDS[w] || w);
+    const t2 = queryTerms(swapped);
+    const s2 = await searchGroups([t2]);
+    if (s2.size) { terms = t2; scores = s2; older = swapped.join(' '); }
+  }
   if (!scores.size) {
     const fixed = await Promise.all(words.map(async (w) => (await suggestTerm(w)) || w));
     if (fixed.some((w, i) => w !== words[i])) {
@@ -143,7 +157,7 @@ export async function searchText(q) {
     scores = await searchGroups(terms.map((t) => [t]));
     partial = scores.size > 0;
   }
-  return { scores, terms, partial, corrected };
+  return { scores, terms, partial, corrected, older };
 }
 
 /** Fetch full entries for document ids (grouped by chapter file). */

@@ -5,8 +5,10 @@ import { BOOK_BY_ID } from '../lib/books.js';
 import { store } from './util.js';
 
 /** 'modern' (Hebrew numbering, as in the NABRE/RSV and most English Bibles) or 'douay' (Vulgate). */
-export const psalmMode = () => (store('cc.psalms') === 'douay' ? 'douay' : 'modern');
-export const psalmScheme = () => (psalmMode() === 'douay' ? 'vulgate' : null);
+// Not chosen: the 1962 Missal's (Douay) numbering for someone following the 1962 calendar, else the modern
+export const psalmMode = () => { const p = store('cc.psalms'); return p === 'douay' || (!p && store('cc.form') === 'ef') ? 'douay' : 'modern'; };
+// "Modern" psalm numbers are the Lectionary's (NAB, counting the title as verse 1: Psalm 85:9 where the RSV has 85:8)
+export const psalmScheme = () => (psalmMode() === 'douay' ? 'vulgate' : 'hebrew');
 
 /** Human label for a canonical range, showing both Psalm numbers where they differ. */
 export function fmtRange(r) {
@@ -14,7 +16,9 @@ export function fmtRange(r) {
   const whole = r.end[1] === WHOLE;
   const [dc1, dv1] = fromCanonical('vulgate', 'PSA', r.start[0], r.start[1]);
   const [dc2, dv2] = fromCanonical('vulgate', 'PSA', r.end[0], whole ? 1 : r.end[1]);
-  const modern = formatRange(r);
+  const [hc1, hv1] = fromCanonical('hebrew', 'PSA', r.start[0], r.start[1]);
+  const [hc2, hv2] = whole ? [r.end[0], WHOLE] : fromCanonical('hebrew', 'PSA', r.end[0], r.end[1]);
+  const modern = formatRange({ ...r, start: [hc1, hv1], end: [hc2, hv2] });
   if (dc1 === r.start[0] && dc2 === r.end[0] && (whole || (dv1 === r.start[1] && dv2 === r.end[1]))) return modern;
   if (psalmMode() === 'douay') {
     const d = whole ? (dc1 === dc2 ? `Psalm ${dc1}` : `Psalm ${dc1}–${dc2}`)

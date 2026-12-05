@@ -11,7 +11,8 @@ import { paragraphs } from './util.js';
 import { openPanel, commentaryCount } from './commentary.js';
 import { esc, store, isoDate, addDays, longDate, formOf, validDate } from './util.js';
 import { fmtRanges, refString } from './format.js';
-import { vulgPsalmLabel } from '../lib/versification.js';
+import { vulgPsalmLabel, toCanonical } from '../lib/versification.js';
+import { BIBLE_SCHEME } from './data.js';
 import { renderSaints } from './saints.js';
 import { decorateDay, dateStrip } from './today-designs.js';
 import { design } from './designs.js';
@@ -116,7 +117,7 @@ async function renderOF(el, date, d) {
         ${main.season ? `<span class="meta-pill">${esc(titleCase(main.season))}</span>` : ''}
         ${main.cycle ? `<span class="meta-pill">${esc(cycleLabel(main.cycle))}</span>` : ''}
       </div>
-      <div class="day-links"><a class="prep-link" href="#/daily?form=of&date=${esc(date)}">☼ My daily reading</a><a class="prep-link" href="#/workbench?form=of&date=${esc(date)}">✎ Prepare a homily</a><a class="prep-link" href="#/brief?form=of&date=${esc(date)}">⎙ Print a brief</a></div>
+      <div class="day-links"><a class="prep-link" href="#/daily?form=of&date=${esc(date)}">☼ My daily reading</a><a class="prep-link" href="#/workbench?form=of&date=${esc(date)}">✎ Prepare a homily</a><a class="prep-link" href="#/brief?form=of&date=${esc(date)}">⎙ Print a brief</a><button class="prep-link linklike" data-jump-to="#saints" hidden>✦ Saint of the day</button><a class="prep-link" href="#/rosary">✣ Today’s Rosary</a></div>
       ${journeyLine()}
       ${vigil ? `<div class="also">This evening: <a href="#/today?form=of&date=${esc(addDays(date, 1))}">${esc(vigil.name.replace(/ Vigil Mass$/, ''))} (Vigil Mass) →</a></div>` : ''}
       ${others.length ? `<div class="also">Also: ${others.map((c) => `${esc(c.name)} <span class="muted small">(${esc(GRADES[c.grade] || '')})</span>`).join('; ')}</div>` : ''}
@@ -130,6 +131,7 @@ async function renderOF(el, date, d) {
     ${proper.length ? '<div id="proper"></div>' : ''}
     <section id="saints" class="saints" hidden></section>`;
   renderSaints(el.querySelector('#saints'), date);
+  showSaintJump(el);
   cccSection(d.celebrations, { date }).then((html) => { const box = el.querySelector('#ccc-day'); if (box) box.innerHTML = html; });
   otherForm(el, 'ef', date);
   if (d.readings) trentSection({ form: 'of', date, title: main.name, readings: Object.values(d.readings).map((c) => ({ ranges: c.alternatives[0].ranges })) }).then((html) => { const box = el.querySelector('#trent-day'); if (box) box.innerHTML = html; });
@@ -218,7 +220,8 @@ export function verseHtml(verses, book) {
       html += '<p>';
     }
     const label = lastC !== v.c && book !== 'PSA' ? `${v.c}:${v.v}` : v.v;
-    html += `<span class="vn">${esc(label)}</span>${markWords(esc(v.text), book, v.c, v.v)} `;
+    // each verse can be tapped for what the saints say on it (initVerseTaps)
+    html += `<span class="tv" data-b="${book}" data-c="${v.c}" data-v="${v.v}"><span class="vn">${esc(label)}</span>${markWords(esc(v.text), book, v.c, v.v)}</span> `;
     lastC = v.c;
   }
   return `${html}</p>`;
@@ -249,7 +252,7 @@ async function renderEF(el, date, masses, sel = 0) {
         <span class="meta-pill">${esc(EF_RANK[m.rank] || '')}</span>
       </div>
       ${m.commemorations?.length ? `<div class="also">Commemoration: ${esc(m.commemorations.join('; '))}</div>` : ''}
-      <div class="day-links"><a class="prep-link" href="#/daily?form=ef&date=${esc(date)}">☼ My daily reading</a><a class="prep-link" href="#/workbench?form=ef&date=${esc(date)}">✎ Prepare a homily</a><a class="prep-link" href="#/brief?form=ef&date=${esc(date)}">⎙ Print a brief</a></div>
+      <div class="day-links"><a class="prep-link" href="#/daily?form=ef&date=${esc(date)}">☼ My daily reading</a><a class="prep-link" href="#/workbench?form=ef&date=${esc(date)}">✎ Prepare a homily</a><a class="prep-link" href="#/brief?form=ef&date=${esc(date)}">⎙ Print a brief</a><button class="prep-link linklike" data-jump-to="#saints" hidden>✦ Saint of the day</button><a class="prep-link" href="#/rosary">✣ Today’s Rosary</a></div>
       ${journeyLine()}
       <nav class="day-jumps" aria-label="On this page">${EF_JUMPS.map(([sel, name]) => `<a href="#" data-jump="${sel}" hidden>${name}</a>`).join('')}</nav>
     </div>
@@ -268,7 +271,7 @@ async function renderEF(el, date, masses, sel = 0) {
   }
   guerangerSection(date, m.title).then((html) => { const g = el.querySelector('#gueranger'); if (g) g.innerHTML = html; });
   const goffineP = goffineSection((m.sections || []).filter((x) => /^(Lectio|Evangelium)/.test(x.id) && x.citation).map((x) => ({ kind: x.id.startsWith('Evangelium') ? 'Gospel' : 'Epistle', ranges: x.citation.alternatives[0].ranges })))
-  if (m.saints?.length) renderSaints(el.querySelector('#saints'), date, m.saints);
+  if (m.saints?.length) { renderSaints(el.querySelector('#saints'), date, m.saints); showSaintJump(el); }
 
   const box = el.querySelector('#propers');
   for (const s of m.sections) {
@@ -354,4 +357,36 @@ async function matinsHomily(id, from) {
     card.hidden = true;
   }
   return card;
+}
+
+/** Tapping a verse in any reading (Today, My daily reading, a passage, a path…) opens the saints on that verse,
+ *  as it does in the Bible. A tap that ends a text selection, or lands on a link or a marked word, is left alone. */
+export function initVerseTaps() {
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('.tv[data-b]');
+    if (!el || e.target.closest('a, button, .kw, input, textarea')) return;
+    if (String(getSelection?.() || '').trim()) return;
+    const book = el.dataset.b, c = +el.dataset.c, v = +el.dataset.v;
+    const [cc, cv] = toCanonical(BIBLE_SCHEME, book, c, v);
+    document.querySelectorAll('.tv.sel').forEach((x) => x.classList.remove('sel'));
+    el.classList.add('sel');
+    const ranges = [{ book, start: [cc, cv], end: [cc, cv] }];
+    openPanel(ranges, { title: fmtRanges(ranges) });
+  });
+}
+
+// "Saint of the day" near the top jumps down to it (shown once the saints are there)
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-jump-to]');
+  if (!b) return;
+  document.querySelector(b.dataset.jumpTo)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+});
+
+/** The jump appears when the saints' section has something in it */
+function showSaintJump(el) {
+  const sec = el.querySelector('#saints'), jump = el.querySelector('[data-jump-to="#saints"]');
+  if (!sec || !jump) return;
+  const check = () => { jump.hidden = sec.hidden || !sec.textContent.trim(); };
+  new MutationObserver(check).observe(sec, { attributes: true, childList: true, subtree: true });
+  check();
 }

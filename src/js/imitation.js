@@ -173,7 +173,11 @@ export async function renderImitation(view, args) {
 }
 
 async function contents(view, ix) {
-  const today = await chapterForDay(isoDate(new Date()));
+  // the same chapter My daily reading gives today (chosen for the Gospel and the season)
+  const iso = isoDate(new Date());
+  const form = localStorage.getItem('cc.form') === 'ef' ? 'ef' : 'of';
+  const today = (await import('./daily.js').then((m) => m.imitationFor(form, iso)).catch(() => null)) || await chapterForDay(iso);
+  if (!today.title) { const ix2 = await index(); today.title = ix2.books[today.book - 1]?.chapters.find((x) => x[0] === today.chapter)?.[1] || ''; }
   view.innerHTML = `<div class="summa-page">
     <div class="crumbs"><a href="#/library">Library</a> ›</div>
     <h1 class="page-title">The Imitation of Christ</h1>

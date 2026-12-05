@@ -200,7 +200,7 @@ export async function renderCommentary(el, ranges, opts = {}) {
       if (e.b && out.filter((x) => x.b).length >= 2) continue; // two Matins homilies at most
       used.add(who); ages[age(a)] = (ages[age(a)] || 0) + 1; out.push(e);
     }
-    return out.sort((x, y) => (x.b ? -1 : 0) - (y.b ? -1 : 0) || (A[x.a].year ?? 9999) - (A[y.a].year ?? 9999));
+    return out.sort((x, y) => (x.b ? -1 : 0) - (y.b ? -1 : 0) || leads(y) - leads(x) || (A[x.a].year ?? 9999) - (A[y.a].year ?? 9999));
   }
 
   function drawChosen() {
@@ -255,8 +255,9 @@ export async function renderCommentary(el, ranges, opts = {}) {
     // Homilies the Church appoints at Matins come first; Scripture cross-quotations last
     // …and writing on a whole section (a prologue, a sermon on ten chapters) after what is on these verses
     // …and what the mode brings to the top (homilies, the mystics, the Fathers) before everyone else
-    // (in "oldest first", only the last two: the order is by date, as it says)
-    const rank = (e) => (A[e.a].tradition === 'scripture' ? 2 : broad(e) ? 1 : state.sort === 'date' ? 0 : e.b ? -1 : leads(e) ? -0.5 : 0);
+    // (in "oldest first", the Matins homilies keep their place by date; what the mode brings to the top still leads,
+    // as the note above the list says)
+    const rank = (e) => (A[e.a].tradition === 'scripture' ? 2 : broad(e) ? 1 : state.sort !== 'date' && e.b ? -1 : leads(e) ? -0.5 : 0);
     const byDate = (x, y) => rank(x) - rank(y) || (A[x.a].year ?? 9999) - (A[y.a].year ?? 9999) || A[x.a].name.localeCompare(A[y.a].name) || x.s[0] - y.s[0] || x.s[1] - y.s[1];
     const ordered = [...shown].sort(state.sort === 'focus' ? (x, y) => leads(y) - leads(x) || width(x) - width(y) || x.q.length - y.q.length || byDate(x, y) : byDate);
     const nLead = lead !== 'none' ? shown.filter(leads).length : 0;

@@ -33,7 +33,7 @@ export async function renderSearch(view, q) {
   const topics = matchTopics(q);
   const book = /\d/.test(q) ? null : findBook(q);
   view.innerHTML = `
-    <h1 class="page-title">Search: “${esc(q)}”</h1>
+    <h1 class="page-title">Search: “${esc(q.replace(/["“”]/g, ''))}”</h1>
     ${book ? `<p class="hint">Looking for the book? <a href="#/bible/${book}">Open ${esc(BOOK_BY_ID[book].name)}</a></p>` : ''}
     ${topics.length ? `<h2 class="subhead">Teachings</h2><div class="topic-grid">${topics.map(topicCard).join('')}</div>` : ''}
     <div id="s-ccc"></div>
@@ -67,13 +67,16 @@ export async function renderSearch(view, q) {
     view.querySelector('#s-results').innerHTML = '<p class="muted">Enter words to search the writings.</p>';
     return;
   }
-  let { scores, terms, partial, corrected } = await searchText(q.replace(/["“”]/g, ' '));
   const el = view.querySelector('#s-results');
+  el.innerHTML = '<p class="muted search-wait" role="status">Searching the writings…</p>';
+  let { scores, terms, partial, corrected, older } = await searchText(q.replace(/["“”]/g, ' '));
+  if (older) el.insertAdjacentHTML('beforebegin', `<p class="note">The translations of the Fathers do not use “${esc(q)}”; showing the word they use: <strong>${esc(older)}</strong>.</p>`);
   // "a phrase in quotation marks": the index knows words, not their order, so check the passages themselves
   const phrases = [...q.matchAll(/["“]([^"“”]+)["”]/g)].map((m) => phraseKey(m[1])).filter((p) => p.trim().includes(' '));
   if (phrases.length && scores.size) {
     const ids = [...scores.keys()].sort((a, b) => scores.get(b) - scores.get(a));
     const LIMIT = 1500;
+    el.innerHTML = '<p class="muted search-wait" role="status">Checking the exact words in each passage…</p>';
     const docs = await loadDocs(ids.slice(0, LIMIT));
     const keep = new Set(docs.filter((d) => { const t = phraseKey(d.q); return phrases.every((p) => t.includes(p)); }).map((d) => d.i));
     scores = new Map([...scores].filter(([id]) => keep.has(id)));
@@ -81,7 +84,7 @@ export async function renderSearch(view, q) {
     el.insertAdjacentHTML('beforebegin', `<p class="note">Writings with the exact words ${phrases.map((p) => `“${esc(p.trim())}”`).join(' and ')}${ids.length > LIMIT ? ` (checked among the ${LIMIT.toLocaleString()} closest matches)` : ''}.</p>`);
   }
   if (corrected) {
-    el.insertAdjacentHTML('beforebegin', `<p class="note">Showing results for <strong>${esc(corrected)}</strong>. No writings contain “${esc(q)}”.</p>`);
+    el.insertAdjacentHTML('beforebegin', `<p class="note">No writings contain “${esc(q)}”. Did you mean <strong>${esc(corrected)}</strong>? Showing results for it.</p>`);
     if (!topics.length) {
       const more = matchTopics(corrected);
       if (more.length) view.querySelector('#s-ccc').insertAdjacentHTML('beforebegin', `<h2 class="subhead">Teachings</h2><div class="topic-grid">${more.map(topicCard).join('')}</div>`);

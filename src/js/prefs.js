@@ -26,7 +26,7 @@ export const PREFS = [
 const DEFAULTS = Object.fromEntries(PREFS.map(([k, , , , d]) => [k, d]));
 
 export const MODES = [
-  { id: 'reader', name: 'Reader', sub: 'Read, pray and learn', text: 'Today’s Mass and your daily reading, the Bible with a few chosen voices on every passage, and your own notes. Everything else is a tap away in the Library.', set: {} },
+  { id: 'reader', name: 'Reader', sub: 'Read, pray and learn', text: 'Today’s Mass and your daily reading, the Bible with a few chosen voices on every passage, and your own notes. Everything else is a tap away in the Library.', set: { tools: ['save', 'copy'] } },
   { id: 'priest', name: 'Priest', sub: 'Preaching and the Mass', text: 'Homily preparation for any day up front, homilies at the top of the commentary, the Catechism and the Catechism of Trent with the readings, Goffine and Guéranger for the 1962 Mass, “+ Homily” on every excerpt.',
     kinds: [['parish', 'Parish (current calendar)'], ['traditional', 'Traditional Latin Mass (1962)'], ['both', 'Both forms']],
     set: { first: 'prepare', lead: 'homily', tabs: ['today', 'workbench', 'bible', 'topics', 'authors', 'library'] },

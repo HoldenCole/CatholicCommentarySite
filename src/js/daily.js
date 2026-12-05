@@ -92,6 +92,14 @@ async function dayData(form, date) {
   return out;
 }
 
+/** The Imitation chapter for a day, as My daily reading chooses it (the Imitation page shows the same one) */
+export async function imitationFor(form, date) {
+  const day = await dayData(form, date);
+  if (!day) return null;
+  const g = day.readings.find((r) => r.gospel);
+  return chapterForReadings({ date, gospel: g?.ranges, season: day.season });
+}
+
 export async function renderDaily(view, params) {
   view.classList.add('wide');
   const p = prefs();
@@ -276,43 +284,103 @@ export async function renderDaily(view, params) {
 
   // --- pray with the Gospel: lectio divina in four steps
   const pray = view.querySelector('#d-pray');
+  // What is written is kept as a draft (Back, closing the panel or leaving the page loses nothing) until "Amen".
+  const draftKey = `cc.lectio.${date}`;
+  let answers = {};
+  try { answers = JSON.parse(store(draftKey) || '{}') || {}; } catch { answers = {}; }
+  let built = false, timer = null;
   view.querySelector('[data-pray]').onclick = async () => {
     if (!pray.hidden) { pray.hidden = true; return; }
     if (!gospel) return;
+    if (built) { pray.hidden = false; pray.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const text = await textOf(gospel);
     const father = fatherPicks.picked.find((e) => !e.m); // a quotation to ponder, not a summary
+    const val = (k) => esc(answers[k] || '');
     const steps = [
-      ['Lectio', 'Read', `<p class="hint">Read the Gospel slowly, aloud if you can. Notice the word or phrase that stays with you.</p><div class="scripture d-text">${text}</div><input class="lectio-in" data-word placeholder="The word that stays with me…">`],
-      ['Meditatio', 'Ponder', `<p class="hint">Turn that word over in your heart. What is the Lord saying to you through it? Let the Church’s voice help you.</p>${father ? `<blockquote class="bs-quote">${esc((father.q.match(/[^.!?]+[.!?]+/g) || [father.q]).slice(0, 3).join(' ').slice(0, 600))}<cite>— ${esc(A[father.a]?.name || '')}</cite></blockquote>` : ''}`],
-      ['Oratio', 'Pray', '<p class="hint">Speak to God about what you have heard: thanksgiving, sorrow, a request, a promise.</p><textarea class="d-journal" data-prayer rows="4" placeholder="Lord…"></textarea>'],
-      ['Contemplatio', 'Rest', '<p class="hint">Now be still. Rest in God’s presence without words, as long as you can.</p><button class="btn" data-timer>Begin five minutes of silence</button> <span class="muted" data-left></span>'],
+      ['Read', 'Lectio', () => `<p class="hint">Read the Gospel slowly, aloud if you can. Notice the word or phrase that stays with you.</p><div class="scripture d-text">${text}</div><label class="lectio-l">The word that stays with me<input class="lectio-in" data-a="word" value="${val('word')}" placeholder="A word or phrase…"></label>`],
+      ['Reflect', 'Meditatio', () => `<p class="hint">Turn that word over in your heart. What is the Lord saying to you through it? Let the Church’s voice help you.</p>${answers.word ? `<p class="lectio-word">“${val('word')}”</p>` : ''}${father ? `<blockquote class="bs-quote">${esc((father.q.match(/[^.!?]+[.!?]+/g) || [father.q]).slice(0, 3).join(' ').slice(0, 600))}<cite>— ${esc(A[father.a]?.name || '')}</cite></blockquote>` : ''}<label class="lectio-l">What I hear (optional)<textarea class="d-journal" data-a="ponder" rows="3" placeholder="…">${val('ponder')}</textarea></label>`],
+      ['Pray', 'Oratio', () => `<p class="hint">Speak to God about what you have heard: thanksgiving, sorrow, a request, a promise.</p><textarea class="d-journal" data-a="prayer" rows="4" placeholder="Lord…" aria-label="My prayer">${val('prayer')}</textarea>`],
+      ['Rest', 'Contemplatio', () => `<p class="hint">Now be still. Rest in God’s presence without words, as long as you can.</p>
+        <div class="lectio-timer"><label>Silence for <select data-mins>${[3, 5, 10, 15, 20, 30].map((m) => `<option value="${m}"${m === (+store('cc.lectio.mins') || 5) ? ' selected' : ''}>${m} minutes</option>`).join('')}</select></label>
+        <button class="btn" data-timer>Begin</button> <button class="btn" data-pause hidden>Pause</button> <span class="lectio-left" data-left aria-live="polite"></span></div>`],
     ];
     let i = 0;
     const show = () => {
-      const [lat, en, html] = steps[i];
-      pray.innerHTML = `<div class="lectio-steps">${steps.map(([l], k) => `<span class="${k === i ? 'on' : ''}">${l}</span>`).join('')}</div>
-        <h2 class="d-title">${lat} <span class="muted small">${en}</span></h2>${html}
-        <div class="lectio-nav">${i ? '<button class="btn" data-prev>‹ Back</button>' : '<span></span>'}${i < steps.length - 1 ? '<button class="btn primary" data-next>Next ›</button>' : '<button class="btn primary" data-done>Amen: save to my journal</button>'}</div>`;
+      const [en, lat, html] = steps[i];
+      pray.innerHTML = `<div class="lectio-steps">${steps.map(([l, la], k) => `<span class="${k === i ? 'on' : ''}" title="${la}">${l}</span>`).join('')}</div>
+        <h2 class="d-title">${en} <span class="muted small">${lat}</span></h2>${html()}
+        <div class="lectio-nav">${i ? '<button class="btn" data-prev>‹ Back</button>' : '<span></span>'}${i < steps.length - 1 ? '<button class="btn primary" data-next>Next ›</button>' : '<button class="btn primary" data-done>Amen: save to my journal</button>'}</div>
+        <p class="lectio-saved muted small" hidden></p>`;
     };
-    const answers = {};
-    pray.onclick = (e) => {
-      const w = pray.querySelector('[data-word]'); if (w) answers.word = w.value;
-      const t = pray.querySelector('[data-prayer]'); if (t) answers.prayer = t.value;
+    pray.addEventListener('input', (e) => {
+      const k = e.target.dataset.a;
+      if (!k) return;
+      answers[k] = e.target.value;
+      store(draftKey, JSON.stringify(answers));
+    });
+    // Silence: counted against the clock (a locked screen or a background tab does not slow it), the screen kept
+    // awake where the browser allows, and a soft bell at the end.
+    const stopTimer = () => { if (timer) { clearInterval(timer.tick); timer.lock?.release?.().catch(() => {}); timer = null; } };
+    const bell = () => {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [0, 1.6].forEach((at) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = 528;
+          g.gain.setValueAtTime(0.0001, ctx.currentTime + at);
+          g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + at + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + at + 3);
+          o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + at); o.stop(ctx.currentTime + at + 3.1);
+        });
+      } catch { /* no sound available */ }
+    };
+    const fmt = (ms) => { const s2 = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, '0')}`; };
+    const runTimer = async (ms) => {
+      const out = pray.querySelector('[data-left]');
+      timer = { end: Date.now() + ms, left: ms };
+      addEventListener('hashchange', stopTimer, { once: true });
+      try { timer.lock = await navigator.wakeLock?.request('screen'); } catch { /* not allowed: fine */ }
+      const t = timer;
+      t.tick = setInterval(() => {
+        const left = t.end - Date.now();
+        if (out?.isConnected) out.textContent = fmt(left);
+        if (left <= 0) { stopTimer(); if (out?.isConnected) out.textContent = 'Amen.'; const p = pray.querySelector('[data-pause]'); if (p) p.hidden = true; const b = pray.querySelector('[data-timer]'); if (b) { b.disabled = false; b.textContent = 'Again'; } bell(); }
+      }, 250);
+    };
+    pray.onclick = async (e) => {
       // each step begins at the top of the panel, which a long step (the Gospel) may have scrolled away
       const top = () => { if (pray.getBoundingClientRect().top < 60) pray.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-      if (e.target.closest('[data-next]')) { i++; show(); top(); }
-      if (e.target.closest('[data-prev]')) { i--; show(); top(); }
+      if (e.target.closest('[data-next]')) { stopTimer(); i++; show(); top(); }
+      if (e.target.closest('[data-prev]')) { stopTimer(); i--; show(); top(); }
       if (e.target.closest('[data-timer]')) {
-        let left = 300; const out = pray.querySelector('[data-left]'); e.target.disabled = true;
-        const tick = setInterval(() => { left--; if (out) out.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; if (left <= 0 || pray.hidden) { clearInterval(tick); if (out) out.textContent = 'Amen.'; } }, 1000);
+        const mins = +pray.querySelector('[data-mins]').value || 5;
+        store('cc.lectio.mins', String(mins));
+        stopTimer();
+        e.target.closest('[data-timer]').disabled = true;
+        const p = pray.querySelector('[data-pause]'); p.hidden = false; p.textContent = 'Pause';
+        runTimer(mins * 60000);
+      }
+      const pb = e.target.closest('[data-pause]');
+      if (pb) {
+        if (timer) { const left = timer.end - Date.now(); stopTimer(); pb.textContent = 'Continue'; pb.dataset.left = left; }
+        else { pb.textContent = 'Pause'; runTimer(+pb.dataset.left || 0); }
       }
       if (e.target.closest('[data-done]')) {
-        const note = [store(`cc.daily.note.${date}`) || '', `— Lectio on ${gospel.cite}${answers.word ? `\nWord: ${answers.word}` : ''}${answers.prayer ? `\nPrayer: ${answers.prayer}` : ''}`].filter(Boolean).join('\n\n');
+        stopTimer();
+        const msg = pray.querySelector('.lectio-saved');
+        const parts = [answers.word && `Word: ${answers.word}`, answers.ponder && `I hear: ${answers.ponder}`, answers.prayer && `Prayer: ${answers.prayer}`].filter(Boolean);
+        if (!parts.length) { msg.hidden = false; msg.textContent = 'Amen. Nothing was written, so nothing was added to your journal.'; return; }
+        const note = [store(`cc.daily.note.${date}`) || '', `— Lectio on ${gospel.cite}\n${parts.join('\n')}`].filter(Boolean).join('\n\n');
         store(`cc.daily.note.${date}`, note);
+        store(draftKey, '');
+        answers = {};
         const j = body.querySelector('[data-journal]'); if (j) j.value = note;
-        pray.hidden = true;
+        msg.hidden = false;
+        msg.innerHTML = 'Amen. Saved to today’s journal. <a href="#/study?tab=journal">See my journal</a>';
+        pray.querySelector('[data-done]').disabled = true;
       }
     };
+    built = true;
     show();
     pray.hidden = false;
     pray.scrollIntoView({ behavior: 'smooth', block: 'start' });

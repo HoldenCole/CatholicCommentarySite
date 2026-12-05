@@ -48,9 +48,21 @@ function place(doc, block, role) {
   return h[0].text;
 }
 
+/** The day a "+ Homily" belongs to: the day on screen (Today, My daily reading, Homily preparation, a brief),
+ *  else the homily last worked on */
+function contextDay() {
+  const [route, query = ''] = (location.hash || '#/today').replace(/^#\/?/, '').split('?');
+  const p = new URLSearchParams(query);
+  if (/^(today|daily|workbench|brief|)$/.test(route.split('/')[0])) {
+    const f = p.get('form') || store('cc.form') || 'of';
+    return { form: f === 'ef' ? 'ef' : 'of', date: validDate(p.get('date')) ? p.get('date') : today() };
+  }
+  return current();
+}
+
 /** Add a quotation to the homily being prepared (from the commentary panel anywhere on the site) */
 export function addToHomily(q) {
-  const { form, date } = current();
+  const { form, date } = contextDay();
   const d = load(form, date);
   const under = place(d, { type: 'quote', text: q.text, who: q.who, cite: q.cite, ref: q.ref || '' }, 'father');
   save(form, date, d);
@@ -64,7 +76,8 @@ function toast(html) {
   t.setAttribute('role', 'status');
   t.innerHTML = html;
   document.body.appendChild(t);
-  setTimeout(() => t.remove(), 5000);
+  setTimeout(() => t.remove(), 6000);
+  addEventListener('hashchange', () => setTimeout(() => t.remove(), 1500), { once: true }); // not carried from page to page
 }
 
 async function dayFor(form, date) {
@@ -146,7 +159,8 @@ export async function renderWorkbench(view, params) {
   view.classList.add('wide');
   const asked = params.get('form');
   const form = asked === 'ef' || asked === 'of' ? asked : current().form;
-  const date = validDate(params.get('date')) ? params.get('date') : current().date;
+  // opened without a day (the menu, a quick link): today's homily
+  const date = validDate(params.get('date')) ? params.get('date') : today();
   store('cc.wb.current', `${form}|${date}`);
   const go = (p) => { location.hash = `#/workbench?${new URLSearchParams({ form, date, ...p })}`; };
   const range = await liturgyRange().catch(() => null);
@@ -172,7 +186,7 @@ export async function renderWorkbench(view, params) {
     </div>
     <div class="wb-cols">
       <aside class="wb-src no-print">
-        <nav class="wb-jumps" aria-label="On this side"><a href="#wb-readings">Readings</a><a href="#wb-links">How they connect</a><a href="#wb-lines">Lines to quote</a><a href="#wb-church">Church teaching</a></nav>
+        <nav class="wb-jumps" aria-label="On this side"><a href="#wb-readings">Readings</a><a href="#wb-links">How they connect</a><a href="#wb-lines">Lines to quote</a><a href="#wb-church">Church teaching</a><a href="#wb-outline" class="wb-jump-out">My outline ↓</a></nav>
         <section id="wb-readings" class="wb-sec"><h2 class="wb-h2">The readings</h2>
         ${day ? '' : `<p class="error">${inRange ? 'No readings found for this day.' : 'Readings for this day are not loaded yet.'}</p>`}
         ${(day?.readings || []).map((r, i) => `<div class="wb-reading" data-r="${i}">
@@ -184,7 +198,7 @@ export async function renderWorkbench(view, params) {
         <section id="wb-lines" class="wb-sec"><h2 class="wb-h2">Lines to quote</h2><p class="hint">A sentence or two from the best commentary on each reading, short enough to say aloud. “Show more” gives the passage around it.</p><div data-lines></div></section>
         <section id="wb-church" class="wb-sec"><h2 class="wb-h2">What the Church teaches</h2><div data-church><span class="muted small">Looking for the Church’s teaching on these readings…</span></div></section>
       </aside>
-      <section class="wb-out">
+      <section class="wb-out" id="wb-outline">
         <input class="wb-title" data-title placeholder="Title of the homily" value="${esc(doc.title)}">
         <p class="muted small no-print" data-at-note></p>
         <ol class="wb-blocks" data-blocks></ol>
@@ -198,6 +212,13 @@ export async function renderWorkbench(view, params) {
       </section>
     </div></div>`;
 
+  // the jump links scroll within the page (the address keeps the day)
+  view.querySelector('.wb-jumps').onclick = (e) => {
+    const a = e.target.closest('a[href^="#wb-"]');
+    if (!a) return;
+    e.preventDefault();
+    view.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  };
   const blocksEl = view.querySelector('[data-blocks]');
   const printCopy = () => {
     view.querySelector('[data-print-copy]').innerHTML = `${doc.title ? `<h2>${esc(doc.title)}</h2>` : ''}<p class="muted">${esc(day?.title || '')} · ${esc(longDate(date))}</p>${doc.blocks.map((b) => (b.type === 'head' ? `<h3>${esc(b.text)}</h3>` : b.type === 'note' ? `<p>${esc(b.text)}</p>` : `<blockquote><p>${esc(b.text)}</p><footer>${b.type === 'quote' ? `— ${esc(b.who || '')}` : esc(b.ref)}${b.cite ? `<br><small>${esc(citePlain(b.cite))}</small>` : ''}</footer></blockquote>`)).join('')}`;

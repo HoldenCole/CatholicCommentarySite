@@ -1,6 +1,6 @@
 // Hash router: #/today?form=of&date=…, #/bible/BOOK/CH?v=3-6, #/passage/<ref>, #/topics, #/topic/<id>,
 // #/search?q=…, #/summa[/PART/Q?a=N], #/brief?form=&date=, #/library, #/gueranger[/id], #/goffine[/id], #/about. Any route may carry ?c=<reference> to show the commentary panel on top.
-import { renderToday } from './today.js';
+import { renderToday, initVerseTaps } from './today.js';
 import { renderWords, wordsReady } from './words.js';
 import { renderBible } from './bible.js';
 import { renderPassage } from './passage.js';
@@ -84,6 +84,19 @@ async function renderView(parts, params) {
       case 'goffine': await renderGoffine(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'Devout Instructions'} · Glossa`); break;
       case 'brief': await renderBrief(view, params); setTitle('Print a brief · Glossa'); break;
       case 'study': renderStudy(view); setTitle('My Study · Glossa'); break;
+      case 'offline': {
+        const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+        view.innerHTML = `<h1 class="page-title">Use Glossa offline</h1>
+          <p class="lede">Glossa works like an app on your phone or computer, and without an internet connection.</p>
+          <h2 class="subhead">1. Add it to your home screen</h2>
+          <p>${ios ? 'In Safari, tap <strong>Share</strong> (the square with an arrow), then <strong>Add to Home Screen</strong>.' : 'In your browser’s menu, choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.'} It then opens on its own, like an app, and keeps itself up to date.</p>
+          <h2 class="subhead">2. Save it for offline</h2>
+          <p>Save the whole Bible (English and Latin) and the next three months of readings to this device. Any commentary you open is kept too.</p>
+          <p><button class="btn primary" data-open-offline>Save for offline…</button></p>
+          <p class="muted small">This is also under <strong>Aa</strong> at the top of every page.</p>`;
+        setTitle('Use offline · Glossa');
+        break;
+      }
       case 'journey': await renderJourney(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'Journey'} · Glossa`); break;
       case 'path': await renderPath(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'Study path'} · Glossa`); break;
       case 'about': renderAbout(view); setTitle('About · Glossa'); break;
@@ -160,7 +173,9 @@ document.getElementById('search-form').addEventListener('submit', async (e) => {
     return;
   }
   // a reference with a number ("Romans 8:3-6", "Psalm 23", "mt 16 18") opens the passage
-  const ref = q.replace(/^((?:[1-4]\s*)?[a-z][a-z.]*(?:\s+(?:of\s+)?[a-z][a-z.]*)?)\s+(\d+)\s+(\d+)\s*$/i, '$1 $2:$3');
+  // (and the European "Mt 16,18" for chapter 16, verse 18)
+  const ref = q.replace(/^((?:[1-4]\s*)?[a-z][a-z.]*(?:\s+(?:of\s+)?[a-z][a-z.]*)?)\s+(\d+)\s+(\d+)\s*$/i, '$1 $2:$3')
+    .replace(/^([^:]*?[a-z.]\s*\d+),(\d+)/i, '$1:$2');
   const isPassage = /\d/.test(ref) && !/^\s*(ccc|catechism)\b/i.test(ref) && !/^\s*\d+\s*$/.test(ref) && parseReference(ref, { psalmScheme: psalmScheme() }).length;
   if (isPassage) { location.hash = `#/passage/${encodeURIComponent(ref)}`; return; }
   // a writer, a book, or one of the site's own works or tools, named outright: open it
@@ -184,6 +199,7 @@ setPlaceholder();
 
 initSuggest(searchInput, document.getElementById('search-form'));
 initQuick();
+initVerseTaps();
 applyPrefs();
 initDesigns();
 maybeTour();

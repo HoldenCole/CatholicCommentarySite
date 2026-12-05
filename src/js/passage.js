@@ -22,7 +22,7 @@ function numberNote(ranges) {
 export async function renderPassage(view, refText, params = new URLSearchParams()) {
   // ?ps=douay|modern overrides the reader's Psalm-numbering preference for this one search
   const mode = params.get('ps') || psalmMode();
-  const ranges = parseReference(refText, { psalmScheme: mode === 'douay' ? 'vulgate' : null });
+  const ranges = parseReference(refText, { psalmScheme: mode === 'douay' ? 'vulgate' : 'hebrew' });
   if (!ranges.length) {
     view.innerHTML = `<h1 class="page-title">Search</h1>
       <p class="error">“${esc(refText)}” isn’t a passage I recognise. Try something like <a href="#/passage/Romans%208:3-6">Romans 8:3-6</a>, <a href="#/passage/John%206:51-58">John 6:51-58</a> or <a href="#/passage/Psalm%2023">Psalm 23</a>.</p>

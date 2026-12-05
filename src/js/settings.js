@@ -1,6 +1,7 @@
 // Reader settings: theme, text size, commentary markers. Stored per browser.
 import { store, esc } from './util.js';
 import { MODES, mode, isCustom, pref, setPref } from './prefs.js';
+import { psalmMode } from './format.js';
 import { isInstalled, canPrompt, isIOS, promptInstall, saveForOffline, savedOn, storedMB, onAppStateChange } from './offline.js';
 
 const THEMES = [['auto', 'Auto'], ['light', 'Light'], ['sepia', 'Sepia'], ['dominican', 'Dominican'], ['dark', 'Dark']];
@@ -22,10 +23,11 @@ function draw() {
   const theme = store('cc.theme') || 'auto';
   const scale = store('cc.scale') || '1';
   const counts = store('cc.counts') !== '0';
-  const psalms = store('cc.psalms') === 'douay' ? 'douay' : 'modern';
+  const psalms = psalmMode();
   const m = MODES.find((x) => x.id === mode()) || MODES[0];
   pop.innerHTML = `
     <div class="row"><h3>Mode</h3><p class="settings-hint" style="margin:0"><strong>${esc(m.name)}</strong>${isCustom() ? ', with your changes' : ''} · <a href="#/settings">All settings</a></p></div>
+    <div class="row"><h3>Calendar</h3><div class="opt-group">${[['of', 'Current'], ['ef', '1962 Missal']].map(([k, l]) => `<button data-form="${k}" aria-pressed="${pref('form') === k}">${l}</button>`).join('')}</div></div>
     <div class="row"><h3>Theme</h3><div class="opt-group themes">${THEMES.map(([k, l]) => `<button data-theme="${k}" aria-pressed="${theme === k}"><span class="theme-swatch" style="background:${SWATCH[k]}"></span>${l}</button>`).join('')}</div></div>
     <div class="row"><h3>Text size</h3><div class="opt-group">${SIZES.map(([k, l, fs]) => `<button data-scale="${k}" aria-pressed="${scale === k}" style="font-size:${fs}" aria-label="Text size ${k}">${l}</button>`).join('')}</div></div>
     <div class="row"><h3>Psalm numbers</h3><div class="opt-group">${[['modern', 'Modern (Ps 23)'], ['douay', 'Douay (Ps 22)']].map(([k, l]) => `<button data-psalms="${k}" aria-pressed="${psalms === k}">${l}</button>`).join('')}</div>
@@ -63,6 +65,7 @@ pop.addEventListener('click', (e) => {
   if (b.dataset.scale) store('cc.scale', b.dataset.scale);
   if (b.hasAttribute('data-counts')) store('cc.counts', b.checked ? '1' : '0');
   if (b.dataset.psalms) store('cc.psalms', b.dataset.psalms);
+  if (b.dataset.form) { setPref('form', b.dataset.form); dispatchEvent(new HashChangeEvent('hashchange')); }
   if (b.dataset.pref) { setPref(b.dataset.pref, b.checked ? '1' : '0'); window.dispatchEvent(new Event('cc:prefs')); }
   if (b.hasAttribute('data-install')) { promptInstall(); return; }
   if (b.hasAttribute('data-offline')) {
@@ -86,6 +89,14 @@ function toggle(open = pop.hidden) {
   if (open) draw();
 }
 btn.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+/** Opened from elsewhere ("Use offline" in the Library or in search): Aa, at its install & offline row */
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-open-offline]')) return;
+  e.preventDefault(); e.stopPropagation();
+  toggle(true);
+  pop.querySelector('[data-offline]')?.scrollIntoView({ block: 'nearest' });
+  pop.querySelector('[data-offline]')?.focus({ preventScroll: true });
+}, true);
 // composedPath: the clicked button may already have been redrawn (and detached) by the time this runs
 document.addEventListener('click', (e) => { if (!pop.hidden && !e.composedPath().includes(pop)) toggle(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) toggle(false); });

@@ -142,4 +142,6 @@ function actionsC(day, info) {
     if (b.dataset.h === 'fathers') openPanel(info.gospel.ranges, { title: fmtRanges(info.gospel.ranges), subtitle: 'Today’s Gospel', who: 'fathers', view: pref('comm') });
   };
   head.querySelector('.day-links')?.before(row);
+  // the homily button above already goes there: no second link below it
+  if (order.includes('prepare')) head.querySelector('.day-links .prep-link[href^="#/workbench"]')?.remove();
 }

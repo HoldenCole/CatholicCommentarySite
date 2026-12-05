@@ -123,8 +123,12 @@ function excerptFromDom(entry) {
   const on = [...(meta?.querySelectorAll('span') || [])].find((s) => s.textContent.trim().startsWith('on '))?.textContent.trim().slice(3) || '';
   const text = entry.querySelector('.quote')?.innerText.trim() || '';
   const ref = entry.dataset.ref || '';
-  return { author, source, on: ref ? label(ref) : on, text, url: entry.dataset.url || '', ref };
+  // what a citation needs, kept with the saved excerpt so it can be cited from My Study too
+  const cite = { a: entry.dataset.a || '', t: entry.dataset.t || '', k: entry.dataset.k || '', b: entry.dataset.b || '' };
+  return { author, source, on: ref ? label(ref) : on, text, url: entry.dataset.url || '', ref, cite };
 }
+/** The writer of an excerpt, by id, or (for one saved before ids were kept) by name */
+const writerOf = (A, entry, name) => A[entry.dataset.a] || Object.values(A).find((w) => w.name === name);
 
 function citationText(x) {
   return `“${x.text.replace(/^…\s*/, '').replace(/\s*…$/, '')}”\n— ${x.author}${x.source ? `, ${x.source}` : ''}${x.on ? ` (on ${x.on})` : ''}`;
@@ -176,7 +180,7 @@ document.addEventListener('click', async (ev) => {
   if (btn.hasAttribute('data-cite-copy')) { copy(citePlain(btn.closest('.cite-row').querySelector('.cite-text').dataset.plain), btn); return; }
   if (btn.hasAttribute('data-homily')) {
     const A = await authors();
-    const c = citation({ a: A[entry.dataset.a], t: entry.dataset.t, k: entry.dataset.k, u: entry.dataset.url, b: !!entry.dataset.b, on: x.on });
+    const c = citation({ a: writerOf(A, entry, x.author), t: entry.dataset.t, k: entry.dataset.k, u: entry.dataset.url, b: !!entry.dataset.b, on: x.on });
     const { addToHomily } = await import('./workbench.js');
     addToHomily({ text: x.text.replace(/^…\s*/, '').replace(/\s*Continue reading.*$/s, ''), who: x.author, cite: c.note, ref: x.on });
     btn.textContent = '✓ In homily';
@@ -186,7 +190,7 @@ document.addEventListener('click', async (ev) => {
     const open = entry.querySelector('.cite-box');
     if (open) { open.remove(); return; }
     const A = await authors();
-    const c = citation({ a: A[entry.dataset.a], t: entry.dataset.t, k: entry.dataset.k, u: entry.dataset.url, b: !!entry.dataset.b, on: x.on });
+    const c = citation({ a: writerOf(A, entry, x.author), t: entry.dataset.t || x.source, k: entry.dataset.k, u: entry.dataset.url, b: !!entry.dataset.b, on: x.on });
     const row = (label, text) => `<div class="cite-row"><span class="cite-label">${label}</span><span class="cite-text" data-plain="${esc(text)}">${citeHtml(text, esc)}</span><button class="act" data-cite-copy>Copy</button></div>`;
     btn.closest('.entry-actions').insertAdjacentHTML('afterend', `<div class="cite-box">${row('Footnote', c.note)}${row('Bibliography', c.bib)}<p class="muted small">Chicago style. ${c.verified ? 'The printed edition this translation comes from is named; add the page from the printed volume.' : c.unverified ? '<strong>The database does not name this translation’s printed edition</strong>, so it is cited online; for a paper, find the passage in a printed edition.' : 'Online sources are cited with today’s date.'}</p></div>`);
     return;
@@ -225,6 +229,27 @@ export function updateBadge() {
 }
 
 // ---------------------------------------------------------------- My Study page
+const storeKeys = (prefix) => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(prefix)) out.push(k); } } catch { /* none */ } return out; };
+const dayName = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', year: 'numeric', month: 'long', day: 'numeric' });
+
+/** The prayer journal (written on My daily reading and in "Pray with the Gospel"), newest first */
+function journalHtml() {
+  const days = storeKeys('cc.daily.note.').map((k) => [k.slice(14), store(k)]).filter(([d, t]) => /^\d{4}-\d\d-\d\d$/.test(d) && t && t.trim()).sort((a, b) => b[0].localeCompare(a[0]));
+  return `<h2 class="subhead" id="st-journal">My journal <span class="muted">(${days.length})</span></h2>
+    ${days.length ? `<ul class="st-journal">${days.map(([d, t]) => `<li><a href="#/daily?date=${d}">${esc(dayName(d))}</a><div class="st-jtext">${paragraphs(t)}</div></li>`).join('')}</ul>` : '<p class="muted">What you write on My daily reading, or after praying with the Gospel, is kept here day by day.</p>'}`;
+}
+
+/** Homily outlines, one per day: open one to go on with it or reuse it */
+function outlinesHtml() {
+  const list = storeKeys('cc.wb.').filter((k) => k !== 'cc.wb.current').map((k) => {
+    const [form, date] = k.slice(6).split('.');
+    let doc = null; try { doc = JSON.parse(store(k) || 'null'); } catch { /* skip */ }
+    return doc && (doc.title || doc.blocks?.length) && /^\d{4}-\d\d-\d\d$/.test(date || '') ? { key: k.slice(6), form, date, doc } : null;
+  }).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date));
+  return `<h2 class="subhead" id="st-outlines">Homily outlines <span class="muted">(${list.length})</span></h2>
+    ${list.length ? `<ul class="st-outlines">${list.map((o) => `<li><a href="#/workbench?form=${o.form}&date=${o.date}">${esc(o.doc.title || 'Untitled')}</a> <span class="muted small">${esc(dayName(o.date))}${o.form === 'ef' ? ' · 1962' : ''} · ${o.doc.blocks?.length || 0} parts</span> <button class="linklike small" data-del-outline="${esc(o.key)}" aria-label="Delete this outline">Delete</button></li>`).join('')}</ul>` : '<p class="muted">Outlines made in Homily preparation are listed here.</p>'}`;
+}
+
 export function renderStudy(view) {
   view.classList.add('wide');
   const d = load();
@@ -250,11 +275,15 @@ export function renderStudy(view) {
     <h2 class="subhead">Saved excerpts <span class="muted">(${d.excerpts.length})</span></h2>
     ${d.excerpts.length ? d.excerpts.map((x) => `<section class="author">
       <div class="author-head"><span class="author-name">${esc(x.author)}</span>${x.on ? `<span class="author-year">on ${x.ref ? `<a href="${panelLink(x.ref)}">${esc(x.on)}</a>` : esc(x.on)}</span>` : ''}</div>
-      <div class="entry" data-url="${esc(x.url)}" data-ref="${esc(x.ref)}"><div class="entry-meta">${x.source ? `<span>${/^https?:\/\//i.test(x.url || '') ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)} ↗</a>` : esc(x.source)}</span>` : ''}</div>
+      <div class="entry" data-url="${esc(x.url)}" data-ref="${esc(x.ref)}" data-a="${esc(x.cite?.a || '')}" data-t="${esc(x.cite?.t || '')}" data-k="${esc(x.cite?.k || '')}"${x.cite?.b ? ' data-b="1"' : ''}><div class="entry-meta">${x.source ? `<span>${/^https?:\/\//i.test(x.url || '') ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)} ↗</a>` : esc(x.source)}</span>` : ''}</div>
         <div class="quote">${paragraphs(x.text)}</div>
-        <div class="entry-actions"><button class="act" data-star="${esc(x.key)}" aria-pressed="true">★ Saved</button><button class="act" data-copy>Copy</button></div></div>
+        <div class="entry-actions"><button class="act" data-star="${esc(x.key)}" aria-pressed="true">★ Saved</button><button class="act" data-copy>Copy</button><button class="act" data-cite>Cite</button></div></div>
     </section>`).join('') : '<p class="muted">Use ☆ Save on any excerpt.</p>'}
+    ${d.excerpts.length ? `<p><button class="btn" data-bibliography>Copy a bibliography of all saved excerpts</button></p>` : ''}
+
 </div>
+    ${journalHtml()}
+    ${outlinesHtml()}
     ${studyStartHtml()}
     <h2 class="subhead">Backup <span class="muted small">your notes, highlights, journal, study paths, homily outlines and settings</span></h2>
     ${backupHtml()}`;
@@ -270,6 +299,22 @@ export function renderStudy(view) {
     view.querySelectorAll('[data-tagf]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     view.querySelectorAll('[data-tagset]').forEach((li) => { li.hidden = b.dataset.tagf && !li.dataset.tagset.split('|').includes(b.dataset.tagf); });
   });
+  view.querySelector('[data-bibliography]')?.addEventListener('click', async (e) => {
+    const A = await authors();
+    const bibs = [...new Set(load().excerpts.map((x) => {
+      const w = A[x.cite?.a] || Object.values(A).find((a) => a.name === x.author);
+      return w ? citation({ a: w, t: x.cite?.t || x.source, k: x.cite?.k, u: x.url, b: !!x.cite?.b, on: x.on }).bib : '';
+    }).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    copy(bibs.map(citePlain).join('\n\n'), e.target);
+  });
+  view.querySelector('.st-outlines')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-del-outline]');
+    if (!b || !confirm('Delete this homily outline?')) return;
+    store(`cc.wb.${b.dataset.delOutline}`, '');
+    b.closest('li').remove();
+  });
+  const tab = new URLSearchParams(location.hash.split('?')[1] || '').get('tab');
+  if (tab) view.querySelector(`#st-${tab}`)?.scrollIntoView({ block: 'start' });
   wireBackup(view, (msg) => { renderStudy(view); const n = view.querySelector('.backup p'); if (n) n.textContent = msg; });
 }
 

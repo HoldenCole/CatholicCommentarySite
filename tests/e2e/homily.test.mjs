@@ -83,7 +83,8 @@ test('quick links in the rail: add one, add this page, remove one, reset', async
   await go(page, 'rosary');
   const names = () => page.locator('.nav-quick-row a').allInnerTexts();
   const before = await names();
-  assert.ok(before.includes('Pray the Rosary') && before.includes('Prepare a homily'), `defaults: ${before}`);
+  // the Reader's defaults: prayer and reading, not the preaching tools
+  assert.ok(before.includes('Pray the Rosary') && !before.includes('Prepare a homily'), `defaults: ${before}`);
   await page.click('.nav-quick [data-quick-pick]');
   await page.click('.nav-quick [data-quick-add="didache"]');
   assert.ok((await names()).includes('The Didache'));
@@ -95,6 +96,11 @@ test('quick links in the rail: add one, add this page, remove one, reset', async
   await page.locator('.nav-quick-row', { hasText: 'Pray the Rosary' }).hover();
   await page.locator('.nav-quick-row', { hasText: 'Pray the Rosary' }).locator('.nav-quick-x').click();
   assert.ok(!(await names()).includes('Pray the Rosary'));
+  // …and put back with Undo, then removed again
+  await page.click('.nav-quick [data-quick-undo]');
+  assert.ok((await names()).includes('Pray the Rosary'));
+  await page.locator('.nav-quick-row', { hasText: 'Pray the Rosary' }).hover();
+  await page.locator('.nav-quick-row', { hasText: 'Pray the Rosary' }).locator('.nav-quick-x').click();
   // kept after a reload
   await page.reload();
   await page.waitForSelector('.nav-quick-row');
@@ -102,6 +108,11 @@ test('quick links in the rail: add one, add this page, remove one, reset', async
   await page.click('.nav-quick [data-quick-pick]');
   await page.click('.nav-quick [data-quick-reset]');
   assert.deepEqual(await names(), before);
+  // a priest's defaults start with homily preparation
+  await page.evaluate(() => { localStorage.setItem('cc.mode', 'priest'); });
+  await page.reload();
+  await page.waitForSelector('.nav-quick-row');
+  assert.ok((await names()).includes('Print a brief'), `priest: ${await names()}`);
   assert.deepEqual(page.errors, []);
   await page.close();
 });

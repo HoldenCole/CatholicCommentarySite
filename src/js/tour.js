@@ -55,7 +55,8 @@ function draw() {
 
 export function startTour() {
   close();
-  store('cc.toured', '');
+  // seen once is enough: a reload part-way through does not start it over ("Take the tour" in the Library does)
+  store('cc.toured', '1');
   step = 0;
   ring = document.createElement('div');
   ring.className = 'tour-ring no-print';
@@ -68,8 +69,11 @@ export function startTour() {
     const mb = e.target.closest('[data-tour-mode]');
     if (mb) {
       setMode(mb.dataset.tourMode, mb.dataset.tourMode === 'priest' ? 'parish' : null);
-      location.hash = `#/${pref('home')}`;
-      step++; draw();
+      const home = `#/${pref('home')}`;
+      // the page is redrawn for the new mode even when it is already the one shown
+      if (location.hash === home || (!location.hash && home === '#/today')) dispatchEvent(new HashChangeEvent('hashchange'));
+      else location.hash = home;
+      step++; setTimeout(draw, 350);
       return;
     }
     if (e.target.closest('[data-tour-skip]')) close();

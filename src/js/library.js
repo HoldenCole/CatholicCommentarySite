@@ -34,6 +34,7 @@ const SECTIONS = [
     title: 'Your own',
     items: [
       { href: '#/study', name: 'My Study', sub: 'Saved passages and notes', text: 'Highlights, notes and saved excerpts, kept on this device, with a backup to carry them to another.' },
+      { href: '#/offline', name: 'Use offline & install', sub: 'On your phone’s home screen, without internet', text: 'Add Glossa to your home screen so it opens like an app, and save the Bible and the coming readings to use without a connection.' },
       { href: '#/settings', name: 'Settings', sub: 'How you use Glossa', text: 'Choose a mode (reader, priest, contemplative, study), then change what Today shows, how the commentary opens and which tabs you see.' },
     ],
   },
