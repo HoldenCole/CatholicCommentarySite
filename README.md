@@ -2,7 +2,7 @@
 
 One place to read Scripture as the Church has read it: with the Church Fathers, Doctors, Popes and saints, the liturgy, and the great Catholic commentators. The name comes from the *glossa*, the commentary the medieval Church wrote around the sacred text.
 
-### 👉 [Open the live preview](https://holdencole.github.io/CatholicCommentarySite/)
+### 👉 [Open Glossa: glossascripture.com](https://glossascripture.com/)
 
 The preview rebuilds automatically on every push to `main` (see `.github/workflows/preview.yml`).
 
