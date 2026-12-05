@@ -106,7 +106,7 @@ export function passageTools(ref) {
   return `<div class="study-tools" data-ref="${esc(ref)}">
     <button class="act" data-bookmark aria-pressed="${marked}">${marked ? '★ Bookmarked' : '☆ Bookmark'}</button>
     <button class="act" data-note-toggle aria-expanded="${!!note}">✎ ${note ? 'My note' : 'Add a note'}</button>
-    <button class="act desk-only" data-print>⎙ Print</button>
+    <button class="act desk-only" data-study-print>⎙ Print</button>
     <span class="hl-pick" role="group" aria-label="Highlight">${HL_COLORS.map(([c, l]) => `<button class="hl-dot hl-${c}" data-hl="${c}" aria-pressed="${hl?.color === c}" title="Highlight ${l.toLowerCase()}"></button>`).join('')}${hl ? '<button class="hl-off" data-hl="" title="Remove the highlight">✕</button>' : ''}</span>
     ${hl ? `<input class="hl-tags" data-tags value="${esc((hl.tags || []).join(', '))}" placeholder="Tags: grace, Advent homily…" aria-label="Tags for this passage">` : ''}
     <textarea class="note-box" data-note placeholder="Your notes on this passage — saved in this browser" ${note ? '' : 'hidden'}>${esc(note)}</textarea>
@@ -152,9 +152,9 @@ document.addEventListener('click', async (ev) => {
     box.outerHTML = passageTools(ref);
     return;
   }
-  const btn = ev.target.closest('[data-star], [data-copy], [data-cite], [data-homily], [data-cite-copy], [data-bookmark], [data-note-toggle], [data-print]');
+  const btn = ev.target.closest('[data-star], [data-copy], [data-cite], [data-homily], [data-cite-copy], [data-bookmark], [data-note-toggle], [data-study-print]');
   if (!btn) return;
-  if (btn.hasAttribute('data-print')) { window.print(); return; }
+  if (btn.hasAttribute('data-study-print')) { window.print(); return; }
   if (btn.hasAttribute('data-bookmark') || btn.hasAttribute('data-note-toggle')) {
     const box = btn.closest('.study-tools');
     const ref = box.dataset.ref;
@@ -233,7 +233,7 @@ export function renderStudy(view) {
   const tags = [...new Set(hls.flatMap(([, h]) => h.tags || []))].sort();
   view.innerHTML = `
     <div class="chapter-head"><h1 class="page-title">My Study</h1>
-      <div class="jump"><button class="btn desk-only" data-print>Print</button></div></div>
+      <div class="jump"><button class="btn desk-only" data-study-print>Print</button></div></div>
     ${studyContinueHtml()}
     ${hls.length || d.passages.length || notes.length || d.excerpts.length ? '' : '<p class="muted st-empty">As you read, what you highlight, bookmark, note and save gathers here: tap a verse in the Bible, or ☆ Save under any excerpt.</p>'}
 <div class="st-mine${hls.length || d.passages.length || notes.length || d.excerpts.length ? '' : ' is-empty'}">

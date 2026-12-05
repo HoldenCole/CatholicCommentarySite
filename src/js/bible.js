@@ -215,7 +215,7 @@ async function renderChapter(view, book, chapter, params) {
     </div>
     <div class="toolbar" style="margin:8px 0 10px"><div class="segmented" role="group" aria-label="Text"><button data-latin="0" aria-pressed="${!showLatin}">Douay-Rheims</button><button data-latin="1" aria-pressed="${showLatin}">Latin Vulgate + Douay</button></div></div>
     ${storyBar([{ book, start: canon[nums[0]] || [chapter, 1], end: canon[nums[nums.length - 1]] || [chapter, 999] }])}
-    <p class="hint">Tap a verse to read what the Fathers and saints wrote on it. <span class="has-key">Blue</span> verse numbers have commentary. <span class="desk-only">Shift-click to select several verses · ← → for chapters.</span></p>
+    <p class="hint">Tap a verse to read what the Fathers and saints wrote on it. <span class="key-note"><span class="has-key">Blue</span> verse numbers have commentary.</span> <span class="desk-only">Shift-click to select several verses · ← → for chapters.</span></p>
     ${showLatin && latin
     ? `<div class="verses parallel">${nums.map((v) => `<div class="vrow"><span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${markWords(esc(verses[v]), book, chapter, v)}</span><span class="la-verse" lang="la"><span class="vn">${v}</span>${markWords(esc(latin[v] || ''), book, chapter, v, 'latin')}</span></div>`).join('')}</div>`
     : `<div class="verses">${nums.map((v) => `<span class="verse" data-v="${v}"><span class="vn" data-cc="${v}">${v}</span>${markWords(esc(verses[v]), book, chapter, v)}</span> `).join('')}</div>`}

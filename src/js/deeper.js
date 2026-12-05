@@ -59,7 +59,7 @@ export async function renderDeeper(el, readings, date, season = 'ordinary') {
 
   const nCards = cards.length + (today ? 1 : 0);
   el.innerHTML = `<section class="deeper${nCards > 1 ? ' dp-folded' : ''}">
-    <h2 class="subhead">Go deeper into today’s Gospel <span class="muted small">${esc(fmtRanges(gospel.ranges))}</span></h2>
+    <h2 class="subhead">Go deeper into this Gospel <span class="muted small">${esc(fmtRanges(gospel.ranges))}</span></h2>
     <p class="hint">What the Church’s writers say on it. Each opens the commentary on this Gospel, filtered.</p>
     <div class="dp-grid">${cards.join('')}
       ${today ? `<a class="dp-card dp-link" href="#/imitation/${today.book}/${today.chapter}"><div class="dp-head"><span class="dp-title">The Imitation of Christ</span></div><div class="muted small">${today.why === 'echo' ? 'Echoing today’s Gospel' : today.why === 'season' ? `Chosen ${seasonLabel(today.season)}` : 'Today’s chapter'}</div><p class="dp-quote">Book ${today.book}, Chapter ${today.chapter}: ${esc(today.title)}</p><span class="btn">Read the chapter</span></a>` : ''}

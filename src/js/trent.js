@@ -32,10 +32,12 @@ export async function trentFor({ form, date, title, readings = [] }) {
   if (form === 'ef') { const k = tKey(title || ''); if (k) keys.add(k); }
   else { const k = ofKey(title); if (k) keys.add(k); }
   keys.add(date.slice(5)); // holydays by date (Dec 8, Aug 15, Nov 1…)
-  const found = ix.filter((d) => keys.has(d[1]));
-  // and any instruction whose text is among the day's readings
-  if (form === 'of') for (const d of ix) if (!found.includes(d) && d[5]?.length && readings.some((r) => r.ranges.some((x) => d[5].some((y) => rangesOverlap(x, y))))) found.push(d);
-  return found;
+  const onReadings = (d) => d[5]?.length && readings.some((r) => r.ranges.some((x) => d[5].some((y) => rangesOverlap(x, y))));
+  // the current calendar: an instruction set for the same Sunday of the traditional year is on that year's
+  // Gospel, often not this one: marked so (trad), and listed after any whose text is among the day's readings
+  const found = ix.filter((d) => keys.has(d[1])).map((d) => (form === 'of' && d[5]?.length && !onReadings(d) ? Object.assign([...d], { trad: true }) : d));
+  if (form === 'of') for (const d of ix) if (!found.some((x) => x[0] === d[0]) && onReadings(d)) found.push(d);
+  return found.sort((a, b) => !!a.trad - !!b.trad);
 }
 
 const para = (p) => (p.startsWith('## ') ? `<h4>${esc(p.slice(3).toLowerCase().replace(/(^|\s)\w/g, (m) => m.toUpperCase()))}</h4>` : `<p>${esc(p)}</p>`);
@@ -43,6 +45,7 @@ const para = (p) => (p.startsWith('## ') ? `<h4>${esc(p.slice(3).toLowerCase().r
 export function trentHtml(d, { open = false } = {}) {
   return `<details class="collapsible trent-part"${open ? ' open' : ''}>
     <summary>${esc(d.subject || d.day)} <span class="muted small">${esc(d.day)} · ${esc(d.part || 'Catechism')} · ${esc(CYCLE[d.vol] || '')}</span></summary>
+    ${d.trad ? `<p class="hint">Written for this Sunday in the traditional calendar, whose Gospel is ${esc(fmtRanges(d.on))}; the current calendar reads a different Gospel today, but the instruction’s subject still fits the season.</p>` : ''}
     ${d.text ? `<p class="trent-textline">${esc(d.text)}</p>` : ''}
     ${d.analysis?.length ? `<details class="trent-outline"><summary>Outline for an instruction</summary>${d.analysis.map(para).join('')}</details>` : ''}
     <div class="trent-cat">${d.catechism.map(para).join('')}</div>
@@ -54,7 +57,7 @@ export function trentHtml(d, { open = false } = {}) {
 export async function trentSection(args) {
   const found = await trentFor(args);
   if (!found.length) return '';
-  const full = (await Promise.all(found.map((d) => getJSON(`trent/${d[0]}.json`).catch(() => null)))).filter(Boolean);
+  const full = (await Promise.all(found.map((d) => getJSON(`trent/${d[0]}.json`).then((x) => ({ ...x, trad: d.trad, on: d[5] })).catch(() => null)))).filter(Boolean);
   if (!full.length) return '';
   return `<section class="trent">
     <h2 class="subhead">The Catechism of the Council of Trent</h2>

@@ -26,8 +26,7 @@ const SECTIONS = [
   {
     title: 'Preparing a homily',
     items: [
-      { href: '#/sunday', name: 'Sunday preparation', sub: 'For homilists and study groups', text: 'Next Sunday’s readings with the best commentary, the Catechism and the Matins homily.' },
-      { href: '#/workbench', name: 'Homily workbench', sub: 'Build a homily outline', text: 'The Sunday’s readings and the best commentary beside your outline.' },
+      { href: '#/workbench', name: 'Homily preparation', sub: 'For any day: Sunday, feast or weekday', text: 'How the day’s readings connect, short lines from the Fathers to quote, what the Church teaches on them, and your outline beside them, ready to print.' },
       { href: '#/brief', name: 'Print a brief', sub: 'One page for any day', text: 'The readings, saints and homilies for a day on a single page.' },
     ],
   },
@@ -48,7 +47,7 @@ const SOURCES = [
   { href: '#/trent', name: 'The Catechism of Trent', sub: 'The Roman Catechism, by Sunday', text: 'The Catechism for parish priests (1566), arranged for every Sunday and holyday.' },
   { href: '#/goffine', name: 'Devout Instructions', sub: 'Fr. Leonard Goffine', text: 'The Epistle and Gospel of every Sunday and feast of the 1962 Missal.' },
   { href: '#/authors?who=mystics', name: 'The mystics', sub: 'St. John of the Cross, St. Teresa, St. Francis de Sales…', text: 'Their own words wherever they quote Scripture.' },
-  { href: '#/search?q=grace', name: 'Search', sub: 'Press / anywhere', text: 'A verse, a Catechism number, a writer or a word.' },
+  { href: '#/search?q=grace', name: 'Search', sub: 'The box at the top', text: 'A verse, a Catechism number, a writer or a word.' },
   { href: '#/about', name: 'Sources & notes', sub: 'Where everything comes from', text: 'Translations, editions and how the commentary is gathered.' },
 ];
 
@@ -75,7 +74,7 @@ export const PLACES = [...SECTIONS.flatMap((s) => s.items), ...SOURCES].map((i) 
     { href: '#/gueranger', name: 'Guéranger', sub: 'The Liturgical Year' },
     { href: '#/library', name: 'Library', sub: 'Everything on the site' },
     { href: '#/trent', name: 'Roman Catechism', sub: 'The Catechism of the Council of Trent' },
-    { href: '#/workbench', name: 'Homily workbench', sub: 'Outline a homily' },
+    { href: '#/workbench', name: 'Homily preparation', sub: 'Outline a homily for any day' },
     { href: '#/words', name: 'Greek and Hebrew words', sub: 'Words of Scripture' },
     { href: '#/rosary', name: 'Rosary', sub: 'The Mysteries of the Rosary' },
     { href: '#/story', name: 'Typology and salvation history', sub: 'The Story of Salvation' },

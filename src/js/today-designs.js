@@ -75,7 +75,7 @@ function heroB(day, info) {
     const b = e.target.closest('[data-h]');
     if (!b) return;
     if (b.dataset.h === 'read') { g?.classList.add('unfolded'); g?.querySelector('.fold-btn')?.remove(); g?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    if (b.dataset.h === 'fathers') openPanel(info.gospel.ranges, { title: fmtRanges(info.gospel.ranges), subtitle: 'Today’s Gospel', who: 'fathers' });
+    if (b.dataset.h === 'fathers') openPanel(info.gospel.ranges, { title: fmtRanges(info.gospel.ranges), subtitle: 'Today’s Gospel', who: 'fathers', view: pref('comm') });
   };
   const cont = document.createElement('div');
   cont.className = 'continue-row';
@@ -125,12 +125,11 @@ function actionsC(day, info) {
   const row = document.createElement('div');
   row.className = 'day-actions';
   // the buttons, the mode's first choice first and filled (prefs: "First button on Today")
-  const nextSun = addDays(info.date, (7 - new Date(`${info.date}T12:00:00`).getDay()) % 7);
   const btns = {
     read: (p) => `<button class="btn${p}" data-h="read">Read the Gospel <span class="muted-inv">${esc(fmtRanges(info.gospel.ranges))}</span></button>`,
     pray: (p) => `<a class="btn${p}" href="#/daily?form=${info.form}&date=${info.date}&pray=1">✠ Pray with it</a>`,
     fathers: (p) => `<button class="btn${p}" data-h="fathers">What the Fathers say</button>`,
-    prepare: (p) => `<a class="btn${p}" href="#/workbench?form=${info.form}&date=${nextSun}">✎ Prepare the homily</a>`,
+    prepare: (p) => `<a class="btn${p}" href="#/workbench?form=${info.form}&date=${info.date}">✎ Prepare the homily</a>`,
   };
   const first = pref('first');
   const order = [first, ...['read', 'pray', 'fathers'].filter((k) => k !== first)];
@@ -140,7 +139,7 @@ function actionsC(day, info) {
     const b = e.target.closest('[data-h]');
     if (!b) return;
     if (b.dataset.h === 'read') g?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (b.dataset.h === 'fathers') openPanel(info.gospel.ranges, { title: fmtRanges(info.gospel.ranges), subtitle: 'Today’s Gospel', who: 'fathers' });
+    if (b.dataset.h === 'fathers') openPanel(info.gospel.ranges, { title: fmtRanges(info.gospel.ranges), subtitle: 'Today’s Gospel', who: 'fathers', view: pref('comm') });
   };
   head.querySelector('.day-links')?.before(row);
 }

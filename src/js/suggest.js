@@ -9,7 +9,7 @@ import { esc } from './util.js';
 import { JOURNEYS } from '../lib/journeys.js';
 import { PATHS } from '../lib/paths.js';
 
-const fold = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+export const fold = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 let writers = null;
 async function writerList() {

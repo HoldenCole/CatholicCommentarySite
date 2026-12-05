@@ -66,7 +66,8 @@ export function badges(a) {
   else if (isPseudo(a)) out.push(`<span class="badge caution" title="Writings once attributed to ${esc(a.folder.replace(/^Pseudo-/, ''))} but now known to be by an unknown author.">Pseudonymous</span>`);
   else if (a.tradition === 'catholic' && a.kind === 'person' && !a.roles.includes('saint') && !a.roles.includes('blessed') && a.year != null && a.year <= FATHERS_UNTIL) out.push('<span class="badge">Early Church writer</span>');
   if (!DEFAULT_TRADITIONS.has(a.tradition) || a.tradition === 'scripture') out.push(`<span class="badge trad">${esc(TRADITION_LABEL[a.tradition] || a.tradition)}</span>`);
-  if (a.caution) out.push(`<span class="badge caution" title="${esc(a.note || 'An orthodox writer some of whose opinions were later censured or are disputed; read with the Church.')}">Read with care</span>`);
+  // a tap opens the reason (a title alone shows only to a mouse)
+  if (a.caution) out.push(`<details class="badge-why"><summary class="badge caution">Read with care</summary><span class="why">${esc(a.note || 'An orthodox writer some of whose opinions were later censured or are disputed; read with the Church.')}</span></details>`);
   if (a.order) out.push(`<span class="badge order" title="${esc(a.founder ? `Founder of the ${a.order} family` : `A member of the ${a.order} family`)}">${esc(a.order)}${a.founder ? ' (founder)' : ''}</span>`);
   if (a.kind === 'council') out.push('<span class="badge">Council</span>');
   else if (a.kind === 'liturgy') out.push('<span class="badge">Liturgy</span>');
@@ -81,6 +82,17 @@ export const verseLabel = (e) => {
   if (c1 === c2) return `${f(c1, v1)}–${v2 > 1000 ? v2 - 1000 : v2}`;
   return `${f(c1, v1)}–${f(c2, v2)}`;
 };
+
+/** The verses in the Douay-Rheims's own numbering, which the text beside them uses; where the modern numbering
+ * differs (John 6, much of the Psalms and the Prophets), it is given too */
+export function verseLabelDR(e, book) {
+  const modern = verseLabel(e);
+  if (!book || book === 'PSA' || e.s[1] > 1000 || e.e[1] > 900) return esc(modern);
+  const [c1, v1] = fromCanonical('vulgate', book, e.s[0], e.s[1]);
+  const [c2, v2] = fromCanonical('vulgate', book, e.e[0], e.e[1]);
+  const dr = verseLabel({ s: [c1, v1], e: [c2, v2] });
+  return dr === modern ? esc(dr) : `${esc(dr)} <span class="muted" title="The Douay-Rheims numbers this verse differently from modern Bibles">(${esc(modern)} in modern Bibles)</span>`;
+}
 
 /** Filter rows shared by the commentary panel and search results. */
 export function filterRows(state, kindCount, whoCount, hidden, { who = true } = {}) {
@@ -102,12 +114,12 @@ export function entryHtml(e, a, idx, ex, { where = null, book = null } = {}) {
   const saved = isSaved(key);
   return `<div class="entry" data-url="${esc(e.u || '')}" data-ref="${esc(ref)}" data-a="${esc(e.a)}" data-t="${esc(e.t || '')}" data-k="${esc(e.k)}"${e.b ? ' data-b="1"' : ''}>
     <div class="entry-meta">${e.b ? '<span class="brev-tag">Roman Breviary · Matins</span>' : ''}<span class="kind">${esc(kind)}</span>
-      <span>on ${where || esc(verseLabel(e))}</span>
+      <span>on ${where || verseLabelDR(e, b)}</span>
       ${e.t ? `<span>${e.u ? (e.u.startsWith('#') ? `<a href="${esc(e.u)}">${esc(e.t)}</a>` : `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)} ↗</a>`) : esc(e.t)}</span>` : ''}
       ${via ? `<span class="via">${esc(via)}</span>` : ''}</div>
     <div class="quote${ex.focused ? ' focused' : ''}">${ex.html}</div>
     ${ex.focused ? `<button class="more more-btn" data-full="${idx}">Continue reading: the whole ${isLong(e) ? 'homily' : 'passage'} (${Math.round(e.q.split(/\s+/).length / 10) * 10} words) ↓</button>` : ''}
-    <div class="entry-actions"><button class="act" data-star="${esc(key)}" aria-pressed="${saved}">${saved ? '★ Saved' : '☆ Save'}</button><button class="act" data-copy title="Copy the passage with its source">Copy</button><button class="act" data-cite title="Footnote and bibliography for papers">Cite</button><button class="act" data-homily title="Add to the homily you are preparing (homily workbench)">+ Homily</button></div>
+    <div class="entry-actions"><button class="act" data-star="${esc(key)}" aria-pressed="${saved}">${saved ? '★ Saved' : '☆ Save'}</button><button class="act" data-copy title="Copy the passage with its source">Copy</button><button class="act" data-cite title="Footnote and bibliography for papers">Cite</button><button class="act" data-homily title="Add to the homily you are preparing (Homily preparation)">+ Homily</button></div>
   </div>`;
 }
 
@@ -228,8 +240,10 @@ export async function renderCommentary(el, ranges, opts = {}) {
     const byWho = base.filter((e) => whoMatch[state.who](A[e.a]));
     const byKind = byWho.filter((e) => state.kind === 'all' || e.k === state.kind);
     const shown = byKind.filter((e) => state.writer === 'all' || e.a === state.writer);
-    const kindCount = (k) => byWho.filter((e) => k === 'all' || e.k === k).length;
-    const whoCount = (w) => base.filter((e) => whoMatch[w](A[e.a])).length;
+    // each count says how many the button would show, with the other filters as they are
+    const byWriter = (e) => state.writer === 'all' || e.a === state.writer;
+    const kindCount = (k) => byWho.filter((e) => (k === 'all' || e.k === k) && byWriter(e)).length;
+    const whoCount = (w) => base.filter((e) => whoMatch[w](A[e.a]) && (state.kind === 'all' || e.k === state.kind) && byWriter(e)).length;
     const hiddenOthers = entries.length - base.length;
 
     // writers available under the current Type/From filters
@@ -241,7 +255,8 @@ export async function renderCommentary(el, ranges, opts = {}) {
     // Homilies the Church appoints at Matins come first; Scripture cross-quotations last
     // …and writing on a whole section (a prologue, a sermon on ten chapters) after what is on these verses
     // …and what the mode brings to the top (homilies, the mystics, the Fathers) before everyone else
-    const rank = (e) => (e.b ? -1 : A[e.a].tradition === 'scripture' ? 2 : broad(e) ? 1 : leads(e) ? -0.5 : 0);
+    // (in "oldest first", only the last two: the order is by date, as it says)
+    const rank = (e) => (A[e.a].tradition === 'scripture' ? 2 : broad(e) ? 1 : state.sort === 'date' ? 0 : e.b ? -1 : leads(e) ? -0.5 : 0);
     const byDate = (x, y) => rank(x) - rank(y) || (A[x.a].year ?? 9999) - (A[y.a].year ?? 9999) || A[x.a].name.localeCompare(A[y.a].name) || x.s[0] - y.s[0] || x.s[1] - y.s[1];
     const ordered = [...shown].sort(state.sort === 'focus' ? (x, y) => leads(y) - leads(x) || width(x) - width(y) || x.q.length - y.q.length || byDate(x, y) : byDate);
     const nLead = lead !== 'none' ? shown.filter(leads).length : 0;

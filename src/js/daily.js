@@ -298,8 +298,10 @@ export async function renderDaily(view, params) {
     pray.onclick = (e) => {
       const w = pray.querySelector('[data-word]'); if (w) answers.word = w.value;
       const t = pray.querySelector('[data-prayer]'); if (t) answers.prayer = t.value;
-      if (e.target.closest('[data-next]')) { i++; show(); }
-      if (e.target.closest('[data-prev]')) { i--; show(); }
+      // each step begins at the top of the panel, which a long step (the Gospel) may have scrolled away
+      const top = () => { if (pray.getBoundingClientRect().top < 60) pray.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+      if (e.target.closest('[data-next]')) { i++; show(); top(); }
+      if (e.target.closest('[data-prev]')) { i--; show(); top(); }
       if (e.target.closest('[data-timer]')) {
         let left = 300; const out = pray.querySelector('[data-left]'); e.target.disabled = true;
         const tick = setInterval(() => { left--; if (out) out.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; if (left <= 0 || pray.hidden) { clearInterval(tick); if (out) out.textContent = 'Amen.'; } }, 1000);

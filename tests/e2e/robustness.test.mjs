@@ -17,9 +17,9 @@ test('impossible or garbled dates fall back instead of breaking a page', async (
   }
   // the workbench never saves under an impossible date
   assert.doesNotMatch(await page.evaluate(() => localStorage.getItem('cc.wb.current') || ''), /02-30/);
-  // and Sunday's arrows still work after a garbled date
+  // and the day arrows still work after a garbled date
   await go(page, 'sunday?date=foo');
-  await page.click('#view [data-week="7"]');
+  await page.click('#view [data-step="1"]');
   await page.waitForTimeout(1500);
   assert.deepEqual(page.errors, []);
   await page.close();

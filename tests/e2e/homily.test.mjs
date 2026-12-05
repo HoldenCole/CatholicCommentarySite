@@ -1,0 +1,79 @@
+// Homily preparation for any day, the evening Vigil Mass on Today, and the search box's references.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, newPage, go, waitReady, DESKTOP } from './helpers.mjs';
+
+let env;
+before(async () => { env = await setup(); });
+after(async () => { await env?.close(); });
+
+test('a Saturday is the weekday, with the Sunday Vigil Mass as a link', async () => {
+  const page = await newPage();
+  await go(page, 'today?form=of&date=2026-12-05');
+  await page.waitForSelector('#view .day-title');
+  assert.match(await page.locator('#view .day-title').innerText(), /Saturday of the 1st Week of Advent/);
+  assert.match(await page.locator('#view .day-head').innerText(), /This evening: Second Sunday of Advent \(Vigil Mass\)/);
+  assert.doesNotMatch(await page.locator('#view .day-meta').innerText(), /Solemnity/);
+  await go(page, 'today?form=of&date=2026-12-06');
+  await page.waitForSelector('#view .day-title');
+  assert.match(await page.locator('#view .day-meta').innerText(), /Sunday/);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('homily preparation works on a weekday, and + Add goes under the heading that fits', async () => {
+  const page = await newPage({ viewport: DESKTOP });
+  await go(page, 'workbench?form=of&date=2026-12-08');
+  assert.match(await page.locator('#view .wb-day').innerText(), /Immaculate Conception/);
+  assert.match(await page.locator('#view #wb-readings').innerText(), /Luke 1:26-38/);
+  await page.click('#view [data-template]');
+  await page.waitForSelector('#view [data-pick]', { timeout: 20000 });
+  await page.locator('#view [data-pick]').first().click();
+  await page.locator('#view [data-add-reading]').first().click();
+  const order = await page.locator('#view .wb-blocks > li').evaluateAll((ls) => ls.map((l) => (l.querySelector('.wb-h') ? `H:${l.querySelector('.wb-h').value}` : l.className.match(/wb-t-(\w+)/)[1])));
+  const at = (h) => order.indexOf(`H:${h}`);
+  const quote = order.indexOf('quote'), reading = order.indexOf('reading');
+  assert.ok(quote > at('What the Fathers saw in it') && quote < at('What the Church teaches'), `quote placed: ${order}`);
+  assert.ok(reading > at('The Word of God') && reading < at('What the Fathers saw in it'), `reading placed: ${order}`);
+  // ◎ sends everything under a chosen heading
+  await page.locator('#view .wb-b', { has: page.locator('input[value="For our lives"]') }).locator('[data-at]').click();
+  await page.waitForSelector('#view [data-church-add]', { timeout: 20000 });
+  await page.locator('#view [data-church-add]').first().click();
+  const order2 = await page.locator('#view .wb-blocks > li').evaluateAll((ls) => ls.map((l) => (l.querySelector('.wb-h') ? `H:${l.querySelector('.wb-h').value}` : 'x')));
+  assert.equal(order2[order2.indexOf('H:Closing') - 1], 'x', `added under For our lives: ${order2}`);
+  // Print opens the print dialog once
+  await page.evaluate(() => { window.__prints = 0; window.print = () => { window.__prints++; }; });
+  await page.click('#view [data-wb-print]');
+  assert.equal(await page.evaluate(() => window.__prints), 1);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('#/sunday opens homily preparation on a Sunday', async () => {
+  const page = await newPage();
+  await go(page, 'sunday?form=of&date=2026-12-06');
+  assert.match(page.url(), /#\/workbench\?form=of&date=2026-12-06/);
+  assert.match(await page.locator('#view .wb-day').innerText(), /Second Sunday of Advent/);
+  await page.close();
+});
+
+async function search(page, q) {
+  await page.evaluate(() => { window.__oldView = document.getElementById('view'); });
+  await page.fill('#search-input', q);
+  await page.press('#search-input', 'Enter');
+  await waitReady(page);
+}
+
+test('the search box: references without a colon, the Summa, and a writer by name', async () => {
+  const page = await newPage();
+  await go(page, 'today');
+  await search(page, 'mt 16 18');
+  assert.match(decodeURIComponent(page.url()), /#\/passage\/mt 16:18/);
+  await search(page, 'I-II q. 81 a. 1');
+  assert.match(page.url(), /#\/summa\/I-II\/81\?a=1/);
+  await search(page, 'Rosary');
+  assert.match(page.url(), /#\/rosary/);
+  await search(page, 'Augustine');
+  assert.match(page.url(), /#\/author\//);
+  await page.close();
+});

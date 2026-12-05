@@ -1,11 +1,12 @@
 // Search page: teachings, Catechism and full-text search of the writings.
 import { TOPICS } from '../lib/topics.js';
 import { findBook, BOOK_BY_ID } from '../lib/books.js';
-import { searchText } from './search-engine.js';
+import { searchText, loadDocs } from './search-engine.js';
 import { renderResults } from './results.js';
 import { catechism, topicCard, tidy } from './teachings.js';
 import { esc } from './util.js';
 
+const phraseKey = (s) => ` ${s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()} `;
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 export function matchTopics(q) {
@@ -66,8 +67,19 @@ export async function renderSearch(view, q) {
     view.querySelector('#s-results').innerHTML = '<p class="muted">Enter words to search the writings.</p>';
     return;
   }
-  const { scores, terms, partial, corrected } = await searchText(q);
+  let { scores, terms, partial, corrected } = await searchText(q.replace(/["“”]/g, ' '));
   const el = view.querySelector('#s-results');
+  // "a phrase in quotation marks": the index knows words, not their order, so check the passages themselves
+  const phrases = [...q.matchAll(/["“]([^"“”]+)["”]/g)].map((m) => phraseKey(m[1])).filter((p) => p.trim().includes(' '));
+  if (phrases.length && scores.size) {
+    const ids = [...scores.keys()].sort((a, b) => scores.get(b) - scores.get(a));
+    const LIMIT = 1500;
+    const docs = await loadDocs(ids.slice(0, LIMIT));
+    const keep = new Set(docs.filter((d) => { const t = phraseKey(d.q); return phrases.every((p) => t.includes(p)); }).map((d) => d.i));
+    scores = new Map([...scores].filter(([id]) => keep.has(id)));
+    partial = false;
+    el.insertAdjacentHTML('beforebegin', `<p class="note">Writings with the exact words ${phrases.map((p) => `“${esc(p.trim())}”`).join(' and ')}${ids.length > LIMIT ? ` (checked among the ${LIMIT.toLocaleString()} closest matches)` : ''}.</p>`);
+  }
   if (corrected) {
     el.insertAdjacentHTML('beforebegin', `<p class="note">Showing results for <strong>${esc(corrected)}</strong>. No writings contain “${esc(q)}”.</p>`);
     if (!topics.length) {

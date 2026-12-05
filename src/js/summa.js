@@ -1,5 +1,6 @@
 // St. Thomas Aquinas, Summa Theologica: contents (#/summa) and one question with its articles (#/summa/I-II/3?a=2).
-import { getJSON } from './data.js';
+import { getJSON, authors } from './data.js';
+import { citation, citePlain } from './cite.js';
 import { esc } from './util.js';
 import { refString, fmtRanges } from './format.js';
 import { mapCitations } from '../lib/summa-refs.js';
@@ -16,8 +17,12 @@ const LABELS = [
 ];
 const CLASS = { o: 'obj', s: 'sc', r: 'resp', a: 'reply' };
 
+// the Gutenberg text's marks: a word* pointing to its footnote, and rules of underscores between articles
+const clean = (t) => String(t || '').replace(/([\w'’"”.,)])\*(?!\])/g, '$1').replace(/\s*_{4,}\s*/g, ' ').trim();
+
 /** Escaped paragraph text, with Scripture citations linked to their passage and footnotes set apart */
-function prose(text) {
+function prose(raw) {
+  const text = clean(raw);
   const parts = [];
   const html = mapCitations(text, (m, ranges) => {
     parts.push(`<a class="scrip" href="#/passage/${encodeURIComponent(refString(ranges))}" title="${esc(fmtRanges(ranges))}">${esc(m)}</a>`);
@@ -51,17 +56,41 @@ export async function renderSumma(view, args, params) {
   const nav = (n, label) => (n ? `<a class="btn" href="#/summa/${part.id}/${n}">${label}</a>` : '<span></span>');
   view.innerHTML = `<div class="summa-page">
     <div class="crumbs"><a href="#/library">Library</a> › <a href="#/summa">Summa Theologica</a> › ${esc(part.title)} › ${esc(Q.treatise || '')}</div>
-    <h1 class="page-title">${esc(Q.title)}</h1>
+    <h1 class="page-title">${esc(clean(Q.title))}</h1>
     <p class="muted">St. Thomas Aquinas · <em>Summa Theologica</em> ${PART_NAME[part.id]}, question ${qn} · ${Q.articles.length} article${Q.articles.length === 1 ? '' : 's'}</p>
     ${Q.intro.length ? `<div class="st-intro">${Q.intro.map((t) => `<p>${prose(t)}</p>`).join('')}</div>` : ''}
-    ${Q.articles.length > 1 ? `<ol class="st-toc">${Q.articles.map((a) => `<li><a href="#/summa/${part.id}/${qn}?a=${a.a}" data-art="${a.a}">${esc(a.title)}</a></li>`).join('')}</ol>` : ''}
+    ${Q.articles.length > 1 ? `<ol class="st-toc">${Q.articles.map((a) => `<li><a href="#/summa/${part.id}/${qn}?a=${a.a}" data-art="${a.a}">${esc(clean(a.title))}</a></li>`).join('')}</ol>` : ''}
     ${Q.articles.map((a) => `<section class="st-article" id="art-${a.a}">
-      <h2><span class="st-num">Article ${a.a}</span> ${esc(a.title)}</h2>
+      <h2><span class="st-num">Article ${a.a}</span> ${esc(clean(a.title))}</h2>
       ${a.paras.map(paragraph).join('')}
+      <div class="entry-actions st-acts"><button class="act" data-st="copy" data-art-n="${a.a}">Copy</button><button class="act" data-st="cite" data-art-n="${a.a}">Cite</button><button class="act" data-st="homily" data-art-n="${a.a}">+ Homily</button></div>
     </section>`).join('')}
     <div class="chapter-nav">${nav(all[i - 1], '‹ Question ' + all[i - 1])}${nav(all[i + 1], 'Question ' + all[i + 1] + ' ›')}</div>
     <p class="note">Translated by the Fathers of the English Dominican Province (2nd ed., 1920), public domain, from Project Gutenberg. Scripture references follow the Douay numbering; tap one to read the passage with its commentary.</p>
   </div>`;
+  // Copy, Cite and + Homily for an article, as for any excerpt
+  view.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-st]');
+    if (!b) return;
+    const art = Q.articles.find((x) => x.a === +b.dataset.artN);
+    const A = await authors();
+    const c = citation({ a: A['thomas-aquinas'], k: 'summa', t: `Summa Theologica ${part.id}, q. ${qn}, a. ${art.a}` });
+    const text = art.paras.map((p) => clean(p.t)).join('\n\n').replace(/\[\*[^\]]*\]/g, '');
+    if (b.dataset.st === 'copy') {
+      await navigator.clipboard?.writeText(`${clean(art.title)}\n\n${text}\n\n${citePlain(c.note)}`).catch(() => {});
+      b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+    } else if (b.dataset.st === 'cite') {
+      const box = b.parentElement.nextElementSibling?.classList.contains('cite-box') ? b.parentElement.nextElementSibling : null;
+      if (box) { box.remove(); return; }
+      const em = (x) => esc(x).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      b.parentElement.insertAdjacentHTML('afterend', `<div class="cite-box"><p><strong>Footnote</strong><br>${em(c.note)}</p><p><strong>Bibliography</strong><br>${em(c.bib)}</p></div>`);
+    } else if (b.dataset.st === 'homily') {
+      const { addToHomily } = await import('./workbench.js');
+      const answer = art.paras.find((p) => /^I answer that/.test(p.t));
+      addToHomily({ text: clean((answer || art.paras[0]).t).replace(/^I answer that,?\s*/, '').replace(/\[\*[^\]]*\]/g, ''), who: 'St. Thomas Aquinas', cite: c.note, ref: `${part.id}, q. ${qn}, a. ${art.a}` });
+      b.textContent = '✓ Added';
+    }
+  });
   const a = +params.get('a');
   if (a) {
     const el = view.querySelector(`#art-${a}`);
@@ -78,7 +107,7 @@ function renderContents(view, ix) {
       <h2 class="subhead">${esc(p.title)} <span class="muted">· ${esc(p.latin)}</span></h2>
       ${p.treatises.map((t) => `<details class="st-treatise"${p.id === 'I' && t === p.treatises[0] ? ' open' : ''}>
         <summary>${esc(t.title)} <span class="muted small">q. ${t.questions[0][0]}–${t.questions[t.questions.length - 1][0]}</span></summary>
-        <ol class="st-qs">${t.questions.map(([n, title, arts]) => `<li value="${n}"><a href="#/summa/${p.id}/${n}">${esc(title)}</a> <span class="muted small">${arts} art.</span></li>`).join('')}</ol>
+        <ol class="st-qs">${t.questions.map(([n, title, arts]) => `<li value="${n}"><a href="#/summa/${p.id}/${n}">${esc(clean(title))}</a> <span class="muted small">${arts} art.</span></li>`).join('')}</ol>
       </details>`).join('')}
     </section>`).join('')}
     <p class="note">${esc(ix.source)}.</p>

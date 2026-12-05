@@ -64,7 +64,7 @@ function paragraphs(lines) {
   for (const raw of body) {
     const l = norm(raw);
     if (!l) continue;
-    if (isHead(l) && l.length < 70) { push(); out.push(`## ${l}`); continue; }
+    if (isHead(l) && l.length < 70) { push(); out.push(`## ${l.replace(/[°®©™¢]+/g, '').trim()}`); continue; }
     cur = cur ? (/[a-z]-$/.test(cur) ? cur.slice(0, -1) + l : `${cur} ${l}`) : l;
     if (/[.?!:”"’)]$/.test(l) && l.length < full * 0.8) push();
   }
@@ -76,6 +76,7 @@ function tidy(p) {
   let s = p.replace(/\s+/g, ' ')
     .replace(/(\w)- (\w)/g, (m, a, b) => (/[a-z]/.test(b) ? a + b : m)) // a word broken at the end of a line
     .replace(/([”"’.,;:!?])\s?[*†]+/g, '$1').replace(/\s[*†]+(?=\s|$)/g, '') // footnote marks
+    .replace(/\??\d?[°®©™¢]+/g, '').replace(/(^|[.;:]\s)[il]\.\s(?=[“"A-Z(])/g, '$11. ') // the scanner's footnote marks; "i." for "1."
     .replace(/([”"’])\s?\d{1,2}(?=\s|$)/g, '$1').replace(/\.\s?\d{1,2}(?=\s[A-Z])/g, '.')
     .replace(/\s+([,.;:!?])/g, '$1').replace(/—\s+/g, '—').replace(/\s+—/g, '—');
   // straight quotes → curly, without the scanner's spaces inside them

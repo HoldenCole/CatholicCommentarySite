@@ -78,6 +78,9 @@ const UNVERIFIED = new Set(fs.existsSync(path.join(DATA, 'hcf-unverified.json'))
 
 const slug = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+// files the database put under the wrong passage: the same words copied from a homily on a parallel Gospel
+// (Gregory's Homily 20 is on Luke 3, filed there too)
+const MISFILED = new Set(['Gregory the Dialogist/Mark 1_3.toml', 'Gregory the Dialogist/Mark 1_4.toml']);
 for (const folder of fs.readdirSync(REPO_DIR).sort()) {
   const dir = path.join(REPO_DIR, folder);
   if (folder.startsWith('.') || !fs.statSync(dir).isDirectory()) continue;
@@ -88,7 +91,7 @@ for (const folder of fs.readdirSync(REPO_DIR).sort()) {
   const author = { id, ...refineAuthor(classifyAuthor(folder, meta)), count: 0 };
 
   for (const f of fs.readdirSync(dir)) {
-    if (f === 'metadata.toml' || !f.endsWith('.toml')) continue;
+    if (f === 'metadata.toml' || !f.endsWith('.toml') || MISFILED.has(`${folder}/${f}`)) continue;
     const ref = parseFileName(f);
     if (!ref) { skipped++; continue; }
     let doc;
@@ -101,9 +104,12 @@ for (const folder of fs.readdirSync(REPO_DIR).sort()) {
       if (isModernTranslation(c.source_title, c.source_url)) { modern++; continue; }
       // and passages not found in their public-domain source (scripts/verify-sources.mjs)
       if (UNVERIFIED.has(crypto.createHash('sha1').update(quote).digest('hex').slice(0, 12))) { unverifiedLeft++; continue; }
-      const e = { a: id, s: ref.start, e: ref.end, k: kindOf(c.source_title), q: quote };
+      // the Catena's source note at the head of a passage ("(18 Moral. c. 20. super Job 27:21.) By the term…"):
+      // the source is given with the passage, so the note is left off
+      const q = /catena/i.test(c.source_title || '') ? quote.replace(/^\((?:[^()]|\([^()]*\)){1,80}\)\s*(?=[A-Z“"‘'])/, '') : quote;
+      const e = { a: id, s: ref.start, e: ref.end, k: kindOf(c.source_title), q };
       if (c.source_title) e.t = c.source_title.trim();
-      if (c.source_url) e.u = c.source_url;
+      if (c.source_url) e.u = c.source_url.replace(/%25/g, '%').replace(/%2F/gi, '/'); // the database encodes its links twice
       for (let ch = ref.start[0]; ch <= ref.end[0]; ch++) {
         const key = `${ref.book}/${ch}`;
         if (!chapters.has(key)) chapters.set(key, []);

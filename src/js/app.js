@@ -15,7 +15,7 @@ import { esc } from './util.js';
 import { parseReference } from '../lib/reference.js';
 import './settings.js';
 import { renderStudy } from './study.js';
-import { renderSunday } from './sunday.js';
+import { nextSunday } from './sunday.js';
 import { renderSumma } from './summa.js';
 import { renderBrief } from './brief.js';
 import { renderGueranger } from './gueranger.js';
@@ -23,7 +23,7 @@ import { renderImitation } from './imitation.js';
 import { renderDaily } from './daily.js';
 import { renderLibrary } from './library.js';
 import { renderGoffine } from './goffine.js';
-import { initSuggest } from './suggest.js';
+import { initSuggest, suggestions, fold } from './suggest.js';
 import { renderStory } from './story.js';
 import { renderTrent } from './trent.js';
 import { renderWorkbench } from './workbench.js';
@@ -46,11 +46,16 @@ async function renderView(parts, params) {
   view.replaceWith(fresh);
   view = fresh;
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'topics', author: 'authors', sunday: 'library', summa: 'library', brief: 'library', gueranger: 'library', goffine: 'library', imitation: 'library', didache: 'library', story: 'library', trent: 'library', rosary: 'library', words: 'library', word: 'library', study: 'study', path: 'library', journey: 'library', workbench: 'workbench', mode: 'library', settings: 'library', about: 'library', legal: 'library' }[parts[0]] || parts[0];
+  const section = { passage: 'bible', topic: 'topics', search: 'search', author: 'authors', sunday: 'workbench', summa: 'library', brief: 'workbench', gueranger: 'library', goffine: 'library', imitation: 'library', didache: 'library', story: 'library', trent: 'library', rosary: 'library', words: 'library', word: 'library', study: 'study', path: 'library', journey: 'library', workbench: 'workbench', mode: 'settings', settings: 'settings', about: 'library', legal: 'library' }[parts[0]] || parts[0];
   // a page whose own tab is put away (Writers in the Reader mode) belongs to the Library
   const tabs = pref('tabs');
   const lit = Array.isArray(tabs) && !tabs.includes(section) && document.querySelector(`[data-nav="${section}"]`) ? 'library' : section;
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === lit));
+  // the rail's quick links: the one for this page marked; none that repeats a tab shown (prefs.js)
+  document.querySelectorAll('.nav-quick [data-q]').forEach((a) => {
+    a.toggleAttribute('aria-current', a.dataset.q === parts[0]);
+    a.hidden = Array.isArray(tabs) && tabs.includes(a.dataset.q);
+  });
   const el = fresh;
   // a slower page that was left behind must not rename the tab of the page now shown
   const setTitle = (t) => { if (view === el) document.title = t; };
@@ -67,7 +72,7 @@ async function renderView(parts, params) {
       case 'search': await renderSearch(view, params.get('q') || ''); setTitle('Search · Glossa'); break;
       case 'authors': await renderAuthors(view, params); setTitle('Writers · Glossa'); break;
       case 'author': await renderAuthor(view, parts[1], params); setTitle(`${el.querySelector('.page-title')?.textContent || 'Writer'} · Glossa`); break;
-      case 'sunday': await renderSunday(view, params); setTitle('Sunday preparation · Glossa'); break;
+      case 'sunday': { const q = new URLSearchParams(params); if (!/^\d{4}-\d\d-\d\d$/.test(q.get('date') || '')) q.set('date', nextSunday()); location.replace(`#/workbench?${q}`); return; }
       case 'summa': await renderSumma(view, parts.slice(1), params); setTitle(`${el.querySelector('.page-title')?.textContent || 'Summa Theologica'} · Glossa`); break;
       case 'gueranger': await renderGueranger(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'The Liturgical Year'} · Glossa`); break;
       case 'didache': await renderDidache(view); setTitle('The Didache · Glossa'); break;
@@ -75,7 +80,7 @@ async function renderView(parts, params) {
       case 'daily': await renderDaily(view, params); setTitle('My daily reading · Glossa'); break;
       case 'story': await renderStory(view, parts.slice(1), params); setTitle(`${el.querySelector('.page-title')?.textContent || 'The Story of Salvation'} · Glossa`); break;
       case 'trent': await renderTrent(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'The Catechism of the Council of Trent'} · Glossa`); break;
-      case 'workbench': await renderWorkbench(view, params); setTitle('Homily workbench · Glossa'); break;
+      case 'workbench': await renderWorkbench(view, params); setTitle('Homily preparation · Glossa'); break;
       case 'rosary': await renderRosary(view, parts.slice(1)); setTitle(`${el.querySelector('.page-title')?.textContent || 'The Mysteries of the Rosary'} · Glossa`); break;
       case 'words': case 'word': await renderWords(view, parts.slice(1)); setTitle(`${el.querySelector('.page-title, .kw-tr')?.textContent || 'Words of Scripture'} · Glossa`); break;
       case 'mode': case 'settings': renderModes(view); setTitle('Settings · Glossa'); break;
@@ -141,15 +146,32 @@ async function route() {
   syncPanel(panelRef);
 }
 
-document.getElementById('search-form').addEventListener('submit', (e) => {
+// the writer a name means: the only one it matches, or one who wrote far more than the rest ("Augustine")
+const oneWriter = (ws) => (ws.length === 1 ? ws[0] : ws.length > 1 && [...ws].sort((x, y) => y.n - x.n)[0].n >= 5 * [...ws].sort((x, y) => y.n - x.n)[1].n ? [...ws].sort((x, y) => y.n - x.n)[0] : null);
+document.getElementById('search-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const input = document.getElementById('search-input');
   const q = input.value.trim();
   if (!q) return;
-  // a reference with a number ("Romans 8:3-6", "Psalm 23") opens the passage; anything else is a search
-  const isPassage = /\d/.test(q) && !/^\s*(ccc|catechism)\b/i.test(q) && !/^\s*\d+\s*$/.test(q) && parseReference(q, { psalmScheme: psalmScheme() }).length;
-  location.hash = isPassage ? `#/passage/${encodeURIComponent(q)}` : `#/search?q=${encodeURIComponent(q)}`;
   input.blur();
+  // the Summa by its reference: "I-II q. 81 a. 1", "ST III, q 75", "Summa 1a q2 a3"
+  const st = q.match(/^\s*(?:st|s\.\s*t\.|summa(?:\s+theologi(?:c|ae)a?)?)?\s*,?\s*(I-II|II-II|III|I|1a\s*2ae|2a\s*2ae|1a-2ae|2a-2ae|3a|1a|i-ii|ii-ii|iii|i)\s*,?\s*q(?:uestion)?\.?\s*(\d{1,3})(?:\s*,?\s*a(?:rt(?:icle)?)?\.?\s*(\d{1,2}))?\s*$/i);
+  if (st) {
+    const part = { '1a': 'I', '3a': 'III', '1a2ae': 'I-II', '1a-2ae': 'I-II', '2a2ae': 'II-II', '2a-2ae': 'II-II' }[st[1].toLowerCase().replace(/\s+/g, '')] || st[1].toUpperCase();
+    location.hash = `#/summa/${part}/${+st[2]}${st[3] ? `?a=${+st[3]}` : ''}`;
+    return;
+  }
+  // a reference with a number ("Romans 8:3-6", "Psalm 23", "mt 16 18") opens the passage
+  const ref = q.replace(/^((?:[1-4]\s*)?[a-z][a-z.]*(?:\s+(?:of\s+)?[a-z][a-z.]*)?)\s+(\d+)\s+(\d+)\s*$/i, '$1 $2:$3');
+  const isPassage = /\d/.test(ref) && !/^\s*(ccc|catechism)\b/i.test(ref) && !/^\s*\d+\s*$/.test(ref) && parseReference(ref, { psalmScheme: psalmScheme() }).length;
+  if (isPassage) { location.hash = `#/passage/${encodeURIComponent(ref)}`; return; }
+  // a writer, a book, or one of the site's own works or tools, named outright: open it
+  const fq = fold(q);
+  const list = await suggestions(q).catch(() => []);
+  const named = list.find((x) => ['Book', 'Writer', 'Go to'].includes(x.kind) && (fold(x.name) === fq || fold(x.name).replace(/^(st|the|pope|bl) /, '') === fq))
+    || (fq.length >= 4 && !list.some((x) => x.kind === 'Book' || x.kind === 'Teaching') && oneWriter(list.filter((x) => x.kind === 'Writer')))
+    || (fq.length >= 4 && list.find((x) => x.kind === 'Go to' && fold(x.name).split(' ').includes(fq)));
+  location.hash = named ? named.href : `#/search?q=${encodeURIComponent(q)}`;
 });
 
 window.addEventListener('hashchange', () => { route(); maybeTour(); });

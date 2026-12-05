@@ -9,6 +9,16 @@ import { fmtRanges, psalmMode } from './format.js';
 import { esc, store } from './util.js';
 import { storyBar } from './story.js';
 
+/** Outside the Psalms, the Douay-Rheims (after the Vulgate) sometimes numbers verses differently from modern
+ * Bibles (John 6:52-71, Malachi 4, much of the Prophets): say which verses the text shown is, in its own numbers */
+function numberNote(ranges) {
+  const r = ranges.find((x) => x.book !== 'PSA');
+  if (!r) return '';
+  const dr = ranges.filter((x) => x.book !== 'PSA').map((x) => ({ book: x.book, start: fromCanonical('vulgate', x.book, ...x.start), end: fromCanonical('vulgate', x.book, ...x.end) }));
+  const a = fmtRanges(ranges.filter((x) => x.book !== 'PSA')), b = fmtRanges(dr);
+  return a === b ? '' : `<p class="note">The Douay-Rheims numbers these verses ${esc(b)}; ${esc(a)} is the modern numbering.</p>`;
+}
+
 export async function renderPassage(view, refText, params = new URLSearchParams()) {
   // ?ps=douay|modern overrides the reader's Psalm-numbering preference for this one search
   const mode = params.get('ps') || psalmMode();
@@ -47,7 +57,7 @@ export async function renderPassage(view, refText, params = new URLSearchParams(
   view.innerHTML = `
     <div class="crumbs"><a href="#/bible">Bible</a> › Passage</div>
     <h1 class="page-title">${esc(title)}</h1>
-    ${psalmNote}
+    ${psalmNote}${numberNote(ranges)}
     ${storyBar(ranges)}
     <div class="passage-layout">
       <div class="scripture-col">

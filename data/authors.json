@@ -1155,7 +1155,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 6088,
+      "count": 6096,
       "region": "greek",
       "saint": "john_chrysostom_bishop"
     },
@@ -1260,7 +1260,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 9036,
+      "count": 9038,
       "region": "west",
       "saint": "augustine_of_hippo_bishop",
       "order": "Augustinian",
@@ -1502,7 +1502,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 413,
+      "count": 405,
       "region": "greek"
     },
     {
@@ -1590,7 +1590,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 3417,
+      "count": 3414,
       "region": "west",
       "saint": "gregory_i_the_great_pope",
       "order": "Benedictine"
@@ -3085,7 +3085,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 31,
+      "count": 29,
       "region": "west"
     },
     {

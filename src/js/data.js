@@ -101,7 +101,19 @@ export async function passageVerses(r) {
   return out;
 }
 
-export const liturgyMonth = (form, ym) => getJSON(`liturgy/${form}/${ym}.json`);
+// An evening Vigil Mass (of a Sunday or feast, celebrated the day before) is listed first in the current
+// calendar's data, but the day's own celebration and readings are the weekday's: put the vigil last and mark it.
+const isVigil = (c) => /_vigil$/i.test(c.key || '');
+function ordered(month) {
+  for (const d of Object.values(month.days || {})) {
+    const cs = d.celebrations;
+    if (!cs || cs.length < 2 || !cs.some(isVigil) || cs.every(isVigil)) continue;
+    for (const c of cs) if (isVigil(c)) c.vigil = true;
+    d.celebrations = [...cs.filter((c) => !c.vigil), ...cs.filter((c) => c.vigil)];
+  }
+  return month;
+}
+export const liturgyMonth = (form, ym) => getJSON(`liturgy/${form}/${ym}.json`).then((m) => (form === 'of' ? ordered(m) : m));
 export const liturgyRange = () => getJSON('liturgy/range.json');
 
 /** Compact spans of Catholic-tradition commentary for a chapter: [[id, sC, sV, eC, eV], …] */

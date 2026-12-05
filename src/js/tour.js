@@ -8,7 +8,7 @@ const STEPS = [
   { at: '.day-actions, .day-head', title: 'Today’s Mass', text: 'The day’s readings in the current calendar or the 1962 Missal. Read the Gospel, pray with it, or see what the Fathers say, from the buttons here.' },
   { at: '.main-nav a[data-nav="bible"]', title: 'Tap any verse', text: 'In the Bible, or in a reading, tap a verse: a few voices from the Fathers, Doctors and saints are chosen for it, to help you ponder it. Everything else they wrote on it is one tap further, if you want it.' },
   { at: '.main-nav a[data-nav="daily"]', title: 'Your daily reading', text: 'Choose what you read each day: the Gospel, a Father, the Imitation of Christ, a psalm, the saint. Keep a journal, and pray with the Gospel in four steps.' },
-  { at: '.main-nav a[data-nav="library"]', title: 'The Library and My Study', text: 'Everything else is in the Library: the Rosary, the Teachings, the Writers, Sunday preparation, the books themselves. What you highlight, bookmark and note gathers in My Study.' },
+  { at: '.main-nav a[data-nav="library"]', title: 'The Library and My Study', text: 'Everything else is in the Library: the Rosary, the Teachings, the Writers, homily preparation, the books themselves. What you highlight, bookmark and note gathers in My Study.' },
   { at: '#settings-btn', title: 'Aa: how it reads', text: 'Theme, text size, the Latin beside the Douay, verse numbers, and all the settings of your mode.' },
   { at: '#search-input', title: 'Search anything', text: 'A verse (“John 3:16”), a writer (“Augustine”), a teaching (“purgatory”) or a Catechism number (“CCC 1324”). Press / to jump here.' },
 ];
@@ -37,10 +37,15 @@ function place() {
   ring.hidden = false;
 }
 
+const touch = () => matchMedia('(hover: none), (pointer: coarse)').matches;
+
 function draw() {
+  // a step about something this screen or mode does not show (a hidden tab) is passed over
+  while (step < STEPS.length - 1 && STEPS[step].at && !target()) step++;
   const s = STEPS[step];
+  const text = touch() ? s.text.replace(/\s*Press \/ to jump here\./, '') : s.text;
   box.innerHTML = `<div class="tour-step">${step + 1} of ${STEPS.length}</div>
-    <h3>${s.title}</h3><p>${s.text}</p>
+    <h3>${s.title}</h3><p>${text}</p>
     ${s.modes ? `<div class="tour-modes">${MODES.map((m) => `<button data-tour-mode="${m.id}"><b>${esc(m.name)}</b><span>${esc(m.sub)}</span></button>`).join('')}</div>` : ''}
     <div class="tour-btns"><button class="linklike" data-tour-skip>${step === STEPS.length - 1 ? 'Close' : 'Skip the tour'}</button>
     ${step < STEPS.length - 1 ? '<button class="btn primary" data-tour-next>Next</button>' : '<button class="btn primary" data-tour-skip>Begin</button>'}</div>`;

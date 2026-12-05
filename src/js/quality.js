@@ -36,7 +36,9 @@ export function sentenceScore(s, grams) {
   const share = scriptureShare(s, grams);
   // chapter-and-verse references and quotation marks: a chain of proof texts, not yet a thought
   const cites = (s.match(/\b\d+:\d+|["“”]|''/g) || []).length;
-  return Math.min(applied(s), 4) * 0.5 - (share > 0.5 ? 3 : share * 2) - polemic(s) * 2 - Math.min(cites, 6) * 0.5;
+  // a sermon's closing formula ("To whom be glory for ever and ever. Amen.") says nothing about the passage
+  const doxology = /\b(to whom|unto whom|with whom)\b[^.]{0,60}\b(glory|honou?r|praise)\b|\bworld without end\b|\bAmen\.?["”]?\s*$/i.test(s) ? 4 : 0;
+  return Math.min(applied(s), 4) * 0.5 - (share > 0.5 ? 3 : share * 2) - polemic(s) * 2 - Math.min(cites, 6) * 0.5 - doxology;
 }
 
 /** A score for a whole entry (its opening ~1500 characters), roughly -6..+3 */

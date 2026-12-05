@@ -37,6 +37,8 @@ export function readingInfo(k) {
 }
 export const orderedKeys = (r) => Object.keys(r).sort((a, b) => readingInfo(a)[1] - readingInfo(b)[1]);
 const GRADES = ['Weekday', 'Commemoration', 'Optional Memorial', 'Memorial', 'Feast', 'Feast of the Lord', 'Solemnity', 'Solemnity'];
+// the calendar ranks a Sunday with the solemnities (grade 7); it is called a Sunday
+const gradeName = (c, date) => (c.grade === 7 && /Sunday/.test(c.name || '') && new Date(`${date}T12:00:00`).getDay() === 0 && !/Easter Sunday|Palm Sunday|Pentecost/.test(c.name) ? 'Sunday' : GRADES[c.grade] || '');
 const OF_COLORS = { purple: 'var(--lc-purple)', violet: 'var(--lc-purple)', white: 'var(--lc-white)', red: 'var(--lc-red)', green: 'var(--lc-green)', rose: 'var(--lc-rose)', pink: 'var(--lc-rose)', black: 'var(--lc-black)', gold: 'var(--lc-gold)' };
 const EF_COLORS = { v: 'purple', w: 'white', r: 'red', g: 'green', b: 'black', p: 'rose' };
 const EF_RANK = { 1: 'I class', 2: 'II class', 3: 'III class', 4: 'IV class' };
@@ -101,7 +103,8 @@ export async function renderToday(view, params) {
 // ------------------------------------------------------------------ Ordinary Form
 async function renderOF(el, date, d) {
   const main = d.celebrations[0];
-  const others = d.celebrations.slice(1);
+  const others = d.celebrations.slice(1).filter((c) => !c.vigil);
+  const vigil = d.celebrations.find((c) => c.vigil);
   const proper = d.celebrations.filter((c) => c.masses.length && (c.grade >= 2 || c.masses.length > 1));
   el.innerHTML = `
     <div class="day-head">
@@ -109,12 +112,13 @@ async function renderOF(el, date, d) {
       <h1 class="day-title">${esc(main.name)}</h1>
       <div class="day-meta">
         <span class="meta-pill">${(main.color || []).map(colorDot).join('')}${esc(titleCase((main.color || [])[0] || ''))}</span>
-        <span class="meta-pill">${esc(GRADES[main.grade] || '')}</span>
+        <span class="meta-pill">${esc(gradeName(main, date))}</span>
         ${main.season ? `<span class="meta-pill">${esc(titleCase(main.season))}</span>` : ''}
         ${main.cycle ? `<span class="meta-pill">${esc(cycleLabel(main.cycle))}</span>` : ''}
       </div>
-      <div class="day-links"><a class="prep-link" href="#/daily?form=of&date=${esc(date)}">☼ My daily reading</a><a class="prep-link" href="#/sunday?form=of">Sunday preparation →</a><a class="prep-link" href="#/brief?form=of&date=${esc(date)}">⎙ Print a brief</a></div>
+      <div class="day-links"><a class="prep-link" href="#/daily?form=of&date=${esc(date)}">☼ My daily reading</a><a class="prep-link" href="#/workbench?form=of&date=${esc(date)}">✎ Prepare a homily</a><a class="prep-link" href="#/brief?form=of&date=${esc(date)}">⎙ Print a brief</a></div>
       ${journeyLine()}
+      ${vigil ? `<div class="also">This evening: <a href="#/today?form=of&date=${esc(addDays(date, 1))}">${esc(vigil.name.replace(/ Vigil Mass$/, ''))} (Vigil Mass) →</a></div>` : ''}
       ${others.length ? `<div class="also">Also: ${others.map((c) => `${esc(c.name)} <span class="muted small">(${esc(GRADES[c.grade] || '')})</span>`).join('; ')}</div>` : ''}
     </div>
     <p class="note">Shown in the Douay-Rheims; Mass in the US uses the NABRE, so the wording differs but the passages are the same.${d.engine ? ' No published reading list covers this day yet, so these citations were worked out from the Lectionary; where it offers a choice, your parish may use the other option.' : ''} ${d.usccb ? `<a href="${esc(d.usccb)}" target="_blank" rel="noopener">USCCB readings ↗</a>` : ''}</p>
@@ -245,7 +249,7 @@ async function renderEF(el, date, masses, sel = 0) {
         <span class="meta-pill">${esc(EF_RANK[m.rank] || '')}</span>
       </div>
       ${m.commemorations?.length ? `<div class="also">Commemoration: ${esc(m.commemorations.join('; '))}</div>` : ''}
-      <div class="day-links"><a class="prep-link" href="#/daily?form=ef&date=${esc(date)}">☼ My daily reading</a><a class="prep-link" href="#/sunday?form=ef">Sunday preparation →</a><a class="prep-link" href="#/brief?form=ef&date=${esc(date)}">⎙ Print a brief</a></div>
+      <div class="day-links"><a class="prep-link" href="#/daily?form=ef&date=${esc(date)}">☼ My daily reading</a><a class="prep-link" href="#/workbench?form=ef&date=${esc(date)}">✎ Prepare a homily</a><a class="prep-link" href="#/brief?form=ef&date=${esc(date)}">⎙ Print a brief</a></div>
       ${journeyLine()}
       <nav class="day-jumps" aria-label="On this page">${EF_JUMPS.map(([sel, name]) => `<a href="#" data-jump="${sel}" hidden>${name}</a>`).join('')}</nav>
     </div>

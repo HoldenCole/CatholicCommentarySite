@@ -20,13 +20,13 @@ export const PREFS = [
   ['latin', 'Latin beside the Douay', 'choice', [['0', 'Off'], ['1', 'On']], '0'],
   ['numbers', 'Verse numbers', 'choice', [['1', 'Shown'], ['0', 'Hidden (plain reading)']], '1'],
   ['storybar', 'Place in the Story of Salvation', 'choice', [['1', 'Shown'], ['0', 'Hidden']], '1'],
-  ['tabs', 'Tabs', 'multi', [['today', 'Today’s Mass'], ['daily', 'My daily reading'], ['bible', 'Bible'], ['workbench', 'Homily workbench'], ['topics', 'Teachings'], ['authors', 'Writers'], ['study', 'My Study'], ['library', 'Library']], ['today', 'daily', 'bible', 'study', 'library']],
+  ['tabs', 'Tabs', 'multi', [['today', 'Today’s Mass'], ['daily', 'My daily reading'], ['bible', 'Bible'], ['workbench', 'Homily preparation'], ['topics', 'Teachings'], ['authors', 'Writers'], ['study', 'My Study'], ['library', 'Library']], ['today', 'daily', 'bible', 'study', 'library']],
 ];
 const DEFAULTS = Object.fromEntries(PREFS.map(([k, , , , d]) => [k, d]));
 
 export const MODES = [
   { id: 'reader', name: 'Reader', sub: 'Read, pray and learn', text: 'Today’s Mass and your daily reading, the Bible with a few chosen voices on every passage, and your own notes. Everything else is a tap away in the Library.', set: {} },
-  { id: 'priest', name: 'Priest', sub: 'Preaching and the Mass', text: 'Sunday preparation and the homily workbench up front, homilies at the top of the commentary, the Catechism and the Catechism of Trent with the readings, Goffine and Guéranger for the 1962 Mass, “+ Homily” on every excerpt.',
+  { id: 'priest', name: 'Priest', sub: 'Preaching and the Mass', text: 'Homily preparation for any day up front, homilies at the top of the commentary, the Catechism and the Catechism of Trent with the readings, Goffine and Guéranger for the 1962 Mass, “+ Homily” on every excerpt.',
     kinds: [['parish', 'Parish (current calendar)'], ['traditional', 'Traditional Latin Mass (1962)'], ['both', 'Both forms']],
     set: { first: 'prepare', lead: 'homily', tabs: ['today', 'workbench', 'bible', 'topics', 'authors', 'library'] },
     kind: { parish: { form: 'of' }, traditional: { form: 'ef', latin: '1', luminous: '0' }, both: { form: 'of' } } },
@@ -105,8 +105,12 @@ export function apply() {
     const links = [...nav.querySelectorAll('a[data-nav]')];
     links.forEach((a) => { a.hidden = !tabs.includes(a.dataset.nav); });
     // in the mode's order (Priest: Today, Homily, Bible…)
-    for (const k of tabs) { const a = links.find((x) => x.dataset.nav === k); if (a) nav.append(a); }
-    links.filter((a) => a.hidden).forEach((a) => nav.append(a));
+    // (before the rail's quick links, which stay last)
+    const quick = nav.querySelector('.nav-quick');
+    for (const k of tabs) { const a = links.find((x) => x.dataset.nav === k); if (a) nav.insertBefore(a, quick); }
+    links.filter((a) => a.hidden).forEach((a) => nav.insertBefore(a, quick));
+    // a quick link to a page that already has its tab is left out
+    nav.querySelectorAll('.nav-quick [data-q]').forEach((a) => { a.hidden = tabs.includes(a.dataset.q); });
   }
   root.style.setProperty('--tabs', String(tabs.length));
 }

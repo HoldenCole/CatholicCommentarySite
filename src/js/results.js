@@ -68,7 +68,7 @@ export async function renderResults(el, scores, terms = [], opts = {}) {
     const byWho = base.filter((id) => whoMatch[state.who](authorOf(id)));
     const shown = byWho.filter((id) => state.kind === 'all' || kindOf(id) === state.kind);
     const kindCount = (k) => byWho.filter((id) => k === 'all' || kindOf(id) === k).length;
-    const whoCount = (w) => base.filter((id) => whoMatch[w](authorOf(id))).length;
+    const whoCount = (w) => base.filter((id) => whoMatch[w](authorOf(id)) && (state.kind === 'all' || kindOf(id) === state.kind)).length;
     const order = ranked(shown);
     const page = order.slice(0, state.shown);
     const loaded = await loadDocs(page);

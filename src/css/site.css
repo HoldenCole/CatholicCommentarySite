@@ -737,7 +737,7 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 
 /* Search suggestions */
 .suggest { position: absolute; top: calc(100% + 4px); left: 0; right: 0; min-width: min(420px, 92vw); z-index: 60; background: var(--surface); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: var(--shadow-lg); padding: 4px; max-height: 70vh; overflow: auto; }
-.suggest .sg { display: grid; grid-template-columns: 64px 1fr; column-gap: 8px; align-items: baseline; width: 100%; text-align: left; padding: 7px 9px; border-radius: 7px; text-decoration: none; color: var(--ink); background: none; border: 0; font: inherit; cursor: pointer; }
+.suggest .sg { display: grid; grid-template-columns: minmax(64px, max-content) 1fr; column-gap: 8px; align-items: baseline; width: 100%; text-align: left; padding: 7px 9px; border-radius: 7px; text-decoration: none; color: var(--ink); background: none; border: 0; font: inherit; cursor: pointer; }
 .suggest .sg.on, .suggest .sg:hover { background: var(--accent-soft); }
 .sg-kind { font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); grid-row: span 2; }
 .sg-name { font-weight: 600; }
@@ -1214,7 +1214,7 @@ mark { background: color-mix(in srgb, var(--mark) 45%, transparent); box-shadow:
 .trent-cat h4 { font: 600 .78rem var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); margin: 18px 0 4px; }
 .trent-toc li { padding: 3px 0; } .trent-toc a { font-family: var(--serif); font-size: 1.02rem; }
 
-/* Homily workbench */
+/* Homily preparation */
 .wb-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
 .wb-nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .wb-cols { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px; align-items: start; }
@@ -1645,3 +1645,44 @@ details > summary { min-height: 24px; }
 .dp-quote.dp-sum { font-family: var(--sans); font-style: normal; font-size: .9375rem; }
 .legal h2 { scroll-margin-top: 80px; }
 .legal ul ul { margin-top: 6px; }
+
+/* Homily preparation: the sources side */
+.wb-day { margin: 2px 0 0; color: var(--ink-2); }
+.wb-date { font: inherit; font-size: .9rem; padding: 5px 8px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.wb-jumps { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; padding-bottom: 8px; position: sticky; top: 0; background: var(--bg); z-index: 1; }
+.wb-jumps a { color: var(--ink-3); text-decoration: none; }
+.wb-jumps a:hover { color: var(--accent); }
+.wb-sec { padding-top: 6px; scroll-margin-top: 80px; }
+.wb-h2 { font: 600 .8rem var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin: 18px 0 4px; }
+.wb-h3 { font: 600 1rem var(--serif); margin: 14px 0 4px; }
+.wb-sec > p, .wb-sec [data-links] p { font-size: .93rem; margin: 6px 0; }
+.wb-list, .wb-xr { padding-left: 18px; margin: 4px 0 8px; font-size: .93rem; }
+.wb-list li, .wb-xr li { margin: 4px 0; }
+.wb-hrow { display: flex; align-items: center; gap: 4px; }
+.wb-hrow .wb-h { flex: 1; }
+.wb-at[aria-pressed="true"] { color: var(--accent); opacity: 1; font-weight: 700; }
+.wb-flash { animation: wb-flash 1.6s ease-out; }
+@keyframes wb-flash { from { background: color-mix(in srgb, var(--gold) 28%, transparent); } to { background: transparent; } }
+@media (max-width: 900px) { .wb-jumps { position: static; } }
+
+/* the note on blue verse numbers, only where they are blue and shown */
+[data-hide~="vn"] .key-note, .hide-counts .key-note { display: none; }
+.badge-why { display: inline; }
+.badge-why > summary { list-style: none; cursor: pointer; display: inline-block; }
+.badge-why > summary::-webkit-details-marker { display: none; }
+.badge-why > summary::after { content: " ⓘ"; }
+.badge-why[open] .why { display: block; font-size: .85rem; color: var(--ink-2); margin: 6px 0 4px; max-width: 46ch; font-weight: 400; }
+
+/* larger text: the kind of a suggestion above its name rather than squeezed beside it */
+@media (max-width: 600px) { .suggest .sg { grid-template-columns: 1fr; } .sg-kind { grid-row: auto; } }
+
+/* Quick links in the left rail on a computer: the site's works and tools, so they need not be hunted for */
+.nav-quick { display: none; }
+@media (min-width: 1000px) {
+  [data-ui="c"] .main-nav { overflow-y: auto; scrollbar-width: thin; }
+  [data-ui="c"] .nav-quick { display: flex; flex-direction: column; gap: 0; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  [data-ui="c"] .nav-quick-h { font: 600 .7rem var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); padding: 0 10px 4px; }
+  [data-ui="c"] .main-nav .nav-quick a { font-size: .84rem; font-weight: 400; padding: 5px 10px; color: var(--ink-2); white-space: normal; line-height: 1.3; }
+  [data-ui="c"] .main-nav .nav-quick a[aria-current] { color: var(--accent); background: var(--accent-soft); }
+  [data-ui="c"] .main-nav .nav-quick a[hidden] { display: none; }
+}

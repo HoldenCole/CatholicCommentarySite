@@ -56,6 +56,7 @@ function appRow() {
 onAppStateChange(() => { if (!pop.hidden) draw(); });
 
 pop.addEventListener('click', (e) => {
+  if (e.target.closest('a[href]')) { toggle(false); return; } // "All settings" and other links leave the panel
   const b = e.target.closest('button, input');
   if (!b) return;
   if (b.dataset.theme) store('cc.theme', b.dataset.theme);
