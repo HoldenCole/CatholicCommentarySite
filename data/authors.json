@@ -231,7 +231,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 85,
+      "count": 51,
       "region": "west",
       "saint": "clement_i_pope"
     },
@@ -245,7 +245,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "document",
-      "count": 63,
+      "count": 48,
       "region": "greek"
     },
     {
@@ -269,7 +269,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 76,
+      "count": 47,
       "note": "Writings once attributed to St. Ignatius of Antioch, now known to be by another author.",
       "region": "greek"
     },
@@ -285,7 +285,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 171,
+      "count": 143,
       "region": "greek",
       "saint": "ignatius_of_antioch_bishop"
     },
@@ -301,7 +301,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 10,
+      "count": 7,
       "region": "greek"
     },
     {
@@ -341,7 +341,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 58,
+      "count": 17,
       "region": "greek",
       "saint": "polycarp_of_smyrna_bishop"
     },
@@ -355,7 +355,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "document",
-      "count": 114,
+      "count": 110,
       "region": "west"
     },
     {
@@ -370,7 +370,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 169,
+      "count": 155,
       "region": "greek",
       "saint": "justin_martyr"
     },
@@ -386,7 +386,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 7,
+      "count": 6,
       "region": "greek"
     },
     {
@@ -414,13 +414,13 @@
         "saint"
       ],
       "kind": "person",
-      "count": 51,
+      "count": 47,
       "region": "greek"
     },
     {
       "id": "polycrates-of-ephesus",
-      "name": "Polycrates Of Ephesus",
-      "folder": "Polycrates Of Ephesus",
+      "name": "Polycrates of Ephesus",
+      "folder": "Polycrates of Ephesus",
       "year": 196,
       "era": "Early Fathers (Pre-Nicaea)",
       "wiki": "https://en.wikipedia.org/wiki/Polycrates_of_Ephesus",
@@ -445,8 +445,8 @@
     },
     {
       "id": "the-liturgy-of-the-blessed-apostles",
-      "name": "The Liturgy Of The Blessed Apostles",
-      "folder": "The Liturgy Of The Blessed Apostles",
+      "name": "The Liturgy of the Blessed Apostles",
+      "folder": "The Liturgy of the Blessed Apostles",
       "year": 200,
       "era": "Liturgies & Hymns",
       "wiki": "http://www.liturgies.net/Liturgies/Historical/LiturgyOfBlessedApostles.htm",
@@ -469,7 +469,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 654,
+      "count": 553,
       "region": "west",
       "saint": "irenaeus_of_lyon_bishop"
     },
@@ -496,7 +496,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 721,
+      "count": 680,
       "region": "greek"
     },
     {
@@ -511,7 +511,7 @@
       "caution": true,
       "kind": "person",
       "note": "Joined the Montanist sect late in life.",
-      "count": 3019,
+      "count": 2418,
       "region": "west"
     },
     {
@@ -524,7 +524,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "document",
-      "count": 263,
+      "count": 165,
       "region": "syriac"
     },
     {
@@ -536,7 +536,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 30,
+      "count": 23,
       "note": "Writings once attributed to St. Hippolytus of Rome, now known to be by another author.",
       "region": "greek"
     },
@@ -552,7 +552,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 344,
+      "count": 288,
       "region": "west",
       "saint": "hippolytus_of_rome_priest"
     },
@@ -579,7 +579,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 4,
+      "count": 3,
       "region": "west"
     },
     {
@@ -607,7 +607,7 @@
       "caution": true,
       "kind": "person",
       "note": "Some of his speculations were condemned at the Second Council of Constantinople (553).",
-      "count": 822,
+      "count": 795,
       "region": "greek"
     },
     {
@@ -620,7 +620,7 @@
       "tradition": "heterodox",
       "roles": [],
       "kind": "person",
-      "count": 111,
+      "count": 83,
       "region": "west"
     },
     {
@@ -632,7 +632,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 22,
+      "count": 17,
       "note": "Writings once attributed to St. Cyprian, now known to be by another author.",
       "region": "west"
     },
@@ -648,7 +648,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 759,
+      "count": 535,
       "region": "west",
       "saint": "cyprian_of_carthage_bishop"
     },
@@ -664,7 +664,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 42,
+      "count": 41,
       "region": "greek"
     },
     {
@@ -680,7 +680,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 2,
+      "count": 1,
       "region": "west"
     },
     {
@@ -700,8 +700,8 @@
     },
     {
       "id": "theognostus-of-alexandria",
-      "name": "Theognostus Of Alexandria",
-      "folder": "Theognostus Of Alexandria",
+      "name": "Theognostus of Alexandria",
+      "folder": "Theognostus of Alexandria",
       "year": 270,
       "era": "Early Fathers (Pre-Nicaea)",
       "wiki": "https://en.wikipedia.org/wiki/Theognostus_of_Alexandria",
@@ -736,7 +736,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 8,
+      "count": 7,
       "region": "greek"
     },
     {
@@ -751,7 +751,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 164,
+      "count": 133,
       "region": "west"
     },
     {
@@ -766,7 +766,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 231,
+      "count": 204,
       "region": "greek"
     },
     {
@@ -781,7 +781,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 28,
+      "count": 23,
       "region": "greek"
     },
     {
@@ -794,7 +794,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 78,
+      "count": 76,
       "region": "west"
     },
     {
@@ -809,7 +809,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 29,
+      "count": 28,
       "region": "greek"
     },
     {
@@ -837,7 +837,7 @@
       "caution": true,
       "kind": "person",
       "note": "Sympathised with Arius at the time of Nicaea.",
-      "count": 926,
+      "count": 715,
       "region": "greek"
     },
     {
@@ -852,7 +852,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 284,
+      "count": 179,
       "region": "syriac"
     },
     {
@@ -868,7 +868,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 443,
+      "count": 435,
       "region": "west",
       "saint": "hilary_of_poitiers_bishop"
     },
@@ -882,7 +882,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 9,
+      "count": 8,
       "region": "greek"
     },
     {
@@ -898,7 +898,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 490,
+      "count": 360,
       "region": "greek",
       "saint": "athanasius_of_alexandria_bishop"
     },
@@ -915,7 +915,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 45,
+      "count": 37,
       "region": "syriac",
       "saint": "ephrem_the_syrian_deacon"
     },
@@ -929,7 +929,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 88,
+      "count": 87,
       "region": "greek"
     },
     {
@@ -945,7 +945,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 854,
+      "count": 630,
       "region": "greek",
       "saint": "basil_the_great_bishop"
     },
@@ -961,7 +961,7 @@
       "caution": true,
       "kind": "document",
       "note": "Contains Arian-leaning interpolations.",
-      "count": 235,
+      "count": 188,
       "region": "greek"
     },
     {
@@ -974,7 +974,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 1402,
+      "count": 1368,
       "region": "west"
     },
     {
@@ -990,7 +990,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 756,
+      "count": 502,
       "region": "greek",
       "saint": "cyril_of_jerusalem_bishop"
     },
@@ -1020,7 +1020,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 505,
+      "count": 354,
       "region": "greek",
       "saint": "gregory_nazianzen_bishop"
     },
@@ -1036,7 +1036,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 408,
+      "count": 272,
       "region": "greek"
     },
     {
@@ -1066,7 +1066,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 111,
+      "count": 109,
       "region": "greek"
     },
     {
@@ -1082,7 +1082,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 5017,
+      "count": 4563,
       "region": "west",
       "saint": "ambrose_of_milan_bishop"
     },
@@ -1111,7 +1111,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 96,
+      "count": 78,
       "region": "greek"
     },
     {
@@ -1124,7 +1124,7 @@
       "tradition": "heterodox",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 80,
+      "count": 72,
       "region": "west"
     },
     {
@@ -1155,7 +1155,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 6096,
+      "count": 6078,
       "region": "greek",
       "saint": "john_chrysostom_bishop"
     },
@@ -1171,7 +1171,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 44,
+      "count": 38,
       "region": "greek"
     },
     {
@@ -1215,7 +1215,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 11218,
+      "count": 9683,
       "region": "west",
       "saint": "jerome_of_stridon_priest"
     },
@@ -1244,7 +1244,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 66,
+      "count": 37,
       "region": "greek"
     },
     {
@@ -1260,7 +1260,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 9038,
+      "count": 8013,
       "region": "west",
       "saint": "augustine_of_hippo_bishop",
       "order": "Augustinian",
@@ -1307,7 +1307,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 866,
+      "count": 559,
       "region": "west",
       "saint": "john_cassian_priest"
     },
@@ -1337,7 +1337,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 1984,
+      "count": 1953,
       "region": "greek",
       "saint": "cyril_of_alexandria_bishop"
     },
@@ -1399,7 +1399,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 30,
+      "count": 29,
       "region": "west",
       "saint": "peter_chrysologus_bishop"
     },
@@ -1415,7 +1415,7 @@
       "caution": true,
       "kind": "person",
       "note": "Some writings against St. Cyril were condemned in 553.",
-      "count": 692,
+      "count": 689,
       "region": "greek"
     },
     {
@@ -1432,7 +1432,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 411,
+      "count": 303,
       "region": "west",
       "saint": "leo_i_the_great_pope"
     },
@@ -1462,7 +1462,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 4,
+      "count": 3,
       "region": "west"
     },
     {
@@ -1502,7 +1502,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 405,
+      "count": 400,
       "region": "greek"
     },
     {
@@ -1515,7 +1515,7 @@
       "tradition": "oriental",
       "roles": [],
       "kind": "person",
-      "count": 492,
+      "count": 389,
       "region": "syriac"
     },
     {
@@ -1560,7 +1560,7 @@
       "caution": true,
       "kind": "person",
       "note": "Close to the Nestorian (Church of the East) school.",
-      "count": 337,
+      "count": 304,
       "region": "greek"
     },
     {
@@ -1590,7 +1590,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 3414,
+      "count": 3180,
       "region": "west",
       "saint": "gregory_i_the_great_pope",
       "order": "Benedictine"
@@ -1637,7 +1637,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 10,
+      "count": 9,
       "region": "greek",
       "mystic": true
     },
@@ -1653,7 +1653,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 211,
+      "count": 153,
       "region": "syriac",
       "mystic": true
     },
@@ -1700,7 +1700,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 6651,
+      "count": 6645,
       "region": "west",
       "saint": "bede_the_venerable_priest",
       "order": "Benedictine"
@@ -1717,7 +1717,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 9,
+      "count": 6,
       "region": "greek"
     },
     {
@@ -1733,7 +1733,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 314,
+      "count": 208,
       "region": "greek",
       "saint": "john_damascene_priest"
     },
@@ -1764,7 +1764,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 177,
+      "count": 176,
       "region": "west"
     },
     {
@@ -1777,7 +1777,7 @@
       "tradition": "oriental",
       "roles": [],
       "kind": "person",
-      "count": 66,
+      "count": 41,
       "region": "syriac"
     },
     {
@@ -1806,7 +1806,7 @@
         "blessed"
       ],
       "kind": "person",
-      "count": 258,
+      "count": 251,
       "region": "west",
       "saint": "rabanus_maurus_bishop",
       "order": "Benedictine"
@@ -1837,7 +1837,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 738,
+      "count": 735,
       "region": "west",
       "order": "Benedictine"
     },
@@ -1851,7 +1851,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 291,
+      "count": 285,
       "region": "west",
       "order": "Benedictine"
     },
@@ -1865,7 +1865,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 70,
+      "count": 52,
       "region": "syriac"
     },
     {
@@ -1878,7 +1878,7 @@
       "tradition": "oriental",
       "roles": [],
       "kind": "person",
-      "count": 54,
+      "count": 37,
       "region": "syriac"
     },
     {
@@ -1937,7 +1937,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "compilation",
-      "count": 345,
+      "count": 341,
       "region": "west"
     },
     {
@@ -1950,7 +1950,7 @@
       "tradition": "orthodox",
       "roles": [],
       "kind": "person",
-      "count": 5983,
+      "count": 5967,
       "region": "greek"
     },
     {
@@ -1997,7 +1997,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 212,
+      "count": 194,
       "region": "west",
       "saint": "bernard_of_clairvaux_abbot",
       "order": "Cistercian",
@@ -2117,7 +2117,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 3976,
+      "count": 3798,
       "region": "west",
       "saint": "bonaventure_of_bagnoregio_bishop",
       "order": "Franciscan",
@@ -2136,7 +2136,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 9487,
+      "count": 6300,
       "region": "west",
       "saint": "thomas_aquinas_priest",
       "order": "Dominican"
@@ -2654,7 +2654,7 @@
       "era": "Reformation & Modern",
       "wiki": "https://en.wikipedia.org/wiki/Leonard_Goffine",
       "kind": "person",
-      "count": 193,
+      "count": 183,
       "region": "west",
       "order": "Premonstratensian"
     },
@@ -2704,7 +2704,7 @@
       "era": "Reformation & Modern",
       "wiki": "https://en.wikipedia.org/wiki/Richard_Challoner",
       "kind": "person",
-      "count": 2055,
+      "count": 2044,
       "region": "west"
     },
     {
@@ -2771,7 +2771,7 @@
       "era": "Reformation & Modern",
       "wiki": "https://en.wikipedia.org/wiki/George_Leo_Haydock",
       "kind": "person",
-      "count": 20894,
+      "count": 20827,
       "region": "west"
     },
     {
@@ -2870,7 +2870,7 @@
         "pope"
       ],
       "kind": "person",
-      "count": 316,
+      "count": 293,
       "region": "west"
     },
     {
@@ -2886,7 +2886,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 156,
+      "count": 140,
       "region": "west"
     },
     {
@@ -2919,7 +2919,7 @@
         "pope"
       ],
       "kind": "person",
-      "count": 102,
+      "count": 95,
       "region": "west"
     },
     {
@@ -2932,7 +2932,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "person",
-      "count": 714,
+      "count": 537,
       "region": "west"
     },
     {
@@ -2947,7 +2947,7 @@
         "pope"
       ],
       "kind": "person",
-      "count": 322,
+      "count": 284,
       "region": "west"
     },
     {
@@ -2962,7 +2962,7 @@
         "pope"
       ],
       "kind": "person",
-      "count": 374,
+      "count": 335,
       "region": "west"
     },
     {
@@ -2978,7 +2978,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 137,
+      "count": 128,
       "region": "west"
     },
     {
@@ -2994,7 +2994,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 298,
+      "count": 249,
       "region": "west"
     },
     {
@@ -3010,7 +3010,7 @@
         "saint"
       ],
       "kind": "person",
-      "count": 2986,
+      "count": 2481,
       "region": "west"
     },
     {
@@ -3026,7 +3026,7 @@
         "pope"
       ],
       "kind": "person",
-      "count": 917,
+      "count": 745,
       "region": "west"
     },
     {
@@ -3041,7 +3041,7 @@
         "pope"
       ],
       "kind": "person",
-      "count": 891,
+      "count": 830,
       "region": "west",
       "order": "Jesuit"
     },
@@ -3058,7 +3058,7 @@
         "pope"
       ],
       "kind": "person",
-      "count": 105,
+      "count": 97,
       "region": "west",
       "order": "Augustinian"
     },
@@ -3072,7 +3072,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "compilation",
-      "count": 89,
+      "count": 86,
       "region": "greek"
     },
     {
@@ -3111,7 +3111,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 215,
+      "count": 211,
       "region": "west"
     },
     {
@@ -3139,7 +3139,7 @@
       "tradition": "catholic",
       "roles": [],
       "kind": "pseudonymous",
-      "count": 25,
+      "count": 16,
       "region": "west"
     }
   ]

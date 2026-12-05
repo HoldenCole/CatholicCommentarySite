@@ -70,6 +70,31 @@ for (let i = 1; i <= 4; i++) {
     ch.latin = paras;
   }
 }
+// The Latin Library's typing slips in the chapter titles ("sui ipsius abnegatine", "homo defolatus", "in solo Deo et
+// figenda"): a word the four books never use again that is a word they do use with a letter dropped
+// ("abnegati(o)ne", "consolati(o)ne") or with the long s read as f ("de(f)olatus"), is that word. (Other near
+// misses are Latin's own endings: "silentii" / "silentio", "poenis" / "ponis".)
+{
+  const freq = new Map();
+  for (const b of books) for (const c of b.chapters) for (const w of [c.latinTitle || '', ...c.latin].join(' ').toLowerCase().match(/[a-zæœ]+/g) || []) freq.set(w, (freq.get(w) || 0) + 1);
+  const near = (a, b) => {
+    if (a.length === b.length) return [...a].every((ch, i) => ch === b[i] || (ch === 'f' && b[i] === 's'));
+    if (b.length !== a.length + 1 || a.length < 8) return false;
+    for (let i = 1; i < a.length; i++) if (b.slice(0, i) + b.slice(i + 1) === a) return true; // (not an ending: "mirabili" / "mirabilia")
+    return false;
+  };
+  const words = [...freq].filter(([w]) => w.length >= 5);
+  const PHRASE_FIX = [[/\bDeo et figenda\b/, 'Deo est figenda']];
+  for (const b of books) for (const c of b.chapters) {
+    if (!c.latinTitle) continue;
+    c.latinTitle = c.latinTitle.replace(/[a-zæœ]{6,}/gi, (w) => {
+      if ((freq.get(w.toLowerCase()) || 0) > 1) return w;
+      const best = words.filter(([x]) => near(w.toLowerCase(), x)).sort((x, y) => y[1] - x[1])[0];
+      return best ? (w[0] === w[0].toUpperCase() ? best[0][0].toUpperCase() + best[0].slice(1) : best[0]) : w;
+    });
+    for (const [re, to] of PHRASE_FIX) c.latinTitle = c.latinTitle.replace(re, to);
+  }
+}
 
 // ---------------------------------------------------------------- Scripture in the Latin
 const norm = (s) => s.toLowerCase().replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/j/g, 'i').replace(/v/g, 'u').replace(/[áàâ]/g, 'a').replace(/[éèëê]/g, 'e').replace(/[íì]/g, 'i').replace(/[óò]/g, 'o').replace(/[úù]/g, 'u').replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);

@@ -42,6 +42,13 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
   view.classList.add('wide');
   const A = await authors();
   const everyone = Object.values(A).filter((a) => a.count > 0);
+  // a writer named short where that is still clear: "Augustine", "Jerome"; but "John of the Cross", not "John", and
+  // the full name where two writers would share the short one ("Cyril of Jerusalem", "Cyril of Alexandria")
+  const fullName = (a) => a.name.replace(/^(St\.|Sts\.|Pope|Bl\.|Ven\.)\s+/, '').split(',')[0].trim();
+  const shortOf = (a) => (/ of the /.test(fullName(a)) ? fullName(a) : fullName(a).split(/ of /)[0]);
+  const shorts = new Map();
+  for (const a of everyone) shorts.set(shortOf(a), (shorts.get(shortOf(a)) || 0) + 1);
+  const shortName = (a) => (shorts.get(shortOf(a)) > 1 ? fullName(a) : shortOf(a));
   const state = {
     q: params.get('q') || '',
     who: WHO.some(([k]) => k === params.get('who')) ? params.get('who') : 'all',
@@ -145,7 +152,7 @@ export async function renderAuthors(view, params = new URLSearchParams()) {
     const open = list.length <= 40;
     return `${count}<div class="w-line">${[...groups].map(([p, items]) => {
       const def = PERIODS.find(([k]) => k === p);
-      const top = [...items].sort((x, y) => y.count - x.count).slice(0, 4).map((a) => a.name.replace(/^(St\.|Pope|Bl\.)\s+/, '').split(/,| of /)[0]);
+      const top = [...items].sort((x, y) => y.count - x.count).slice(0, 4).map(shortName);
       return `<details class="book-section w-era fold"${open || openEras.has(p) ? ' open' : ''} data-era="${esc(p)}"><summary><h2>${esc(def ? def[1] : 'Date uncertain')} ${def ? `<span class="muted small">· ${esc(def[2])}</span>` : ''} <span class="muted">(${items.length})</span></h2><span class="w-era-names">${esc(top.join(', '))}${items.length > 4 ? '…' : ''}</span></summary>${grid(items)}</details>`;
     }).join('')}</div>`;
   }

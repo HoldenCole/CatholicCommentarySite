@@ -86,6 +86,9 @@ export const DISPLAY_NAMES = {
   'Fabian of Rome': 'Fabian',
 };
 
+// small words in the upstream folder names lower-cased: "Polycrates Of Ephesus" -> "Polycrates of Ephesus"
+export const nameCase = (n) => n.replace(/(?<=\S )(Of|The|And|In|On|To|For|A|An|De|Da|Di|Del|Von|Van|Le|La)\b(?= )/g, (w) => w.toLowerCase());
+
 export function classifyAuthor(folder, meta) {
   const roles = [];
   if (DOCTORS.includes(folder)) roles.push('doctor');
@@ -95,7 +98,7 @@ export function classifyAuthor(folder, meta) {
   let tradition = 'catholic';
   if (meta.father_category === 'Canonical Scriptures' || folder === 'Codex Veronensis') tradition = 'scripture';
   for (const [t, names] of Object.entries(TRADITION)) if (names.includes(folder)) tradition = t;
-  const base = DISPLAY_NAMES[folder] || folder;
+  const base = DISPLAY_NAMES[folder] || nameCase(folder);
   let display = base;
   if (tradition === 'catholic') {
     if (roles.includes('pope')) display = `Pope ${roles.includes('saint') ? 'St. ' : ''}${base}`;

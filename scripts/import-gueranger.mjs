@@ -310,8 +310,115 @@ function repair(text) {
   });
 }
 
-// the scan's slips in the day titles
-const tidyTitle = (t) => t.replace(/\bSt\.{2,}/g, 'St.').replace(/\bPetee\b/g, 'Peter').replace(/\bFeances\b/g, 'Frances').replace(/\bConfessob\b/g, 'Confessor').replace(/\bPbrpetua\b/g, 'Perpetua').replace(/\bAth Anasius\b/g, 'Athanasius').replace(/\s+\d{3,4}$/, '').replace(/,\s*(and)$/, '');
+// ---------------------------------------------------------------- titles and headings
+// The titles (from the contents) and the capitals headings in the body are where the scan does worst: stray marks
+// ("February* 10", "Saint Peter, Martyr, •"), digits for letters ("PBNTEC08T", "VE8PEE8"), letters for letters
+// ("Soholastica", "Op Jesus"), words split ("Con Fessor"), and the running heads of the pages read as headings
+// ("TIME AFTER PENTECOST", "OF THE FIRST WEEK OF ADVENT", "DEC. 10. S1").
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const STRAY = /[*•^°£®©™¢„«»|~\\]/g;
+const DIGIT_FOR = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 6: 's', 7: 't', 8: 's', 9: 's' };
+const letters2 = (s) => s.toLowerCase().replace(/[^a-z]/g, '');
+function likeness(a, b) {
+  const grams = (s) => { const k = letters2(s), m = new Map(); for (let i = 0; i + 1 < k.length; i++) m.set(k.slice(i, i + 2), (m.get(k.slice(i, i + 2)) || 0) + 1); return m; };
+  const x = grams(a), y = grams(b);
+  let n = 0, t = 0;
+  for (const [g, v] of x) { n += Math.min(v, y.get(g) || 0); t += v; }
+  for (const v of y.values()) t += v;
+  return t ? (2 * n) / t : 0;
+}
+function editDistance(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+let COMMON = null;
+const fixedWords = new Map();
+const freq = (w) => VOCAB.get(w.toLowerCase()) || 0;
+const likeCase = (model, w) => (/^[A-Z]{2,}$/.test(model.replace(/[^A-Za-z]/g, '')) ? w.toUpperCase() : /^[A-Z0-9]/.test(model) ? w[0].toUpperCase() + w.slice(1) : w);
+/** one word of a title or heading, mended: digits read for letters, or a word the books hardly use one or two letters from a common one */
+// short words the scan misreads that no spelling rule can tell from real ones
+const WORD_FIX = { holt: 'holy', tfle: 'the', thb: 'the', db: 'de', oe: 'of', oue: 'our', op: 'of', te: 'the', cboss: 'cross', 'an,d': 'and', bat: 'day', petee: 'peter', feances: 'frances', confessob: 'confessor', pbrpetua: 'perpetua', soholastica: 'scholastica', nerbus: 'nereus', aohilleus: 'achilleus', ratmund: 'raymund', peonafort: 'penafort', monioa: 'monica', 'r-vigil': 'vigil' };
+function fixWord(w) {
+  if (fixedWords.has(w)) return fixedWords.get(w);
+  let out = w;
+  const known = WORD_FIX[w.toLowerCase()];
+  if (known) out = likeCase(w, known);
+  else if (/^\d+(st|nd|rd|th)?$/i.test(w) || /^[IVXLC]+$/.test(w)) out = w;
+  else {
+    // digits read for letters ("PBNTEC08T"), or a word the books use at most once a letter or two from a common one
+    // ("Soholastica", "Monioa"); a name the books use a few times is left as it is ("Corsini", "Dorothy")
+    const digits = /[0-9]/.test(w) && /[a-z]/i.test(w);
+    const mapped = digits ? w.replace(/[0-9]/g, (d) => DIGIT_FOR[d] || d) : w;
+    const lw = mapped.toLowerCase();
+    // (in capitals, where the scan does worst, a rarer reading one letter from a word fifty times commoner: "PRATER", "TIMB")
+    const caps = /^[A-Z]{4,}$/.test(mapped);
+    if (/^[a-z]+$/.test(lw) && lw.length >= 4 && (freq(lw) < 20 || caps) && (digits || caps || freq(lw) <= 1)) {
+      COMMON ??= [...VOCAB].filter(([x, n]) => n >= 30 && x.length >= 3 && /^[a-z]+$/.test(x));
+      const max = lw.length >= 8 || digits || (caps && lw.length >= 6) ? 2 : 1;
+      let best = null, bn = Math.max(digits ? 29 : 49, caps && !digits && freq(lw) > 1 ? 50 * freq(lw) : 0);
+      for (const [x, n] of COMMON) if (n > bn && Math.abs(x.length - lw.length) <= max && editDistance(lw, x) <= max) { best = x; bn = n; }
+      out = best ? likeCase(w, best) : digits ? likeCase(w, lw) : w;
+    } else out = digits ? likeCase(w, lw) : w;
+  }
+  fixedWords.set(w, out);
+  return out;
+}
+/** the words of a title or heading mended, and words split in two by the scan rejoined ("Con Fessor", "Chris Tians") */
+function fixWords(s) {
+  const toks = s.replace(/\^e/g, 'Æ').replace(/\bO\*(?=\s)/g, 'of').replace(/(?<=[A-Za-z])[*•^°£®©™¢](?=[a-z])/g, '').replace(STRAY, ' ').replace(/\s+/g, ' ').trim().split(' ');
+  for (let i = 0; i + 1 < toks.length; i++) {
+    const a = toks[i].match(/^([A-Za-z]+)$/)?.[1], b = toks[i + 1].match(/^([A-Za-z]+)([,.;:]?)$/);
+    if (!a || !b) continue;
+    const whole = freq(a + b[1]);
+    if (whole >= 10 && whole > 3 * Math.min(freq(a), freq(b[1])) && !(freq(a) >= 200 && freq(b[1]) >= 200)) { toks.splice(i, 2, a + (/^[A-Z]{2,}$/.test(a) ? b[1].toUpperCase() : b[1].toLowerCase()) + b[2]); i--; }
+  }
+  return toks.map((t) => (WORD_FIX[t.toLowerCase()] ? fixWord(t) : t.replace(/[A-Za-z0-9]*[A-Za-z][A-Za-z0-9]*/g, fixWord))).join(' ');
+}
+const SMALL = (s) => s.replace(/\b(Of|The|And|In|On|After|To|For|At|Within|Or|Before)\b/g, (w, _x, i) => (i ? w.toLowerCase() : w)).replace(/\bOp\b/g, 'of').replace(/\bSt\b(?!\.)/g, 'St.');
+/** a chapter's title: for a saint's day "December 26 — Saint Stephen, the First Martyr", the date from its key */
+function tidyTitle(t, dateKey) {
+  t = t.replace(/\bSt\.{2,}/g, 'St.').replace(/\bAth Anasius\b/g, 'Athanasius').replace(/\bSt\.,/g, 'St.');
+  if (dateKey && /^\d\d-\d\d$/.test(dateKey)) {
+    const [mm, dd] = dateKey.split('-').map(Number);
+    // the date as the contents printed it ("Dec. 2.", "December 26.—", "February* 10 :", "„ 24.", "May 26. —")
+    let name = t.replace(/^(?:[A-Za-z]+\.?|„)?[\s*•.,]*\d{1,2}(?:\s\d)?\b[\s.:—–*-]*/, '');
+    if (name === t && /^[A-Za-z]+\.?$/.test(t.split(' ')[0]) && MONTHS.some((m) => t.startsWith(m.slice(0, 3)))) name = '';
+    name = SMALL(fixWords(name).replace(/(^|\s+)of (Advent|Lent)$/i, '').replace(/\s+[A-Z]$/, '').replace(/ \. /g, ', ').replace(/\b([A-Z][a-z]+) L,/g, '$1 I,').replace(/\s*['’]?\d{2,4}$/, '').replace(/[\s,.;:'’—–-]+$/, '').replace(/^[\s,.;:'’—–-]+/, ''));
+    name = name.replace(/^[a-z]/, (c) => c.toUpperCase());
+    return name ? `${MONTHS[mm - 1]} ${dd} — ${name}` : `${MONTHS[mm - 1]} ${dd}`;
+  }
+  return SMALL(fixWords(t.replace(/^[„\s]*\d{1,2}\.\s*/, '')).replace(/\s+\d{3,4}$/, '').replace(/,\s*(and)$/, '').replace(/[\s,.;:'’—–-]+$/, ''));
+}
+const SEASON_HEAD = /^(TIME AFTER PENTECOST|PASCHAL TIME|PASCH(?:AL)? TIME|ADVENT|CHRISTMAS|SEPTUAGESIMA|LENT|PASSIONTIDE(?: AND HOLY WEEK)?|PENTECOST|EPIPHANY|HOLY WEEK|L{1,2} TIME|AFTER THE EPIPHANY|AFTER PENTECOST|AFTER EASTER)(?:[ .]+[IVX]+)?$/;
+const FRAGMENT = /^(?:(?:SAINT|SAINTS|ST|SS|POPE|POPES|MARTYRS?|BISHOPS?|CONFESSORS?|DOCTORS?|VIRGINS?|ABBOT|ABBESS|WIDOW|APOSTLES?|EVANGELIST|PRIEST|KING|QUEEN|PENITENT|DEACON|AND|OF|THE|CHURCH)\b[ .,]*)+$|^(?:THE )?(?:(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|LAST) )?(?:SUNDAY|MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY)\b|^(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH)$|^OF THE .*\bWEEK\b|^(?:IN|WITHIN) THE OCTAVE\b|^(?:PLAINSONG WORKS|BENEDICTINES OF STANBROOK)$/;
+const LITURGICAL = /^(LET US PRAY|PRAYER|HYMN|SEQUENCE|ANTIPHON|RESPONSOR|OFFERTORY|COMMUNION|POSTCOMMUNION|COLLECT|SECRET|EPISTLE|LESSON|GOSPEL|GRADUAL|TRACT|ALLELUIA|INTROIT|PREFACE|CAPITULUM|OREMUS|ORATIO|VESPERS|MASS|FIRST|SECOND|THIRD|THE MAGNIFICAT|ILLATIO|MISSA|PSALM|CANTICLE)/;
+const GARBLED_PAGE = /(?:^|\s)(?=\S*\d)[0-9SIlJGOoQTBZ?]{1,4}$|^(?=\S*\d)[0-9SIlJGO£]{1,4}\s/;
+const DATED = /^(JAN|FEB|MAR|APR|MAY|JUNE?|JULY?|AUG|SEPT?|OCT|NOV|DEC)[A-Z]*\.? ?\d/;
+/** the headings of a chapter mended, and the running heads among them dropped (the paragraphs they cut rejoined) */
+function tidyHeads(paras, title) {
+  const out = [], seen = [];
+  for (const p of paras) {
+    if (!p.startsWith('## ')) {
+      const prev = out[out.length - 1];
+      if (prev && !prev.startsWith('## ') && !/[.!?:;"'”’)]$/.test(prev) && /^[a-z]/.test(p)) out[out.length - 1] = /[a-z]-$/.test(prev) ? prev.slice(0, -1) + p : `${prev} ${p}`;
+      else out.push(p);
+      continue;
+    }
+    const raw = p.slice(3).replace(STRAY, ' ').replace(/\s+/g, ' ').trim();
+    const h = fixWords(raw).replace(/[\s,.;:'’]+$/, '').replace(/^[\s,.;:'’]+/, '');
+    const running = GARBLED_PAGE.test(raw) || DATED.test(h) || SEASON_HEAD.test(h) || FRAGMENT.test(h) || !/[A-Z]{3}/.test(h)
+      || (!LITURGICAL.test(h) && (seen.some((s) => likeness(s, h) >= 0.8) || likeness(h, title) >= 0.75));
+    seen.push(h);
+    if (running) continue;
+    if (out[out.length - 1] !== `## ${h}`) out.push(`## ${h}`);
+  }
+  return out;
+}
 const titleCase = (s) => s.toLowerCase().replace(/(^|[\s(-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Of|The|And|In|On|After|To|For|At|Within)\b/g, (w, _x, i) => (i ? w.toLowerCase() : w)).replace(/\bSt\b/g, 'St.');
 VOCAB = new Map();
 for (const v of VOLS) for (const w of (await volume(v)).toLowerCase().match(/[a-z]+/g) || []) VOCAB.set(w, (VOCAB.get(w) || 0) + 1);
@@ -322,10 +429,14 @@ for (const v of VOLS) {
   for (const c of list) {
     const prev = chapters[chapters.length - 1];
     if (prev && prev.key === c.key && prev.vol === c.vol) { prev.paras.push(...c.paras.map(repair)); continue; }
-    chapters.push({ id: chapters.length + 1, key: KEY_FIX[c.key + '|' + (c.title || c.label)] || c.key, title: tidyTitle(repair(titleCase(c.title || c.label))), vol: c.vol, volTitle: VOL_TITLE[c.vol - 1], paras: c.paras.map(repair) });
+    const label = c.title || c.label, key = KEY_FIX[c.key + '|' + label] || c.key;
+    // (the title keeps Guéranger's own date where the 1962 calendar moved the feast; a misread date takes the key's)
+    const dated = key !== c.key && !/^\d\d-([0-2]\d|3[01])$/.test(c.key) || /Anthony of Padua|Gregory the Seventh/i.test(label) ? key : c.key;
+    chapters.push({ id: chapters.length + 1, key, title: tidyTitle(repair(titleCase(label)), dated), vol: c.vol, volTitle: VOL_TITLE[c.vol - 1], paras: c.paras.map(repair) });
   }
   console.log(`vol ${v}: ${list.length} chapter pieces`);
 }
+for (const c of chapters) c.paras = tidyHeads(c.paras, c.title);
 writeJSON(path.join(DATA, 'gueranger', 'chapters.json'), { source: 'Dom Prosper Guéranger, The Liturgical Year, tr. L. Shepherd and the Benedictines of Stanbrook (1900–1912 eds.), public domain; https://archive.org/details/V01TheLiturgicalYear …V15', chapters }, { pretty: false });
 const keys = new Set(chapters.map((c) => c.key));
 console.log(`${chapters.length} chapters, ${keys.size} days (${[...keys].filter((k) => /^\d/.test(k)).length} dates, ${[...keys].filter((k) => !/^\d/.test(k)).length} seasonal)`);

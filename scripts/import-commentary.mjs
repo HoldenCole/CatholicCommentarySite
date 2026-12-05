@@ -12,9 +12,10 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parse as parseToml } from 'smol-toml';
 import { BOOKS } from '../src/lib/books.js';
-import { classifyAuthor, refineAuthor, regionOf, orderOf, MYSTICS, EXTRA_AUTHORS, DR_COMMENTATORS, COPYRIGHTED, reassign, PONTIFICATE, isModernTranslation } from '../config/authors.mjs';
+import { classifyAuthor, refineAuthor, regionOf, orderOf, MYSTICS, EXTRA_AUTHORS, DR_COMMENTATORS, COPYRIGHTED, reassign, PONTIFICATE, isModernTranslation, nameCase } from '../config/authors.mjs';
 import { ensureS73, s73, gToCanonical } from './lib/s73.mjs';
 import { ROOT, CACHE, DATA, SOURCES, readJSON, writeJSON } from './lib/util.mjs';
+import { workOf } from './lib/works.mjs';
 
 const SRC = SOURCES.commentary.hcf;
 const REPO_DIR = path.join(CACHE, 'hcf');
@@ -55,10 +56,75 @@ function parseFileName(name) {
 
 function kindOf(title = '') {
   const t = title.toLowerCase();
+  // a treatise is not preached, whatever its parts are called ("Four Discourses Against the Arians", "Treatise on…")
+  if (/\btreatise\b|\bdiscourses? against\b|\bagainst (?:the )?(?:arians|heresies|heretics|jews|pagans|gentiles|heathen|celsus|eunomius|apollinari|nestori|julian|marcion|praxeas|hermogenes|jovinian|vigilantius|helvidius|pelagi|donatist|manichae|faustus)|\brefutation\b|\bapology\b/.test(t) && !/homil|sermon|tractate|catechetical lecture/.test(t)) return 'writing';
   if (/homil|sermon|tractate|oration|discourse|collation|catechetical lecture|catechesis|instruction|lecture/.test(t)) return 'homily';
   if (/^(letter|epistle)\b|\bletters?\b|\bepistle \d|\bepistles\b(?! of| to)/.test(t) && !/commentary|exposition/.test(t)) return 'letter';
   if (/commentar|exposition|catena|gloss|on the gospel|on the psalms?|explanation|notes on|questions on|harmony/.test(t)) return 'commentary';
   return 'writing';
+}
+
+// The Breviary names a Matins homily's source the way the lesson's heading reads, leaving the kind of work to the
+// heading above it ("Sermon by Pope St. Leo"): "2nd on the anniversary of his own election.", "Homilia 37th on the
+// Gospels.", "6th Tract on John". As a work it is "Sermon 2 on the Anniversary of His Own Election".
+const BREV_KIND = { 'leo-the-great': 'Sermon', 'bernard-of-clairvaux': 'Sermon', 'peter-chrysologus': 'Sermon', 'augustine-of-hippo': 'Sermon' };
+const MINOR = new Set(['a', 'an', 'and', 'as', 'at', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'upon']);
+const titleWords = (s) => s.replace(/[A-Za-z][a-z'’]*/g, (w, i) => (i > 0 && MINOR.has(w.toLowerCase()) ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1)));
+function breviaryWork(work = '', author = '') {
+  let w = work.trim().replace(/[\s.,;]+$/, '').replace(/^Homilia\s+/i, '').replace(/^Hom\.?\s+(\d)/i, 'Homily $1');
+  const m = w.match(/^(\d+)(?:st|nd|rd|th|\/A)?\s+(?:(Homily|Sermon|Tracts?|Discourse|Book|Bk\.)\s+)?((?:on|upon|for)\b.*)$/i);
+  if (m && !/^(Book|Bk\.)$/i.test(m[2] || '')) {
+    const kind = m[2] ? (/^Tract/i.test(m[2]) ? 'Tractate' : m[2][0].toUpperCase() + m[2].slice(1).toLowerCase()) : BREV_KIND[author] || 'Homily';
+    const rest = m[3].replace(/^upon\b/i, 'on').replace(/^on the Tract on John$/i, 'on John');
+    if (/^on John$/i.test(rest) && author === 'augustine-of-hippo') return `Tractate ${m[1]} on John`;
+    w = `${kind} ${m[1]} ${/^on the (anniversary|lord|circumcision|annunciation)/i.test(rest) ? titleWords(rest).replace(/^On/, 'on') : rest}`;
+  }
+  return w;
+}
+
+// One work, one title. The database, the Breviary and Seventy-Three name the same work in several ways ("Tractates on
+// John 12", "Tractate 6 on John", "Tractatus 123 in Joannem"; "City of God 16.24", "The City of God, Book 16"):
+// each is given the title of its printed edition, the place in it kept after a comma, so a writer's works are
+// listed once (scripts/build-search.mjs workOf).
+//   [writer or null (any), the ways of naming it, the title, the place in it from the match]
+const WORK_TITLES = [
+  [null, /^(?:The )?City of God\b(?:\s*\(Book ([IVXLC]+)\))?/i, 'The City of God', (m) => (m[1] ? `Book ${m[1]}` : '')],
+  [null, /^(?:From\s+)?(?:Tractates?|Tracts?|Tractatus)\s*(?:(\d+)(?:st|nd|rd|th)?\s+)?[.\s]*(?:on|in|of)\s+(?:the Gospel of\s+)?(?:St\.\s+)?(?:John|Joann(?:em)?)\b\.?(?:\s+(\d+)\b(?![.:]))?/i, 'Tractates on the Gospel of John', (m) => (m[1] || m[2] ? `Tractate ${m[1] || m[2]}` : '')],
+  [null, /^(?:Ten\s+)?Homilies on (?:the First Epistle of (?:St\.\s+)?John|1 John)\b/i, 'Ten Homilies on the First Epistle of John'],
+  ['augustine-of-hippo', /^(?:Sermons?|Serm\.?|Discourses?)\s*(?:(\d+)(?:st|nd|rd|th)?\s+)?(?:on|of|upon)\s+(?:Matthew,\s+)?(?:the\s+)?Words? of the Lord\b/i, 'Sermons on Selected Lessons of the New Testament', (m) => (m[1] ? `Sermon ${m[1]}` : '')],
+  ['augustine-of-hippo', /^(?:New\s+)?Sermons?\b(?!\s+on\b)\.?,?\s*(\d+[A-Z]?(?:[.:][\d–-]+)?)?/i, 'Sermons', (m) => (m[1] ? `Sermon ${m[1]}` : '')],
+  ['augustine-of-hippo', /^(?:Our Lord's |Commentary on the )Sermon on the Mount\b|^(?:Bk|Book|Lib)\.?\s*([ivx\d]+)\.?,?\s*(?:on the Lord's Sermon(?: on the Mount)?|de Serm[oó]ne D[oó]mini in monte)\.?/i, "Our Lord's Sermon on the Mount", (m) => (m[1] ? `Book ${m[1].toUpperCase()}` : '')],
+  ['augustine-of-hippo', /^(?:Quest\.\s*Evang\.|(?:Bk\.?\s*[ivx\d]+\.?,?\s*)?Gospel Questions)/i, 'Questions on the Gospels'],
+  ['augustine-of-hippo', /^(?:The )?Enchiridion\b|^The Handbook on Faith, Hope and Love\b/i, 'The Enchiridion'],
+  ['augustine-of-hippo', /^On Psalm\s+([ivxlc]+)\b/i, 'Expositions on the Psalms', (m) => `Psalm ${m[1].toUpperCase()}`],
+  ['augustine-of-hippo', /^(?:A Treatise )?Against Two Letters of the Pelagians\b/i, 'Against Two Letters of the Pelagians'],
+  ['augustine-of-hippo', /^On Nature and Grace(?:, Against Pelagius)?/i, 'On Nature and Grace'],
+  ['gregory-the-dialogist', /^(?:(?:Forty|40)\s+(?:Gospel\s+)?Homilies(?:\s+on the Gospels)?|Homil(?:y|ies)\s*(\d+)?\s+(?:up)?on the Gospels)\b/i, 'Forty Gospel Homilies', (m) => (m[1] ? `Homily ${m[1]}` : '')],
+  ['gregory-the-dialogist', /^(?:The )?(?:Book of )?Pastoral Rule\b/i, 'The Book of Pastoral Rule'],
+  ['origen-of-alexandria', /^(?:Contra Celsum|Against Celsus)\b/i, 'Against Celsus'],
+  ['john-chrysostom', /^Homil(?:y|ies)(?:\s+(\d+)(?:\/A)?)?\s+on\s+(?:the Gospel of\s+)?(?:St\.\s+)?Matth?(?:ew)?\b\.?(?:\s+(\d+)\b)?/i, 'Homily on the Gospel of Matthew', (m) => m[1] || m[2] || '', ' '],
+  ['john-chrysostom', /^Homil(?:y|ies)(?:\s+(\d+))?\s+on\s+(?:the Gospel of\s+)?(?:St\.\s+)?John\b\.?(?:\s+(\d+)\b)?/i, 'Homily on the Gospel of John', (m) => m[1] || m[2] || '', ' '],
+  ['john-chrysostom', /^Homil(?:y|ies)(?:\s+(\d+))?\s+on\s+(?:the\s+)?Acts(?: of the Apostles)?\b(?:\s+(\d+)\b)?/i, 'Homily on Acts', (m) => m[1] || m[2] || '', ' '],
+  ['john-chrysostom', /^(?:Homilies )?Concerning the Statues\b/i, 'Homilies Concerning the Statues'],
+  ['ambrose-of-milan', /^Expositions? of the Christian Faith\b/i, 'Exposition of the Christian Faith'],
+];
+const SHOUTED = /\b(?![IVXLC]+\b)[A-Z]{3,}\b/g;
+function workTitle(t, author) {
+  if (!t) return t;
+  const [, body0, matins = ''] = t.match(/^(.*?)(\s+—\s+read at Matins.*)?$/s);
+  // "Augustine Letter 71", "Jerome LETTER 144.8, From Augustine to Optatus": the writer's name, and capitals, off
+  let body = body0.replace(/^(?:Augustine|Jerome|Ambrose|Gregory|Basil|Cyprian)\s+(?=Letter\b|LETTER\b)/, '')
+    .replace(SHOUTED, (w) => w[0] + w.slice(1).toLowerCase()).replace(/\bChap\.\s*/g, 'Chapter ');
+  for (const [who, re, title, place = () => '', sep = ', '] of WORK_TITLES) {
+    if (who && who !== author) continue;
+    const m = body.match(re);
+    if (!m) continue;
+    const rest = body.slice(m[0].length).replace(/^[\s.,;:]+/, '').trim();
+    const at = [place(m), rest].filter(Boolean);
+    body = at.length ? `${title}${sep === ' ' && /^\d+$/.test(at[0]) ? ` ${at.shift()}` : ''}${at.length ? `, ${at.join(', ')}` : ''}` : title;
+    break;
+  }
+  return body + matins;
 }
 
 // character references left in upstream texts ("&#8213;", "&mdash;", Windows-1252 "&#156;" for œ)
@@ -133,7 +199,8 @@ if (fs.existsSync(path.join(BREV, 'index.json'))) {
     if (!h.author || !authors[h.author] || !h.ranges.length) continue;
     const full = readJSON(path.join(BREV, `${h.id}.json`));
     const r = h.ranges[0];
-    const e = { a: h.author, s: r.start, e: r.end, k: 'homily', q: full.text, t: `${h.work ? `${h.work} — ` : ''}read at Matins in the Roman Breviary`, b: 1 };
+    const work = breviaryWork(h.work, h.author);
+    const e = { a: h.author, s: r.start, e: r.end, k: 'homily', q: full.text, t: `${work ? `${work} — ` : ''}read at Matins in the Roman Breviary`, b: 1 };
     for (let ch = r.start[0]; ch <= Math.min(r.end[0], r.start[0] + 3); ch++) {
       const key = `${r.book}/${ch}`;
       if (!chapters.has(key)) chapters.set(key, []);
@@ -272,9 +339,22 @@ let papal = 0;
     const sumFile = path.join(DATA, 'papal', 'summaries.json');
     const SUM = fs.existsSync(sumFile) ? readJSON(sumFile) : {};
     for (const p of data.popes) authors[p.id] = { ...(PONTIFICATE[p.id] || {}), id: p.id, name: p.name, folder: p.name.replace(/^(Ven\. )?Pope (St\. )?/, 'Pope '), year: p.year, era: 'Popes', wiki: `https://en.wikipedia.org/wiki/${encodeURIComponent(p.name.replace(/^(Ven\. )?Pope (St\. )?/, 'Pope_').replace(/ /g, '_'))}`, tradition: 'catholic', roles: p.roles, kind: 'person', count: 0 };
+    // a whole chapter ("John 3") ends at the chapter's last verse
+    const lastVerse = (book, ch) => {
+      const f = path.join(DATA, 'bibles', 'dra', `${book}.json`);
+      lastVerse.cache ??= {};
+      lastVerse.cache[book] ??= fs.existsSync(f) ? readJSON(f).chapters : {};
+      const vs = Object.keys(lastVerse.cache[book][ch] || {}).map(Number).filter((n) => n < 1000);
+      return vs.length ? Math.max(...vs) : 199;
+    };
+    // a paragraph citing the same verses twice (once in the text, once in a note) is listed once
+    const seen = new Set();
     for (const c of data.citations) {
       for (const r of c.ranges) {
-        const e = { a: c.pope, s: r.start, e: r.end[1] === 999 ? [r.end[0], 199] : r.end, k: 'papal', m: 1, q: SUM[c.key] || '', t: `${c.doc} (${c.kind}${c.year ? `, ${c.year}` : ''})${c.section ? `, §${c.section}` : ''}`, u: c.url };
+        const once = `${c.pope}|${c.url}|${c.section}|${r.book}|${r.start}|${r.end}`;
+        if (seen.has(once)) continue;
+        seen.add(once);
+        const e = { a: c.pope, s: r.start, e: r.end[1] === 999 ? [r.end[0], lastVerse(r.book, r.end[0])] : r.end, k: 'papal', m: 1, q: SUM[c.key] || '', t: `${c.doc} (${c.kind}${c.year ? `, ${c.year}` : ''})${c.section ? `, §${c.section}` : ''}`, u: c.url };
         for (let ch = r.start[0]; ch <= Math.min(r.end[0], r.start[0] + 3); ch++) {
           const key = `${r.book}/${ch}`;
           if (!chapters.has(key)) chapters.set(key, []);
@@ -383,6 +463,7 @@ const fixAuthor = (e, book) => {
   const to = reassign(e, book);
   if (to && authors[to]) { authors[e.a].count--; authors[to].count++; e.a = to; }
   if (e.a === 'maximus-the-confessor' && /^US;\s*/.test(e.q)) { e.a = 'maximus-of-turin'; e.q = e.q.replace(/^US;\s*/, ''); e.t ||= 'Sermon on the Nativity'; }
+  if (e.t && e.k !== 'papal' && e.k !== 'summa' && !e.titled) { e.t = workTitle(e.t, e.a); Object.defineProperty(e, 'titled', { value: true }); }
 };
 for (const [key, list] of chapters) {
   const best = new Map();
@@ -398,6 +479,42 @@ for (const [key, list] of chapters) {
   chapters.set(key, [...best.values()]);
 }
 console.log(`dropped ${dups} duplicate entries`);
+// a writer's work spelled two ways ("The Hexaemeron" / "Hexaemeron", "Treatise IV. on the Lord's Prayer" / "Treatise IV
+// on the Lord's Prayer", "Epistles on the Arian Heresy, Epistle Catholic" / "… - Epistle Catholic"): the commoner spelling
+{
+  const fold = (w) => w.toLowerCase().replace(/^(?:the|a|an)\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const spellings = new Map(); // writer|fold -> Map(spelling -> passages)
+  const all = new Set();
+  for (const list of chapters.values()) for (const e of list) all.add(e);
+  for (const e of all) {
+    const w = e.k === 'papal' || e.k === 'summa' ? null : workOf(e.t, e.u);
+    if (!w) continue;
+    const k = `${e.a}|${fold(w)}`;
+    if (!spellings.has(k)) spellings.set(k, new Map());
+    spellings.get(k).set(w, (spellings.get(k).get(w) || 0) + 1);
+  }
+  let respelled = 0;
+  for (const e of all) {
+    const w = e.k === 'papal' || e.k === 'summa' ? null : workOf(e.t, e.u);
+    const m = w && spellings.get(`${e.a}|${fold(w)}`);
+    if (!m || m.size < 2) continue;
+    const best = [...m].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0][0];
+    if (w !== best && e.t.toLowerCase().startsWith(w.toLowerCase())) { e.t = best + e.t.slice(w.length); respelled++; }
+  }
+  console.log(`gave ${respelled} passages their work's commoner title`);
+}
+// a writer's passages, counted as the search index and the writer's page count them (scripts/build-search.mjs):
+// each passage once, however many verses or chapters it is filed under
+{
+  const passages = new Set();
+  for (const a of Object.values(authors)) a.count = 0;
+  for (const list of chapters.values()) for (const e of list) {
+    const k = `${e.a}|${e.q}`;
+    if (passages.has(k) || !authors[e.a]) continue;
+    passages.add(k);
+    authors[e.a].count++;
+  }
+}
 // writers left with nothing once their entries moved
 for (const [id, a] of Object.entries(authors)) if (a.count <= 0) delete authors[id];
 for (const [key, list] of chapters) {
@@ -425,6 +542,7 @@ writeJSON(path.join(OUT, 'index.json'), { upstream: SRC.repo, sha: upstreamSha, 
     const o = orderOf(a.folder);
     if (o) { a.order = o.order; if (o.founder) a.founder = true; }
     if (MYSTICS.includes(a.folder)) a.mystic = true;
+    if (a.folder) a.folder = nameCase(a.folder); // (once the folder has been looked up by its upstream spelling)
   }
 }
 writeJSON(path.join(DATA, 'authors.json'), {

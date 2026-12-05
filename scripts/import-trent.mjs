@@ -64,12 +64,56 @@ function paragraphs(lines) {
   for (const raw of body) {
     const l = norm(raw);
     if (!l) continue;
-    if (isHead(l) && l.length < 70) { push(); out.push(`## ${l.replace(/[°®©™¢]+/g, '').trim()}`); continue; }
+    if (isHead(l) && l.length < 70) {
+      push();
+      const h = tidyHead(l);
+      if (!h) continue;
+      // a heading wrapped onto a second line ("WATER CONSECRATED TO THE USE OF BAPTISM WHEN CHRIST" / "WAS BAPTIZED")
+      const last = out[out.length - 1];
+      if (last?.startsWith('## ') && (last.length >= 47 || /\b(OF|THE|AND|OR|TO|BY|FOR|WITH|IN|A|AN)$|-$/.test(last)) && !/[.:;?!]$/.test(last)) out[out.length - 1] = last.endsWith('-') ? last.slice(0, -1) + h : `${last} ${h}`;
+      else out.push(`## ${h}`);
+      continue;
+    }
     cur = cur ? (/[a-z]-$/.test(cur) ? cur.slice(0, -1) + l : `${cur} ${l}`) : l;
     if (/[.?!:”"’)]$/.test(l) && l.length < full * 0.8) push();
   }
   push();
-  return out.filter((p) => p.length > 1);
+  return out.filter((p) => p.length > 1 && !footnote(p));
+}
+
+// ---------------------------------------------------------------- headings, subjects and the scan's debris
+// The scan reads the footnote marks and the specks of the page as "®", "©", "°", "™", "¢", "*"; misreads page numbers
+// ("PRIDE AND HUMILITY I9L", a running head); "i." and "l." for "1."; and turns the footnotes into lines of their own
+// ("» Rom. ii. 10.", "*Gen. ix. 5.") or into gibberish ("pS ORE Fae te Gy ee Owe SE meee a?").
+const WORDS = new Map();
+const known = (w) => WORDS.get(w.toLowerCase()) || 0;
+/** share of a passage's words the books hardly ever use */
+const strange = (p) => { const ws = (p.match(/[A-Za-z]{2,}/g) || []); return ws.length ? ws.filter((w) => known(w) < 4).length / ws.length : 1; };
+const CITATION = /\b(?:[1-4]\s?)?[A-Z][a-z]{1,7}\.?,?\s+[ivxlcIVXL]+[.,]\s*[\dIl]/;
+/** a footnote, or the scan's gibberish, standing as a paragraph */
+function footnote(p) {
+  if (p.startsWith('## ') || p.length > 110) return false;
+  if (/^[*†•«»=%]|^\d?[*%]|^\d[A-Z][a-z]/.test(p)) return true;
+  if (CITATION.test(p) && (p.match(/\b[a-z]{4,}\b/g) || []).length < 5) return true;
+  return p.length < 80 && strange(p) > 0.45;
+}
+function tidyHead(l) {
+  let h = l.replace(/[°®©™¢*†|]+/g, ' ').replace(/\bTI"\s*/g, 'THE ').replace(/\s+/g, ' ').trim();
+  // a running head: its page number, however misread ("GRACE 37%", "PRIDE AND HUMILITY 189:", "AMEN 523,")
+  if (/\s(?=\S*\d)["'0-9SIlJGOoQTBZ?%]{1,4}[.,:;]?$/.test(h)) return '';
+  h = h.replace(/^(\s*)[il]\.\s/, '$11. ').replace(/(\s)[il]\.\s/g, '$11. ').replace(/[\s"“”'’,;]+$/, '').replace(/\s+([,.;:!?])/g, '$1').trim();
+  // the quotation marks: the scan loses the closing one at the end of the line ('WHY CALLED " OUR LORD')
+  h = h.replace(/[“"]\s*‘/g, '"').replace(/’’(?:”(?=\s))?|[“”]/g, '"').replace(/"\.(?=[A-Z])/g, '" ');
+  if ((h.match(/"/g) || []).length % 2) h += '"';
+  h = h.replace(/"\s*([^"]*?)\s*"/g, '“$1”');
+  // gibberish, or a Scripture reference read as a heading ("XXXVIL. 33, 34).")
+  if (!/[A-Z]{3}/.test(h) || /\d.*\)|^[XVIL]+\.?\s*\d/.test(h) || strange(h) > 0.5 || !(h.match(/[A-Za-z]{4,}/g) || []).some((w) => known(w) >= 4)) return '';
+  return h;
+}
+/** a day's subject without the scan's debris: "… Neighbor © Pesse", "The Sixth Commandment Tex E", "Sin . St", "Pride and Humility.,," */
+function tidySubject(s) {
+  return s.replace(/\s*[°®©™¢*†|].*$/, '').replace(/\s+(?:TEX[A-Z]*|TEXT)\b.*$/i, '').replace(/\s+\.\s+.*$/, '').replace(/[\s.,;:]+$/, '')
+    .split(' ').filter((w, i, a) => !(i === a.length - 1 && a.length > 2 && w.length <= 3 && !known(w))).join(' ').trim();
 }
 
 function tidy(p) {
@@ -88,7 +132,7 @@ function tidy(p) {
 function parseVolume(v) {
   const lines = text(v).split('\n');
   // a day: its name in capitals, and "SUBJECT" a few lines below
-  const SUBJ = /^S[UO][BE]?J[EC][CEG]{0,2}[TE]?$/;
+  const SUBJ = /^S[UO][BE]?[JI][EC][CEG]{0,2}[TE]?$/;
   const starts = [];
   const heads = [];
   for (let i = 0; i < lines.length; i++) {
@@ -125,14 +169,16 @@ function parseVolume(v) {
     const iEnd = at(/^Sermons?\.?$|^SERMONS?$|^References$/i, iCat + 1);
     if (iCat < 0) continue;
     const key = tKey(day);
-    const subjLines = iSub >= 0 ? block.slice(iSub + 1, iText > 0 ? iText : iSub + 8).map(norm).filter(Boolean) : [];
+    // (where the scan has lost the word "SUBJECT" itself, "SWE", the subject is the line in capitals just before "TEXT")
+    const subjLines = iSub >= 0 ? block.slice(iSub + 1, iText > 0 ? iText : iSub + 8).map(norm).filter(Boolean)
+      : iText > 0 && iText < 10 ? block.slice(0, iText).map(norm).filter(Boolean).slice(-1).filter(isHead) : [];
     const subject = (iText > 0 ? subjLines : subjLines.filter((l, n) => isHead(l) && n < 3)).join(' ') || toc.get(key) || '';
     const textLines = iText > 0 && iAn > 0 ? block.slice(iText + 1, iAn) : [];
     const head = norm(block[iCat]);
     const cat = paragraphs(block.slice(iCat + 1, iEnd > 0 ? iEnd : block.length));
     const analysis = iAn > 0 ? paragraphs(block.slice(iAn + 1, iCat)) : [];
     const txt = tidy(textLines.map(norm).filter(Boolean).join(' '));
-    days.push({ vol: v.vol, day: titleCase(day), key, subject: titleCase(subject), text: txt, ref: textRef(txt), part: head.replace(/^Catechism\s+of\s+the\s+Council\s+of\s+Trent,?\s*/i, ''), analysis, catechism: cat });
+    days.push({ vol: v.vol, day: titleCase(day), key, subject: titleCase(tidySubject(subject)), text: txt, ref: textRef(txt), part: head.replace(/^Catechism\s+of\s+the\s+Council\s+of\s+Trent,?\s*/i, ''), analysis, catechism: cat });
   }
   return days;
 }
@@ -148,11 +194,12 @@ function fixDay(d) {
 const SMALL = new Set(['of', 'the', 'and', 'in', 'on', 'to', 'a', 'an', 'its', 'by', 'for', 'after', 'within', 'with']);
 function titleCase(s) {
   return s.toLowerCase().replace(/[a-z][a-z'’]*/g, (w, i) => (i > 0 && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1)))
-    .replace(/\bOf\b/g, 'of').replace(/^of\b/, 'Of').replace(/\s+/g, ' ').trim();
+    .replace(/\bOf\b/g, 'of').replace(/^of\b/, 'Of').replace(/([:.]\s+)([a-z])/g, (m, a, c) => a + c.toUpperCase()).replace(/\s+/g, ' ').trim();
 }
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
+for (const v of VOLS) for (const w of text(v).toLowerCase().match(/[a-z]+/g) || []) WORDS.set(w, (WORDS.get(w) || 0) + 1);
 const all = VOLS.flatMap(parseVolume);
 const index = [];
 all.forEach((d, i) => {

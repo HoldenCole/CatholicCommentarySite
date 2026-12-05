@@ -106,7 +106,7 @@ function renderContents(view, ix) {
     ${ix.parts.map((p) => `<section class="st-part">
       <h2 class="subhead">${esc(p.title)} <span class="muted">· ${esc(p.latin)}</span></h2>
       ${p.treatises.map((t) => `<details class="st-treatise"${p.id === 'I' && t === p.treatises[0] ? ' open' : ''}>
-        <summary>${esc(t.title)} <span class="muted small">q. ${t.questions[0][0]}–${t.questions[t.questions.length - 1][0]}</span></summary>
+        <summary>${esc(t.title)} <span class="muted small">${t.questions.length > 1 ? `q. ${t.questions[0][0]}–${t.questions[t.questions.length - 1][0]}` : `q. ${t.questions[0][0]}`}</span></summary>
         <ol class="st-qs">${t.questions.map(([n, title, arts]) => `<li value="${n}"><a href="#/summa/${p.id}/${n}">${esc(clean(title))}</a> <span class="muted small">${arts} art.</span></li>`).join('')}</ol>
       </details>`).join('')}
     </section>`).join('')}

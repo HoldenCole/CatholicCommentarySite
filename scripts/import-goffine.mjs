@@ -51,39 +51,94 @@ const raw = fs.readFileSync(file, 'utf8').split(/\r?\n/).map((l) => l.replace(/\
   .map((l) => l.replace(/\bbornej3art\b/, 'borne part').replace(/\btlie\b/g, 'the'));
 
 // ---------------------------------------------------------------- cleaning
-const HEAD = /^(\d{1,4} )?([A-Z][A-Z0-9 ,.'’"“”&()-]{6,}?)\.?( \d{1,4})?$/; // "22 FIRST SUNDAY OF ADVENT." / "FIRST SUNDAY OF ADVENT. 21"
-const DAY_FIX = [[/\bIK\b/g, 'IN'], [/EASTBE/g, 'EASTER'], [/AFTEK/g, 'AFTER'], [/THIKTEENTH/g, 'THIRTEENTH'], [/SAIKTS/g, 'SAINTS'], [/VIRGIK/g, 'VIRGIN'], [/\bMART\b/g, 'MARY'], [/ 01 /g, ' OF '], [/[,"“”]+$/, '']];
+// Running heads: the day's name in capitals, with the page number before or after it as the scan read it
+// ("22 FIRST SUNDAY OF ADVENT." / "FIRST SUNDAY OF ADVENT. 21" / "164: SATURDAY IN PASSION WEEK." / "... LENT. Ill")
+const PAGE_L = /^[\d£]{1,3}[\d:]?:? (?=\S)/, PAGE_R = / (\d{1,3}|[\dIl?]{3}|\d \d{2}|\d{2}\?)$/;
+// the running heads as the scan misreads them ("SATbKDAY Itf THE THIRD WEEK OF I ENT", "CALLED f% INVOCABIT. \"")
+const DAY_FIX = [[/\bI[KtX]f?\b/g, 'IN'], [/EASTBE/g, 'EASTER'], [/EASTEK/g, 'EASTER'], [/AFTEK|AFTELl/g, 'AFTER'], [/THIKTEENTH/g, 'THIRTEENTH'], [/THIKD/g, 'THIRD'],
+  [/SAIKTS/g, 'SAINTS'], [/VIRGIK|VLRG7N/g, 'VIRGIN'], [/\bMART\b/g, 'MARY'], [/ 01 | OP /g, ' OF '], [/\bI ENT\b/g, 'LENT'], [/SATbKDAY/g, 'SATURDAY'], [/FKIDAY|FEIDAT/g, 'FRIDAY'],
+  [/CIRCUMCISIOK/g, 'CIRCUMCISION'], [/SEPTUAGESTMA/g, 'SEPTUAGESIMA'], [/QU1NQUAGESIMA/g, 'QUINQUAGESIMA'], [/SACKED|SACEED/g, 'SACRED'], [/CHKISTI/g, 'CHRISTI'],
+  [/GKEATKli,?/g, 'GREATER,'], [/PETBK/g, 'PETER'], [/HOL1\b/g, 'HOLY'], [/KOSARY/g, 'ROSARY'], [/\bJUDH\b/g, 'JUDE'], [/\bDAT\b/g, 'DAY'], [/ASSIST$/, 'ASSISI'],
+  [/^HOLY WEEK— /, ''], [/\s*—\s*/g, ' — '], [/"(?=\s*OF)/g, ''],
+  // the Sundays of Lent named from their Introits
+  [/CALLED\W*(?:f%)?\W*(INVOCABIT|REMINISCERE|KEMLNTSCERE|OCULI|LJETARE|L\^ETARE)?\W*$/i, (m, w) => `CALLED "${({ KEMLNTSCERE: 'REMINISCERE', LJETARE: 'LÆTARE', 'L^ETARE': 'LÆTARE' })[w?.toUpperCase()] || w?.toUpperCase() || 'OCULI'}"`],
+  [/,,/g, ','], [/[,“”]+$/, ''], [/(?<!"[A-ZÆ]+)"$/, '']];
 const MARK = /^(EPISTLE|GOSPEL|LESSON|PROPHECY)[.,]\s+(.+)$/;
-const isHead = (l) => HEAD.test(l) && (/^\d/.test(l) || /\d$/.test(l)) && !MARK.test(l);
+const headText = (l) => l.replace(PAGE_L, '').replace(PAGE_R, '').replace(/[.,]$/, '').trim();
+const capitals = (s) => { const letters = s.replace(/[^A-Za-z]/g, ''); return letters.length >= 6 && /^[A-Z(]/.test(s) && (letters.match(/[a-z]/g) || []).length / letters.length <= 0.12; };
+const pageNo = (l) => /^\d{1,3}$/.test(l || '');
+/** a running head: a line in capitals with its page number, on the same line or on a line of its own beside it */
+function isHead(l, i) {
+  if (MARK.test(l)) return false;
+  const body = l.replace(PAGE_L, '').replace(PAGE_R, '');
+  if (body !== l) return capitals(body);
+  return capitals(l) && (pageNo(raw[i + 1]) || (!raw[i + 1] && pageNo(raw[i + 2])) || pageNo(raw[i - 1]) || (!raw[i - 1] && pageNo(raw[i - 2])));
+}
 const vocab = new Map();
 for (const l of raw) for (const w of l.toLowerCase().match(/[a-z]+/g) || []) vocab.set(w, (vocab.get(w) || 0) + 1);
 
 // running heads seen with a page number; the same heading without one is a head too
-const norm = (l) => l.replace(/^\d+ /, '').replace(/ \d+$/, '').replace(/[.,]$/, '').trim();
-const knownHeads = new Set(raw.filter(isHead).map(norm));
-const isAnyHead = (l) => isHead(l) || (knownHeads.has(norm(l)) && !MARK.test(l));
-// lines with the day each belongs to (from the running heads)
+const headKey = (l) => titleCase(headText(l)).toLowerCase().replace(/[^a-z]/g, '');
+const knownHeads = new Set(raw.filter(isHead).map(headKey));
+const isAnyHead = (l, i) => isHead(l, i) || (capitals(l) && knownHeads.has(headKey(l)) && !MARK.test(l));
 const lines = [];
-let lastHead = null;
-for (const l of raw) {
-  if (/^\d{1,4}$/.test(l)) continue;
-  if (isAnyHead(l)) { lastHead = l.replace(/^\d+ /, '').replace(/ \d+$/, '').replace(/\.$/, '').trim(); lines.push({ head: lastHead }); continue; }
+raw.forEach((l, i) => {
+  if (/^\d{1,4}$/.test(l)) return;
+  if (isAnyHead(l, i)) { lines.push({ head: headText(l) }); return; }
   lines.push({ t: l });
+});
+// The day a line belongs to. A running head names the day in course at the foot of its page (the last one begun
+// on it), so a section takes its own page's head, unless that day's title comes after it on the page (the Gospel
+// of the Immaculate Conception ends the page on which St. Thomas begins): then it belongs to the day before.
+const headAt = [];
+lines.forEach((x, i) => { if (x.head) headAt.push(i); });
+const letters = (s) => s.toLowerCase().replace(/[^a-z]/g, '');
+const bigrams = (s) => { const k = letters(s), m = new Map(); for (let i = 0; i + 1 < k.length; i++) m.set(k.slice(i, i + 2), (m.get(k.slice(i, i + 2)) || 0) + 1); return m; };
+function likeness(a, b) {
+  const x = bigrams(a), y = bigrams(b);
+  let n = 0, t = 0;
+  for (const [g, v] of x) { n += Math.min(v, y.get(g) || 0); t += v; }
+  for (const v of y.values()) t += v;
+  return t ? (2 * n) / t : 0;
 }
-// next running head after each line (a section's page heading names its day)
-let next = null;
-for (let i = lines.length - 1; i >= 0; i--) { if (lines[i].head) next = lines[i].head; lines[i].nextHead = next; }
+const DATE_LINE = /^(\(.*\)|(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER) \d+( OR \d+)?\.?)$/;
+const BLACKLETTER = /\btbe\b|\bot\b|\bfn\b|Sun[ft&]|Sunda|Wee[fk]|Mee[fk]|^[jJ]?f+ ?east|^If east|[£^*\\]|[HB]postle|Ember|after|atter/;
+const startsDay = (t) => DATE_LINE.test(t) || MARK.test(t) || /^Prayer\.?$/.test(t) || /^[^a-z\s]*[A-Z]{2,}\S*[,;:]? [a-z]/.test(t);
+/** a day's title in the text between lines a and b: its (garbled blackletter) name in a paragraph of its own, before
+ *  the day's date, its first reading or the drop capital of its introduction; or the date itself */
+function titleBetween(a, b, day) {
+  for (let i = a + 1; i < b; i++) {
+    const t = lines[i].t;
+    if (!t || t.length > 60 || lines[i - 1]?.t || lines[i + 1]?.t || MARK.test(t) || /^(Epistle|Gospel)\b/i.test(t)) continue;
+    if (DATE_LINE.test(t) || likeness(t, day) >= 0.5) return true;
+    const next = lines.slice(i + 1, b).find((x) => x.t)?.t || '';
+    if (BLACKLETTER.test(t) && startsDay(next)) return true;
+  }
+  return false;
+}
+function dayOf(i) {
+  let k = -1;
+  for (let j = 0; j < headAt.length && headAt[j] < i; j++) k = j;
+  if (k < 0) return lines[headAt[0]]?.head || '';
+  const here = lines[headAt[k]].head, before = k > 0 ? lines[headAt[k - 1]].head : here;
+  if (titleCase(here) === titleCase(before)) return here;
+  if (titleBetween(headAt[k], i, here)) return here;
+  if (titleBetween(i, headAt[k + 1] ?? lines.length, here)) return before;
+  return here;
+}
 
 /** paragraphs from a run of lines: blank lines separate; running heads are transparent */
 function paragraphs(run) {
   const out = [];
-  let cur = [];
+  let cur = [], brk = false;
   const flush = () => { if (cur.length) out.push(cur); cur = []; };
   for (const x of run) {
-    if (x.head) continue;
+    if (x.head) { brk = true; continue; }
     if (!x.t) { flush(); continue; }
     // a question line stands alone
-    if (/\s(f|\?)$/.test(x.t) && x.t.length < 110 && /^["“]?[A-Z]/.test(x.t)) { flush(); out.push([x.t.replace(/\s+f$/, '?').replace(/\s+\?$/, '?')]); continue; }
+    if (/\s(f|\?)$/.test(x.t) && x.t.length < 110 && /^["“]?[A-Z]/.test(x.t)) { flush(); out.push(Object.assign([x.t.replace(/\s+f$/, '?').replace(/\s+\?$/, '?')], { brk })); brk = false; continue; }
+    if (!cur.length) cur.brk = brk;
+    brk = false;
     cur.push(x.t);
   }
   flush();
@@ -98,11 +153,13 @@ function paragraphs(run) {
   }, ''));
   // a paragraph cut by a page break continues in the next one
   const merged = [];
-  for (const p of joined) {
+  joined.forEach((p, i) => {
     const prev = merged[merged.length - 1];
-    if (prev && !/[.!?:;"'”’)]$/.test(prev) && /^[a-z]/.test(p)) merged[merged.length - 1] = `${prev} ${p}`;
+    // (across the page break itself, any paragraph whose last sentence is unfinished: "Whither" / "1 go, you cannot come")
+    const brk = out[i].brk && prev?.length > 60 && !/^(Prayer|Explanation|Instruction|Salutation)\b/.test(p);
+    if (prev && ((!/[.!?:;"'”’)]$/.test(prev) && (/^([a-z]|1 [a-z])/.test(p) || brk)) || (brk && /:$/.test(prev)))) merged[merged.length - 1] = `${prev.replace(/-$/, '')}${prev.endsWith('-') ? '' : ' '}${p}`;
     else merged.push(p);
-  }
+  });
   return merged.map((p) => p.replace(/\s+([,;:.!?])/g, '$1').replace(/\s+/g, ' ').trim()).filter(Boolean);
 }
 
@@ -171,7 +228,8 @@ for (let k = 0; k < marks.length; k++) {
   const end = k + 1 < marks.length ? marks[k + 1].i : Math.min(lines.length, m.i + 400);
   let paras = paragraphs(lines.slice(m.i + 1, end));
   // stop where the next day's introduction begins (and drop that day's blackletter title just before it)
-  const cut = paras.findIndex((p, i) => i > 0 && isDayStart(p));
+  const title = (p, i) => p.length < 70 && (DATE_LINE.test(p) || (/\btbe\b|Sunfca|^[jJ]?f+ ?east\b|\bot\b|Wee[fk]|Mee[fk]/.test(p) && i + 1 < paras.length));
+  const cut = paras.findIndex((p, i) => i > 0 && (isDayStart(p) || title(p, i)));
   if (cut > 0) {
     paras = paras.slice(0, cut);
     const last = paras[paras.length - 1];
@@ -180,7 +238,7 @@ for (let k = 0; k < marks.length; k++) {
   }
   // drop the blackletter titles the OCR garbles ("Second Sunfca^ of SLent")
   paras = paras.filter((p) => !(p.length < 90 && (/[\^*]|\bjf\b|Sunfca|SLent|tbe\b/.test(p) || junk(p) > 0.4)));
-  let q = paras.findIndex((p, i) => i > 0 && (/\?$/.test(p) || /^(Explanation|Meditation|Instruction|Note|NOTE|Prayer|Aspiration|Petition|Practice)[.—:-]/.test(p)));
+  let q = paras.findIndex((p, i) => i > 0 && (/\?$/.test(p) || /^(Explanation|Meditation|Instruction|Note|NOTE|Prayer|Aspiration|Petition|Practice)[.—:-]|^Salutation\b/.test(p)));
   if (q < 0 && paras.length > 1) q = 1;
   const text = q < 0 ? paras : paras.slice(0, q);
   const instruction = q < 0 ? [] : paras.slice(q);
@@ -188,7 +246,7 @@ for (let k = 0; k < marks.length; k++) {
   // nothing but the day's collect is not an instruction
   const substance = instruction.filter((p, i) => !/^Prayer[.:]?$/.test(p) && !(i > 0 && /^Prayer[.:]?$/.test(instruction[i - 1]) && instruction.length <= 2));
   if (!ref.ranges.length || substance.join(' ').length < 160) continue;
-  const day = (lines[m.i].nextHead || '').replace(/\s+/g, ' ');
+  const day = dayOf(m.i).replace(/\s+/g, " ");
   sections.push({ id: sections.length + 1, day: titleCase(day), kind: m.kind, ref: ref.text, ranges: ref.ranges, text: text.map(clean).filter(Boolean).join('\n\n'), instruction: instruction.map(clean).filter(Boolean).join('\n\n') });
 }
 /** share of words the book hardly uses elsewhere (OCR garbage) */
@@ -198,7 +256,7 @@ function junk(p) {
 }
 function titleCase(s) {
   for (const [re, to] of DAY_FIX) s = s.replace(re, to);
-  return s.toLowerCase().replace(/(^|[\s(-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Of|The|And|In|On|After|To|For|At)\b/g, (w, _x, i) => (i ? w.toLowerCase() : w));
+  return s.toLowerCase().replace(/(^|[\s("-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Of|The|And|In|On|After|To|For|At|Or|A)\b/g, (w, _x, i) => (i ? w.toLowerCase() : w));
 }
 // the drop capital misread at the head of a paragraph ("TN the Introit")
 for (const sec of sections) for (const k of Object.keys(sec)) if (typeof sec[k] === 'string') sec[k] = sec[k].replace(/^(["“]?)TN\b/gm, '$1IN').replace(/^(["“]?)T{2,}H(Y|AT)\b/gm, '$1WH$2');
