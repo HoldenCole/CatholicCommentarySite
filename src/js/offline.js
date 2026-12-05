@@ -11,7 +11,26 @@ export const onAppStateChange = (fn) => listeners.add(fn);
 export function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
   const first = !navigator.serviceWorker.controller;
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then((reg) => {
+    // an app on the home screen is often resumed rather than opened afresh: look for a new version each time
+    // it comes back into view, not only when it is launched
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch(() => {}));
+  // a new version has taken over: offer it at once (the page on screen is still the old one until reloaded)
+  if (!first) {
+    let shown = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (shown) return;
+      shown = true;
+      const t = document.createElement('div');
+      t.className = 'wb-toast no-print';
+      t.setAttribute('role', 'status');
+      t.innerHTML = 'Glossa has been updated. <button class="linklike" data-reload style="color:inherit;text-decoration:underline">Reload</button>';
+      t.querySelector('[data-reload]').onclick = () => location.reload();
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 15000);
+    });
+  }
   // on a first visit the page loads its data before the worker is there to keep it: store it now, so this
   // page still works offline (the browser's own cache answers most of these at once)
   if (first) navigator.serviceWorker.ready.then(async () => {
