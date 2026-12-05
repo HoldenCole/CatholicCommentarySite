@@ -22,7 +22,9 @@ const workTitle = (t) => {
 };
 const STOP = new Set('the and of to a in that he his him for is was with as be it which they not by but this from on at all are thou thee thy unto shall them have hath had i my me we our you your ye she her their there were what who will so or an when then said saith also'.split(' '));
 const trigrams = (t) => { const w = t.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((x) => x.length > 2 && !STOP.has(x)); return w.slice(2).map((x, i) => `${w[i]} ${w[i + 1]} ${x}`); };
-const span = (s, e) => (e[0] - s[0]) * 30 + Math.min(e[1], 40) - Math.min(s[1], 40) + 1;
+// a key said as a word or the start of one ("eat", not "great"; "baptis" in "baptism")
+const said = (w, text) => new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(text);
+const span = (s, e) =>(e[0] - s[0]) * 30 + Math.min(e[1], 40) - Math.min(s[1], 40) + 1;
 
 /** The excerpts on a mystery's passages, best first: those that speak of the mystery itself (its words), on a
  * focused stretch of the text, from the first passage; not the Summa's objections, which are not St. Thomas's view. */
@@ -42,9 +44,14 @@ function scoreVoices(m, per, A, texts) {
       if (span(e.s, e.e) > Math.max(20, width * 4 + 5)) continue; // a whole book or many chapters
       const head = q.slice(0, 1500).toLowerCase();
       const quotes = trigrams(q.slice(0, 1500)).some((g) => grams.has(g)); // it quotes the passage
-      const hits = m.keys.filter((w) => head.includes(w)).length;
-      if (hits < 2) continue; // a word in passing is not enough
-      const score = Math.min(hits, 4) * 3 + (quotes ? 5 : 0) + (/^(St\.|Pope St\.|Bl\.|Ven\.)/.test(a.name) ? 1 : 0) + (k === 0 ? 2 : 0) + (e.k === 'homily' ? 1 : 0) - (/catena/i.test(e.t || '') ? 2 : 0) - Math.abs(q.length - 800) / 800;
+      const strong = m.keys.filter((w) => said(w, head));
+      const hits = strong.length + m.also.filter((w) => said(w, head)).length;
+      // two of its words, one of them the mystery's own ("angel" and "virgin" are said of much else)
+      if (hits < 2 || !strong.length) continue;
+      // a writing that only quotes the passage (a chapter of the Imitation on Communion quoting "Behold the handmaid")
+      // must be about the mystery from its title or its opening
+      if (e.k === 'writing' && !m.keys.some((w) => said(w, `${e.t || ''} ${q.slice(0, 600)}`.toLowerCase()))) continue;
+      const score = Math.min(hits, 4) * 3 + Math.min(strong.length, 3) + (quotes ? 5 : 0) + (/^(St\.|Pope St\.|Bl\.|Ven\.)/.test(a.name) ? 1 : 0) + (k === 0 ? 2 : 0) + (e.k === 'homily' ? 1 : 0) - (/catena/i.test(e.t || '') ? 2 : 0) - Math.abs(q.length - 800) / 800;
       out.push({ e, score });
     }
   });
