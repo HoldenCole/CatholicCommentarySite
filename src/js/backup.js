@@ -6,7 +6,7 @@ import { load as loadStudy, mergeStudy } from './study.js';
 import { store, esc, cleanOutline, isoDate } from './util.js';
 import { apply } from './prefs.js';
 
-const SETTINGS = ['cc.mode', 'cc.modeKind', 'cc.prefs', 'cc.form', 'cc.sort', 'cc.vulgate', 'cc.latin', 'cc.theme', 'cc.scale', 'cc.psalms', 'cc.counts', 'cc.others', 'cc.books', 'cc.daily', 'cc.brief.prefs'];
+const SETTINGS = ['cc.mode', 'cc.modeKind', 'cc.prefs', 'cc.form', 'cc.sort', 'cc.vulgate', 'cc.latin', 'cc.theme', 'cc.scale', 'cc.psalms', 'cc.counts', 'cc.others', 'cc.books', 'cc.daily', 'cc.brief.prefs', 'cc.quick'];
 // progress through study paths and journeys: kept like notes, merged on restore, not treated as settings
 const PROGRESS = ['cc.paths', 'cc.journeys'];
 const keys = (prefix) => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(prefix)) out.push(k); } } catch { /* storage unavailable */ } return out; };

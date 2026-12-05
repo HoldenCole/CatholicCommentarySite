@@ -1,6 +1,7 @@
 // Modes and settings. A mode is a set of defaults for the whole site (what the home page is, which form of the
 // Mass, what Today shows, how the commentary opens, which tabs…); any setting can then be changed, and the
 // changes are kept on top of the mode ("Custom"). Stored in this browser.
+import { drawQuick } from './quicklinks.js';
 import { store } from './util.js';
 
 /** The settings: [key, label, kind, options|null, default] */
@@ -110,7 +111,7 @@ export function apply() {
     for (const k of tabs) { const a = links.find((x) => x.dataset.nav === k); if (a) nav.insertBefore(a, quick); }
     links.filter((a) => a.hidden).forEach((a) => nav.insertBefore(a, quick));
     // a quick link to a page that already has its tab is left out
-    nav.querySelectorAll('.nav-quick [data-q]').forEach((a) => { a.hidden = tabs.includes(a.dataset.q); });
+    drawQuick(tabs);
   }
   root.style.setProperty('--tabs', String(tabs.length));
 }

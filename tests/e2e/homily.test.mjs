@@ -77,3 +77,31 @@ test('the search box: references without a colon, the Summa, and a writer by nam
   assert.match(page.url(), /#\/author\//);
   await page.close();
 });
+
+test('quick links in the rail: add one, add this page, remove one, reset', async () => {
+  const page = await newPage({ viewport: { width: 1440, height: 900 } });
+  await go(page, 'rosary');
+  const names = () => page.locator('.nav-quick-row a').allInnerTexts();
+  const before = await names();
+  assert.ok(before.includes('Pray the Rosary') && before.includes('Prepare a homily'), `defaults: ${before}`);
+  await page.click('.nav-quick [data-quick-pick]');
+  await page.click('.nav-quick [data-quick-add="didache"]');
+  assert.ok((await names()).includes('The Didache'));
+  await go(page, 'author/augustine-of-hippo');
+  await page.click('.nav-quick [data-quick-pick]');
+  await page.click('.nav-quick [data-quick-here]');
+  const added = await names();
+  assert.ok(added.some((n) => /Augustine/.test(n)), `this page: ${added}`);
+  await page.locator('.nav-quick-row', { hasText: 'Pray the Rosary' }).hover();
+  await page.locator('.nav-quick-row', { hasText: 'Pray the Rosary' }).locator('.nav-quick-x').click();
+  assert.ok(!(await names()).includes('Pray the Rosary'));
+  // kept after a reload
+  await page.reload();
+  await page.waitForSelector('.nav-quick-row');
+  assert.ok((await names()).includes('The Didache') && !(await names()).includes('Pray the Rosary'));
+  await page.click('.nav-quick [data-quick-pick]');
+  await page.click('.nav-quick [data-quick-reset]');
+  assert.deepEqual(await names(), before);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});

@@ -24,6 +24,7 @@ import { renderDaily } from './daily.js';
 import { renderLibrary } from './library.js';
 import { renderGoffine } from './goffine.js';
 import { initSuggest, suggestions, fold } from './suggest.js';
+import { initQuick, drawQuick } from './quicklinks.js';
 import { renderStory } from './story.js';
 import { renderTrent } from './trent.js';
 import { renderWorkbench } from './workbench.js';
@@ -51,11 +52,6 @@ async function renderView(parts, params) {
   const tabs = pref('tabs');
   const lit = Array.isArray(tabs) && !tabs.includes(section) && document.querySelector(`[data-nav="${section}"]`) ? 'library' : section;
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === lit));
-  // the rail's quick links: the one for this page marked; none that repeats a tab shown (prefs.js)
-  document.querySelectorAll('.nav-quick [data-q]').forEach((a) => {
-    a.toggleAttribute('aria-current', a.dataset.q === parts[0]);
-    a.hidden = Array.isArray(tabs) && tabs.includes(a.dataset.q);
-  });
   const el = fresh;
   // a slower page that was left behind must not rename the tab of the page now shown
   const setTitle = (t) => { if (view === el) document.title = t; };
@@ -98,6 +94,8 @@ async function renderView(parts, params) {
     console.error(err);
     view.innerHTML = `<h1 class="page-title">Something went wrong</h1><p class="error">${navigator.onLine ? esc(err.message) : 'You’re offline, and this page hasn’t been saved on this device yet.'} <a href="#/today">Go to today’s Mass</a>.</p>`;
   }
+  // the rail's quick links: this page marked, and offered by name to add
+  if (view === el) drawQuick();
 }
 
 let routeSeq = 0;
@@ -185,6 +183,7 @@ narrow.addEventListener('change', setPlaceholder);
 setPlaceholder();
 
 initSuggest(searchInput, document.getElementById('search-form'));
+initQuick();
 applyPrefs();
 initDesigns();
 maybeTour();
