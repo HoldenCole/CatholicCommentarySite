@@ -165,7 +165,8 @@ function chaptersOf(v, text) {
     if (from > 0 && words.size) {
       for (let i = from - 1; i > end && pageOf[i] >= d.page - 3 && from - i < 500; i--) {
         const w = sig(raw[i]);
-        if (/^[A-Z][A-Z .,'’—-]{4,}$/.test(raw[i]) && [...words].filter((x) => w.has(x)).length >= Math.min(2, words.size)) { from = i; }
+        // (the title may carry its page number, misread: "EASTER SUNDAY 1" for 113)
+        if (/^[A-Z][A-Z .,'’—-]{4,}(?:\s+[\dIlO]{1,4})?$/.test(raw[i]) && [...words].filter((x) => w.has(x)).length >= Math.min(2, words.size)) { from = i; }
       }
     }
     const lines = [];
@@ -186,7 +187,7 @@ function chaptersOf(v, text) {
     }
     ends.push(i);
     const paras = paragraphs(lines, vocab);
-    if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: d.key, title: d.title, paras, at: starts[starts.length - 1] });
+    if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: d.key, title: d.title, paras, at: starts[starts.length - 1], to: i });
   });
   // days the contents did not yield: their own heading in the body ("PASSION SUNDAY", "SECOND SUNDAY AFTER EASTER"),
   // running to the next chapter
@@ -224,9 +225,102 @@ function chaptersOf(v, text) {
     const prevEnd = Math.max(end + 1, ...ends.filter((x) => x <= f.at), ...found.filter((g) => g.at < f.at).map((g) => g.at + 1));
     const from = !f.exact && f.at - prevEnd < 400 ? prevEnd : f.at;
     const paras = paragraphs(raw.slice(from, Math.min(next, f.at + 2500)), vocab);
-    if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: f.key, title: f.title, paras, at: from });
+    if (paras.filter((p) => !p.startsWith('## ')).join(' ').length > 400) out.push({ vol: +v, key: f.key, title: f.title, paras, at: from, to: Math.min(next, f.at + 2500) });
   }
-  out.sort((a, b) => 0);
+  // a chapter that opens mid-sentence began on an earlier page (its page number misread): it starts again at its own
+  // title there, and the chapter that had taken those pages ends where it begins
+  const midway = (c) => /^[a-z]/.test((c.paras.find((p) => !p.startsWith('## ')) || 'X').replace(/^[\s'"“‘*_~^€?1-9]+\s*/, ''));
+  const CAPS = /^[A-Z][A-Z0-9 .,'’—:;^-]{3,}$/;
+  // the title a day is printed under, where it is not the name the contents give it
+  const TITLE_ALIAS = { 'feast:trinity': 'Feast of the Most Holy Trinity' };
+  const KEYW = /^(monday|tuesday|wednesday|thursday|friday|saturday|sunday|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth|vigil|octave)$/;
+  const MONTH = /^(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|aug|sept|oct|nov|dec)$/;
+  // the line where a chapter's own title is printed, between two lines: the earliest (the title, not a running head of
+  // its later pages); every word of the title (one may be misread), and no other day's ("MONDAY, SECOND WEEK OF LENT")
+  const unv = (l) => (l || '').replace(/^[a-z]\s+(?=[A-Z]{2})/, '');
+  const titleLine = (c, lo, hi) => {
+    // (both read through the usual mending: "Saint Aones" in the contents, "THE FOUKTH SUNDAY AFTEE PENTECOST" on the page)
+    const words = new Set([...sig(fixWords(TITLE_ALIAS[c.key] || c.title))].filter((x) => !MONTH.test(x)));
+    if (!words.size) return -1;
+    let j = -1;
+    for (let i = hi - 1; i >= lo; i--) {
+      if (!CAPS.test(unv(raw[i]))) continue;
+      const block = [unv(raw[i])];
+      for (let k = i + 1; k < raw.length && block.length < 4 && k - i < 8; k++) { if (!raw[k]) continue; if (!CAPS.test(raw[k]) || LITURGICAL.test(raw[k])) break; block.push(raw[k]); }
+      const w = sig(fixWords(block.join(' ')));
+      const miss = [...words].filter((x) => !w.has(x)).length + [...words].filter((x) => KEYW.test(x) && !w.has(x)).length * 9;
+      const others = [...w].filter((x) => !words.has(x) && !MONTH.test(x));
+      const extra = others.filter((x) => KEYW.test(x) || /^(after|within|eve|before)$/.test(x)).length;
+      const single = others.length === 0 && [...words][0].length >= 5 && !/^(advent|christmas|lent|septuagesima|passiontide|easter|pentecost|epiphany|paschal)$/.test([...words][0]);
+      if ((words.size >= 2 || single) && !extra && others.length <= 1 && miss <= (words.size >= 3 ? 1 : 0)) j = i;
+    }
+    return j;
+  };
+  for (const c of out) {
+    // (a later piece of a day carries on from the piece before it)
+    if (!midway(c) || out.some((o) => o !== c && o.key === c.key && o.at < c.at)) continue;
+    // never further back than the start of the chapter printed before it
+    const floor = Math.max(end + 1, ...out.filter((o) => o !== c && o.at < c.at).map((o) => o.at + 1), c.at - 4000);
+    const j = titleLine(c, floor, c.at);
+    if (process.env.DEBUG_KEY === c.key) console.log('DBGM', c.at, floor, raw.slice(c.at - 30, c.at + 5).join(' | '));
+    if (process.env.DEBUG_CLIP) console.log('midway', v, c.key, c.title, j < 0 ? 'no title found' : `${c.at - j} lines back: ${raw[j]}`);
+    const here = titleLine(c, Math.max(floor, c.at - 8), Math.min(c.to, c.at + 8));
+    const lower = midway(c);
+    if (j < 0 && here >= 0 && lower && /^\d\d-\d\d$/.test(c.key) && !/within the octave/i.test(c.title)) {
+      // the scan gives the title block after the text of the page it heads ("…Miracles seem to constitute his life :" /
+      // "March 21" / "SAINT BENEDICT" / "429" / "he cures the sick…"): that page is the chapter's first, from the first
+      // sentence that begins on it after the end of the chapter before
+      let ps = here - 1;
+      while (ps > floor && !/^(Digitized by|Google$|\d{1,4}$)/.test(raw[ps]) && !(CAPS.test(raw[ps]) && /\d{1,4}$/.test(raw[ps]))) ps--;
+      let q = -1;
+      for (let i = ps + 1; i < here; i++) {
+        if (!raw[i] || !/^[A-Z][a-z]*,? [a-z0-9]+ [a-z]+ [a-z]+/.test(raw[i]) || CAPS.test(raw[i]) || english(raw[i]) < 0.3) continue;
+        let k = i - 1; while (k > ps && !raw[k]) k--;
+        if (k <= ps || /[.!?]['"”’)]*$/.test(raw[k])) { q = i; break; }
+      }
+      if (process.env.DEBUG_CLIP) console.log('  title after its page', c.key, q < 0 ? 'no sentence start' : `${here - q} lines: ${raw[q]}`);
+      if (q > 0 && here - q < 60) {
+        for (const o of out) if (o !== c && o.at < q && o.to > q) { o.to = q; o.paras = paragraphs(raw.slice(o.at, q), vocab); }
+        c.at = q; c.paras = paragraphs(raw.slice(q, c.to), vocab);
+      }
+      continue;
+    }
+    if (j < 0) {
+      // its title further on: what comes before it is the end of something else (a volume's introduction)
+      const f = titleLine(c, c.at + 1, Math.min(c.to, c.at + 400));
+      if (f > c.at && titleLine(c, Math.max(floor, c.at - 15), c.at + 15) < 0 && !out.some((o) => o !== c && o.at < c.at && o.to >= c.at - 5)) { c.at = f; c.paras = paragraphs(raw.slice(f, c.to), vocab); }
+      continue;
+    }
+    for (const o of out) if (o !== c && o.at < j && o.to > j) { o.to = j; o.paras = paragraphs(raw.slice(o.at, j), vocab); }
+    c.at = j; c.paras = paragraphs(raw.slice(j, c.to), vocab);
+  }
+  // two chapters that took the same pages, or a chapter that opens mid-sentence right after the one before it: the
+  // pages belong to the later day from its own title on, to the earlier before it
+  const seq = out.filter((c) => !/^week:/.test(c.key)).sort((a, b) => a.at - b.at);
+  for (let n = 1; n < seq.length; n++) {
+    const a = seq[n - 1], b = seq[n];
+    if (!(a.to > b.at || (midway(b) && a.to >= b.at - 5)) || a.key === b.key) continue;
+    const t = titleLine(b, b.at, Math.min(b.to, b.at + 1200));
+    if (process.env.DEBUG_KEY === b.key) console.log('DBG', b.title, b.at, a.to, t, raw.slice(b.at, b.at + 400).filter((l) => CAPS.test(l)).join(' | '));
+    const was = [a.to, b.at];
+    // (a garbled title where the chapter already starts, "SAINTS COSMAS AND SATAN", is still its title: the later match
+    // would be a running head)
+    const tw = new Set([...sig(b.title)].filter((x) => !MONTH.test(x)));
+    const near = tw.size >= 2 && raw.slice(Math.max(0, b.at - 8), b.at + 25).map(unv).some((l) => { if (!CAPS.test(l)) return false; const w = sig(l); return ![...w].some((x) => KEYW.test(x) && !tw.has(x)) && [...tw].filter((x) => w.has(x)).length >= tw.size - 1 && [...tw].filter((x) => KEYW.test(x)).every((x) => w.has(x)); });
+    if (t > b.at && !near) b.at = t;
+    // (unless that would leave the earlier day almost nothing: then the scan's pages are too confused to judge)
+    if (b.at - a.at < 0.3 * (a.to - a.at)) { b.at = was[1]; continue; }
+    a.to = b.at;
+    if (process.env.DEBUG_CLIP) console.log('overlap', v, a.key, '→', b.key, 'earlier ends', was[0] - a.to, 'lines sooner; later starts', b.at - was[1], 'lines later');
+    a.paras = paragraphs(raw.slice(a.at, a.to), vocab);
+    b.paras = paragraphs(raw.slice(b.at, b.to), vocab);
+  }
+  // pieces of one day that took the same pages: the earlier ends where the later begins
+  const pieces = [...out].sort((a, b) => a.at - b.at);
+  for (let n = 1; n < pieces.length; n++) {
+    const a = pieces.slice(0, n).reverse().find((x) => x.key === pieces[n].key);
+    if (a && a.to > pieces[n].at) { a.to = pieces[n].at; a.paras = paragraphs(raw.slice(a.at, a.to), vocab); }
+  }
   return out;
 }
 
@@ -347,7 +441,7 @@ const freq = (w) => VOCAB.get(w.toLowerCase()) || 0;
 const likeCase = (model, w) => (/^[A-Z]{2,}$/.test(model.replace(/[^A-Za-z]/g, '')) ? w.toUpperCase() : /^[A-Z0-9]/.test(model) ? w[0].toUpperCase() + w.slice(1) : w);
 /** one word of a title or heading, mended: digits read for letters, or a word the books hardly use one or two letters from a common one */
 // short words the scan misreads that no spelling rule can tell from real ones
-const WORD_FIX = { holt: 'holy', tfle: 'the', thb: 'the', db: 'de', oe: 'of', oue: 'our', op: 'of', te: 'the', cboss: 'cross', 'an,d': 'and', bat: 'day', petee: 'peter', feances: 'frances', confessob: 'confessor', pbrpetua: 'perpetua', soholastica: 'scholastica', nerbus: 'nereus', aohilleus: 'achilleus', ratmund: 'raymund', peonafort: 'penafort', monioa: 'monica', 'r-vigil': 'vigil' };
+const WORD_FIX = { holt: 'holy', tfle: 'the', thb: 'the', db: 'de', oe: 'of', oue: 'our', op: 'of', te: 'the', cboss: 'cross', 'an,d': 'and', bat: 'day', petee: 'peter', feances: 'frances', confessob: 'confessor', pbrpetua: 'perpetua', soholastica: 'scholastica', nerbus: 'nereus', aohilleus: 'achilleus', ratmund: 'raymund', peonafort: 'penafort', monioa: 'monica', aones: 'agnes', foukth: 'fourth', 'r-vigil': 'vigil' };
 function fixWord(w) {
   if (fixedWords.has(w)) return fixedWords.get(w);
   let out = w;
@@ -525,7 +619,7 @@ function tidyHeads(paras, title) {
   // a heading printed over two lines ("SAINT JOHN A S. FACUNDO" / "OR OF SAHAGUN", "DE B. VIRGINE IN" / "TEMPLUM RECEPTA")
   for (let i = out.length - 1; i > 0; i--) {
     const a = out[i - 1], b = out[i];
-    if (a.startsWith('## ') && b.startsWith('## ') && (/\b(AND|IN|OF|THE|FORGIVE|TO)$|-$/.test(a) || /^## (OR|AND|THEM|TEMPLUM)\b/.test(b))) {
+    if (a.startsWith('## ') && b.startsWith('## ') && (/\b(AND|IN|OF|THE|FORGIVE|TO)$|-$/.test(a) || /^## (OR|AND|THEM|TEMPLUM|OF THE|OF ALL)\b/.test(b))) {
       out.splice(i - 1, 2, /-$/.test(a) ? a.slice(0, -1) + b.slice(3) : `${a} ${b.slice(3)}`);
     }
   }
@@ -540,7 +634,12 @@ for (const v of VOLS) {
   // merge consecutive pieces of the same day
   for (const c of list) {
     const prev = chapters[chapters.length - 1];
-    if (prev && prev.key === c.key && prev.vol === c.vol) { prev.paras.push(...c.paras.map(repair)); continue; }
+    if (prev && prev.key === c.key && prev.vol === c.vol) {
+      // in the order of the pages (a piece found by its heading may come earlier in the book than the contents' one)
+      if (process.env.DEBUG_KEY === c.key) console.log('MERGE', prev.at, c.at, c.paras[0].slice(0, 60));
+      if (c.at < prev.at) { prev.paras.unshift(...c.paras.map(repair)); prev.at = c.at; } else prev.paras.push(...c.paras.map(repair));
+      continue;
+    }
     const label = c.title || c.label, key = KEY_FIX[c.key + '|' + label] || c.key;
     // (the title keeps Guéranger's own date where the 1962 calendar moved the feast; a misread date takes the key's)
     const dated = key !== c.key && !/^\d\d-([0-2]\d|3[01])$/.test(c.key) || /Anthony of Padua|Gregory the Seventh/i.test(label) ? key : c.key;
@@ -552,6 +651,8 @@ for (const c of chapters) {
   for (const [re, to] of TITLE_FIX) c.title = c.title.replace(re, to);
   c.paras = tidyHeads(c.paras, c.title);
   c.paras = c.paras.filter((p) => !/^[\W\d_]{1,8}$/.test(p)); // a page number left on its own ("225;")
+  // a scrap of a title or of the scan left as a paragraph of its own ("queen of the franks.", "and", "~7d> UK:")
+  c.paras = c.paras.filter((p, i) => p.startsWith('## ') || p.length >= 25 || /^[A-Z"“‘'(]/.test(p) && /[a-z]{3}/.test(p) && i > 2);
   // the publisher's list of books printed after the last chapter of a volume
   const ads = c.paras.findIndex((p, i) => p === '## PUBLISHED BY THE' || (p === '## WORKS' && c.paras[i + 1] === '## PUBLISHED BY THE'));
   if (ads > 0) c.paras.length = ads;
@@ -567,7 +668,7 @@ for (const c of chapters) {
   if (last && !last.startsWith('## ') && !/[.!?:;"'”’)]$/.test(last)) prev.paras[prev.paras.length - 1] = /[a-z]-$/.test(last) ? last.slice(0, -1) + p : `${last} ${p}`;
   else prev.paras.push(p);
 }
-for (const c of chapters) delete c.at;
+for (const c of chapters) { delete c.at; delete c.to; }
 // Sundays a volume gives only the prayers of, "explained in the next volume" (Christmas II has the Mass prayers of
 // Septuagesima, Sexagesima and Quinquagesima): the day's chapter is the next volume's, so these are dropped
 const WORD_N = { one: 1, two: 2, three: 3, four: 4, five: 5 };
@@ -578,6 +679,39 @@ for (const c of [...chapters]) {
   const gone = chapters.filter((x) => x.vol === c.vol && later.has(x.key)).slice(0, 1 + (WORD_N[note[1].toLowerCase()] || 0));
   for (const x of gone) chapters.splice(chapters.indexOf(x), 1);
   console.log(`vol ${c.vol}: prayers only, given in full in vol ${c.vol + 1}: ${gone.map((x) => x.title).join(', ')}`);
+}
+// A few openings the scan leaves that no rule above settles: an Easter versicle run on from the Saturday's Vespers, the
+// last word of a Latin inscription repeated before its translation, an opening quote read as a letter ("u Where
+// springs…"), and the first page of All Saints, which is missing from the scanned volume
+const first = (c) => c.paras.findIndex((p) => !p.startsWith('## '));
+for (const c of chapters) {
+  const i = first(c);
+  c.paras = c.paras.map((p) => p.startsWith('## ') ? p.replace(/\bDAT\b/g, 'DAY') : p);
+  if (i < 0) continue;
+  if (c.key === 'sun:easter:2' && /^thy resurrection, O Christ/.test(c.paras[i])) c.paras.splice(i, 1);
+  else if (c.key === '11-18') c.paras[i] = c.paras[i].replace(/^aulam\.\s+/, '');
+  else if (c.key === '11-01' && /^fathers have followed/.test(c.paras[i])) c.paras.splice(i, 0, '[The opening page of this chapter is missing from the scanned edition; the text resumes mid-sentence.]');
+  else c.paras[i] = c.paras[i].replace(/^(?:u|t|€t?)\s+(?=[A-Z])/, '“');
+}
+// A running head, or the day's own title printed after its first page, that the scan put in the middle of a sentence
+// ("…previous to Juli-" / "ST. JULIANA FALCONIERI" / "ana's birth…"): dropped and the sentence joined again; the
+// title, if no heading came before it, goes to the top. (Latin headings of the Mass beside the English go untouched.)
+const RUN_W = /^(january|february|march|april|may|june|july|august|september|october|november|december|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|week|mass|day|time|after|before|within|octave|advent|christmas|lent|septuagesima|passiontide|passion|easter|paschal|pentecost|epiphany|whitsun|saint|saints)$/;
+for (const c of chapters) {
+  // (a title the contents gave only as a date, "April 5", is named by the chapter's first heading)
+  const h0 = c.paras.find((p) => p.startsWith('## ')) || '';
+  const tw = new Set([...sig(fixWords(c.title)), ...sig(c.title), ...(sig(c.title).size <= 1 ? sig(h0) : [])]);
+  for (let i = 1; i + 1 < c.paras.length; i++) {
+    const h = c.paras[i], a = c.paras[i - 1], b = c.paras[i + 1];
+    if (!h.startsWith('## ') || a.startsWith('## ') || b.startsWith('## ') || /[.!?:;"'”’)]\s*$/.test(a) || !/^[a-z]/.test(b) || LITURGICAL.test(h.slice(3))) continue;
+    const w = [...sig(h.slice(3))].map((x) => tw.has(x) ? x : [...sig(fixWords(x))][0] || x);
+    const known = w.filter((x) => tw.has(x) || RUN_W.test(x)).length;
+    if (!w.length || !w.some((x) => tw.has(x)) && known < w.length || w.length - known > (w.length >= 3 ? 1 : 0)) continue;
+    const isTitle = w.filter((x) => tw.has(x)).length >= Math.min(2, tw.size) && !c.paras.slice(0, i).some((p) => p.startsWith('## '));
+    c.paras.splice(i - 1, 3, /[a-z]-$/.test(a) ? a.slice(0, -1) + b : `${a} ${b}`);
+    if (isTitle) c.paras.unshift(h);
+    i--;
+  }
 }
 chapters.forEach((c, i) => { c.id = i + 1; });
 writeJSON(path.join(DATA, 'gueranger', 'chapters.json'), { source: 'Dom Prosper Guéranger, The Liturgical Year, tr. L. Shepherd and the Benedictines of Stanbrook (1900–1912 eds.), public domain; https://archive.org/details/V01TheLiturgicalYear …V15', chapters }, { pretty: false });
