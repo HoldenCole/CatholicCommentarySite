@@ -171,10 +171,14 @@ Still to do:
 15. **Greek and Hebrew beneath the English**, with Strong's dictionary definitions.
 16. **Share a passage as an image**.
 
+**Possible additions** (considered, not yet decided)
+- **Bishop Challoner's *Meditations for Every Day in the Year*** (1753; public domain, scans on the Internet Archive). Three points and a resolution for each calendar date. It follows the date rather than the liturgical day, and it is by the reviser of the Douay-Rheims the site uses.
+- **Avancinus, *The Life and Teaching of Jesus Christ*** (Latin, 1665). Short points for prayer on each day of the liturgical year. The Latin is public domain, but the only English translation (K. Mackenzie, SPCK, 1937) is under US copyright until about 2032. Until then the site would have to show the Latin or carry its own translation.
+
 **Not planned**
 - **The Divine Office / Breviary:** decided against, for good. The Matins homily stays.
 - **Monastic-specific features.**
-- **Texts that need a licence:** NABRE, RSV-CE and Knox; ICEL texts (current Mass prayers, Liturgy of the Hours).
+- **Texts that need a licence:** NABRE, RSV-CE and Knox; *Divine Intimacy* (English translation 1964, in copyright); ICEL texts (current Mass prayers, Liturgy of the Hours).
 - **Audio:** postponed until recordings matched to each verse are found.
 
 ## Known limitations / next steps
