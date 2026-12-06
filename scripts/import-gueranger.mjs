@@ -461,6 +461,47 @@ const FRAGMENT = /^(?:(?:SAINT|SAINTS|ST|SS|POPE|POPES|MARTYRS?|BISHOPS?|CONFESS
 const LITURGICAL = /^(LET US PRAY|PRAYER|HYMN|SEQUENCE|ANTIPHON|RESPONSOR|OFFERTORY|COMMUNION|POSTCOMMUNION|COLLECT|SECRET|EPISTLE|LESSON|GOSPEL|GRADUAL|TRACT|ALLELUIA|INTROIT|PREFACE|CAPITULUM|OREMUS|ORATIO|VESPERS|MASS|FIRST|SECOND|THIRD|THE MAGNIFICAT|ILLATIO|MISSA|PSALM|CANTICLE)/;
 const GARBLED_PAGE = /(?:^|\s)(?=\S*\d)[0-9SIlJGOoQTBZ?]{1,4}$|^(?=\S*\d)[0-9SIlJGO£]{1,4}\s/;
 const DATED = /^(JAN|FEB|MAR|APR|MAY|JUNE?|JULY?|AUG|SEPT?|OCT|NOV|DEC)[A-Z]*\.? ?\d/;
+// running heads misread past mending: a season's name with a few letters wrong ("TIME AFTER PBNTBOOST", "TTMB AFTHB
+// PENTECOST"), with its volume number ("PASOH TIME. III"), or an abbreviated date or season ("NOT. 2. LAI", "PENT. VU X")
+const SEASONS = ['TIME AFTER PENTECOST', 'PASCHAL TIME', 'PASCH TIME', 'PASSION WEEK', 'IN PASSION WEEK', 'WHITSUN WEEK', 'AFTER PENTECOST', 'TIME AFTER EPIPHANY'];
+function garbledRunning(h, title) {
+  const bare = h.replace(/(?:[ .,:]+(?:[IVXLUT]{1,4}|\d{1,2}|[A-Z]))+$/, '').replace(/[ .,:]+$/, '');
+  if (SEASONS.some((x) => editDistance(x, bare) <= Math.max(2, Math.round(x.length * 0.35)))) return true;
+  if (/^[A-Z]{3,5}\. ?(?:\d{1,2}\b|[IVXLUT]{1,4}\b)/.test(h) && !LITURGICAL.test(h)) return true; // "KOV. 2. ALL OOTJLS", "PENT. VU X", "MMT. TU"
+  if (/^\S+ \S+\. [IVX]{1,4}$/.test(h) && !LITURGICAL.test(h)) return true; // "TAMCK TUCK. I"
+  // the day's own name as the page head of its office: "HOLY SATURDAY: TENEBRAE", "EASTER SUNDAY: MASS"
+  const t = title.toUpperCase().replace(/^THE /, '');
+  if (h.includes(':') && likeness(h.split(':')[0].trim(), t) >= 0.6) return true;
+  return false;
+}
+// The headings the scan garbled past any rule, read against the page: the heading it is (or null for a running head,
+// whose sentence is then rejoined). Checked by hand, heading by heading.
+const HEAD_FIX = {
+  'SECOND WEDNES': null, 'AFTERNOON OF THE Ivi': 'THE AFTERNOON OF CHRISTMAS EVE', 'INTO.OIT': 'INTROIT', 'PRAY SR': 'PRAYER',
+  'PBAVBBS': 'PRAYERS', 'PBATKB': 'PRAYER', 'HTIOT': 'HYMN', 'SIQUXNCK': 'SEQUENCE', 'THTTBSDAT': null, 'EASTER MOITOAY': null,
+  'EASTER STTCTDAT: MASS': null, 'PASCH : TTKJC, II. 2 N': null, 'HATTOS': 'MATINS', 'TIEECB': 'TIERCE', 'MOCBSSION': 'PROCESSION',
+  'XD HSABX OF JESUS': null, 'ST. WII': null, 'ST. BEI': null, 'SAINT MORTIS': null, 'TOO UTTER PBNTROOST': null, 'STV HENRY': null,
+  'FIFTH DAY WITHIN OCI': null, 'SAINT JOHN CATIS': null, 'SS. PETER AND PAUL, APP': null, 'SAINT SOSB OF LIMA': null,
+  'HYMN FOB THE FEAST OF THE HOLY FATHERS': 'HYMN FOR THE FEAST OF THE HOLY FATHERS', 'SEQUENCE FOB THE TIME OF ADVENT': 'SEQUENCE FOR THE TIME OF ADVENT',
+  'PRAYER FOB THE TIME OF ADVENT': 'PRAYER FOR THE TIME OF ADVENT', 'PKA.YEE FOR THE TIME OF ADVENT': 'PRAYER FOR THE TIME OF ADVENT',
+  'LET US PBA.Y': 'LET US PRAY', 'LET TTS PRAY': 'LET US PRAY', 'LET Itb PRAY': 'LET US PRAY', 'LET DS PRAY': 'LET US PRAY',
+  'OAPITULUM': 'CAPITULUM', 'EESPONSORIES': 'RESPONSORIES', 'PBA.YEB': 'PRAYER', 'OFPBBTORY': 'OFFERTORY', 'WITHIN THK OCTAVE OF THE EPIPHANY': 'WITHIN THE OCTAVE OF THE EPIPHANY',
+  'XVH. DDE JANUARII': 'XVII. DIE JANUARII', 'DIE XXIII. FEURUARII': 'DIE XXIII. FEBRUARII', 'OCTAVO KALENDAS JA-': 'OCTAVO KALENDAS JANUARII', 'NUARII': null,
+  'A TYROPHAGI': null, 'SAINT ANDREW COESINI, BISHOP AND': 'SAINT ANDREW CORSINI, BISHOP AND CONFESSOR', 'SAINT DOEOTHY, VIRGIN AND MARTYR': 'SAINT DOROTHY, VIRGIN AND MARTYR',
+  'SAINT. MAEGAEET OF COETONA, PENITENT': 'SAINT MARGARET OF CORTONA, PENITENT', 'THE OFFICE OF TENEBRIS': 'THE OFFICE OF TENEBRAE', 'THE FIRsT NOCTURN': 'THE FIRST NOCTURN',
+  'THE OCTAVE OF THE PAsCH': 'THE OCTAVE OF THE PASCH', 'POSTOOMMTTKIOK': 'POSTCOMMUNION', 'BIsHOP AND MARTYR': 'BISHOP AND MARTYR', 'ST. GREGORY NAZTA.NZEN': 'ST. GREGORY NAZIANZEN',
+  'BFISTLB': 'EPISTLE', 'THE FEAsT': 'THE FEAST', 'SAINT FRANCIS CABACCIOLO': 'SAINT FRANCIS CARACCIOLO', 'ST. NORBBRT': 'ST. NORBERT', 'SS. PRIMUS AND FBLICIAN': 'SS. PRIMUS AND FELICIAN',
+  'SAINT MAEGAEET': 'SAINT MARGARET', 'ST. MARGARET, QUBBN': 'ST. MARGARET, QUEEN', 'ST. JOHN A 8. FACUNDO': 'ST. JOHN A S. FACUNDO', 'ST. JULIANA FALCONIERT': 'ST. JULIANA FALCONIERI',
+  'ST. SILVEKIUS': 'ST. SILVERIUS', 'PETRI BT PAULI CANON': 'PETRI ET PAULI CANON', 'SB. CYFIL AND METHODIUS': 'SS. CYRIL AND METHODIUS', 'SAINTS ABDON AND SEEN': 'SAINTS ABDON AND SENNEN', 'SAINTS PRIMUS AND FELIOIAN': 'SAINTS PRIMUS AND FELICIAN', 'MISSA IN ASSUMPTION S. M. M. D. N': 'MISSA IN ASSUMPTIONE S. M. M. D. N.',
+  'SS. ABDON AND SEEN, MM': 'SS. ABDON AND SENNEN, MM', 'SAINT CAJETAN OF THIENNA': 'SAINT CAJETAN OF THIENE', 'MISSA S. LAURENTI, MARY': 'MISSA S. LAURENTII, MARTYRIS',
+  'COLLEGTIO POST DOMINE': 'COLLECTIO POST NOMINA', 'IN ASSUMPTIONE V. MARE': 'IN ASSUMPTIONE B. V. MARIAE', 'SAINT ZEPHYRINTJS': 'SAINT ZEPHYRINUS', 'SAINT ZEPHYKINUS': 'SAINT ZEPHYRINUS',
+  'SAINT KAYMTTND XONNATTTS': null, 'MENTIS SEPTEMBRIS, DIE VIII': 'MENSIS SEPTEMBRIS, DIE VIII', 'SAINT EDWAJLD': 'SAINT EDWARD', 'SAINT BDWARB': null, 'SAINT HKDWIGK': 'SAINT HEDWIG',
+  'SAINT EAPHAEL': 'SAINT RAPHAEL', 'SAINTS OHRTSANTHUS AND DAEIA': 'SAINTS CHRYSANTHUS AND DARIA', 'SAINT EVAMSTUS': 'SAINT EVARISTUS', 'SAINT EVAEISTUS': 'SAINT EVARISTUS',
+  'SECOND NOOTUEN': 'SECOND NOCTURN', 'ANTIPHON OF THK MAGNIFICAT': 'ANTIPHON OF THE MAGNIFICAT', 'BISHOP AND CONFEsSOR': 'BISHOP AND CONFESSOR', 'SAINT SATUKNINUS, MARTYR': 'SAINT SATURNINUS, MARTYR',
+  'QUOD DUCE THE MUNDUS SURREXIT IN ASTRA TRIUM-': 'QUOD DUCE TE MUNDUS SURREXIT IN ASTRA TRIUMPHANS', 'HAS, HANC CONSTANTINUS VICTOR TIBI CONDIDIT': 'HANC CONSTANTINUS VICTOR TIBI CONDIDIT AULAM',
+};
+// a few saints' names the scan misread in the contents, and so in the chapter's title
+const TITLE_FIX = [[/\bOuu Lord\b/, 'Our Lord'], [/\bFelioian\b/, 'Felician'], [/\bMaroellian\b/, 'Marcellian'], [/\bDidaous\b/, 'Didacus'], [/\bAveluno\b/, 'Avellino'], [/\bJohn A San Facundo\b/, 'John a San Facundo']];
 /** the headings of a chapter mended, and the running heads among them dropped (the paragraphs they cut rejoined) */
 function tidyHeads(paras, title) {
   const out = [], seen = [];
@@ -473,11 +514,20 @@ function tidyHeads(paras, title) {
     }
     const raw = p.slice(3).replace(STRAY, ' ').replace(/\s+/g, ' ').trim();
     const h = fixWords(raw).replace(/[\s,.;:'’]+$/, '').replace(/^[\s,.;:'’]+/, '');
-    const running = GARBLED_PAGE.test(raw) || DATED.test(h) || SEASON_HEAD.test(h) || FRAGMENT.test(h) || !/[A-Z]{3}/.test(h)
+    if (/^[A-Z ]+\.\d$/.test(h) && LITURGICAL.test(h)) { out.push(`## ${h.replace(/\.\d$/, '')}`); seen.push(h); continue; } // "HYMN.1": its footnote mark
+    if (h in HEAD_FIX) { const f = HEAD_FIX[h]; seen.push(h); if (f && out[out.length - 1] !== `## ${f}`) out.push(`## ${f}`); continue; }
+    const running = GARBLED_PAGE.test(raw) || DATED.test(h) || garbledRunning(h, title) || SEASON_HEAD.test(h) || FRAGMENT.test(h) || !/[A-Z]{3}/.test(h)
       || (!LITURGICAL.test(h) && (seen.some((s) => likeness(s, h) >= 0.8) || likeness(h, title) >= 0.75));
     seen.push(h);
     if (running) continue;
     if (out[out.length - 1] !== `## ${h}`) out.push(`## ${h}`);
+  }
+  // a heading printed over two lines ("SAINT JOHN A S. FACUNDO" / "OR OF SAHAGUN", "DE B. VIRGINE IN" / "TEMPLUM RECEPTA")
+  for (let i = out.length - 1; i > 0; i--) {
+    const a = out[i - 1], b = out[i];
+    if (a.startsWith('## ') && b.startsWith('## ') && (/\b(AND|IN|OF|THE|FORGIVE|TO)$|-$/.test(a) || /^## (OR|AND|THEM|TEMPLUM)\b/.test(b))) {
+      out.splice(i - 1, 2, /-$/.test(a) ? a.slice(0, -1) + b.slice(3) : `${a} ${b.slice(3)}`);
+    }
   }
   return out;
 }
@@ -498,7 +548,14 @@ for (const v of VOLS) {
   }
   console.log(`vol ${v}: ${list.length} chapter pieces`);
 }
-for (const c of chapters) c.paras = tidyHeads(c.paras, c.title);
+for (const c of chapters) {
+  for (const [re, to] of TITLE_FIX) c.title = c.title.replace(re, to);
+  c.paras = tidyHeads(c.paras, c.title);
+  c.paras = c.paras.filter((p) => !/^[\W\d_]{1,8}$/.test(p)); // a page number left on its own ("225;")
+  // the publisher's list of books printed after the last chapter of a volume
+  const ads = c.paras.findIndex((p, i) => p === '## PUBLISHED BY THE' || (p === '## WORKS' && c.paras[i + 1] === '## PUBLISHED BY THE'));
+  if (ads > 0) c.paras.length = ads;
+}
 // A chapter begins with the first line of its first page, so it may open with the end of the chapter before it
 // ("of these captives, and thy hand broke the chains…" before St. Apollonia): a first paragraph that carries on an
 // unfinished sentence goes back to the chapter printed before it
