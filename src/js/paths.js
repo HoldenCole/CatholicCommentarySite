@@ -156,7 +156,11 @@ export async function renderPath(view, id) {
     box.dataset.loaded = '1';
     const s = p.steps[+box.dataset.text];
     const rs = ranges(s.ref);
-    box.innerHTML = verseHtml(await versesFor(rs), rs[0]?.book);
+    try { box.innerHTML = verseHtml(await versesFor(rs), rs[0]?.book); }
+    catch {
+      box.innerHTML = '<p class="error">This passage could not be loaded. Check your connection, then close and open it again.</p>';
+      delete box.dataset.loaded;
+    }
   };
   view.querySelectorAll('.path-step details').forEach((d) => { if (d.open) fill(d); d.addEventListener('toggle', () => d.open && fill(d)); });
   view.querySelector('.path-steps').addEventListener('click', (e) => {

@@ -15,6 +15,14 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     for (const k of await caches.keys()) if ((k.startsWith('glossa-shell-') && k !== SHELL_CACHE) || k === 'glossa-fonts') await caches.delete(k);
+    // the books numbered by chapter (Guéranger, Goffine, Trent, the Summa…) can be renumbered by a new version: a stored
+    // chapter would then sit under another chapter's title. They are fetched again when next read. What "Save for
+    // offline" keeps (the Bible, readings, saints) and the commentary stay.
+    const data = await caches.open(DATA_CACHE);
+    for (const req of await data.keys()) {
+      const rel = new URL(req.url).pathname.slice(new URL(self.registration.scope).pathname.length);
+      if (/^data\/(gueranger|goffine|trent|imitation|summa|words|story|didache|breviary)\/(?!index\.json$)/.test(rel)) await data.delete(req);
+    }
     await self.clients.claim();
   })());
 });

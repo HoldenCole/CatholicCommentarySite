@@ -25,6 +25,11 @@ const chapterName = (book, c) => (book === 'PSA' ? `Psalm ${c} (${vulgPsalmLabel
 
 export async function renderBible(view, [book, chapter], params) {
   if (!book) return renderBooks(view);
+  // a book by its name in a typed or shared address ("#/bible/John/3", "#/bible/1%20Cor/13"): the reader's own address
+  if (!BOOK_BY_ID[book]) {
+    const b = BOOK_BY_ID[book.toUpperCase()] ? book.toUpperCase() : findBook(book);
+    if (b) { location.replace(`#/bible/${b}${chapter ? `/${chapter}` : ''}${params.toString() ? `?${params}` : ''}`); return; }
+  }
   if (!BOOK_BY_ID[book]) { view.innerHTML = '<h1 class="page-title">Book not found</h1><p class="error">There is no such book in the Bible. <a href="#/bible">See the books</a>.</p>'; return; }
   if (!chapter) return renderChapters(view, book);
   return renderChapter(view, book, +chapter, params);

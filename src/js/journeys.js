@@ -100,7 +100,14 @@ export async function renderJourney(view, id) {
     box.dataset.loaded = '1';
     const i = +box.dataset.body, s = j.steps[i];
     const rs = ranges(s.ref);
-    const [verses, entries, ch] = await Promise.all([versesFor(rs), commentaryFor(rs), getJSON(`imitation/${s.im}.json`).catch(() => null)]);
+    let verses, entries, ch;
+    try { [verses, entries, ch] = await Promise.all([versesFor(rs), commentaryFor(rs), getJSON(`imitation/${s.im}.json`).catch(() => null)]); }
+    catch {
+      // (offline, or the connection dropped: say so, and try again when the step is next opened)
+      box.innerHTML = '<p class="error">This step could not be loaded. Check your connection, then close and open it again.</p>';
+      delete box.dataset.loaded;
+      return;
+    }
     // the writing is named by its author and opening words (entry numbers change whenever the commentary is rebuilt)
     const flat = (q) => q.replace(/\s+/g, ' ').trim();
     const e = (s.wa && entries.find((x) => x.a === s.wa && flat(x.q).startsWith(s.wq)))
