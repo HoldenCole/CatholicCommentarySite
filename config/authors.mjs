@@ -166,8 +166,11 @@ export function isAccsTitle(title) {
   const words = (title || '').replace(/[^A-Za-z ]/g, ' ').split(/\s+/).filter((w) => w.length > 2);
   return words.length > 0 && words.filter((w) => w === w.toUpperCase()).length / words.length >= 0.8;
 }
+// Translations still under US copyright that upstream gives without a modern host: Mingana's Theodore of
+// Mopsuestia (Woodbrooke Studies VI, 1933; Mingana d. 1937, so restored in the US until the end of 2028)
+const IN_COPYRIGHT_TITLES = /^Commentary on the Lord's Prayer, Baptism and the Eucharist\b/i;
 export function isModernTranslation(title, url) {
-  if (isAccsTitle(title)) return true;
+  if (isAccsTitle(title) || IN_COPYRIGHT_TITLES.test(title || '')) return true;
   let host = '';
   try { host = new URL(url).hostname; } catch { return false; }
   return MODERN_HOSTS.test(host);
