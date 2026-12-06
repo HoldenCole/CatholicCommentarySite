@@ -19,10 +19,10 @@ const waitEntries = (page, verse) => page.waitForFunction((v) => {
 test('a verse opens its commentary; another verse replaces it; one close shuts the panel', async () => {
   const page = await newPage();
   await go(page, 'bible/JHN/3');
-  await page.click('.verse[data-v="16"]');
+  await page.click('.verse[data-v="16"] .vn');
   await waitEntries(page);
   assert.equal(decodeURIComponent(ref(page)), 'John 3:16');
-  await page.click('.verse[data-v="17"]', { force: true });
+  await page.click('.verse[data-v="17"] .vn', { force: true });
   await page.waitForFunction(() => /John\+?%20?\s?3(:|%3A)17/.test(location.hash) || decodeURIComponent(location.hash).includes('3:17'));
   // ✕ closes it at once, and does not go back to verse 16
   await page.click('#panel [data-close]');
@@ -30,7 +30,7 @@ test('a verse opens its commentary; another verse replaces it; one close shuts t
   assert.equal(await panelOpen(page), false, 'panel closed by one ✕');
   assert.equal(ref(page), null);
   // Escape closes it too
-  await page.click('.verse[data-v="5"]');
+  await page.click('.verse[data-v="5"] .vn');
   await waitEntries(page);
   await page.keyboard.press('Escape');
   await page.waitForTimeout(400);
@@ -42,7 +42,7 @@ test('a verse opens its commentary; another verse replaces it; one close shuts t
 test('Back closes the panel and stays on the page', async () => {
   const page = await newPage();
   await go(page, 'bible/MAT/5');
-  await page.click('.verse[data-v="3"]');
+  await page.click('.verse[data-v="3"] .vn');
   await waitEntries(page);
   await page.goBack();
   await page.waitForTimeout(500);
@@ -54,7 +54,7 @@ test('Back closes the panel and stays on the page', async () => {
 test('on a phone the open panel is a modal dialog and the page behind is inert', async () => {
   const page = await newPage({ viewport: PHONE });
   await go(page, 'bible/JHN/1');
-  await page.click('.verse[data-v="1"]');
+  await page.click('.verse[data-v="1"] .vn');
   await waitEntries(page);
   const a = await page.evaluate(() => ({ role: document.getElementById('panel').getAttribute('role'), modal: document.getElementById('panel').getAttribute('aria-modal'), inert: document.getElementById('view').inert }));
   assert.deepEqual(a, { role: 'dialog', modal: 'true', inert: true });
@@ -69,12 +69,12 @@ test('a failed load of the writers list is tried again, not remembered', async (
   let fail = true;
   await page.route('**/data/authors.json', (r) => (fail ? r.abort() : r.continue()));
   await go(page, 'bible/JHN/3');
-  await page.click('.verse[data-v="16"]');
+  await page.click('.verse[data-v="16"] .vn');
   // the first try fails: the panel says so instead of hanging on "Gathering commentary…"
   await page.waitForFunction(() => /could not be loaded|offline/i.test(document.getElementById('panel').innerText), null, { timeout: 15000 });
   await page.click('#panel [data-close]');
   fail = false;
-  await page.click('.verse[data-v="17"]');
+  await page.click('.verse[data-v="17"] .vn');
   await waitEntries(page, '3:17');
   assert.ok(await page.locator('#panel .entry').count() > 0, 'commentary shown on the second try');
   await page.close();
@@ -92,7 +92,7 @@ test('the toggle listener is not added again on every opening', async () => {
     el.removeEventListener = (t, fn, o) => { if (t === 'toggle') window.__toggles--; return rm(t, fn, o); };
   });
   for (const v of [1, 2, 3, 4]) {
-    await page.click(`.verse[data-v="${v}"]`, { force: true });
+    await page.click(`.verse[data-v="${v}"] .vn`, { force: true });
     await waitEntries(page);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);

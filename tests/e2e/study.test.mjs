@@ -10,7 +10,7 @@ after(async () => { await env?.close(); });
 test('a bookmark and a note on a passage are kept and listed in My Study', async () => {
   const page = await newPage();
   await go(page, 'bible/JHN/3');
-  await page.click('.verse[data-v="16"]');
+  await page.click('.verse[data-v="16"] .vn');
   await page.waitForSelector('#panel [data-bookmark]', { timeout: 20000 });
   await page.click('#panel [data-bookmark]');
   await page.click('#panel [data-note-toggle]');
