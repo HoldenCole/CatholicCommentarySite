@@ -51,10 +51,11 @@ export const DESKTOP = { width: 1280, height: 900 };
 export async function newPage(opts = {}) {
   const ctx = await shared.browser.newContext({ viewport: opts.viewport || DESKTOP, serviceWorkers: opts.serviceWorkers || 'block' });
   const storage = { 'cc.toured': opts.tour ? '' : '1', ...(opts.storage || {}) };
-  await ctx.addInitScript((s) => { if (!sessionStorage.getItem('__seeded')) { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); sessionStorage.setItem('__seeded', '1'); } }, storage);
+  await ctx.addInitScript((s) => { if (window !== top) return; if (!sessionStorage.getItem('__seeded')) { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); sessionStorage.setItem('__seeded', '1'); } }, storage);
   const page = await ctx.newPage();
   page.errors = [];
-  page.on('pageerror', (e) => page.errors.push(e.message));
+  // (Playwright's own scripts also run in sandboxed frames, such as the email preview, and fail there harmlessly)
+  page.on('pageerror', (e) => { if (!/is sandboxed and lacks the 'allow-same-origin'/.test(e.message)) page.errors.push(e.message); });
   page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|404|503/.test(m.text())) page.errors.push(m.text()); });
   page.close = ((orig) => async () => { await orig.call(page); await ctx.close(); })(page.close);
   return page;

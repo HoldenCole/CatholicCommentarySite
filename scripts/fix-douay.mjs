@@ -25,6 +25,7 @@ export const WORDS = [
   ['NEH', 9, 4, 'seep', 'step'], ['JER', 7, 19, 'contenance', 'countenance'], ['JER', 13, 2, 'accoding', 'according'],
   ['1SA', 28, 5, 'Plilistines', 'Philistines'], ['2MA', 11, 8, 'jerusatem', 'Jerusalem'], ['1KI', 14, 21, ' wee ', ' was '],
   ['2SA', 18, 31, 'bad passed', 'had passed'], ['ISA', 30, 19, 'he shell hear', 'he shall hear'],
+  ['PRO', 14, 2, 'feareth God, Cis despised', 'feareth God, is despised'],
 ];
 
 // words that belong to the end of one verse but were printed at the start of the next, or the reverse:

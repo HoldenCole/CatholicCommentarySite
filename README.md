@@ -67,12 +67,13 @@ After building `dist/`, run the browser tests (Chromium, through Playwright):
 ```sh
 npx playwright install chromium   # once
 npm run test:e2e                  # about two minutes
-npm test                          # the data checks, then the browser tests
+npm test                          # the data checks, the email service tests, then the browser tests
 ```
 They are in `tests/e2e/`, one file per part of the site: every page and every dead-end address
 (`pages`), the commentary panel (`commentary`), modes and the form of the Mass (`settings`), search, Back,
 focus and the folded lists (`navigation`), bad dates, unsafe input and failed downloads (`robustness`),
-bookmarks, notes and the backup (`study`), and offline use (`offline`). Each bug fixed gets a test here, so it
+bookmarks, notes and the backup (`study`), offline use (`offline`), and the daily email page against a stand-in
+for the email service (`email`). The email service has its own tests (`npm run test:worker`). Each bug fixed gets a test here, so it
 cannot come back unnoticed. The site is published only when the checks and these tests pass.
 
 ## Building the data
@@ -103,6 +104,8 @@ scripts/import-saints.mjs   saints of the day, quotations, martyrology
 scripts/import-catechism-index.mjs  CCC paragraph → vatican.va page index
 src/lib/topics.js           the curated teachings & topics
 scripts/build-site.mjs      assembles the static site into dist/
+scripts/build-email.mjs     the daily email's content for the next 100 days (after build-site)
+worker/                     the daily email service (Cloudflare Worker + D1, sends through Resend)
 src/index.html, src/js/     the site (plain ES modules, no framework or bundler)
 data/                       committed normalised data (Bible, liturgy, authors)
 ```
@@ -124,6 +127,43 @@ The site is a Progressive Web App (`src/manifest.webmanifest`, `src/sw.js`, `src
 - **Commentary** is stored as it is opened. If it hasn't been saved and you're offline, the panel says so.
 
 **Icon** (`scripts/make-icons.py`, `src/icons/`): an open book laid out like a page of the *Glossa Ordinaria*, with Scripture in the central column and the gloss in the margins, under the Dominican cross fleury, in the black and white of the Dominican habit. The **Dominican** reading theme (under **Aa**) uses the same black, white and gold.
+
+## Daily email
+Readers can get the day's reading by email (`#/email`): on the days they choose, at the time they choose (in
+their own time zone), with the parts they choose in their order (the Gospel, the other readings, a commentary,
+the saint, the Imitation, a psalm, Proverbs, Guéranger, Goffine and the rest of *My daily reading*), in full or
+as openings with a link, under a subject line they choose. The email is deliberately plain, like any newsletter
+(no images, crosses or liturgical colours), so it can be read at work.
+
+How it works:
+- `src/lib/email-render.js` lays out one email. The site's preview and the email service share it, so the
+  preview is what arrives.
+- `scripts/build-email.mjs` (run by CI after the site build) opens *My daily reading* for each of the next 100
+  days in both calendars and writes the content, cleaned for email, to `dist/data/email/<of|ef>/<date>.json`.
+- `worker/` is the email service: a Cloudflare Worker with a D1 (SQLite) database of subscribers and a cron
+  every 15 minutes that sends what is due through [Resend](https://resend.com). Sign-up is double opt-in;
+  every email has a one-click unsubscribe (and the `List-Unsubscribe` header); unsubscribing deletes the row;
+  unconfirmed sign-ups are deleted after 7 days. Tests: `npm run test:worker`.
+- `src/js/config.js` holds the service's address (`EMAIL_API`). While it is empty, `#/email` says the service
+  is being set up.
+
+Setting it up (once):
+1. **Resend**: create an account, add the domain `glossascripture.com`, and add the DNS records Resend shows
+   (at GoDaddy: DNS → Add record). Keep open and click tracking off. Create an API key.
+2. **Cloudflare**: create a free account. Then, in `worker/`:
+   ```sh
+   npm install
+   npx wrangler login
+   npx wrangler d1 create glossa-email     # put the database_id it prints in wrangler.toml
+   npm run migrate                         # creates the tables
+   npx wrangler secret put RESEND_API_KEY  # paste the Resend key
+   npm run deploy                          # prints the address, https://glossa-email.<you>.workers.dev
+   ```
+3. Put that address in `worker/wrangler.toml` (`API_URL`, then `npm run deploy` again) and in
+   `src/js/config.js` (`EMAIL_API`), and push.
+
+Limits of the free plans: Resend sends 100 emails a day (3,000 a month); beyond that it needs a paid plan.
+Cloudflare's free Workers and D1 plans are far more than enough.
 
 ## Roadmap
 Requested in the persona review (parish priest, traditional priest, Dominican, seminarian, contemplative). Smaller items come first.

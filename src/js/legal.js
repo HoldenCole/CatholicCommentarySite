@@ -37,6 +37,7 @@ export function renderLegal(view) {
       <li>There are no accounts, no advertising, no analytics and no cookies.</li>
       <li>Your settings, saved passages and excerpts, notes and highlights are kept only in this browser (its local storage) and never leave your device. Clearing this site’s data in your browser deletes them; the <a href="#/study">backup</a> in My Study saves them to a file you keep.</li>
       <li>Everything the site loads, including the typefaces, comes from this site itself. Links to other sites (vatican.va, Wikipedia, archive.org and others) open those sites, which have their own policies.</li>
+      <li><strong>The daily email</strong> is the one thing that keeps anything about you off your device, and only if you sign up for it. Your email address and your choices for it (days, time, time zone, contents) are stored with the email service, run on Cloudflare, and the emails are sent through Resend. They are used only to send you that email. Sign-ups that are never confirmed are deleted after seven days, and unsubscribing (a link in every email) deletes your address and settings at once. Nothing in the emails tracks whether they are opened.</li>
       <li>The site is hosted on GitHub Pages; GitHub may keep its own server logs (see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub’s privacy statement</a>).</li>
     </ul>
 

@@ -57,6 +57,13 @@ jobs:
       - name: Install the test browser
         run: npx playwright install --with-deps chromium
 
+      # The daily email's content for the next 100 days (data/email/), read by the email service (worker/)
+      - name: Build the daily email content
+        run: node scripts/build-email.mjs
+
+      - name: Email service tests
+        run: npm run -s test:worker
+
       - name: Browser tests
         run: npm run -s test:e2e
 

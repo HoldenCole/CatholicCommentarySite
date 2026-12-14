@@ -19,7 +19,9 @@
     "import:catechism": "node scripts/import-catechism-index.mjs",
     "build:search": "node scripts/build-search.mjs",
     "test:e2e": "node --test --test-concurrency=1 --test-timeout=300000 'tests/e2e/*.test.mjs'",
-    "test": "npm run -s check && npm run -s test:e2e"
+    "build:email": "node scripts/build-email.mjs",
+    "test:worker": "node --test --no-warnings worker/test/worker.test.mjs",
+    "test": "npm run -s check && npm run -s test:worker && npm run -s test:e2e"
   },
   "dependencies": {
     "smol-toml": "^1.9.1"

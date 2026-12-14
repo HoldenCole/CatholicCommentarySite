@@ -36,6 +36,7 @@ import { apply as applyPrefs, pref } from './prefs.js';
 import { renderModes } from './modes.js';
 import { renderRosary } from './rosary.js';
 import { renderDidache } from './didache.js';
+import { renderEmailPage } from './email.js';
 import { registerServiceWorker } from './offline.js';
 
 let view = document.getElementById('view');
@@ -47,7 +48,7 @@ async function renderView(parts, params) {
   view.replaceWith(fresh);
   view = fresh;
   view.className = 'view';
-  const section = { passage: 'bible', topic: 'topics', search: 'search', author: 'authors', sunday: 'workbench', summa: 'library', brief: 'workbench', gueranger: 'library', goffine: 'library', imitation: 'library', didache: 'library', story: 'library', trent: 'library', rosary: 'library', words: 'library', word: 'library', study: 'study', path: 'library', journey: 'library', workbench: 'workbench', mode: 'settings', settings: 'settings', about: 'library', legal: 'library' }[parts[0]] || parts[0];
+  const section = { passage: 'bible', topic: 'topics', search: 'search', author: 'authors', sunday: 'workbench', summa: 'library', brief: 'workbench', gueranger: 'library', goffine: 'library', imitation: 'library', didache: 'library', story: 'library', trent: 'library', rosary: 'library', words: 'library', word: 'library', study: 'study', path: 'library', journey: 'library', workbench: 'workbench', mode: 'settings', settings: 'settings', about: 'library', legal: 'library', email: 'library' }[parts[0]] || parts[0];
   // a page whose own tab is put away (Writers in the Reader mode) belongs to the Library
   const tabs = pref('tabs');
   const lit = Array.isArray(tabs) && !tabs.includes(section) && document.querySelector(`[data-nav="${section}"]`) ? 'library' : section;
@@ -99,6 +100,7 @@ async function renderView(parts, params) {
       }
       case 'journey': await renderJourney(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'Journey'} · Glossa`); break;
       case 'path': await renderPath(view, parts[1]); setTitle(`${el.querySelector('.page-title')?.textContent || 'Study path'} · Glossa`); break;
+      case 'email': await renderEmailPage(view, params); setTitle('Daily email · Glossa'); break;
       case 'about': renderAbout(view); setTitle('About · Glossa'); break;
       case 'legal': renderLegal(view); setTitle('Copyright, privacy & terms · Glossa'); break;
       default: view.innerHTML = '<h1 class="page-title">Page not found</h1><p class="error">There is no page at this address. <a href="#/today">Go to today’s Mass</a> or <a href="#/library">the Library</a>.</p>'; setTitle('Page not found · Glossa');

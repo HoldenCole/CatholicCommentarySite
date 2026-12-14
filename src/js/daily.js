@@ -117,6 +117,7 @@ export async function renderDaily(view, params) {
         <div class="segmented" role="group" aria-label="Calendar"><button data-form="of" aria-pressed="${form === 'of'}">Current calendar</button><button data-form="ef" aria-pressed="${form === 'ef'}">1962 Missal</button></div>
         <div class="datenav"><button class="btn icon" data-day="-1" aria-label="Previous day">‹</button><button class="btn" data-today>Today</button><button class="btn icon" data-day="1" aria-label="Next day">›</button></div>
         <button class="btn" data-customize aria-expanded="false">⚙ Customize</button>
+        <a class="btn" href="#/email">✉ Get it by email</a>
         <button class="btn primary" data-pray>✠ Pray with the Gospel</button>
       </div>
     </div>

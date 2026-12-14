@@ -1,0 +1,21 @@
+# The daily email service. Deployed with `npx wrangler deploy` from this folder (see README, "Daily email").
+name = "glossa-email"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# every 15 minutes: send the emails that have come due in each reader's own time zone
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "glossa-email"
+database_id = "REPLACE_WITH_DATABASE_ID"   # printed by: npx wrangler d1 create glossa-email
+migrations_dir = "migrations"
+
+[vars]
+SITE_URL = "https://glossascripture.com"
+API_URL = "https://glossa-email.REPLACE_WITH_SUBDOMAIN.workers.dev"   # this worker's own address, printed by deploy
+MAIL_FROM = "Glossa <daily@glossascripture.com>"
+ALLOWED_ORIGINS = "https://glossascripture.com"
+# the secret RESEND_API_KEY is set with: npx wrangler secret put RESEND_API_KEY
