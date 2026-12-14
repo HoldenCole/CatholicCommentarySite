@@ -713,6 +713,33 @@ for (const c of chapters) {
     i--;
   }
 }
+// Words the printer broke across two lines and the scan left in two pieces ("be lieveth", "coun tenance"): joined
+// where the whole word is found elsewhere (in the book or the Douay-Rheims) and the two pieces are not both words.
+// What is a word is judged by the Douay-Rheims, the Summa and the Imitation, cleanly typeset texts (the book itself
+// can't say: it splits some words so often that "lieveth" looks like one). So "in deed" or "a bridge" are left alone.
+{
+  const all = new Map(), clean = new Map();
+  const count = (m, t) => { for (const w of t.match(/[A-Za-z]+/g) || []) { const k = w.toLowerCase(); m.set(k, (m.get(k) || 0) + 1); } };
+  chapters.forEach((c) => c.paras.forEach((p) => count(all, p)));
+  const dra = path.join(DATA, 'bibles', 'dra');
+  for (const f of fs.readdirSync(dra)) { const t = fs.readFileSync(path.join(dra, f), 'utf8'); count(all, t); count(clean, t); }
+  const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.json')) count(clean, fs.readFileSync(p, 'utf8')); } };
+  walk(path.join(DATA, 'summa'));
+  walk(path.join(DATA, 'imitation'));
+  const word = (w) => (clean.get(w) || 0) >= 2;
+  const log = new Map();
+  for (const c of chapters) {
+    // (the second piece is looked ahead at, not taken, so "that be lieveth" still tests "be lieveth")
+    c.paras = c.paras.map((p) => p.replace(/\b([A-Za-z]*[a-z]) (?=([a-z]+)\b)/g, (m, a, b) => {
+      const lo = a.toLowerCase();
+      if ((lo + b).length < 5 || (all.get(lo + b) || 0) < 2 || (word(lo) && word(b))) return m; // (short pieces are too often other scan damage)
+      log.set(`${a} ${b}`, (log.get(`${a} ${b}`) || 0) + 1);
+      return a;
+    }));
+  }
+  console.log(`  ${[...log.values()].reduce((x, y) => x + y, 0)} words broken across lines joined`);
+  if (process.env.JOIN_LOG) fs.writeFileSync(process.env.JOIN_LOG, [...log].map(([k, n]) => `${n}\t${k}`).join('\n'));
+}
 chapters.forEach((c, i) => { c.id = i + 1; });
 writeJSON(path.join(DATA, 'gueranger', 'chapters.json'), { source: 'Dom Prosper Guéranger, The Liturgical Year, tr. L. Shepherd and the Benedictines of Stanbrook (1900–1912 eds.), public domain; https://archive.org/details/V01TheLiturgicalYear …V15', chapters }, { pretty: false });
 const keys = new Set(chapters.map((c) => c.key));
