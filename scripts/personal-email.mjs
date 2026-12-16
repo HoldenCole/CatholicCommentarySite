@@ -42,8 +42,11 @@ const G = JSON.parse(fs.readFileSync('data/gueranger/chapters.json')).chapters;
 const gTitle = (ef.sections.gueranger?.text || '').split('\n').find(Boolean);
 const ch = G.find((c) => c.title === gTitle);
 if (ch) {
-  const html = `<h3>${esc(ch.title)}</h3>` + ch.paras.map((p) => `<p>${esc(p)}</p>`).join('');
-  sections.gueranger = { title: 'Dom Guéranger, The Liturgical Year', sub: `Vol. ${ch.vol}: ${ch.volTitle}`, html, short: html, text: `${ch.title}\n\n${ch.paras.join('\n\n')}`, shortText: '', link: { href: `${site}/#/gueranger/${ch.id}`, label: 'Read it on the site' } };
+  // (headings in the book are stored as "## IN EMBER WEEK": shown as headings, in title case)
+  const SMALL = /^(a|an|and|at|by|for|from|in|of|on|or|the|to|with)$/;
+  const tc = (t) => t.toLowerCase().replace(/[a-zà-ÿ]+/g, (w, i) => (i && SMALL.test(w) ? w : w[0].toUpperCase() + w.slice(1)));
+  const html = `<h3>${esc(ch.title)}</h3>` + ch.paras.map((p) => (p.startsWith('## ') ? `<h3>${esc(tc(p.slice(3)))}</h3>` : `<p>${esc(p)}</p>`)).join('');
+  sections.gueranger = { title: 'Dom Guéranger, The Liturgical Year', sub: `Vol. ${ch.vol}: ${ch.volTitle}`, html, short: html, text: `${ch.title}\n\n${ch.paras.map((p) => (p.startsWith('## ') ? tc(p.slice(3)) : p)).join('\n\n')}`, shortText: '', link: { href: `${site}/#/gueranger/${ch.id}`, label: 'Read it on the site' } };
 }
 const day = { ...of, sections };
 const r = renderEmail(day, { sections: ['gospel', 'readings', 'father', 'more', 'saint', 'martyrology', 'imitation', 'gueranger'], subject: 'Daily reading', siteUrl: site });
